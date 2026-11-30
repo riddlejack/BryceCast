@@ -781,8 +781,18 @@ if (badUnclassifiedDates.length) fail(`careerLab.unclassifiedRaces raceDate must
     ...conversionRows.map((row) => row.sessionId),
     ...(dataPackage.screens.careerLab.unclassifiedRaces ?? []).map((row) => row.sessionId)
   ]);
-  const missingWeather = [...raceSessionIds].filter((sessionId) => !raceWeather[sessionId]);
-  if (missingWeather.length) fail(`careerLab.raceWeather must cover every race (${missingWeather.length} missing, e.g. ${missingWeather[0]}).`);
+  /* A race may be missing only while the weather builder says the archive has not
+   * published its day, and only for as long as an archive can plausibly be late. */
+  const PENDING_WEATHER_MAX_DAYS = 30;
+  const pendingWeather = new Map((dataPackage.screens.careerLab.raceWeatherSummary?.coverage?.pending ?? []).map((row) => [row.sessionId, row]));
+  const missingWeather = [...raceSessionIds].filter((sessionId) => !raceWeather[sessionId] && !pendingWeather.has(sessionId));
+  if (missingWeather.length) fail(`careerLab.raceWeather must cover every race or list it as pending (${missingWeather.length} missing, e.g. ${missingWeather[0]}).`);
+  for (const [sessionId, row] of pendingWeather) {
+    if (raceWeather[sessionId]) fail(`careerLab.raceWeather ${sessionId} is both recorded and pending.`);
+    if (!raceSessionIds.has(sessionId)) fail(`careerLab.raceWeather pending ${sessionId} is not a race of the record.`);
+    if (!Number.isInteger(row.daysAfterRace) || row.daysAfterRace < 0 || !(row.unfinishedDays?.length > 0)) fail(`careerLab.raceWeather pending ${sessionId} must name its unfinished archive days and its age.`);
+    if (row.daysAfterRace > PENDING_WEATHER_MAX_DAYS) fail(`careerLab.raceWeather ${sessionId} has waited ${row.daysAfterRace} days for ${row.unfinishedDays?.join(', ')}; the archive should have it. Check the track's coordinates and npm run career:race-weather.`);
+  }
   const skies = new Set(['clear', 'partly', 'overcast', 'rain', 'storm']);
   const wetDries = new Set(['wet', 'dry', 'mixed', null]);
   const wetDrySources = new Set(['series_report', 'observed', 'reanalysis', null]);

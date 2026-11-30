@@ -1,7 +1,7 @@
 {
   "schemaVersion": "career-race-weather.v1",
-  "generatedAt": "2026-11-18T04:13:59.073Z",
-  "datasetUpdatedAt": "2026-11-18T03:45:57.310Z",
+  "generatedAt": "2026-11-30T23:54:50.679Z",
+  "datasetUpdatedAt": "2026-11-18T07:35:39.711Z",
   "source": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
   "grain": "hourly (the finest the Open-Meteo historical archive serves)",
   "rules": {
@@ -9,6 +9,7 @@
     "aggregation": "Instantaneous values (temperature, cloud, wind) average the hourly stamps from the hour at or before the start to the hour at or after the end; gust is the maximum; wind direction is the speed-weighted circular mean of the from-direction. Rain sums the hourly precipitation of the hours that overlap the window.",
     "sky": "storm: a thunderstorm code (95-99) in the window; rain: 0.3 mm or more, or a moderate drizzle, rain or shower code (light drizzle, code 51, alone is not rain); overcast: mean cloud 80% or more; partly: 30% or more; clear: below 30%.",
     "wetDry": "series_report: the official series condition report on the race session decides (wet; dry; damp, drying or mixed read as mixed). reanalysis: 0.5 mm or more in the window is wet, else dry; the model never says mixed.",
+    "pending": "The archive trails real time. A race whose day it has not finished publishing has no record here, is listed under coverage.pending, and is asked for again on the next run; an unfinished day is never read as clear or dry.",
     "tiers": "Reanalysis is modelled, never observed. An official series report decides wet or dry where one exists; then an observed call (nearest station reports and race reports, analysis/career-weather/data/observed_calls.json); else the reanalysis."
   },
   "coverage": {
@@ -27,6 +28,7 @@
       "partly": 47,
       "rain": 19
     },
+    "pending": [],
     "skipped": []
   },
   "calibration": {

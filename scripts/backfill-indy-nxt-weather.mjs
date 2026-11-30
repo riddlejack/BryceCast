@@ -1,6 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadArchiveDay } from './lib/open-meteo-archive.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = dirname(__dirname);
@@ -145,41 +146,36 @@ const buildOpenMeteoUrl = ({ latitude, longitude, date, timezone }) => {
 
 const fetchOrRead = async ({ track, date, timezone, report }) => {
   const rawPath = join(rawRoot, slug(track.id), `${date}.json`);
-  if (!refresh) {
-    try {
-      const cached = await readJson(rawPath);
-      report.cacheHits += 1;
-      return { rawPath, payload: cached };
-    } catch {
-      // Fetch below.
+  return loadArchiveDay({
+    cachePaths: [rawPath],
+    writePath: rawPath,
+    refresh,
+    report,
+    request: async () => {
+      const requestUrl = buildOpenMeteoUrl({
+        latitude: track.latitude,
+        longitude: track.longitude,
+        date,
+        timezone
+      });
+      const response = await fetch(requestUrl);
+      const body = await response.json().catch(() => null);
+      return {
+        requestedAt: new Date().toISOString(),
+        request: {
+          url: requestUrl,
+          latitude: track.latitude,
+          longitude: track.longitude,
+          date,
+          timezone,
+          hourly: hourlyVariables
+        },
+        responseStatus: response.status,
+        responseOk: response.ok,
+        response: body
+      };
     }
-  }
-
-  const requestUrl = buildOpenMeteoUrl({
-    latitude: track.latitude,
-    longitude: track.longitude,
-    date,
-    timezone
   });
-  const response = await fetch(requestUrl);
-  const body = await response.json();
-  const payload = {
-    requestedAt: new Date().toISOString(),
-    request: {
-      url: requestUrl,
-      latitude: track.latitude,
-      longitude: track.longitude,
-      date,
-      timezone,
-      hourly: hourlyVariables
-    },
-    responseStatus: response.status,
-    responseOk: response.ok,
-    response: body
-  };
-  await writeJson(rawPath, payload);
-  report.fetched += 1;
-  return { rawPath, payload };
 };
 
 const sourceEvidence = ({ id, rawPath, track, date, requestUrl, generatedAt }) => ({
@@ -222,6 +218,7 @@ const main = async () => {
     joined: [],
     fetched: 0,
     cacheHits: 0,
+    notReady: 0,
     sourceEvidenceUpserted: 0,
     rawArtifacts: []
   };
@@ -269,7 +266,12 @@ const main = async () => {
     }
 
     const timezone = session.timezone ?? track.timezone;
-    const { rawPath, payload } = await fetchOrRead({ track, date, timezone, report });
+    const { rawPath, payload, complete } = await fetchOrRead({ track, date, timezone, report });
+    // An unfinished archive day has no cached file and no row: a null hour would read as dry.
+    if (!complete) {
+      skip('archive_day_not_published');
+      continue;
+    }
     const hourly = payload.response?.hourly;
     const index = asArray(hourly?.time).findIndex((time) => time === localHour);
     const requestUrl = payload.request?.url ?? buildOpenMeteoUrl({
@@ -279,10 +281,10 @@ const main = async () => {
       timezone
     });
     report.rawArtifacts.push(relative(root, rawPath));
-    if (!payload.responseOk || index < 0) {
+    if (index < 0) {
       report.skipped.push({
         sessionId: session.id,
-        reason: payload.responseOk ? 'matching_hour_missing' : 'open_meteo_response_not_ok',
+        reason: 'matching_hour_missing',
         rawArtifactPath: relative(root, rawPath)
       });
       continue;
@@ -402,6 +404,7 @@ const main = async () => {
     skippedFutureSessions: report.skippedFutureSessions,
     fetched: report.fetched,
     cacheHits: report.cacheHits,
+    notReady: report.notReady,
     sourceEvidenceUpserted: report.sourceEvidenceUpserted
   }, null, 2));
 };

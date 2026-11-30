@@ -24,11 +24,16 @@
 // analysis/career-weather/output/race-weather.json, which the UI data package
 // reads as careerLab.raceWeather.
 //
+// The archive trails real time by days. A day it has not finished is not cached and
+// gives no record: the race is listed under coverage.pending and asked for again on
+// the next run (the post-race roll runs this step every time).
+//
 //   node scripts/build-career-race-weather.mjs            # cache first
 //   node scripts/build-career-race-weather.mjs --refresh  # refetch every day
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadArchiveDay } from './lib/open-meteo-archive.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = dirname(__dirname);
@@ -133,42 +138,33 @@ let lastRequestAt = 0;
 const fetchDay = async ({ track, date, timezone, isIndyNxt, report }) => {
   const indyPath = join(indyRawRoot, slug(track.id), `${date}.json`);
   const careerPath = join(careerRawRoot, slug(track.id), `${date}.json`);
-  const candidates = isIndyNxt ? [indyPath, careerPath] : [careerPath];
-  if (!refresh) {
-    for (const path of candidates) {
-      try {
-        const cached = await readJson(path);
-        if (cached.responseOk && cached.response?.hourly?.time?.length) {
-          report.cacheHits += 1;
-          return { rawPath: path, payload: cached };
-        }
-      } catch {
-        // Next candidate, then fetch.
+  return loadArchiveDay({
+    cachePaths: isIndyNxt ? [indyPath, careerPath] : [careerPath],
+    writePath: careerPath,
+    refresh,
+    report,
+    request: async () => {
+      const wait = lastRequestAt + REQUEST_GAP_MS - Date.now();
+      if (wait > 0) await sleep(wait);
+      const url = buildUrl({ latitude: track.latitude, longitude: track.longitude, startDate: date, endDate: date, timezone });
+      let response;
+      let body;
+      for (let attempt = 1; attempt <= 4; attempt += 1) {
+        lastRequestAt = Date.now();
+        response = await fetch(url);
+        body = await response.json().catch(() => null);
+        if (response.status !== 429 && response.status < 500) break;
+        await sleep(5000 * attempt);
       }
+      return {
+        requestedAt: new Date().toISOString(),
+        request: { url, latitude: track.latitude, longitude: track.longitude, date, timezone, hourly: hourlyVariables },
+        responseStatus: response.status,
+        responseOk: response.ok,
+        response: body
+      };
     }
-  }
-  const wait = lastRequestAt + REQUEST_GAP_MS - Date.now();
-  if (wait > 0) await sleep(wait);
-  const url = buildUrl({ latitude: track.latitude, longitude: track.longitude, startDate: date, endDate: date, timezone });
-  let response;
-  let body;
-  for (let attempt = 1; attempt <= 4; attempt += 1) {
-    lastRequestAt = Date.now();
-    response = await fetch(url);
-    body = await response.json().catch(() => null);
-    if (response.status !== 429 && response.status < 500) break;
-    await sleep(5000 * attempt);
-  }
-  const payload = {
-    requestedAt: new Date().toISOString(),
-    request: { url, latitude: track.latitude, longitude: track.longitude, date, timezone, hourly: hourlyVariables },
-    responseStatus: response.status,
-    responseOk: response.ok,
-    response: body
-  };
-  await writeJson(careerPath, payload);
-  report.fetched += 1;
-  return { rawPath: careerPath, payload };
+  });
 };
 
 const circularMeanDeg = (pairs) => {
@@ -223,7 +219,7 @@ const main = async () => {
     .filter((row) => row.driverId === BRYCE && sessions.get(row.sessionId)?.sessionType === 'race')
     .map((row) => row.sessionId))].sort();
 
-  const report = { generatedAt, source: SOURCE_NAME, refresh, races: raceSessionIds.length, fetched: 0, cacheHits: 0, byBasis: {}, byWetDrySource: {}, bySky: {}, skipped: [], rawArtifacts: [] };
+  const report = { generatedAt, source: SOURCE_NAME, refresh, races: raceSessionIds.length, fetched: 0, cacheHits: 0, notReady: 0, byBasis: {}, byWetDrySource: {}, bySky: {}, pending: [], skipped: [], rawArtifacts: [] };
   const records = [];
 
   for (const sessionId of raceSessionIds) {
@@ -282,12 +278,16 @@ const main = async () => {
     const hourly = new Map();
     let requestUrl = null;
     const rawPaths = [];
+    const unfinishedDays = [];
     for (const date of [...days].sort()) {
-      const { rawPath, payload } = await fetchDay({ track, date, timezone, isIndyNxt: event.seriesId === 'series_indy_nxt', report });
+      const { rawPath, payload, complete } = await fetchDay({ track, date, timezone, isIndyNxt: event.seriesId === 'series_indy_nxt', report });
+      if (!complete) {
+        unfinishedDays.push(date);
+        continue;
+      }
       rawPaths.push(relative(root, rawPath));
       if (date === fromMs(startMs).slice(0, 10)) requestUrl = payload.request?.url ?? null;
-      const h = payload.response?.hourly;
-      if (!payload.responseOk || !h?.time) continue;
+      const h = payload.response.hourly;
       h.time.forEach((time, index) => {
         const row = {};
         for (const key of hourlyVariables) {
@@ -298,6 +298,17 @@ const main = async () => {
       });
     }
     report.rawArtifacts.push(...rawPaths);
+    if (unfinishedDays.length) {
+      const raceDate = fromMs(startMs).slice(0, 10);
+      report.pending.push({
+        sessionId,
+        raceDate,
+        daysAfterRace: Math.floor((Date.parse(generatedAt) - Date.parse(`${raceDate}T00:00:00Z`)) / (24 * HOUR)),
+        unfinishedDays,
+        reason: 'archive_day_not_published'
+      });
+      continue;
+    }
     const at = (t) => hourly.get(t) ?? null;
     const instant = [];
     for (let t = firstStamp; t <= lastStamp; t += HOUR) if (at(t)) instant.push({ t, ...at(t) });
@@ -434,16 +445,17 @@ const main = async () => {
       aggregation: 'Instantaneous values (temperature, cloud, wind) average the hourly stamps from the hour at or before the start to the hour at or after the end; gust is the maximum; wind direction is the speed-weighted circular mean of the from-direction. Rain sums the hourly precipitation of the hours that overlap the window.',
       sky: 'storm: a thunderstorm code (95-99) in the window; rain: 0.3 mm or more, or a moderate drizzle, rain or shower code (light drizzle, code 51, alone is not rain); overcast: mean cloud 80% or more; partly: 30% or more; clear: below 30%.',
       wetDry: 'series_report: the official series condition report on the race session decides (wet; dry; damp, drying or mixed read as mixed). reanalysis: 0.5 mm or more in the window is wet, else dry; the model never says mixed.',
+      pending: 'The archive trails real time. A race whose day it has not finished publishing has no record here, is listed under coverage.pending, and is asked for again on the next run; an unfinished day is never read as clear or dry.',
       tiers: 'Reanalysis is modelled, never observed. An official series report decides wet or dry where one exists; then an observed call (nearest station reports and race reports, analysis/career-weather/data/observed_calls.json); else the reanalysis.'
     },
-    coverage: { races: records.length, byBasis: report.byBasis, byWetDrySource: report.byWetDrySource, bySky: report.bySky, skipped: report.skipped },
+    coverage: { races: records.length, byBasis: report.byBasis, byWetDrySource: report.byWetDrySource, bySky: report.bySky, pending: report.pending, skipped: report.skipped },
     calibration: { ...calibration, note: 'Wet-or-dry agreement of the reanalysis rule with the official series reports on the same races (wet, damp and drying count as not dry). allDryBaselineAgree is what calling every race dry would score. A modelled dry is weak evidence.' },
     races: records
   };
   await writeJson(outputPath, output);
   const { records: _omit, ...reportOut } = report;
   await writeJson(reportPath, reportOut);
-  console.log(JSON.stringify({ wrote: relative(root, outputPath), races: records.length, calibration, fetched: report.fetched, cacheHits: report.cacheHits, byBasis: report.byBasis, byWetDrySource: report.byWetDrySource, bySky: report.bySky, skipped: report.skipped.length }, null, 2));
+  console.log(JSON.stringify({ wrote: relative(root, outputPath), races: records.length, calibration, fetched: report.fetched, cacheHits: report.cacheHits, byBasis: report.byBasis, byWetDrySource: report.byWetDrySource, bySky: report.bySky, pending: report.pending.length, skipped: report.skipped.length }, null, 2));
 };
 
 await main();

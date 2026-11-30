@@ -1,10 +1,11 @@
 {
-  "generatedAt": "2026-11-18T04:13:59.073Z",
+  "generatedAt": "2026-11-30T23:54:50.679Z",
   "source": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
   "refresh": false,
   "races": 175,
   "fetched": 0,
   "cacheHits": 176,
+  "notReady": 0,
   "byBasis": {
     "session_sheet": 175
   },
@@ -19,6 +20,7 @@
     "partly": 47,
     "rain": 19
   },
+  "pending": [],
   "skipped": [],
   "rawArtifacts": [
     "data/career/raw/weather/open-meteo/career/track_autodromo_internacional_do_algarve/2023-04-29.json",

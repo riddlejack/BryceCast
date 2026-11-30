@@ -85,6 +85,8 @@ export interface UiRaceWeatherSummary {
     byBasis: Record<string, number>;
     byWetDrySource: Record<string, number>;
     bySky: Record<string, number>;
+    /** Races whose day the weather archive has not published yet. */
+    pending: Array<{ sessionId: string; raceDate: string; daysAfterRace: number; unfinishedDays: string[]; reason: string }>;
     skipped: Array<{ sessionId: string; reason: string }>;
   };
   calibration: {
