@@ -12,16 +12,15 @@ the private companion repo (see
 ## Usage
 
 ```bash
-# Point at a capture archive so standings bake into the package (required):
-export BRYCECAST_SQLITE_PATH="$HOME/BryceCast/site/data/live/brycecast.sqlite"
-
 npm run postrace:roll:dry     # validate preflight only — runs no pipeline steps
 npm run postrace:roll         # run the full chain (hard-stops on any failure)
 ```
 
-The archive is read **read-only** (SQLite header check + best-effort immutable
-read); the roll-forward writes canonical data, analysis outputs, and the UI data
-package into the working tree — never the live archive.
+Standings come from the official championship endpoint. `BRYCECAST_SQLITE_PATH` is
+optional: when it names a capture archive, preflight checks the file and reads it
+**read-only** (SQLite header check + best-effort immutable read). The roll-forward
+writes canonical data, analysis outputs, and the UI data package into the working
+tree — never the live archive.
 
 ## Pipeline order
 
@@ -30,26 +29,38 @@ The package step is the **only** step that carries `BRYCECAST_ALLOW_EVENT_ROLL=1
 and the script sets it only after preflight passes.
 
 1. `career:import:indy-nxt:refresh`
-2. `career:backfill:indy-nxt-report-details:refresh`
-3. `career:backfill:indy-nxt-session-windows:refresh`
-4. `career:backfill:indy-nxt-weather:refresh`
-5. `career:validate`
-6. `career:summary`
-7. `career:coverage`
-8. `postrace:lake-sync`  ← acquire + validate timing archives and replay feeds
-9. `analytics:timing-coverage`
-10. `analytics:timing-coverage:validate`
-11. `ingest:history`  ← standings, before the package
-12. `analytics:ui-data-package:refresh-validate`  ← `BRYCECAST_ALLOW_EVENT_ROLL=1`
+2. `career:backfill:driver-identities`  ← folds duplicate driver records
+3. `career:backfill:indy-nxt-report-details:refresh`
+4. `career:backfill:indy-nxt-session-windows:refresh`
+5. `career:backfill:indy-nxt-weather:refresh`
+6. `career:race-weather`  ← weather for every career race, cache first
+7. `career:validate`
+8. `career:summary`
+9. `career:coverage`
+10. `postrace:lake-sync`  ← acquire + validate timing archives and replay feeds
+11. `analytics:timing-coverage`
+12. `analytics:timing-coverage:validate`
+13. `ingest:history`  ← standings, before the package
+14. `analytics:career-life-stats`  ← mileage, figures, travel legs
+15. `analytics:career-life-stats:validate`
+16. `analytics:career-atlas`
+17. `analytics:career-atlas:validate`
+18. `analytics:ui-data-package:refresh-validate`  ← `BRYCECAST_ALLOW_EVENT_ROLL=1`
 
 `PIPELINE_STEPS` in `scripts/lib/postrace-roll-core.mjs` is the authority; this
 list mirrors it.
 
+The weather archive trails real time by several days. Until it has published a race
+day in full, neither weather step caches it or writes a value from it: the race is
+listed under `coverage.pending` in `analysis/career-weather/output/race-weather.json`,
+the package carries it without weather, and the next roll asks again. The package
+validator stops accepting a pending race after 30 days.
+
 ## Preflight (what `--dry-run` validates)
 
-- The working directory is a BryceCast repo root with all 12 pipeline scripts.
-- `BRYCECAST_SQLITE_PATH` is set, the file exists, and its header is a real
-  SQLite database; `race_snapshots` is present (row count reported).
+- The working directory is a BryceCast repo root with every pipeline script.
+- `BRYCECAST_SQLITE_PATH`, when set, names a file whose header is a real SQLite
+  database; `race_snapshots` is reported (row count).
 - `npm` is on PATH.
 - Roll intent: reports the committed `asOfDate`, the next upcoming event, and how
   many events roll out of the upcoming set today.
@@ -66,11 +77,12 @@ reachable, not inside a sandbox without DNS.
 
 ## Manual follow-ups (the script deliberately does NOT do these)
 
-- **Live-readiness upcoming-fixture migration** — the upcoming-event fixture in
-  `scripts/test-live-readiness.mjs` pins the next venue (e.g. Portland → Milwaukee).
-  A roll-forward moves it every time. Edit it by hand and re-run
-  `npm run test:live-readiness`. The run report flags this every run; it is
-  never auto-edited.
+`MANUAL_FOLLOWUPS` in `scripts/lib/postrace-roll-core.mjs` is the authority; every
+run report repeats it.
+
+- **A new track** — `analytics:career-life-stats` stops and names it until it has a
+  row in `analysis/career-life-stats/data/venue_facts.csv`.
+- **Source gaps** — review the timing coverage ledger and late reports, then re-run.
 - **Deploy** — still separate and reviewed: push `main`, then the release
   driver in the private companion repo.
 
@@ -81,8 +93,8 @@ Written to `analysis/postrace-roll-reports/postrace-roll-<mode>-<timestamp>.{jso
 status and exit codes, the upcoming-set diff (what rolled), the manual follow-ups,
 and an explicit "never did" list.
 
-## Phase 2 (later, not built here)
+## Unattended trigger
 
-Brief T's phase 2 — auto-trigger on race-went-COLD + official-results-detected,
-same gates, notify either way — is intentionally out of scope. This command is the
-one-command manual spec; automating its trigger is a separate gated change.
+`scripts/postrace-auto.mjs` runs this chain hourly when a session has ended; see
+"Automated publication" in
+[Release and data refresh](RELEASE_AND_DATA_REFRESH.md).

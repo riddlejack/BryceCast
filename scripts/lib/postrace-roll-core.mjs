@@ -16,9 +16,14 @@ import { analyticsPython } from '../run-predictive-race-intelligence.mjs';
  *  that step only — that is how ALLOW_EVENT_ROLL stays scoped to the package. */
 export const PIPELINE_STEPS = [
   { id: 'career-import', npmScript: 'career:import:indy-nxt:refresh', label: 'Refresh INDY NXT canonical import' },
+  // Straight after the import, so the report rows below join the folded driver record.
+  { id: 'driver-identities', npmScript: 'career:backfill:driver-identities', label: 'Fold duplicate driver records into one' },
   { id: 'backfill-report-details', npmScript: 'career:backfill:indy-nxt-report-details:refresh', label: 'Backfill report details' },
   { id: 'backfill-session-windows', npmScript: 'career:backfill:indy-nxt-session-windows:refresh', label: 'Backfill session windows' },
   { id: 'backfill-weather', npmScript: 'career:backfill:indy-nxt-weather:refresh', label: 'Backfill race-window weather' },
+  // Cache first: it asks the archive only for days it has no finished copy of. A race
+  // whose day the archive has not published yet is listed as pending, not filled in.
+  { id: 'career-race-weather', npmScript: 'career:race-weather', label: 'Rebuild weather for every career race' },
   { id: 'career-validate', npmScript: 'career:validate', label: 'Validate career data' },
   { id: 'career-summary', npmScript: 'career:summary', label: 'Summarize career ingestion' },
   { id: 'career-coverage', npmScript: 'career:coverage', label: 'Audit career coverage' },

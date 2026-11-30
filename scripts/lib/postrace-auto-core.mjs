@@ -416,6 +416,8 @@ export const mergeDiscoveredSessions = (fromRunner, fromSchedule) => {
  *     exist.)
  *   - Practice expects results only. Section PDFs are often posted for practice
  *     too, but not dependably enough to treat their absence as a gap.
+ *   - A race's weather comes from an archive that trails real time by days, so the
+ *     race stays open until the archive has published its day.
  */
 export const expectedArtifactsFor = (sessionType, sessionName = '') => {
   const type = String(sessionType ?? '').toLowerCase();
@@ -423,14 +425,14 @@ export const expectedArtifactsFor = (sessionType, sessionName = '') => {
   if (/combined|aggregate|overall/.test(name)) return ['results'];
   if (type === 'practice') return ['results'];
   if (type === 'qualifying') return ['results', 'sections'];
-  return ['results', 'laps', 'sections', 'replay'];
+  return ['results', 'laps', 'sections', 'replay', 'weather'];
 };
 
 /**
  * Derive a session's state from what is actually on disk. `probe` is supplied by
  * the shell (it stats files and indexes the dataset) so this stays pure.
  *
- * @param {{results:boolean, laps:boolean, sections:boolean, replay:boolean}} probe
+ * @param {{results:boolean, laps:boolean, sections:boolean, replay:boolean, weather:boolean}} probe
  */
 export const deriveSessionState = (probe, sessionType, sessionName = '') => {
   const expected = expectedArtifactsFor(sessionType, sessionName);

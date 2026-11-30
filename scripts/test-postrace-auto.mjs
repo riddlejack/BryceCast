@@ -249,8 +249,8 @@ const raceSession = {
   discoveredVia: 'runner-events'
 };
 
-check('a race expects results, laps, sections and a replay; practice expects only results', () => {
-  assert.deepEqual(expectedArtifactsFor('race'), ['results', 'laps', 'sections', 'replay']);
+check('a race expects results, laps, sections, a replay and its weather; practice expects only results', () => {
+  assert.deepEqual(expectedArtifactsFor('race'), ['results', 'laps', 'sections', 'replay', 'weather']);
   assert.deepEqual(expectedArtifactsFor('practice'), ['results']);
   assert.deepEqual(expectedArtifactsFor('qualifying', 'Qualifying - Race 1 Group 2'), ['results', 'sections']);
 });
@@ -265,10 +265,18 @@ check('a combined-qualifying rollup expects results only — it has no report fa
 
 check('awaiting_results → partial → complete follows what has actually landed', () => {
   assert.equal(deriveSessionState({ results: false, laps: false, sections: false, replay: false }, 'race').state, SESSION_STATES.AWAITING_RESULTS);
-  const partial = deriveSessionState({ results: true, laps: true, sections: false, replay: false }, 'race');
+  const partial = deriveSessionState({ results: true, laps: true, sections: false, replay: false, weather: true }, 'race');
   assert.equal(partial.state, SESSION_STATES.PARTIAL);
   assert.deepEqual(partial.missing, ['sections', 'replay']);
-  assert.equal(deriveSessionState({ results: true, laps: true, sections: true, replay: true }, 'race').state, SESSION_STATES.COMPLETE);
+  assert.equal(deriveSessionState({ results: true, laps: true, sections: true, replay: true, weather: true }, 'race').state, SESSION_STATES.COMPLETE);
+});
+
+check('a race stays open while the weather archive has not published its day', () => {
+  const waiting = deriveSessionState({ results: true, laps: true, sections: true, replay: true, weather: false }, 'race');
+  assert.equal(waiting.state, SESSION_STATES.PARTIAL);
+  assert.deepEqual(waiting.missing, ['weather']);
+  // A practice or a group qualifying session has no race weather to wait for.
+  assert.equal(deriveSessionState({ results: true, weather: false }, 'practice').state, SESSION_STATES.COMPLETE);
 });
 
 check('reconcile enters a new session at the state its artifacts imply', () => {
@@ -281,7 +289,7 @@ check('reconcile enters a new session at the state its artifacts imply', () => {
 });
 
 check('a verified-complete session never re-opens', () => {
-  let state = reconcileState(emptyState(NOW), [raceSession], { [raceSession.sessionId]: { results: true, laps: true, sections: true, replay: true } }, { now: NOW });
+  let state = reconcileState(emptyState(NOW), [raceSession], { [raceSession.sessionId]: { results: true, laps: true, sections: true, replay: true, weather: true } }, { now: NOW });
   state = recordAttempt(state, [raceSession.sessionId], { now: NOW, ok: true });
   assert.equal(state.sessions[raceSession.sessionId].verified, true);
   assert.equal(state.sessions[raceSession.sessionId].nextAttemptAt, null);
@@ -302,7 +310,7 @@ check('a failed attempt advances the ladder and keeps the session open', () => {
 });
 
 check('after the ladder is exhausted the session is abandoned and stays flagged', () => {
-  let state = reconcileState(emptyState(NOW), [raceSession], { [raceSession.sessionId]: { results: true, laps: true, sections: false, replay: false } }, { now: NOW });
+  let state = reconcileState(emptyState(NOW), [raceSession], { [raceSession.sessionId]: { results: true, laps: true, sections: false, replay: false, weather: true } }, { now: NOW });
   for (let attempt = 0; attempt < RETRY_OFFSETS_MS.length; attempt += 1) {
     state = recordAttempt(state, [raceSession.sessionId], { now: NOW, ok: true });
   }
@@ -534,7 +542,7 @@ check('an outlined venue that still lacks section anchors is flagged for anchors
 });
 
 check('the flag reaches the status file with its session attached', () => {
-  let state = reconcileState(emptyState(NOW), [raceSession], { [raceSession.sessionId]: { results: true, laps: true, sections: true, replay: true } }, { now: NOW });
+  let state = reconcileState(emptyState(NOW), [raceSession], { [raceSession.sessionId]: { results: true, laps: true, sections: true, replay: true, weather: true } }, { now: NOW });
   state.sessions[raceSession.sessionId].flags = [venueCurationFlag({ trackId: 'track_new_place', trackName: 'New Place', hasOutline: false, hasSectionAnchors: false })];
   const status = buildStatus({ state, run: null, now: NOW });
   assert.equal(status.flags.length, 1);

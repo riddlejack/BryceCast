@@ -139,6 +139,7 @@ const paths = (() => {
     rawIndyNxtDir: join(repoRoot, 'data/career/raw/indy-nxt'),
     reportDetailsDir: join(repoRoot, 'data/career/raw/indy-nxt/report-details'),
     replayFeedsDir: join(repoRoot, 'analysis/replay-feeds/output/feeds'),
+    raceWeatherPath: join(repoRoot, 'analysis/career-weather/output/race-weather.json'),
     tracksDir: join(repoRoot, 'src/assets/tracks'),
     trackSectionsDir: join(repoRoot, 'src/assets/tracks/sections')
   };
@@ -287,6 +288,10 @@ const sessionTypeFromName = (name) => {
   return 'race';
 };
 
+/** Races whose day the weather archive had not finished at the last career weather build. */
+const weatherPendingIds = () =>
+  new Set((readJson(paths.raceWeatherPath, null)?.coverage?.pending ?? []).map((row) => row.sessionId));
+
 /**
  * Has each artifact landed? Every check is a cheap stat on the exact file the
  * upstream lane writes, which is also exactly what "late data" means here:
@@ -294,6 +299,7 @@ const sessionTypeFromName = (name) => {
  *   laps     — the official lap-chart PDF plus its extracted text
  *   sections — the official Section Results PDF (validated, not just present)
  *   replay   — the Timing71-derived replay feed for that canonical session
+ *   weather  — the career weather build does not list the race as waiting on the archive
  */
 const probeSession = (session) => {
   const { seasonYear, eventSessionId, sessionId } = session;
@@ -313,7 +319,8 @@ const probeSession = (session) => {
     results,
     laps: existsSync(lapChartPdf) && looksLikePdf(lapChartPdf) && existsSync(join(paths.reportDetailsDir, `${base}-lap_chart.raw.txt`)),
     sections: existsSync(sectionPdf) && looksLikePdf(sectionPdf),
-    replay: existsSync(replayFeed)
+    replay: existsSync(replayFeed),
+    weather: !weatherPendingIds().has(sessionId)
   };
 };
 

@@ -10,7 +10,7 @@
  *
  * Idempotent: a `from` already folded is skipped. A pair that ever shared a session is
  * refused, since one person can't be two cars in one race. Run it after the importers
- * (career:import:all does). The table's `spelling` rows correct a sheet's typo where another
+ * (career:import:all and the post-race roll do). The table's `spelling` rows correct a sheet's typo where another
  * primary source of the same race spells the name. */
 
 import { readFile, writeFile } from 'node:fs/promises';
@@ -49,7 +49,8 @@ for (const alias of table.aliases) {
   dataset.results = dataset.results.map((row) => (row.driverId === alias.from ? (results++, move(row)) : row));
   dataset.qualifyingResults = (dataset.qualifyingResults ?? []).map((row) => (row.driverId === alias.from ? (qualifying++, move(row)) : row));
 
-  const merged = [...(to.mergedRecords ?? []), { id: from.id, displayName: from.displayName, externalIds: from.externalIds ?? {}, kind: alias.kind, reason: alias.reason }];
+  /* By id: an importer that runs again can bring a folded record back. */
+  const merged = [...(to.mergedRecords ?? []).filter((row) => row.id !== from.id), { id: from.id, displayName: from.displayName, externalIds: from.externalIds ?? {}, kind: alias.kind, reason: alias.reason }];
   drivers.set(alias.to, {
     ...to,
     mergedRecords: merged,

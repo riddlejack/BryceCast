@@ -74,17 +74,27 @@ check('timing archives and coverage are refreshed before history and UI', () => 
   assert.ok(MANUAL_FOLLOWUPS.some((x) => x.id === 'deploy'));
 });
 
+check('driver aliases fold straight after the import and before anything joins a driver', () => {
+  const ids = PIPELINE_STEPS.map((s) => s.id);
+  assert.equal(ids.indexOf('driver-identities'), ids.indexOf('career-import') + 1);
+  assert.ok(ids.indexOf('driver-identities') < ids.indexOf('backfill-report-details'));
+});
+check('weather for every race rebuilds after the INDY NXT weather backfill and before the package', () => {
+  const ids = PIPELINE_STEPS.map((s) => s.id);
+  assert.equal(ids.indexOf('career-race-weather'), ids.indexOf('backfill-weather') + 1);
+  assert.ok(ids.indexOf('career-race-weather') < ids.indexOf('ui-data-package'));
+});
+check('every step names a script package.json defines', () => {
+  const scripts = JSON.parse(readFileSync(join(repoRoot, 'package.json'), 'utf8')).scripts;
+  for (const step of PIPELINE_STEPS) assert.ok(scripts[step.npmScript], `package.json must define ${step.npmScript}`);
+});
+
 check('career figures and the globe rebuild after history and before the package', () => {
   const ids = PIPELINE_STEPS.map((s) => s.id);
   const order = ['career-import', 'ingest-history', 'career-life-stats', 'career-life-stats-validate', 'career-atlas', 'career-atlas-validate', 'ui-data-package'];
   for (const id of order) assert.ok(ids.includes(id), `${id} must be in the roll`);
   for (let i = 1; i < order.length; i += 1) {
     assert.ok(ids.indexOf(order[i - 1]) < ids.indexOf(order[i]), `${order[i - 1]} must run before ${order[i]}`);
-  }
-  const scripts = JSON.parse(readFileSync(join(repoRoot, 'package.json'), 'utf8')).scripts;
-  for (const id of order.slice(2, 6)) {
-    const step = PIPELINE_STEPS.find((s) => s.id === id);
-    assert.ok(scripts[step.npmScript], `package.json must define ${step.npmScript}`);
   }
   assert.ok(MANUAL_FOLLOWUPS.some((x) => x.id === 'venue-facts'), 'the missing-track follow-up is surfaced');
 });
