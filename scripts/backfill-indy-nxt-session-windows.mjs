@@ -536,8 +536,14 @@ const utcToLocalDateTime = (value, timezone) => {
   return `${byType.year}-${byType.month}-${byType.day}T${byType.hour}:${byType.minute}:${byType.second}`;
 };
 
-const trackActivitySourceEvidence = ({ retrievedAt }) => ({
-  id: 'source_indy_nxt_2026_race_control_trackactivity_schedule',
+/* Race Control's two feeds are rolling and carry no season, so each row is filed
+ * under its own: the trackactivity row's start year, or the season of the
+ * canonical event the schedule row matches. */
+const trackActivitySourceId = (season) => `source_indy_nxt_${season}_race_control_trackactivity_schedule`;
+const scheduleSourceId = (season) => `source_indy_nxt_${season}_race_control_schedule`;
+
+const trackActivitySourceEvidence = ({ retrievedAt, season }) => ({
+  id: trackActivitySourceId(season),
   sourceType: 'official_json',
   sourceName: 'INDY NXT Race Control trackactivity feed',
   url: trackActivitySourceUrl,
@@ -552,8 +558,8 @@ const trackActivitySourceEvidence = ({ retrievedAt }) => ({
   notes: 'Importer updates only existing canonical sessions whose officialSessionId exactly matches trackactivity sessionid. Race Control feed datetime strings are stored as source UTC and converted to the canonical event/session timezone for local session windows. No name/date fuzzy matching is performed.'
 });
 
-const scheduleSourceEvidence = ({ retrievedAt }) => ({
-  id: 'source_indy_nxt_2026_race_control_schedule',
+const scheduleSourceEvidence = ({ retrievedAt, season }) => ({
+  id: scheduleSourceId(season),
   sourceType: 'official_json',
   sourceName: 'INDY NXT Race Control schedule feed',
   url: scheduleSourceUrl,
@@ -620,6 +626,7 @@ const trackActivitySessions = (payload) => {
       sessionId: String(session.sessionid ?? ''),
       sessionLabel: session.sessionlabel ?? null,
       sessionType: session.sessiontype ?? null,
+      season: Number(sourceUtcDateTime(session.startdatetime)?.slice(0, 4)) || null,
       sourceStartUtc: sourceUtcDateTime(session.startdatetime),
       sourceEndUtc: sourceUtcDateTime(session.enddatetime),
       sourceEstimatedGreenFlagUtc: sourceUtcDateTime(session.estimatedgreenflag),
@@ -774,7 +781,7 @@ const collectEventDateEvidence = ({ event, eventSessions }) => {
       ]) {
         push({
           value,
-          sourceRef: 'source_indy_nxt_2026_race_control_trackactivity_schedule',
+          sourceRef: trackActivitySourceId(event.seasonYear),
           sourceField: `trackactivity.session.${key} converted from source UTC`,
           sourceValue: {
             sourceStartUtc: trackActivity.sourceStartUtc ?? null,
@@ -794,7 +801,7 @@ const collectEventDateEvidence = ({ event, eventSessions }) => {
       ]) {
         push({
           value,
-          sourceRef: 'source_indy_nxt_2026_race_control_schedule',
+          sourceRef: scheduleSourceId(event.seasonYear),
           sourceField: `schedule.broadcast.${key} converted from source UTC`,
           sourceValue: {
             sourceStartUtc: scheduleWindow.sourceStartUtc ?? null,
@@ -809,7 +816,7 @@ const collectEventDateEvidence = ({ event, eventSessions }) => {
     if (greenFlag) {
       push({
         value: greenFlag.scheduledStart ?? session.scheduledStart,
-        sourceRef: 'source_indy_nxt_2026_race_control_schedule',
+        sourceRef: scheduleSourceId(event.seasonYear),
         sourceField: 'schedule.race.green_flag converted from source UTC',
         sourceValue: greenFlag.sourceGreenFlagUtc ?? null,
         sessionId: session.id
@@ -871,8 +878,13 @@ const main = async () => {
   const eventsById = new Map(events);
   const eventsByOfficialId = new Map(Array.from(events.values()).map((row) => [String(row.officialEventId ?? ''), row]).filter(([id]) => id));
   const scheduleEventsById = new Map(scheduleEvents.map((event) => [event.eventId, event]));
-  upsert(sourceEvidenceMap, trackActivitySourceEvidence({ retrievedAt }));
-  upsert(sourceEvidenceMap, scheduleSourceEvidence({ retrievedAt }));
+  for (const season of new Set(feedSessions.map((row) => row.season).filter(Boolean))) {
+    upsert(sourceEvidenceMap, trackActivitySourceEvidence({ retrievedAt, season }));
+  }
+  const scheduleSeasons = [...scheduleSessions, ...scheduleEvents].map((row) => eventsByOfficialId.get(row.eventId)?.seasonYear);
+  for (const season of new Set([...scheduleSeasons, ...feedSessions.map((row) => row.season)].filter(Boolean))) {
+    upsert(sourceEvidenceMap, scheduleSourceEvidence({ retrievedAt, season }));
+  }
 
   const report = {
     checkedAt: retrievedAt,
@@ -922,7 +934,7 @@ const main = async () => {
   };
 
   for (const feedSession of feedSessions) {
-    const canonicalSessionId = `session_indy_nxt_2026_${feedSession.sessionId}`;
+    const canonicalSessionId = `session_indy_nxt_${feedSession.season}_${feedSession.sessionId}`;
     const current = sessions.get(canonicalSessionId);
     if (!current) {
       continue;
@@ -964,7 +976,7 @@ const main = async () => {
           resultOfficial: feedSession.resultOfficial
         }
       },
-      provenanceRefs: Array.from(new Set([...(current.provenanceRefs ?? []), 'source_indy_nxt_2026_race_control_trackactivity_schedule']))
+      provenanceRefs: Array.from(new Set([...(current.provenanceRefs ?? []), trackActivitySourceId(feedSession.season)]))
     };
     sessions.set(canonicalSessionId, next);
     report.sessionsUpdated.push({
@@ -981,7 +993,7 @@ const main = async () => {
 
   const unmatchedFeedSessions = feedSessions.filter((feedSession) => {
     if (!feedSession.sessionId) return false;
-    const existing = sessions.get(`session_indy_nxt_2026_${feedSession.sessionId}`);
+    const existing = sessions.get(`session_indy_nxt_${feedSession.season}_${feedSession.sessionId}`);
     return !existing || (existing.ingestionState === 'schedule_only' && !resultSessionIds.has(existing.id));
   });
   const unmatchedByEventId = new Map();
@@ -1010,7 +1022,22 @@ const main = async () => {
     }
 
     const timezone = track.timezone;
-    const eventId = `event_indy_nxt_2026_${eventOfficialId}`;
+    const season = eventFeedSessions.find((feedSession) => feedSession.season)?.season ?? null;
+    if (!season) {
+      for (const feedSession of eventFeedSessions) {
+        report.feedSessionsWithoutCanonicalMatch.push({
+          sessionId: feedSession.sessionId,
+          eventId: feedSession.eventId,
+          eventName: feedSession.eventName,
+          sessionLabel: feedSession.sessionLabel,
+          sourceStartUtc: feedSession.sourceStartUtc,
+          sourceEstimatedGreenFlagUtc: feedSession.sourceEstimatedGreenFlagUtc,
+          reason: 'missing_or_unparseable_start_for_schedule_only_session'
+        });
+      }
+      continue;
+    }
+    const eventId = `event_indy_nxt_${season}_${eventOfficialId}`;
     let event = events.get(eventId);
     const localWindows = eventFeedSessions
       .map((feedSession) => ({
@@ -1027,7 +1054,7 @@ const main = async () => {
       event = {
         id: eventId,
         seriesId: 'series_indy_nxt',
-        seasonYear: 2026,
+        seasonYear: season,
         name: scheduleEvent?.eventName ?? eventFeedSessions[0]?.eventName ?? `INDY NXT Race Control Event ${eventOfficialId}`,
         round: null,
         eventStartDate: localDates[0] ?? null,
@@ -1047,8 +1074,8 @@ const main = async () => {
           }
         },
         provenanceRefs: Array.from(new Set([
-          'source_indy_nxt_2026_race_control_schedule',
-          'source_indy_nxt_2026_race_control_trackactivity_schedule',
+          scheduleSourceId(season),
+          trackActivitySourceId(season),
           ...(track.provenanceRefs ?? [])
         ]))
       };
@@ -1067,7 +1094,7 @@ const main = async () => {
     }
 
     for (const feedSession of eventFeedSessions) {
-      const sessionId = `session_indy_nxt_2026_${feedSession.sessionId}`;
+      const sessionId = `session_indy_nxt_${season}_${feedSession.sessionId}`;
       const current = sessions.get(sessionId);
       const scheduledStart = utcToLocalDateTime(feedSession.raw.startdatetime, timezone);
       const scheduledEnd = utcToLocalDateTime(feedSession.raw.enddatetime, timezone);
@@ -1125,8 +1152,8 @@ const main = async () => {
           }
         },
         provenanceRefs: [
-          'source_indy_nxt_2026_race_control_trackactivity_schedule',
-          'source_indy_nxt_2026_race_control_schedule'
+          trackActivitySourceId(season),
+          scheduleSourceId(season)
         ]
       };
       sessions.set(sessionId, next);
@@ -1239,7 +1266,7 @@ const main = async () => {
           scheduledEnd
         }
       },
-      provenanceRefs: Array.from(new Set([...(current.provenanceRefs ?? []), 'source_indy_nxt_2026_race_control_schedule']))
+      provenanceRefs: Array.from(new Set([...(current.provenanceRefs ?? []), scheduleSourceId(event.seasonYear)]))
     };
     sessions.set(current.id, next);
     report.scheduleCanonicalMatches += 1;
@@ -1316,7 +1343,7 @@ const main = async () => {
           scheduledStart
         }
       },
-      provenanceRefs: Array.from(new Set([...(current.provenanceRefs ?? []), 'source_indy_nxt_2026_race_control_schedule']))
+      provenanceRefs: Array.from(new Set([...(current.provenanceRefs ?? []), scheduleSourceId(event.seasonYear)]))
     };
     sessions.set(current.id, next);
     report.scheduleGreenFlagCanonicalMatches += 1;
