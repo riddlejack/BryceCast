@@ -1,6 +1,6 @@
 {
   "schemaVersion": "brycecast.uiDataPackage.v1",
-  "generatedAt": "2026-12-01T00:04:40.712Z",
+  "generatedAt": "2026-12-01T00:32:58.351Z",
   "sourceHash": "e4ee9a9e0188f11a5d6cfdfe16e70320195b15156165a11f9943bef9fcfadcfc",
   "asOfDate": "2026-09-19",
   "baselineCommit": "edd1d1d",
@@ -286,8 +286,8 @@
     "careerAtlasOutput": {
       "path": "analysis/career-atlas/output/atlas.json",
       "bytes": 126504,
-      "modifiedAt": "2026-11-18T09:47:35.680Z",
-      "sha256": "f76f0a9439944f7e3579b5278c17b25a91aa39af786b6b104e43fa489558212f"
+      "modifiedAt": "2026-12-01T00:32:52.531Z",
+      "sha256": "45ea44e04819386a4df2e8332bddce5bd472700d93610b288996cd54e9d99ac8"
     },
     "careerAtlasGlobeTexture": {
       "path": "analysis/career-atlas/output/world_land_texture.png",
