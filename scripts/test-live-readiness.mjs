@@ -440,7 +440,13 @@ assert.ok(
   'a finished event must drop out the day after its end date'
 );
 
-const eventsAfterSeason = await loadUpcomingIndyNxtEvents({ now: new Date('2026-12-31T23:59:59.000Z') });
+/* "Once the season is over" is three days past the calendar's last dated event,
+ * whichever season that is: a fixed date fails as soon as the next season's
+ * first race weekend joins the calendar. */
+const lastEventEnd = eventsBeforeMidnight.map((event) => event.eventEndDate).sort().at(-1);
+assert.match(lastEventEnd ?? '', /^\d{4}-\d{2}-\d{2}$/);
+const afterSeason = new Date(Date.parse(`${lastEventEnd}T00:00:00.000Z`) + 3 * 86_400_000);
+const eventsAfterSeason = await loadUpcomingIndyNxtEvents({ now: afterSeason });
 assert.equal(eventsAfterSeason.length, 0, 'once the season is over the upcoming window is honestly empty');
 
 const readinessEvent = { eventStartDate: '2026-08-07', eventEndDate: '2026-08-07' };
@@ -469,7 +475,7 @@ assert.equal(
  * honest. With zero events there are zero tracks, so this needs no network —
  * and the report must read 'unavailable' with a reason, never a vacuously-true
  * 'live' claiming a forecast for events that do not exist. */
-const seasonOverReport = await buildUpcomingIndyNxtWeatherReport({ now: new Date('2026-12-31T23:59:59.000Z') });
+const seasonOverReport = await buildUpcomingIndyNxtWeatherReport({ now: afterSeason });
 assert.equal(seasonOverReport.events.length, 0, 'season-over upcoming report should carry no events');
 assert.equal(seasonOverReport.sourceState, 'unavailable', 'empty upcoming report must not mislabel itself as live weather');
 assert.ok(typeof seasonOverReport.reason === 'string' && seasonOverReport.reason.length > 0, 'empty upcoming report should explain the between-weekends state');
