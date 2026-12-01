@@ -693,6 +693,12 @@ check('github mode with nothing new to stage still pushes and updates: an earlie
   assert.throws(() => planPublish({ mode: 'local', repoRoot: workdir, branch: 'main', commitMessage: 'x', stagePaths: [] }), /nothing allowlisted/);
 });
 
+check('a compressed file\'s size is churn, an uncompressed file\'s is still a content check', () => {
+  const pack = (gz, json) => ({ sourceInventory: { a: { path: 'x/table.csv.gz', bytes: gz }, b: { path: 'x/pack.json', bytes: json } } });
+  assert.equal(diffPackageContent(pack(100, 50), pack(104, 50)).changed, false);
+  assert.equal(diffPackageContent(pack(100, 50), pack(100, 51)).changed, true);
+});
+
 check('the kill switch stops publishing from an env value or a file, and is off otherwise', () => {
   assert.equal(publishKillSwitch({ env: {} }).off, false);
   assert.equal(publishKillSwitch({ env: { BRYCECAST_PUBLISH_OFF: '1' } }).off, true);

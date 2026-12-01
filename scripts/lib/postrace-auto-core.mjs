@@ -201,6 +201,11 @@ export const stripVolatile = (value, volatileKeys = VOLATILE_PACKAGE_KEYS) => {
     const out = {};
     for (const key of Object.keys(value).sort()) {
       if (volatileKeys.has(key)) continue;
+      // A compressed file's size is not churn-free: a table that carries the
+      // dataset's hash in every row compresses to a different size each build
+      // with the same rows (the rehearsal of automatic publishing found one,
+      // race_section_lap_field_observations.csv.gz, publishing on every run).
+      if (key === 'bytes' && /\.gz$/.test(String(value.path ?? ''))) continue;
       out[key] = stripVolatile(value[key], volatileKeys);
     }
     return out;
