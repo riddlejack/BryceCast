@@ -192,7 +192,56 @@
       "value": 142.3
     },
     {
-      "caveat": "Some names appear twice under different spellings, so this is between 608 and 610 people. About half are from the one 24-hour race at Daytona.",
+      "caveat": "The other 10 of his sessions have none. It is the speed around the whole lap, not the top speed on a straight.",
+      "class": "counted",
+      "denominator": {
+        "unit": "official sessions with his lap time",
+        "value": 379
+      },
+      "display": "185 mph",
+      "how": "The length of the lap divided by his best lap time, over every official session. His fastest was 25.8454 seconds around the 1.33 miles of Nashville Superspeedway on August 31, 2025: 185.3 mph to the tenth.",
+      "id": "fastestLapSpeed",
+      "label": "Fastest lap, average speed",
+      "parts": null,
+      "range": null,
+      "record": {
+        "date": "2025-08-31",
+        "lapSeconds": 25.8454,
+        "lengthMi": 1.33,
+        "sessionId": "session_indy_nxt_2025_6447",
+        "trackId": "track_nashville_superspeedway"
+      },
+      "scope": "career",
+      "unit": "mph",
+      "value": 185.255
+    },
+    {
+      "caveat": "Of his other 38 races, 23 publish no race times, in 13 he was not running at the finish and in 2 no other car finished on his lap. Official race times include any time penalty.",
+      "class": "counted",
+      "denominator": {
+        "unit": "races with a published gap",
+        "value": 137
+      },
+      "display": "0.001 s",
+      "how": "The smallest gap between him and another car at the finish, both running on the same lap. It was 0.001 seconds at Highlands Motorsport Park on February 18, 2024: he was 6th and Alex Crosbie 7th.",
+      "id": "closestFinish",
+      "label": "Closest finish",
+      "parts": null,
+      "range": null,
+      "record": {
+        "basis": "published gaps to the winner",
+        "date": "2024-02-18",
+        "finishPosition": 6,
+        "otherDriverId": "driver_alex_crosbie",
+        "otherFinishPosition": 7,
+        "sessionId": "session_froc_2024_r5_race_3"
+      },
+      "scope": "career",
+      "unit": "seconds",
+      "value": 0.001
+    },
+    {
+      "caveat": "Some names appear twice under different spellings, so this is between 608 and 610 people. 230 of the names are from the one 24-hour race at Daytona.",
       "class": "counted",
       "denominator": null,
       "display": "610",
@@ -4914,7 +4963,7 @@
     "weeks": 401
   },
   "timeBreakdown": {
-    "how": "The parts behind 'Racing' and 'In every official session'. Official race times are counted; races with no official time and the other sessions are his laps times his best lap, so each is a floor.",
+    "how": "The parts behind 'Racing' and 'In all sessions'. Official race times are counted; races with no official time and the other sessions are his laps times his best lap, so each is a floor.",
     "otherSessions": {
       "count": 185,
       "display": "63 h 20 min+",

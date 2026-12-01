@@ -1255,7 +1255,8 @@ for (const [field, sourceField] of [
     'races', 'wins', 'podiums', 'topTens', 'raceLaps', 'raceMiles', 'raceCorners', 'raceTimeTimed', 'raceTimeAll',
     'sessionHours', 'otherDriverRecords', 'otherDriverRecordsSingleSeater', 'venues', 'countries',
     'milesBetweenTracks', 'milesBetweenTracksByRoad', 'eventDays', 'sessionDays', 'raceWeeks',
-    'fuelRaces', 'fuelAllSessions', 'indyNxtCautions', 'indyNxtRetirements', 'indyNxtPenalties'
+    'fuelRaces', 'fuelAllSessions', 'indyNxtCautions', 'indyNxtRetirements', 'indyNxtPenalties',
+    'fastestLapSpeed', 'closestFinish'
   ]) {
     if (!figureIds.has(id)) fail(`careerLab.lifeStats.figures is missing ${id}.`);
   }
@@ -1270,6 +1271,16 @@ for (const [field, sourceField] of [
   const byId = Object.fromEntries(lifeStats.figures.map((item) => [item.id, item]));
   if (byId.races.value !== expectedCareerRaceSessionIds.size || byId.raceMiles.value !== lifeStats.personalRaceMileage.miles) {
     fail('careerLab.lifeStats race figures must agree with the race ledger.');
+  }
+  for (const [id, unit, minimum] of [['fastestLapSpeed', 'mph', 0], ['closestFinish', 'seconds', -1]]) {
+    const item = byId[id];
+    const session = canonicalDataset.sessions.find((row) => row.id === item.record?.sessionId);
+    if (item.class !== 'counted' || item.unit !== unit || !(item.value > minimum) || !session || !(item.denominator?.value > 0)) {
+      fail(`careerLab.lifeStats figure ${id} must be a counted record in ${unit} that names its session and how many it covers.`);
+    }
+  }
+  if (!expectedCareerRaceSessionIds.has(byId.closestFinish.record.sessionId) || byId.closestFinish.denominator.value > byId.races.value) {
+    fail('careerLab.lifeStats closestFinish must come from one of his races.');
   }
   if (lifeStats.weeksGrid.weeks.length !== lifeStats.span.weeks) {
     fail('careerLab.lifeStats.weeksGrid must carry one cell per week of the span.');
@@ -1346,22 +1357,41 @@ const canonicalBryceRaceSeriesSeasons = (() => {
     seriesSeasons.add(`${event.seriesId}:${event.seasonYear}`);
     series.add(event.seriesId);
   }
-  return { seriesSeasons: seriesSeasons.size, series: series.size };
+  /* A season can have practice or qualifying mileage before its first race. */
+  const driven = new Set(seriesSeasons);
+  for (const row of [...canonicalDataset.results, ...(canonicalDataset.qualifyingResults ?? [])]) {
+    if (row.driverId !== 'driver_bryce_aron') continue;
+    const event = events.get(sessions.get(row.sessionId)?.eventId);
+    if (event) driven.add(`${event.seriesId}:${event.seasonYear}`);
+  }
+  return { seriesSeasons, driven, series: series.size };
 })();
 for (const [name, rows, low, base, high] of [
   ['fuelEstimateRanges', lifeStats.fuelEstimateRanges, 'estimatedFuelLowLiters', 'estimatedFuelBaseLiters', 'estimatedFuelHighLiters'],
   ['tireEstimateRanges', lifeStats.tireEstimateRanges, 'estimatedUniqueTiresLow', 'estimatedUniqueTiresBase', 'estimatedUniqueTiresHigh']
 ]) {
-  if (!Array.isArray(rows) || rows.length !== canonicalBryceRaceSeriesSeasons.seriesSeasons) {
-    fail(`careerLab.lifeStats.${name} must carry one row per canonical series/year (${canonicalBryceRaceSeriesSeasons.seriesSeasons}).`);
+  const rowKeys = (rows ?? []).map((row) => `${row.seriesId}:${row.seasonYear}`);
+  if (
+    !Array.isArray(rows) ||
+    new Set(rowKeys).size !== rowKeys.length ||
+    [...canonicalBryceRaceSeriesSeasons.seriesSeasons].some((key) => !rowKeys.includes(key)) ||
+    rowKeys.some((key) => !canonicalBryceRaceSeriesSeasons.driven.has(key))
+  ) {
+    fail(`careerLab.lifeStats.${name} must carry one row per canonical series/year he raced (${canonicalBryceRaceSeriesSeasons.seriesSeasons.size}), and none he did not drive.`);
   }
   for (const row of rows) {
+    const carried = /^carried_forward_from_(\d{4})$/.exec(row.assumptionBasis ?? '');
+    if (row.assumptionBasis !== 'stated_for_season' && !(carried && Number(carried[1]) < row.seasonYear)) {
+      fail(`careerLab.lifeStats.${name} ${row.seriesId} ${row.seasonYear} must say whether its assumption is stated for the season or carried forward.`);
+    }
     if (row.confidenceClass !== 'modeled_range' || !(row[low] <= row[base] && row[base] <= row[high]) || !row.sourceUrl?.startsWith('https://')) {
       fail(`careerLab.lifeStats.${name} contains an invalid modeled range.`);
     }
   }
 }
-if (!Array.isArray(lifeStats.venueSources) || lifeStats.venueSources.length !== lifeStats.venues) {
+/* venue_facts.csv may hold a track ahead of its first race, so the sources can list
+ * more venues than he has raced at, never fewer. */
+if (!Array.isArray(lifeStats.venueSources) || lifeStats.venueSources.length < lifeStats.venues) {
   fail('careerLab.lifeStats venueSources must list every physical venue.');
 }
 for (const venue of lifeStats.venueSources) {

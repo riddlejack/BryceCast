@@ -47,6 +47,86 @@ def haversine(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     return 2 * 3958.7613 * math.asin(min(1.0, math.sqrt(value)))
 
 
+def seconds_of(value: Any) -> float | None:
+    """The sheets' time formats, read without the builder's parser. A cell with two times keeps the first."""
+    text = str(value if value is not None else "").strip().split(" ")[0].lstrip("+")
+    pieces = text.split(":")
+    if not text or not all(piece.replace(".", "", 1).isdigit() for piece in pieces):
+        return None
+    if len(pieces) == 3 and "." not in pieces[2] and len(pieces[2]) == 3:  # GB3 2022, MM:SS:mmm
+        return int(pieces[0]) * 60 + int(pieces[1]) + int(pieces[2]) / 1000
+    total = 0.0
+    for piece in pieces:
+        total = total * 60 + float(piece)
+    return total
+
+
+def validate_records(
+    dataset: dict[str, Any], by_id: dict[str, Any], bryce_races: list[dict[str, Any]], ledger: list[dict[str, str]]
+) -> None:
+    """The closest finish and the fastest lap's speed, worked out again from the rows."""
+    cars: dict[str, list[dict[str, Any]]] = {}
+    for row in dataset["results"]:
+        cars.setdefault(row["sessionId"], []).append(row)
+    gaps: dict[str, float] = {}
+    for mine in bryce_races:
+        if mine["status"] != "running" or not mine.get("finishPosition") or mine.get("lapsCompleted") is None:
+            continue
+        for row in cars[mine["sessionId"]]:
+            if row is mine or row["driverId"] == BRYCE or row["status"] != "running" or not row.get("finishPosition"):
+                continue
+            if row.get("lapsCompleted") != mine["lapsCompleted"] or (row.get("carId") and row["carId"] == mine.get("carId")):
+                continue
+            pair = [seconds_of(item.get("totalTime")) for item in (mine, row)]
+            if None in pair:
+                pair = [
+                    0.0 if item["finishPosition"] == 1 and seconds_of(item.get("gapToLeader")) is None
+                    else seconds_of(item.get("gapToLeader"))
+                    for item in (mine, row)
+                ]
+            if None not in pair:
+                gap = round(abs(pair[0] - pair[1]), 4)
+                gaps[mine["sessionId"]] = min(gap, gaps.get(mine["sessionId"], gap))
+    finish = by_id["closestFinish"]
+    if finish["unit"] != "seconds" or finish["class"] != "counted" or not close(finish["value"], min(gaps.values()), 1e-9):
+        fail(f"Closest finish must be the smallest published gap, {min(gaps.values())} s, got {finish['value']}")
+    if gaps[finish["record"]["sessionId"]] != min(gaps.values()) or finish["denominator"]["value"] != len(gaps):
+        fail(f"Closest finish must name its race and its {len(gaps)} races with a gap")
+    if not finish["display"].endswith(" s") or not close(float(finish["display"][:-2]), finish["value"], 0.00051):
+        fail("Closest finish display must be its value in seconds")
+
+    laps: dict[str, float] = {}
+    for row in [*dataset["results"], *dataset.get("qualifyingResults", [])]:
+        if row.get("driverId") != BRYCE or row["sessionId"] == DAYTONA:
+            continue
+        best = seconds_of(row.get("bestLapTime"))
+        if best:
+            laps[row["sessionId"]] = min(best, laps.get(row["sessionId"], best))
+    for row in [*dataset["results"], *dataset.get("qualifyingResults", [])]:
+        if row.get("driverId") != BRYCE or row["sessionId"] in laps or row["sessionId"] == DAYTONA:
+            continue
+        timed = [seconds_of((row.get("raw") or {}).get(f"qualLap{index}")) for index in (1, 2, 3, 4)]
+        timed = [value for value in timed if value]
+        if timed:
+            laps[row["sessionId"]] = min(timed)
+    daytona = [
+        seconds_of(row["lapTime"]) for row in dataset["lapSamples"] if row["sessionId"] == DAYTONA and row.get("driverId") == BRYCE
+    ]
+    if any(daytona):
+        laps[DAYTONA] = min(value for value in daytona if value)
+    speeds = {
+        row["sessionId"]: float(row["lengthMi"]) / laps[row["sessionId"]] * 3600 for row in ledger if row["sessionId"] in laps
+    }
+    lap = by_id["fastestLapSpeed"]
+    top = max(speeds.values())
+    if lap["unit"] != "mph" or lap["class"] != "counted" or not close(lap["value"], top, 0.00051):
+        fail(f"Fastest lap speed must be the highest over every official session, {top:.3f} mph, got {lap['value']}")
+    if speeds.get(lap["record"]["sessionId"]) != top or lap["denominator"]["value"] != len(speeds):
+        fail(f"Fastest lap speed must name its session and its {len(speeds)} sessions with a lap time")
+    if lap["display"] != f"{round(top):,} mph":
+        fail("Fastest lap speed display must be its value to the whole mile an hour")
+
+
 def validate_career_figures(
     dataset: dict[str, Any],
     summary: dict[str, Any],
@@ -100,6 +180,7 @@ def validate_career_figures(
     for fid, value in expect.items():
         if fid not in by_id or by_id[fid]["value"] != value:
             fail(f"Career figure {fid} must be {value}, got {by_id.get(fid, {}).get('value')}")
+    validate_records(dataset, by_id, bryce_races, ledger)
     route = summary["travel"]["routeAdjustedMinimum"]
     if by_id["milesBetweenTracksByRoad"]["range"] != {"low": route["lowMiles"], "base": route["baseMiles"], "high": route["highMiles"]}:
         fail("Route-adjusted figure must mirror the summary")
@@ -273,7 +354,16 @@ def main() -> None:
         fail("Every INDY NXT combined qualifying and GB3 repeated classification must be excluded exactly once")
     indy_excluded = [row for row in excluded if row["sessionId"] in combined]
     gb3_excluded = [row for row in excluded if row["sessionId"] in gb3_repeats]
-    if sum(int(row["lapsInSummary"]) for row in indy_excluded) != 9:
+    # Each row repeats its own sheet's laps, so a later season's combined classification may carry
+    # some; of the seasons audited on November 16, 2026 only the Barber 2025 summary does (nine).
+    laps_by_session = {row["sessionId"]: int(row.get("lapsCompleted") or 0) for row in bryce_results}
+    if any(int(row["lapsInSummary"]) != laps_by_session[row["sessionId"]] for row in indy_excluded):
+        fail("Every excluded combined qualifying row must repeat its own sheet's laps")
+    audited = {
+        row["sessionId"]: int(row["lapsInSummary"]) for row in indy_excluded
+        if int(row["lapsInSummary"]) and int(events[sessions[row["sessionId"]]["eventId"]]["seasonYear"]) <= 2026
+    }
+    if audited != {"session_indy_nxt_2025_6592": 9}:
         fail("Excluded aggregate audit should expose the duplicate nine-lap Barber summary")
     if len(gb3_excluded) != 11 or sum(int(row["lapsInSummary"]) for row in gb3_excluded) != 198:
         fail("GB3 repeats must be the eleven classifications (198 laps) found in the November 16, 2026 ledger")
@@ -394,6 +484,21 @@ def main() -> None:
             fail(f"Resource assumption bands must be ordered for {key}")
         if not row["sourceUrl"].startswith("https://"):
             fail(f"Resource assumption needs a source URL for {key}")
+
+    def expected_basis(series_id: str, year: int) -> tuple[str, dict[str, str]]:
+        own = [row for row in assumptions if row["seriesId"] == series_id]
+        stated = [row for row in own if int(row["seasonStart"]) <= year <= int(row["seasonEnd"])]
+        if stated:
+            return "stated_for_season", stated[0]
+        latest = max(own, key=lambda row: int(row["seasonEnd"]))
+        if int(latest["seasonEnd"]) >= year:
+            fail(f"A resource assumption may be carried forward only past a series' last row, not into {series_id} {year}")
+        return f"carried_forward_from_{latest['seasonEnd']}", latest
+
+    for row in [*fuel, *tires]:
+        basis, source = expected_basis(row["seriesId"], int(row["seasonYear"]))
+        if row["assumptionBasis"] != basis or row["sourceUrl"] != source["sourceUrl"] or row["chassis"] != source["chassis"]:
+            fail(f"Resource assumption for {row['seriesId']} {row['seasonYear']} must be {basis} from its own series")
     for row in fuel:
         values = [float(row[name]) for name in ("estimatedFuelLowLiters", "estimatedFuelBaseLiters", "estimatedFuelHighLiters")]
         if values != sorted(values) or row["confidenceClass"] != "modeled_range":

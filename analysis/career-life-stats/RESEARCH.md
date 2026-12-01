@@ -78,6 +78,13 @@ The numeric consumption and tire-life bands in
 The URLs below support chassis, engine, or tire-supplier identity only; they do
 not turn the modeled outputs into measurements.
 
+A season later than every row of its series carries that series' latest row
+forward, so a new season's mileage is never left out of the model. Each row of
+the fuel and tire tables says which it is in `assumptionBasis`:
+`stated_for_season`, or `carried_forward_from_<year>` (the last published car,
+assumed unchanged until a row for the new season is added). Nothing is carried
+backwards, into a gap between two rows, or from one series to another.
+
 - INDY NXT official car specification: https://www.indynxt.com/Fan-Info/INDY-NXT-101/What-to-Know
 - GB3 official MSV-022 introduction: https://www.gb-3.net/news/roberto-faria-joins-carlin-for-2022-gb3-title-challenge
 - Toyota FT-60/Hankook official supplier announcement: https://www.toyota.co.nz/toyota-racing/castrol-toyota-fr-oceania/news/2019/july/hankook-tire-confirmed-as-castrol-toyota-racing-series-tyre-supplier/
@@ -105,6 +112,20 @@ November 14, 2026 (`Portfolio/builds/project-brycecast/CAREER-LEDGER-2026-11-14.
 
 - Time: official `totalTime` where it exists (four formats parsed), his own
   Daytona lap times, and laps × best lap as a floor where there is no time.
+- Closest finish: the smallest gap to another car at the finish, over the races
+  where he and at least one other car were classified as running on the same lap
+  and the sheet publishes a gap. The gap is the difference of the two official
+  race times, or of the two published gaps to the winner where the sheet prints
+  only those (Formula Regional Oceania). A shared car (Daytona) is one car. The
+  F1600 and Right Coast sheets and three SCCA sheets publish no times, so those
+  races cannot set it. Official times carry any time penalty.
+- Fastest lap, average speed: each session's lap length in the mileage ledger
+  divided by his best official lap there, over every physical session with a lap
+  time of his (oval qualifying that publishes only its timed laps uses the faster
+  one; Daytona uses his own laps, never the shared car's). It is the speed around
+  the lap, not a top speed, and it carries the ledger's lap length: two official
+  lengths differ from it by under 3.5% (Road America, Barber), neither near the
+  top of the table.
 - People: distinct other `driverId` on his race results. The range of people
   subtracts the parsing artifact and the possible duplicate spellings listed in
   `data/driver_record_variants.csv`, a hand-kept list.

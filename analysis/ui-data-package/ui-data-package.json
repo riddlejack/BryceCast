@@ -1,6 +1,6 @@
 {
   "schemaVersion": "brycecast.uiDataPackage.v1",
-  "generatedAt": "2026-11-18T09:48:40.966Z",
+  "generatedAt": "2026-12-01T00:04:40.712Z",
   "sourceHash": "e4ee9a9e0188f11a5d6cfdfe16e70320195b15156165a11f9943bef9fcfadcfc",
   "asOfDate": "2026-09-19",
   "baselineCommit": "edd1d1d",
@@ -190,14 +190,14 @@
     "careerLifeStatsSummary": {
       "path": "analysis/career-life-stats/output/summary.json",
       "bytes": 23203,
-      "modifiedAt": "2026-11-18T09:47:32.853Z",
-      "sha256": "f33e9d292eb008e287b368100b5f5c09a4e5538117501551d64e56f1dc4fd148"
+      "modifiedAt": "2026-12-01T00:04:36.989Z",
+      "sha256": "65557ad6feacafb999ba8fd395b33638be032864ff79c24c8a6d372d47c45e24"
     },
     "careerLifeStatsResearch": {
       "path": "analysis/career-life-stats/RESEARCH.md",
-      "bytes": 9319,
-      "modifiedAt": "2026-11-15T01:54:06.788Z",
-      "sha256": "53ad13df1e2fe44cb5a3236cc6fde93383246030858d38cff2b762b89252a19b"
+      "bytes": 10814,
+      "modifiedAt": "2026-12-01T00:01:46.919Z",
+      "sha256": "3734cd25a7022c231c7c3e6279da8d1896c25bcf8732241b25c96250ac5119da"
     },
     "careerLifeStatsVenueFacts": {
       "path": "analysis/career-life-stats/data/venue_facts.csv",
@@ -243,21 +243,21 @@
     },
     "careerLifeStatsFuelEstimate": {
       "path": "analysis/career-life-stats/output/tables/estimated_fuel_burned.csv",
-      "bytes": 4394,
-      "modifiedAt": "2026-11-18T04:22:40.542Z",
-      "sha256": "641ab8254865a8ec9e2738e1699a1b7fe8c7c46f5241232deffdd203dd9a2e99"
+      "bytes": 4662,
+      "modifiedAt": "2026-12-01T00:04:36.345Z",
+      "sha256": "bfd1f674b48f8efc117a4461c8618ee9b4a0eaae396491d44f57523954e18e62"
     },
     "careerLifeStatsTireEstimate": {
       "path": "analysis/career-life-stats/output/tables/estimated_unique_tires.csv",
-      "bytes": 4668,
-      "modifiedAt": "2026-11-18T04:22:40.542Z",
-      "sha256": "a6cb631adedfb8e6c6c6afccd342de7d8aa1c0c20eddc86a6cf00ed0de13171b"
+      "bytes": 4936,
+      "modifiedAt": "2026-12-01T00:04:36.345Z",
+      "sha256": "ce4e2208744dc0705c0d2352dcb79a59888e4c21097a5a1b25b30e814cba1841"
     },
     "careerLifeStatsFigures": {
       "path": "analysis/career-life-stats/output/career_figures.json",
-      "bytes": 200732,
-      "modifiedAt": "2026-11-18T09:47:32.718Z",
-      "sha256": "1d9b4d8f5cea6d29cfd1d1ab26a5428e452100e40279efb49749008f7a809dd6"
+      "bytes": 202674,
+      "modifiedAt": "2026-12-01T00:04:36.846Z",
+      "sha256": "c38a15e3ae92b6463abf38cab3374f6f56e94ccbe3cfa9871ed1b25ded9865e9"
     },
     "careerLifeStatsDriverVariants": {
       "path": "analysis/career-life-stats/data/driver_record_variants.csv",
@@ -267,15 +267,15 @@
     },
     "careerRaceWeatherOutput": {
       "path": "analysis/career-weather/output/race-weather.json",
-      "bytes": 416133,
-      "modifiedAt": "2026-11-18T04:13:59.677Z",
-      "sha256": "8debe7b50e779cf7fe53c4455b69a398c4c6a395ab51f26f67b0d8dbb5f5d301"
+      "bytes": 416391,
+      "modifiedAt": "2026-11-30T23:54:51.993Z",
+      "sha256": "d7d3a735b04d6a7d43c353fc68aa022aae7f7ec76c8c857d6f925ae8ee9bf2ce"
     },
     "careerRaceWeatherBuilderScript": {
       "path": "scripts/build-career-race-weather.mjs",
-      "bytes": 22439,
-      "modifiedAt": "2026-11-18T04:13:59.052Z",
-      "sha256": "b7b40c7a9b2ca486971fb927a34137b952db25a8e9105d09f87f3b42bf0057b1"
+      "bytes": 23215,
+      "modifiedAt": "2026-11-30T23:54:15.674Z",
+      "sha256": "98d5e018b4abb23d0923d2a8483c0b948b823d31146e6edeacadfe75b7c31f56"
     },
     "careerRaceWeatherObservedCalls": {
       "path": "analysis/career-weather/data/observed_calls.json",
@@ -579,9 +579,9 @@
     },
     "uiDataPackageValidatorScript": {
       "path": "scripts/validate-ui-data-package.mjs",
-      "bytes": 109191,
-      "modifiedAt": "2026-11-18T05:21:01.137Z",
-      "sha256": "11839f26332299292cb0a95c86fa8a26b83fa38ba607caab33ca8063f4bf25c9"
+      "bytes": 112305,
+      "modifiedAt": "2026-12-01T00:01:46.919Z",
+      "sha256": "30f2150678dc42891ed892a5c04261f2474390a1aa23f15e429113c7a9c6379b"
     },
     "indyNxtCalendar": {
       "path": "public/data/indy-nxt-calendar.json",
@@ -46172,6 +46172,7 @@
           "aggregation": "Instantaneous values (temperature, cloud, wind) average the hourly stamps from the hour at or before the start to the hour at or after the end; gust is the maximum; wind direction is the speed-weighted circular mean of the from-direction. Rain sums the hourly precipitation of the hours that overlap the window.",
           "sky": "storm: a thunderstorm code (95-99) in the window; rain: 0.3 mm or more, or a moderate drizzle, rain or shower code (light drizzle, code 51, alone is not rain); overcast: mean cloud 80% or more; partly: 30% or more; clear: below 30%.",
           "wetDry": "series_report: the official series condition report on the race session decides (wet; dry; damp, drying or mixed read as mixed). reanalysis: 0.5 mm or more in the window is wet, else dry; the model never says mixed.",
+          "pending": "The archive trails real time. A race whose day it has not finished publishing has no record here, is listed under coverage.pending, and is asked for again on the next run; an unfinished day is never read as clear or dry.",
           "tiers": "Reanalysis is modelled, never observed. An official series report decides wet or dry where one exists; then an observed call (nearest station reports and race reports, analysis/career-weather/data/observed_calls.json); else the reanalysis."
         },
         "coverage": {
@@ -46190,6 +46191,7 @@
             "partly": 47,
             "rain": 19
           },
+          "pending": [],
           "skipped": []
         },
         "calibration": {
@@ -47435,6 +47437,7 @@
             "estimatedFuelBaseLiters": 655.4,
             "estimatedFuelHighLiters": 862.3,
             "confidenceClass": "modeled_range",
+            "assumptionBasis": "stated_for_season",
             "formula": "milesFloor*1.609344*fuelLPer100Km/100",
             "sourceUrl": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Qualifying%20-%20Portimao.pdf",
             "sensitivityDrivers": "lap coverage; track length; caution running; engine map; fuel-rate band"
@@ -47449,6 +47452,7 @@
             "estimatedFuelBaseLiters": 20.5,
             "estimatedFuelHighLiters": 27.4,
             "confidenceClass": "modeled_range",
+            "assumptionBasis": "stated_for_season",
             "formula": "milesFloor*1.609344*fuelLPer100Km/100",
             "sourceUrl": "https://brscc.co.uk/brscc-revives-super-classic-name-and-classes-for-northern-and-national-formula-ford-championships/",
             "sensitivityDrivers": "lap coverage; track length; caution running; engine map; fuel-rate band"
@@ -47463,6 +47467,7 @@
             "estimatedFuelBaseLiters": 272,
             "estimatedFuelHighLiters": 362.7,
             "confidenceClass": "modeled_range",
+            "assumptionBasis": "stated_for_season",
             "formula": "milesFloor*1.609344*fuelLPer100Km/100",
             "sourceUrl": "https://brscc.co.uk/brscc-revives-super-classic-name-and-classes-for-northern-and-national-formula-ford-championships/",
             "sensitivityDrivers": "lap coverage; track length; caution running; engine map; fuel-rate band"
@@ -47477,6 +47482,7 @@
             "estimatedFuelBaseLiters": 178,
             "estimatedFuelHighLiters": 234.2,
             "confidenceClass": "modeled_range",
+            "assumptionBasis": "stated_for_season",
             "formula": "milesFloor*1.609344*fuelLPer100Km/100",
             "sourceUrl": "https://www.toyota.co.nz/globalassets/toyota-racing-website/new-website/castrol-toyota-racing-series/register-your-interest/2024-ctfroc-series-guide-web.pdf",
             "sensitivityDrivers": "lap coverage; track length; caution running; engine map; fuel-rate band"
@@ -47491,6 +47497,7 @@
             "estimatedFuelBaseLiters": 444.7,
             "estimatedFuelHighLiters": 593,
             "confidenceClass": "modeled_range",
+            "assumptionBasis": "stated_for_season",
             "formula": "milesFloor*1.609344*fuelLPer100Km/100",
             "sourceUrl": "https://www.hoosiertire.com/news/article/65598/Hoosier_Tire_and_FRP_Ink_Multi-Year_Deal",
             "sensitivityDrivers": "lap coverage; track length; caution running; engine map; fuel-rate band"
@@ -47505,6 +47512,7 @@
             "estimatedFuelBaseLiters": 602.1,
             "estimatedFuelHighLiters": 802.8,
             "confidenceClass": "modeled_range",
+            "assumptionBasis": "stated_for_season",
             "formula": "milesFloor*1.609344*fuelLPer100Km/100",
             "sourceUrl": "https://www.gb-3.net/",
             "sensitivityDrivers": "lap coverage; track length; caution running; engine map; fuel-rate band"
@@ -47519,6 +47527,7 @@
             "estimatedFuelBaseLiters": 1457.2,
             "estimatedFuelHighLiters": 1912.5,
             "confidenceClass": "modeled_range",
+            "assumptionBasis": "stated_for_season",
             "formula": "milesFloor*1.609344*fuelLPer100Km/100",
             "sourceUrl": "https://www.gb-3.net/news/roberto-faria-joins-carlin-for-2022-gb3-title-challenge",
             "sensitivityDrivers": "lap coverage; track length; caution running; engine map; fuel-rate band"
@@ -47533,6 +47542,7 @@
             "estimatedFuelBaseLiters": 488.1,
             "estimatedFuelHighLiters": 650.8,
             "confidenceClass": "modeled_range",
+            "assumptionBasis": "stated_for_season",
             "formula": "milesFloor*1.609344*fuelLPer100Km/100",
             "sourceUrl": "https://www.imsa.com/news/2025/01/21/charting-the-2025-gtp-changes/",
             "sensitivityDrivers": "lap coverage; track length; caution running; engine map; fuel-rate band"
@@ -47547,6 +47557,7 @@
             "estimatedFuelBaseLiters": 1588.1,
             "estimatedFuelHighLiters": 2093.4,
             "confidenceClass": "modeled_range",
+            "assumptionBasis": "stated_for_season",
             "formula": "milesFloor*1.609344*fuelLPer100Km/100",
             "sourceUrl": "https://www.indynxt.com/Fan-Info/INDY-NXT-101/What-to-Know",
             "sensitivityDrivers": "lap coverage; track length; caution running; engine map; fuel-rate band"
@@ -47561,6 +47572,7 @@
             "estimatedFuelBaseLiters": 1555.8,
             "estimatedFuelHighLiters": 2050.8,
             "confidenceClass": "modeled_range",
+            "assumptionBasis": "stated_for_season",
             "formula": "milesFloor*1.609344*fuelLPer100Km/100",
             "sourceUrl": "https://www.indynxt.com/Fan-Info/INDY-NXT-101/What-to-Know",
             "sensitivityDrivers": "lap coverage; track length; caution running; engine map; fuel-rate band"
@@ -47575,6 +47587,7 @@
             "estimatedFuelBaseLiters": 1616.3,
             "estimatedFuelHighLiters": 2130.6,
             "confidenceClass": "modeled_range",
+            "assumptionBasis": "stated_for_season",
             "formula": "milesFloor*1.609344*fuelLPer100Km/100",
             "sourceUrl": "https://www.indynxt.com/Fan-Info/INDY-NXT-101/What-to-Know",
             "sensitivityDrivers": "lap coverage; track length; caution running; engine map; fuel-rate band"
@@ -47589,6 +47602,7 @@
             "estimatedFuelBaseLiters": 15.7,
             "estimatedFuelHighLiters": 20.9,
             "confidenceClass": "modeled_range",
+            "assumptionBasis": "stated_for_season",
             "formula": "milesFloor*1.609344*fuelLPer100Km/100",
             "sourceUrl": "https://www.rcffs.org/uploads/7/5/7/4/75745913/rcffs_r3_results_6-30-19.pdf",
             "sensitivityDrivers": "lap coverage; track length; caution running; engine map; fuel-rate band"
@@ -47603,6 +47617,7 @@
             "estimatedFuelBaseLiters": 106.1,
             "estimatedFuelHighLiters": 141.4,
             "confidenceClass": "modeled_range",
+            "assumptionBasis": "stated_for_season",
             "formula": "milesFloor*1.609344*fuelLPer100Km/100",
             "sourceUrl": "https://growtiming.scca.com/downloads/43592-7-r1/download",
             "sensitivityDrivers": "lap coverage; track length; caution running; engine map; fuel-rate band"
@@ -47617,6 +47632,7 @@
             "estimatedFuelBaseLiters": 31.8,
             "estimatedFuelHighLiters": 41.7,
             "confidenceClass": "modeled_range",
+            "assumptionBasis": "stated_for_season",
             "formula": "milesFloor*1.609344*fuelLPer100Km/100",
             "sourceUrl": "https://www.usfpro2000.com/docs/default-source/results/lor-usf-pro-2000-race---official.pdf",
             "sensitivityDrivers": "lap coverage; track length; caution running; engine map; fuel-rate band"
@@ -47635,6 +47651,7 @@
             "estimatedUniqueTiresBase": 96,
             "estimatedUniqueTiresHigh": 96,
             "confidenceClass": "modeled_range",
+            "assumptionBasis": "stated_for_season",
             "formula": "sum_per_session(ceil(lapsFloor/assumedLifeLaps)*4)",
             "sourceUrl": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Qualifying%20-%20Portimao.pdf",
             "sensitivityDrivers": "unknown sessions; reused sets; wet tires; damage; allocation; tire-life band"
@@ -47651,6 +47668,7 @@
             "estimatedUniqueTiresBase": 16,
             "estimatedUniqueTiresHigh": 16,
             "confidenceClass": "modeled_range",
+            "assumptionBasis": "stated_for_season",
             "formula": "sum_per_session(ceil(lapsFloor/assumedLifeLaps)*4)",
             "sourceUrl": "https://brscc.co.uk/brscc-revives-super-classic-name-and-classes-for-northern-and-national-formula-ford-championships/",
             "sensitivityDrivers": "unknown sessions; reused sets; wet tires; damage; allocation; tire-life band"
@@ -47667,6 +47685,7 @@
             "estimatedUniqueTiresBase": 148,
             "estimatedUniqueTiresHigh": 148,
             "confidenceClass": "modeled_range",
+            "assumptionBasis": "stated_for_season",
             "formula": "sum_per_session(ceil(lapsFloor/assumedLifeLaps)*4)",
             "sourceUrl": "https://brscc.co.uk/brscc-revives-super-classic-name-and-classes-for-northern-and-national-formula-ford-championships/",
             "sensitivityDrivers": "unknown sessions; reused sets; wet tires; damage; allocation; tire-life band"
@@ -47683,6 +47702,7 @@
             "estimatedUniqueTiresBase": 24,
             "estimatedUniqueTiresHigh": 32,
             "confidenceClass": "modeled_range",
+            "assumptionBasis": "stated_for_season",
             "formula": "sum_per_session(ceil(lapsFloor/assumedLifeLaps)*4)",
             "sourceUrl": "https://www.toyota.co.nz/globalassets/toyota-racing-website/new-website/castrol-toyota-racing-series/register-your-interest/2024-ctfroc-series-guide-web.pdf",
             "sensitivityDrivers": "unknown sessions; reused sets; wet tires; damage; allocation; tire-life band"
@@ -47699,6 +47719,7 @@
             "estimatedUniqueTiresBase": 136,
             "estimatedUniqueTiresHigh": 136,
             "confidenceClass": "modeled_range",
+            "assumptionBasis": "stated_for_season",
             "formula": "sum_per_session(ceil(lapsFloor/assumedLifeLaps)*4)",
             "sourceUrl": "https://www.hoosiertire.com/news/article/65598/Hoosier_Tire_and_FRP_Ink_Multi-Year_Deal",
             "sensitivityDrivers": "unknown sessions; reused sets; wet tires; damage; allocation; tire-life band"
@@ -47715,6 +47736,7 @@
             "estimatedUniqueTiresBase": 140,
             "estimatedUniqueTiresHigh": 140,
             "confidenceClass": "modeled_range",
+            "assumptionBasis": "stated_for_season",
             "formula": "sum_per_session(ceil(lapsFloor/assumedLifeLaps)*4)",
             "sourceUrl": "https://www.gb-3.net/",
             "sensitivityDrivers": "unknown sessions; reused sets; wet tires; damage; allocation; tire-life band"
@@ -47731,6 +47753,7 @@
             "estimatedUniqueTiresBase": 284,
             "estimatedUniqueTiresHigh": 292,
             "confidenceClass": "modeled_range",
+            "assumptionBasis": "stated_for_season",
             "formula": "sum_per_session(ceil(lapsFloor/assumedLifeLaps)*4)",
             "sourceUrl": "https://www.gb-3.net/news/roberto-faria-joins-carlin-for-2022-gb3-title-challenge",
             "sensitivityDrivers": "unknown sessions; reused sets; wet tires; damage; allocation; tire-life band"
@@ -47747,6 +47770,7 @@
             "estimatedUniqueTiresBase": 12,
             "estimatedUniqueTiresHigh": 20,
             "confidenceClass": "modeled_range",
+            "assumptionBasis": "stated_for_season",
             "formula": "sum_per_session(ceil(lapsFloor/assumedLifeLaps)*4)",
             "sourceUrl": "https://www.imsa.com/news/2025/01/21/charting-the-2025-gtp-changes/",
             "sensitivityDrivers": "unknown sessions; reused sets; wet tires; damage; allocation; tire-life band"
@@ -47763,6 +47787,7 @@
             "estimatedUniqueTiresBase": 208,
             "estimatedUniqueTiresHigh": 324,
             "confidenceClass": "modeled_range",
+            "assumptionBasis": "stated_for_season",
             "formula": "sum_per_session(ceil(lapsFloor/assumedLifeLaps)*4)",
             "sourceUrl": "https://www.indynxt.com/Fan-Info/INDY-NXT-101/What-to-Know",
             "sensitivityDrivers": "unknown sessions; reused sets; wet tires; damage; allocation; tire-life band"
@@ -47779,6 +47804,7 @@
             "estimatedUniqueTiresBase": 208,
             "estimatedUniqueTiresHigh": 300,
             "confidenceClass": "modeled_range",
+            "assumptionBasis": "stated_for_season",
             "formula": "sum_per_session(ceil(lapsFloor/assumedLifeLaps)*4)",
             "sourceUrl": "https://www.indynxt.com/Fan-Info/INDY-NXT-101/What-to-Know",
             "sensitivityDrivers": "unknown sessions; reused sets; wet tires; damage; allocation; tire-life band"
@@ -47795,6 +47821,7 @@
             "estimatedUniqueTiresBase": 224,
             "estimatedUniqueTiresHigh": 316,
             "confidenceClass": "modeled_range",
+            "assumptionBasis": "stated_for_season",
             "formula": "sum_per_session(ceil(lapsFloor/assumedLifeLaps)*4)",
             "sourceUrl": "https://www.indynxt.com/Fan-Info/INDY-NXT-101/What-to-Know",
             "sensitivityDrivers": "unknown sessions; reused sets; wet tires; damage; allocation; tire-life band"
@@ -47811,6 +47838,7 @@
             "estimatedUniqueTiresBase": 4,
             "estimatedUniqueTiresHigh": 4,
             "confidenceClass": "modeled_range",
+            "assumptionBasis": "stated_for_season",
             "formula": "sum_per_session(ceil(lapsFloor/assumedLifeLaps)*4)",
             "sourceUrl": "https://www.rcffs.org/uploads/7/5/7/4/75745913/rcffs_r3_results_6-30-19.pdf",
             "sensitivityDrivers": "unknown sessions; reused sets; wet tires; damage; allocation; tire-life band"
@@ -47827,6 +47855,7 @@
             "estimatedUniqueTiresBase": 32,
             "estimatedUniqueTiresHigh": 32,
             "confidenceClass": "modeled_range",
+            "assumptionBasis": "stated_for_season",
             "formula": "sum_per_session(ceil(lapsFloor/assumedLifeLaps)*4)",
             "sourceUrl": "https://growtiming.scca.com/downloads/43592-7-r1/download",
             "sensitivityDrivers": "unknown sessions; reused sets; wet tires; damage; allocation; tire-life band"
@@ -47843,6 +47872,7 @@
             "estimatedUniqueTiresBase": 8,
             "estimatedUniqueTiresHigh": 16,
             "confidenceClass": "modeled_range",
+            "assumptionBasis": "stated_for_season",
             "formula": "sum_per_session(ceil(lapsFloor/assumedLifeLaps)*4)",
             "sourceUrl": "https://www.usfpro2000.com/docs/default-source/results/lor-usf-pro-2000-race---official.pdf",
             "sensitivityDrivers": "unknown sessions; reused sets; wet tires; damage; allocation; tire-life band"
@@ -48507,7 +48537,56 @@
             "value": 142.3
           },
           {
-            "caveat": "Some names appear twice under different spellings, so this is between 608 and 610 people. About half are from the one 24-hour race at Daytona.",
+            "caveat": "The other 10 of his sessions have none. It is the speed around the whole lap, not the top speed on a straight.",
+            "class": "counted",
+            "denominator": {
+              "unit": "official sessions with his lap time",
+              "value": 379
+            },
+            "display": "185 mph",
+            "how": "The length of the lap divided by his best lap time, over every official session. His fastest was 25.8454 seconds around the 1.33 miles of Nashville Superspeedway on August 31, 2025: 185.3 mph to the tenth.",
+            "id": "fastestLapSpeed",
+            "label": "Fastest lap, average speed",
+            "parts": null,
+            "range": null,
+            "record": {
+              "date": "2025-08-31",
+              "lapSeconds": 25.8454,
+              "lengthMi": 1.33,
+              "sessionId": "session_indy_nxt_2025_6447",
+              "trackId": "track_nashville_superspeedway"
+            },
+            "scope": "career",
+            "unit": "mph",
+            "value": 185.255
+          },
+          {
+            "caveat": "Of his other 38 races, 23 publish no race times, in 13 he was not running at the finish and in 2 no other car finished on his lap. Official race times include any time penalty.",
+            "class": "counted",
+            "denominator": {
+              "unit": "races with a published gap",
+              "value": 137
+            },
+            "display": "0.001 s",
+            "how": "The smallest gap between him and another car at the finish, both running on the same lap. It was 0.001 seconds at Highlands Motorsport Park on February 18, 2024: he was 6th and Alex Crosbie 7th.",
+            "id": "closestFinish",
+            "label": "Closest finish",
+            "parts": null,
+            "range": null,
+            "record": {
+              "basis": "published gaps to the winner",
+              "date": "2024-02-18",
+              "finishPosition": 6,
+              "otherDriverId": "driver_alex_crosbie",
+              "otherFinishPosition": 7,
+              "sessionId": "session_froc_2024_r5_race_3"
+            },
+            "scope": "career",
+            "unit": "seconds",
+            "value": 0.001
+          },
+          {
+            "caveat": "Some names appear twice under different spellings, so this is between 608 and 610 people. 230 of the names are from the one 24-hour race at Daytona.",
             "class": "counted",
             "denominator": null,
             "display": "610",
@@ -58100,7 +58179,7 @@
           "singleSeaterCount": 380
         },
         "timeBreakdown": {
-          "how": "The parts behind 'Racing' and 'In every official session'. Official race times are counted; races with no official time and the other sessions are his laps times his best lap, so each is a floor.",
+          "how": "The parts behind 'Racing' and 'In all sessions'. Official race times are counted; races with no official time and the other sessions are his laps times his best lap, so each is a floor.",
           "otherSessions": {
             "count": 185,
             "display": "63 h 20 min+",

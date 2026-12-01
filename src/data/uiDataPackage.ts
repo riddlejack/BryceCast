@@ -862,6 +862,8 @@ export interface UiCareerLifeStats {
     estimatedFuelBaseLiters: number;
     estimatedFuelHighLiters: number;
     confidenceClass: 'modeled_range';
+    /** 'stated_for_season', or 'carried_forward_from_<year>' past the last row of its series. */
+    assumptionBasis: string;
     formula: string;
     sourceUrl: string;
     sensitivityDrivers: string;
@@ -878,6 +880,8 @@ export interface UiCareerLifeStats {
     estimatedUniqueTiresBase: number;
     estimatedUniqueTiresHigh: number;
     confidenceClass: 'modeled_range';
+    /** 'stated_for_season', or 'carried_forward_from_<year>' past the last row of its series. */
+    assumptionBasis: string;
     formula: string;
     sourceUrl: string;
     sensitivityDrivers: string;
@@ -953,6 +957,18 @@ export interface UiCareerFigure {
   /** One plain sentence on how the figure was made. */
   how: string;
   caveat: string | null;
+  /** A record (closest finish, fastest lap): the race or session it comes from. */
+  record?: {
+    sessionId: string;
+    date: string;
+    trackId?: string;
+    lapSeconds?: number;
+    lengthMi?: number;
+    otherDriverId?: string;
+    finishPosition?: number;
+    otherFinishPosition?: number;
+    basis?: string;
+  };
 }
 
 export interface UiCareerLifeShare {

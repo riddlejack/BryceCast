@@ -118,6 +118,31 @@ def hm_floor(seconds: float) -> str:
     return f"{minutes // 60} h {minutes % 60} min"
 
 
+def lap_text(seconds: float) -> str:
+    """"25.8454 seconds" or "1:05.056": thousandths, or the fourth place where the sheet has one."""
+    minutes, rest = divmod(round(seconds, 4), 60)
+    text = f"{rest:.4f}".removesuffix("0")
+    if not minutes:
+        return f"{text} seconds"
+    whole, decimals = text.split(".")
+    return f"{int(minutes)}:{whole.zfill(2)}.{decimals}"
+
+
+def ordinal(value: int) -> str:
+    suffix = "th" if 10 <= value % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(value % 10, "th")
+    return f"{value}{suffix}"
+
+
+def long_date(day: dt.date) -> str:
+    return f"{day:%B} {day.day}, {day.year}"
+
+
+def gap_seconds(value: Any) -> float | None:
+    """A published gap to the leader in seconds; None for a lap count or a blank."""
+    text = str(value if value is not None else "").strip().lstrip("+")
+    return parse_duration(text) if re.fullmatch(r"[0-9:.]+", text) else None
+
+
 def pct(part: float, whole: float) -> float:
     return round(100 * part / whole, 1)
 
@@ -142,6 +167,7 @@ def figure(
     parts: list[tuple[str, float | int]] | None = None,
     scope: str = "career",
     caveat: str | None = None,
+    record: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     if cls not in {"counted", "lower_bound", "modelled_range"}:
         raise ValueError(f"Bad class {cls} on {fid}")
@@ -149,7 +175,7 @@ def figure(
         raise ValueError(f"Modelled range {fid} needs low and high")
     if cls != "modelled_range" and value is None and low is None:
         raise ValueError(f"Figure {fid} needs a value")
-    return {
+    item = {
         "id": fid,
         "label": label,
         "class": cls,
@@ -163,6 +189,127 @@ def figure(
         "how": how,
         "caveat": caveat,
     }
+    # The one race or session a record figure comes from; other figures have none.
+    return item if record is None else {**item, "record": record}
+
+
+# A race he finished on track: the only status whose time can be set against another car's.
+FINISHED = "running"
+# Official reasons a car stopped, and the words the page groups them under.
+RETIRED = {"contact": "after contact", "crash": "after contact", "mechanical": "mechanical", "dnf": "other reason"}
+
+
+def session_day(session: dict[str, Any], event: dict[str, Any]) -> dt.date | None:
+    return (
+        parse_date(session.get("actualStart") or session.get("scheduledStart"))
+        or parse_date(event.get("eventEndDate") or event.get("eventStartDate"))
+    )
+
+
+def closest_finish(
+    *, dataset: dict[str, Any], bryce_id: str, race_results: list[dict[str, Any]],
+    sessions: dict[str, dict[str, Any]], events: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    """The smallest gap to another car at the flag, over every race that publishes one.
+
+    Both cars must be classified as running, on the same lap, and not the same car
+    (a Daytona co-driver). The gap is the difference of the two official race times;
+    where a sheet prints gaps to the winner and no times (FROC), the difference of
+    those gaps. Official times carry any time penalty.
+    """
+    by_session: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for row in dataset["results"]:
+        by_session[row["sessionId"]].append(row)
+
+    def behind_leader(row: dict[str, Any]) -> float | None:
+        return 0.0 if row.get("finishPosition") == 1 and gap_seconds(row.get("gapToLeader")) is None else gap_seconds(row.get("gapToLeader"))
+
+    missing: Counter[str] = Counter()
+    found: list[tuple[float, dt.date, str, dict[str, Any], dict[str, Any], str]] = []
+    for mine in race_results:
+        if mine.get("status") != FINISHED or mine.get("finishPosition") is None or mine.get("lapsCompleted") is None:
+            missing["not running at the finish"] += 1
+            continue
+        rivals = [
+            row for row in by_session[mine["sessionId"]]
+            if row.get("driverId") != bryce_id
+            and row.get("status") == FINISHED
+            and row.get("finishPosition") is not None
+            and row.get("lapsCompleted") == mine["lapsCompleted"]
+            and (row.get("carId") is None or row.get("carId") != mine.get("carId"))
+        ]
+        gaps = []
+        for row in rivals:
+            own, other = parse_duration(mine.get("totalTime")), parse_duration(row.get("totalTime"))
+            basis = "official race times"
+            if own is None or other is None:
+                own, other, basis = behind_leader(mine), behind_leader(row), "published gaps to the winner"
+            if own is not None and other is not None:
+                gaps.append((round(abs(own - other), 4), row["finishPosition"], row, basis))
+        if not gaps:
+            missing["no time published" if rivals else "no other car on his lap"] += 1
+            continue
+        gap, _, rival, basis = min(gaps, key=lambda entry: entry[:2])
+        session = sessions[mine["sessionId"]]
+        day = session_day(session, events[session["eventId"]])
+        if day is None:
+            raise ValueError(f"Race {mine['sessionId']} has no date")
+        found.append((gap, day, mine["sessionId"], mine, rival, basis))
+    if not found:
+        raise ValueError("No race publishes a gap at the finish")
+    gap, day, session_id, mine, rival, basis = min(found, key=lambda entry: entry[:3])
+    return {
+        "gap": gap, "day": day, "sessionId": session_id, "mine": mine, "rival": rival, "basis": basis,
+        "races": len(found), "missing": missing,
+    }
+
+
+def fastest_lap_speed(
+    *, dataset: dict[str, Any], bryce_id: str, daytona_session: str, ledger_rows: list[dict[str, Any]],
+    results_by_session: dict[str, dict[str, Any]], bryce_quali: dict[str, dict[str, Any]],
+    sessions: dict[str, dict[str, Any]], events: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    """The highest average speed over one of his laps, in any official session.
+
+    Speed is the session's lap length (the ledger's, which follows the layout it ran
+    on) divided by his best official lap there. Oval qualifying that publishes only
+    its timed laps uses the faster of them. At Daytona only his own laps count: the
+    sheet's best lap belongs to the shared car.
+    """
+    daytona_laps = [
+        parse_duration(lap.get("lapTime")) for lap in dataset["lapSamples"]
+        if lap.get("sessionId") == daytona_session and lap.get("driverId") == bryce_id
+    ]
+    found: list[tuple[float, dt.date, str, float, dict[str, Any]]] = []
+    undated: list[str] = []
+    for row in ledger_rows:
+        session_id = row["sessionId"]
+        sources = [results_by_session.get(session_id) or {}, bryce_quali.get(session_id) or {}]
+        if session_id == daytona_session:
+            times = daytona_laps
+        else:
+            times = [parse_duration(source.get("bestLapTime")) for source in sources]
+            if not any(times):
+                times = [
+                    parse_duration((source.get("raw") or {}).get(f"qualLap{index}"))
+                    for source in sources for index in range(1, 5)
+                ]
+        times = [value for value in times if value]
+        if not times:
+            continue
+        seconds = min(times)
+        session = sessions[session_id]
+        day = session_day(session, events[session["eventId"]])
+        if day is None:
+            undated.append(session_id)
+            continue
+        found.append((float(row["lengthMi"]) / seconds * 3600, day, session_id, seconds, row))
+    if undated:
+        raise ValueError(f"Sessions with a lap time have no date: {', '.join(undated)}")
+    if not found:
+        raise ValueError("No session publishes a lap time of his")
+    speed, day, session_id, seconds, row = max(found, key=lambda entry: (entry[0], -entry[1].toordinal(), entry[2]))
+    return {"speed": speed, "day": day, "sessionId": session_id, "seconds": seconds, "row": row, "sessions": len(found)}
 
 
 def build_career_figures(
@@ -445,15 +592,20 @@ def build_career_figures(
         return match.group(1).lower() if match else "unknown"
 
     caution_causes = Counter(caution_cause(row) for row in cautions)
-    retirements = Counter(
-        row["incidentType"] for row in my_incidents
-        if row.get("driverId") == bryce_id and not str(row.get("incidentType", "")).startswith("caution")
+    # A race he did not start (dns) is not one he retired from.
+    retired_status = Counter(
+        row.get("status") for row in race_results if row["sessionId"] in indy_race_ids and row.get("status") in RETIRED
     )
-    status_retirements = Counter(
-        row.get("status") for row in race_results if row["sessionId"] in indy_race_ids and row.get("status") in {"contact", "mechanical"}
+    retirements: Counter[str] = Counter()
+    for status, count in retired_status.items():
+        retirements[RETIRED[status]] += count
+    # The importer writes an incident row for these two; they must say the same.
+    reported = {"contact", "mechanical"}
+    incident_retirements = Counter(
+        row["incidentType"] for row in my_incidents if row.get("driverId") == bryce_id and row.get("incidentType") in reported
     )
-    if dict(retirements) != dict(status_retirements):
-        raise ValueError(f"INDY NXT retirement incidents {dict(retirements)} disagree with result status {dict(status_retirements)}")
+    if incident_retirements != Counter({key: count for key, count in retired_status.items() if key in reported}):
+        raise ValueError(f"INDY NXT retirement incidents {dict(incident_retirements)} disagree with result status {dict(retired_status)}")
     penalties = [
         row for row in dataset.get("penalties", [])
         if row.get("driverId") == bryce_id and row.get("sessionId") in race_ids
@@ -462,8 +614,33 @@ def build_career_figures(
         raise ValueError("Penalty rows outside INDY NXT appeared; the INDY NXT-only figure needs rewording")
     contact_cautions = caution_causes.get("contact", 0)
     spin_cautions = caution_causes.get("spin", 0)
-    if contact_cautions + spin_cautions != len(cautions):
-        raise ValueError(f"Caution causes not all contact or spin: {dict(caution_causes)}")
+    other_cautions = len(cautions) - contact_cautions - spin_cautions
+    penalty_reasons = Counter(str(row.get("reason") or "no published reason").strip().lower() for row in penalties)
+    penalty_text = (
+        f"{'Both' if len(penalties) == 2 else f'All {SERIES_WORDS.get(len(penalties), len(penalties))}'} were for {next(iter(penalty_reasons))}."
+        if len(penalty_reasons) == 1 and len(penalties) > 1
+        else "; ".join(f"{count} for {reason}" for reason, count in penalty_reasons.most_common()) + "." if penalties else "None."
+    )
+
+    # ---- Records ------------------------------------------------------------
+    closest = closest_finish(
+        dataset=dataset, bryce_id=bryce_id, race_results=race_results, sessions=sessions, events=events
+    )
+    fastest = fastest_lap_speed(
+        dataset=dataset, bryce_id=bryce_id, daytona_session=daytona_session, ledger_rows=ledger_rows,
+        results_by_session=results_by_session, bryce_quali=bryce_quali, sessions=sessions, events=events,
+    )
+    gap_text = f"{closest['gap']:.3f}" if round(closest["gap"], 3) > 0 else f"{closest['gap']:.4f}"
+    closest_event = events[sessions[closest["sessionId"]]["eventId"]]
+    closest_reasons = [
+        {
+            "no time published": f"{count} publish no race times",
+            "no other car on his lap": f"in {count} no other car finished on his lap",
+            "not running at the finish": f"in {count} he was not running at the finish",
+        }[reason]
+        for reason, count in sorted(closest["missing"].items(), key=lambda entry: (-entry[1], entry[0]))
+    ]
+    closest_missing = " and ".join([", ".join(closest_reasons[:-1]), closest_reasons[-1]] if len(closest_reasons) > 1 else closest_reasons)
 
     # ---- Figures -------------------------------------------------------------
     first_race = min(race_results, key=lambda row: sessions[row["sessionId"]].get("actualStart") or sessions[row["sessionId"]].get("scheduledStart") or "")
@@ -536,12 +713,45 @@ def build_career_figures(
             caveat="Leaves out sessions with no lap count and every private test.",
         ),
         figure(
+            "fastestLapSpeed", "Fastest lap, average speed", "counted", "mph", f"{fmt_whole(fastest['speed'])} mph",
+            "The length of the lap divided by his best lap time, over every official session. His fastest was "
+            f"{lap_text(fastest['seconds'])} around the {fastest['row']['lengthMi']} miles of {fastest['row']['trackName']} "
+            f"on {long_date(fastest['day'])}: {fmt_1(fastest['speed'])} mph to the tenth.",
+            value=round(fastest["speed"], 3), denominator=(fastest["sessions"], "official sessions with his lap time"),
+            caveat=(
+                (f"The other {len(ledger_rows) - fastest['sessions']} of his sessions have none. " if len(ledger_rows) > fastest["sessions"] else "")
+                + "It is the speed around the whole lap, not the top speed on a straight."
+            ),
+            record={
+                "sessionId": fastest["sessionId"], "date": fastest["day"].isoformat(), "trackId": fastest["row"]["trackId"],
+                "lapSeconds": round(fastest["seconds"], 4), "lengthMi": float(fastest["row"]["lengthMi"]),
+            },
+        ),
+        figure(
+            "closestFinish", "Closest finish", "counted", "seconds", f"{gap_text} s",
+            "The smallest gap between him and another car at the finish, both running on the same lap. It was "
+            f"{gap_text} seconds at {facts_by_track[closest_event['trackId']]['trackName']} on {long_date(closest['day'])}: "
+            f"he was {ordinal(int(closest['mine']['finishPosition']))} and {drivers[closest['rival']['driverId']]['displayName']} "
+            f"{ordinal(int(closest['rival']['finishPosition']))}.",
+            value=closest["gap"], denominator=(closest["races"], "races with a published gap"),
+            caveat=(
+                (f"Of his other {race_count - closest['races']} races, {closest_missing}. " if closest_missing else "")
+                + "Official race times include any time penalty."
+            ),
+            record={
+                "sessionId": closest["sessionId"], "date": closest["day"].isoformat(), "otherDriverId": closest["rival"]["driverId"],
+                "finishPosition": int(closest["mine"]["finishPosition"]),
+                "otherFinishPosition": int(closest["rival"]["finishPosition"]), "basis": closest["basis"],
+            },
+        ),
+        figure(
             "otherDriverRecords", "Other drivers in his races", "counted", "driver records", fmt_int(all_people["records"]),
             "Every other driver name on the results of the races he was in, counted once each.",
             value=all_people["records"], low=all_people["low"], high=all_people["high"],
             caveat=(
                 f"Some names appear twice under different spellings, so this is between "
-                f"{all_people['low']} and {all_people['high']} people. About half are from the one 24-hour race at Daytona."
+                f"{all_people['low']} and {all_people['high']} people. "
+                f"{fmt_int(all_people['records'] - single_seater_people['records'])} of the names are from the one 24-hour race at Daytona."
             ),
         ),
         figure(
@@ -609,21 +819,24 @@ def build_career_figures(
         figure(
             "indyNxtCautions", "Cautions he was named in", "counted", "caution periods", fmt_int(len(cautions)),
             "Safety-car periods in his races where the official report names his car.",
-            value=len(cautions), parts=[("contact", contact_cautions), ("spin", spin_cautions)], scope="INDY NXT only",
+            value=len(cautions),
+            parts=[("contact", contact_cautions), ("spin", spin_cautions)] + ([("other", other_cautions)] if other_cautions else []),
+            scope="INDY NXT only",
             caveat="Being named does not mean he caused it. Only INDY NXT publishes these reports.",
         ),
         figure(
             "indyNxtRetirements", "Races he retired from", "counted", "races", fmt_int(sum(retirements.values())),
             "INDY NXT races where the official result says he stopped before the finish, and why.",
             value=sum(retirements.values()),
-            parts=[("after contact", retirements.get("contact", 0)), ("mechanical", retirements.get("mechanical", 0))],
+            parts=[("after contact", retirements["after contact"]), ("mechanical", retirements["mechanical"])]
+            + ([("other reason", retirements["other reason"])] if retirements["other reason"] else []),
             scope="INDY NXT only", denominator=(len(indy_race_ids), "races"),
         ),
         figure(
             "indyNxtPenalties", "Penalties", "counted", "penalties", fmt_int(len(penalties)),
             "Penalties the INDY NXT stewards gave him in races.",
             value=len(penalties), scope="INDY NXT only", denominator=(len(indy_race_ids), "races"),
-            caveat="All three were for avoidable contact. Other series' penalties are not in the data.",
+            caveat=f"{penalty_text} Other series' penalties are not in the data.",
         ),
     ]
 
@@ -787,7 +1000,7 @@ def build_career_figures(
     # The parts of raceTimeAll and sessionHours, each formatted the way its
     # figure is: a counted part to the minute, a floor rounded down with a "+".
     time_breakdown = {
-        "how": "The parts behind 'Racing' and 'In every official session'. Official race times are counted; races with no "
+        "how": "The parts behind 'Racing' and 'In all sessions'. Official race times are counted; races with no "
         "official time and the other sessions are his laps times his best lap, so each is a floor.",
         "timedRaces": {"display": hm(timed_seconds), "hours": round(timed_seconds / 3600, 2), "count": timed_races},
         "untimedRaces": {"display": f"{hm_floor(untimed_seconds)}+", "hours": round(untimed_seconds / 3600, 2), "count": untimed_races},
