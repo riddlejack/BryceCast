@@ -241,11 +241,12 @@ const ODOMETER_GROUPS: OdoGroupSpec[] = [
   {
     key: 'time',
     title: 'Time in the car',
-    columns: '1fr 1fr',
+    columns: '1.5fr 1.1fr 1.05fr',
     visual: 'time',
     figures: [
       { id: 'raceTimeAll', label: 'Racing' },
-      { id: 'sessionHours', label: 'In every official session' }
+      { id: 'sessionHours', label: 'In all sessions', short: 'All sessions' },
+      { id: 'fastestLapSpeed', label: 'Fastest lap' }
     ]
   },
   {
@@ -261,11 +262,12 @@ const ODOMETER_GROUPS: OdoGroupSpec[] = [
   {
     key: 'people',
     title: 'The other drivers',
-    columns: '1fr 1fr',
+    columns: '1.15fr 1fr 1fr',
     visual: 'people',
     figures: [
-      { id: 'otherDriverRecords', label: 'Drivers in his races' },
-      { id: 'otherDriverRecordsSingleSeater', label: 'Of them in single-seaters', short: 'In single-seaters' }
+      { id: 'otherDriverRecords', label: 'Drivers in his races', short: 'In his races' },
+      { id: 'otherDriverRecordsSingleSeater', label: 'In single-seaters', short: 'Single-seaters' },
+      { id: 'closestFinish', label: 'Closest finish' }
     ]
   },
   {
@@ -396,23 +398,25 @@ const markBox = (mark: Element, figure: Element | null) => {
 
 const yearsOf = (from: number, to: number): string => (from === to ? String(from) : `${from}–${to}`);
 
-/** Races by series with the years he raced each, from the weeks grid. */
-const seriesYears = (lifeStats: UiCareerLifeStats): Map<string, { from: number; to: number }> => {
+/** The seasons he raced each series, from the race rows themselves: a week of the
+ *  grid is named by its Monday, which can fall in the year before the race. */
+const seriesYears = (() => {
   const years = new Map<string, { from: number; to: number }>();
-  for (const week of lifeStats.weeksGrid.weeks) {
-    const year = Number(week.monday.slice(0, 4));
-    for (const race of week.races) {
-      const span = years.get(race.seriesId);
-      years.set(race.seriesId, span ? { from: Math.min(span.from, year), to: Math.max(span.to, year) } : { from: year, to: year });
-    }
+  const { resultConversion, unclassifiedRaces } = uiDataPackage.screens.careerLab;
+  for (const row of [...resultConversion, ...(unclassifiedRaces ?? [])] as Row[]) {
+    const seriesId = asString(row.seriesId);
+    const year = Number(row.seasonYear);
+    if (!seriesId || !year) continue;
+    const span = years.get(seriesId);
+    years.set(seriesId, span ? { from: Math.min(span.from, year), to: Math.max(span.to, year) } : { from: year, to: year });
   }
   return years;
-};
+})();
 
 const SeriesVisual = ({ lifeStats }: { lifeStats: UiCareerLifeStats }) => {
   const rows = racesBySeries(lifeStats);
   const total = rows.reduce((sum, row) => sum + row.races, 0);
-  const years = useMemo(() => seriesYears(lifeStats), [lifeStats]);
+  const years = seriesYears;
   const [hot, setHot] = useState<Hot>(null);
   const tap = useTapPreview();
   const hotRow = rows.find((row) => row.seriesId === hot) ?? null;
@@ -1123,7 +1127,7 @@ const OdoHow = ({ figure, label }: { figure: UiCareerFigure; label: string }) =>
 );
 
 const classMeaning: Record<UiCareerFigureClass, string> = {
-  counted: 'exact, added up from the official records',
+  counted: 'exact, worked out from the official records',
   lower_bound: 'a floor; the true figure is higher',
   modelled_range: 'an estimate from stated assumptions'
 };
@@ -2100,12 +2104,11 @@ const LifeInWeeks = ({ lifeStats }: { lifeStats: UiCareerLifeStats }) => {
 /* Career chapters in journey order — the climb from F1600 to INDY NXT.
  * Narrative lines are descriptive context only; every number beside them
  * comes from the source-backed series summary. */
-const seriesChapters: Array<{ key: string; seriesId: string; name: string; years: string; short?: string; narrative: string }> = [
+const chapterSpecs: Array<{ key: string; seriesId: string; name: string; short?: string; narrative: string }> = [
   {
     key: 'scca',
     seriesId: 'series_scca_super_tour',
     name: 'SCCA U.S. Majors Tour',
-    years: '2019',
     short: 'SCCA',
     narrative: 'His first races on the record: Formula F at Homestead-Miami, Sebring, COTA and Road Atlanta, January to March 2019.'
   },
@@ -2113,7 +2116,6 @@ const seriesChapters: Array<{ key: string; seriesId: string; name: string; years
     key: 'f1600',
     seriesId: 'series_frp_f1600',
     name: 'F1600 Championship Series',
-    years: '2019',
     short: 'F1600',
     narrative: 'His first full season racing cars, in American grassroots open-wheel.'
   },
@@ -2121,7 +2123,6 @@ const seriesChapters: Array<{ key: string; seriesId: string; name: string; years
     key: 'rcffs',
     seriesId: 'series_rcffs',
     name: 'Right Coast Formula F Series',
-    years: '2019',
     short: 'RCFFS',
     narrative: 'One Formula F race at Mid-Ohio in June 2019, and his first win in a car.'
   },
@@ -2129,14 +2130,12 @@ const seriesChapters: Array<{ key: string; seriesId: string; name: string; years
     key: 'formula-ford',
     seriesId: 'series_formula_ford',
     name: 'Formula Ford',
-    years: '2019–20',
     narrative: 'A year in the UK’s old school of racecraft, through to the Festival and the Walter Hayes Trophy.'
   },
   {
     key: 'gb3',
     seriesId: 'series_gb3',
     name: 'GB3 Championship',
-    years: '2021–22',
     short: 'GB3',
     narrative: 'Two seasons of British junior formula racing against deep international fields.'
   },
@@ -2144,7 +2143,6 @@ const seriesChapters: Array<{ key: string; seriesId: string; name: string; years
     key: 'euroformula',
     seriesId: 'series_euroformula_open',
     name: 'Euroformula Open',
-    years: '2023',
     short: 'Euroformula',
     narrative: 'A full European season in continental single-seaters.'
   },
@@ -2152,7 +2150,6 @@ const seriesChapters: Array<{ key: string; seriesId: string; name: string; years
     key: 'fr-oceania',
     seriesId: 'series_froc',
     name: 'Castrol Toyota Formula Regional Oceania Championship',
-    years: '2024',
     short: 'FR Oceania',
     narrative: 'A New Zealand summer in the Toyota series that feeds the junior ladder.'
   },
@@ -2160,7 +2157,6 @@ const seriesChapters: Array<{ key: string; seriesId: string; name: string; years
     key: 'usf-pro-2000',
     seriesId: 'series_usf_pro_2000',
     name: 'USF Pro 2000 Championship',
-    years: '2024',
     short: 'USF Pro 2000',
     narrative: 'One race on the Indianapolis Raceway Park oval: the 2024 Freedom 90.'
   },
@@ -2168,7 +2164,6 @@ const seriesChapters: Array<{ key: string; seriesId: string; name: string; years
     key: 'daytona',
     seriesId: 'series_imsa_weathertech',
     name: 'IMSA WeatherTech SportsCar Championship',
-    years: '2025',
     short: 'Daytona 24',
     narrative:
       'One race, twenty-four hours: the Rolex 24 at Daytona in a GTP prototype, shared with three co-drivers through the night.'
@@ -2177,10 +2172,17 @@ const seriesChapters: Array<{ key: string; seriesId: string; name: string; years
     key: 'indy-nxt',
     seriesId: 'series_indy_nxt',
     name: 'INDY NXT',
-    years: '2024–26',
     narrative: 'The step below INDYCAR, and the current chapter.'
   }
 ];
+
+/** "2024–26" while he is still in it, so a new season moves the last year by itself. */
+const chapterYears = (seriesId: string): string => {
+  const span = seriesYears.get(seriesId);
+  if (!span) return '';
+  return span.from === span.to ? String(span.from) : `${span.from}–${String(span.to).slice(2)}`;
+};
+const seriesChapters = chapterSpecs.map((chapter) => ({ ...chapter, years: chapterYears(chapter.seriesId) }));
 
 /* Races entered per series, from the weeks grid the odometer's series bar
  * reads, so a chapter's count agrees with the bar. The series summary's
