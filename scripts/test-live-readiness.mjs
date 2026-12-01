@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 
 import {
   buildPointsProjectionState,
@@ -386,17 +387,31 @@ assert.equal(replayArchiveState(true, 20, 20), 'ready', 'replay readiness should
 assert.equal(replayArchiveState(true, 5, 5), 'tiny');
 assert.equal(replayArchiveState(true, 0, 0), 'empty');
 
-const weatherCatalogRssBefore = process.memoryUsage().rss;
 const [portlandTrack, upcomingEvents] = await Promise.all([
   loadTrackMetadata('track_portland_international_raceway'),
   loadUpcomingIndyNxtEvents({ now: new Date('2026-08-01T12:00:00.000Z') })
 ]);
-const weatherCatalogRssDelta = process.memoryUsage().rss - weatherCatalogRssBefore;
 const portlandEvent = upcomingEvents.find((event) => event.officialEventId === '5547');
 assert.equal(portlandTrack.name, 'Portland International Raceway');
 assert.equal(portlandTrack.weatherJoinReady, true);
 assert.equal(portlandEvent?.track.id, 'track_portland_international_raceway');
 assert.equal(portlandEvent?.eventStartDate, '2026-08-07');
+/* The catalog's memory, measured in a process that loads nothing else. In this
+ * process the API server's modules are still settling after the import above
+ * (about 80 to 370 MB within a quarter of a second), and a reading taken here
+ * counted that growth as the catalog's. */
+const weatherCatalogProbe = spawnSync(process.execPath, ['--input-type=module', '--eval', `
+  const { loadTrackMetadata, loadUpcomingIndyNxtEvents } = await import(${JSON.stringify(new URL('./live-weather-service.mjs', import.meta.url).href)});
+  const before = process.memoryUsage().rss;
+  await Promise.all([
+    loadTrackMetadata('track_portland_international_raceway'),
+    loadUpcomingIndyNxtEvents({ now: new Date('2026-08-01T12:00:00.000Z') })
+  ]);
+  console.log(process.memoryUsage().rss - before);
+`], { encoding: 'utf8' });
+assert.equal(weatherCatalogProbe.status, 0, weatherCatalogProbe.stderr);
+const weatherCatalogRssDelta = Number(weatherCatalogProbe.stdout.trim());
+assert.ok(Number.isFinite(weatherCatalogRssDelta), 'the weather catalog probe reports its memory');
 assert.ok(weatherCatalogRssDelta < 64 * 1024 * 1024, `compact weather catalog used ${weatherCatalogRssDelta} bytes of RSS`);
 
 /* Date-boundary regression: the upcoming-weather window is derived from an
