@@ -586,13 +586,19 @@ const main = async () => {
         existingSessionRow.scheduledStart.includes('T')
           ? existingSessionRow.scheduledStart
           : null;
+      // The API dates a session "3/7/2027". A race or practice no schedule has timed
+      // yet keeps that day in ISO form, so it still sorts after earlier sessions and
+      // reads as a date; group qualifying keeps the API's own text, as published.
+      const officialDate = canonicalSessionType === 'qualifying'
+        ? details.SessionDate ?? null
+        : normalizeDateOnly(details.SessionDate) ?? details.SessionDate ?? null;
       upsert(sessions, {
         id: canonicalSessionId,
         eventId,
         sessionType: canonicalSessionType,
         sessionName: details.SessionName ?? discoveredSession.sessionName ?? details.EventName,
         raceNumber: sessionRaceNumber,
-        scheduledStart: preservedScheduledStart ?? details.SessionDate ?? null,
+        scheduledStart: preservedScheduledStart ?? officialDate,
         actualStart: null,
         timezone: null,
         lapsScheduled: null,

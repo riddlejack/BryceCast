@@ -20,6 +20,11 @@ const pdfToTextBin = process.env.PDFTOTEXT_BIN ?? 'pdftotext';
 const pdfToPpmBin = process.env.PDFTOPPM_BIN ?? 'pdftoppm';
 const tesseractBin = process.env.TESSERACT_BIN ?? 'tesseract';
 
+// A new event has no timezone of its own until the end of this script's first
+// run, so the venue's is used: without one, the feed's UTC times cannot be stored.
+const localTimezone = (session, event, tracksById) =>
+  session.timezone ?? event?.timezone ?? tracksById.get(event?.trackId)?.timezone ?? null;
+
 const raceControlEventTrackIds = {
   5545: 'track_road_america',
   5537: 'track_road_america',
@@ -946,7 +951,7 @@ const main = async () => {
 
     report.directCanonicalMatches += 1;
     const event = eventsById.get(current.eventId);
-    const timezone = current.timezone ?? event?.timezone ?? null;
+    const timezone = localTimezone(current, event, tracksById);
     const scheduledStart = utcToLocalDateTime(feedSession.raw.startdatetime, timezone);
     const scheduledEnd = utcToLocalDateTime(feedSession.raw.enddatetime, timezone);
     const estimatedGreenFlag = utcToLocalDateTime(feedSession.raw.estimatedgreenflag, timezone);
@@ -955,7 +960,7 @@ const main = async () => {
       scheduledStart: scheduledStart ?? current.scheduledStart,
       actualStart: estimatedGreenFlag ?? current.actualStart,
       scheduledEnd: scheduledEnd ?? current.scheduledEnd ?? null,
-      timePrecision: 'local_datetime',
+      timePrecision: scheduledStart ? 'local_datetime' : current.timePrecision,
       timeSource: 'official_race_control_trackactivity',
       ingestionState: hasImportedResultRows ? undefined : current.ingestionState,
       raw: {
@@ -1230,7 +1235,7 @@ const main = async () => {
       continue;
     }
 
-    const timezone = current.timezone ?? event.timezone ?? null;
+    const timezone = localTimezone(current, event, tracksById);
     const scheduledStart = utcToLocalDateTime(scheduleSession.raw.start, timezone);
     const scheduledEnd = utcToLocalDateTime(scheduleSession.raw.end, timezone);
     if (!scheduledStart) {
@@ -1315,7 +1320,7 @@ const main = async () => {
       continue;
     }
 
-    const timezone = current.timezone ?? event.timezone ?? null;
+    const timezone = localTimezone(current, event, tracksById);
     const scheduledStart = utcToLocalDateTime(scheduleEvent.raw.green_flag, timezone);
     if (!scheduledStart) {
       report.scheduleGreenFlagSessionsSkipped.push({
@@ -1443,7 +1448,7 @@ const main = async () => {
       }
 
       const event = eventsById.get(current.eventId);
-      const timezone = current.timezone ?? event?.timezone ?? null;
+      const timezone = localTimezone(current, event, tracksById);
       if (!timezone) {
         report.weekendSchedulePdfSessionsSkipped.push({
           year: schedule.year,
