@@ -104,13 +104,20 @@ def venue_source_rows(facts: list[dict[str, str]]) -> list[dict[str, Any]]:
 
 
 def model_assumption(assumptions: list[dict[str, str]], series_id: str, year: int) -> dict[str, str]:
-    matches = [
-        row for row in assumptions
-        if row["seriesId"] == series_id and int(row["seasonStart"]) <= year <= int(row["seasonEnd"])
-    ]
-    if len(matches) != 1:
-        raise ValueError(f"Expected one resource assumption for {series_id} {year}, found {len(matches)}")
-    return matches[0]
+    """The stated row for a series and season. A season later than every row of its
+    series uses the latest row and says so (assumptionBasis): those rows describe the
+    last published car, not the new season's. Never backwards, never across series."""
+    own = [row for row in assumptions if row["seriesId"] == series_id]
+    matches = [row for row in own if int(row["seasonStart"]) <= year <= int(row["seasonEnd"])]
+    if len(matches) == 1:
+        return {**matches[0], "assumptionBasis": "stated_for_season"}
+    if not matches and own and all(int(row["seasonEnd"]) < year for row in own):
+        latest = max(own, key=lambda row: int(row["seasonEnd"]))
+        return {**latest, "assumptionBasis": f"carried_forward_from_{latest['seasonEnd']}"}
+    raise ValueError(
+        f"Expected one resource assumption for {series_id} {year}, found {len(matches)}; "
+        "add or correct its row in analysis/career-life-stats/data/resource_model_assumptions.csv"
+    )
 
 
 def aggregate(rows: list[dict[str, Any]], key: str, value: str) -> list[dict[str, Any]]:
@@ -562,6 +569,7 @@ def main() -> None:
                 "estimatedFuelBaseLiters": f"{km_floor * rates[1] / 100:.1f}",
                 "estimatedFuelHighLiters": f"{km_floor * rates[2] / 100:.1f}",
                 "confidenceClass": "modeled_range",
+                "assumptionBasis": assumption["assumptionBasis"],
                 "formula": "milesFloor*1.609344*fuelLPer100Km/100",
                 "sourceUrl": assumption["sourceUrl"],
                 "sensitivityDrivers": "lap coverage; track length; caution running; engine map; fuel-rate band",
@@ -589,6 +597,7 @@ def main() -> None:
                 "estimatedUniqueTiresBase": tires(life_base),
                 "estimatedUniqueTiresHigh": tires(life_low),
                 "confidenceClass": "modeled_range",
+                "assumptionBasis": assumption["assumptionBasis"],
                 "formula": "sum_per_session(ceil(lapsFloor/assumedLifeLaps)*4)",
                 "sourceUrl": assumption["sourceUrl"],
                 "sensitivityDrivers": "unknown sessions; reused sets; wet tires; damage; allocation; tire-life band",
