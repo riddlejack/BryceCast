@@ -41,6 +41,9 @@ import {
   mergeDiscoveredSessions,
   nextAttemptAt,
   planPublish,
+  publishKillSwitch,
+  publishNeed,
+  PUBLISH_KILL_FILE,
   planSync,
   recordAttempt,
   reconcileState,
@@ -642,7 +645,7 @@ check('github mode refuses to publish from any branch but the publish branch', (
   assert.deepEqual(plan.commands[0].argv, ['git', 'fetch', '--quiet', 'github', 'release']);
 });
 
-check('github mode pushes the private overlay after the public commit, never before', () => {
+check('github mode pushes the private overlay BEFORE the public commit, so a failure leaves nothing public', () => {
   const plan = planPublish({
     mode: 'github',
     repoRoot: workdir,
@@ -656,12 +659,12 @@ check('github mode pushes the private overlay after the public commit, never bef
     'assert-fast-forward',
     'stage',
     'commit',
-    'push',
     'private-overlay-commit',
     'private-overlay-push',
+    'push',
     'production-update'
   ]);
-  assert.deepEqual(plan.commands[5].argv, ['./ops/private-overlay.sh', 'commit', '-m', 'x']);
+  assert.deepEqual(plan.commands[4].argv, ['./ops/private-overlay.sh', 'commit', '-m', 'x']);
   assert.equal(plan.commands[7].internal, 'production-update');
   assert.equal(plan.commands[7].command, 'ssh host update');
 });
@@ -681,6 +684,32 @@ check('github mode stages through the same allowlist as every other mode', () =>
     stagePaths: ['data/career/career.dataset.json', 'ops/macos/update-mini.sh', 'src/App.tsx']
   });
   assert.deepEqual(plan.commands.find((command) => command.id === 'stage').argv.slice(3), ['data/career/career.dataset.json']);
+});
+
+check('github mode with nothing new to stage still pushes and updates: an earlier run may have stopped after its commit', () => {
+  const plan = planPublish({ mode: 'github', repoRoot: workdir, branch: 'main', commitMessage: 'x', stagePaths: [], productionUpdateCmd: 'update' });
+  assert.deepEqual(plan.commands.map((command) => command.id), ['fetch', 'assert-fast-forward', 'push', 'production-update']);
+  // every other mode still refuses an empty commit
+  assert.throws(() => planPublish({ mode: 'local', repoRoot: workdir, branch: 'main', commitMessage: 'x', stagePaths: [] }), /nothing allowlisted/);
+});
+
+check('the kill switch stops publishing from an env value or a file, and is off otherwise', () => {
+  assert.equal(publishKillSwitch({ env: {} }).off, false);
+  assert.equal(publishKillSwitch({ env: { BRYCECAST_PUBLISH_OFF: '1' } }).off, true);
+  assert.equal(publishKillSwitch({ env: { BRYCECAST_PUBLISH_OFF: '0' } }).off, false);
+  const byFile = publishKillSwitch({ env: {}, killFilePath: '/x/postrace-publish.off', fileExists: (path) => path === '/x/postrace-publish.off' });
+  assert.equal(byFile.off, true);
+  assert.match(byFile.reason, /postrace-publish\.off exists/);
+  assert.equal(PUBLISH_KILL_FILE, '.brycecast/postrace-publish.off');
+});
+
+check('what a publishing run still owes: changed content, an unpushed commit, or a release production has not taken', () => {
+  assert.deepEqual(publishNeed({ contentChanged: false }), { needed: false, reasons: [] });
+  assert.equal(publishNeed({ contentChanged: true }).needed, true);
+  assert.equal(publishNeed({ contentChanged: false, headAheadOfPublished: true }).needed, true);
+  const pending = publishNeed({ contentChanged: false, productionPending: { sha: 'abcdef0123456789' } });
+  assert.equal(pending.needed, true);
+  assert.match(pending.reasons[0], /abcdef012345/);
 });
 
 check('the existing modes are untouched and none is the default', () => {

@@ -60,12 +60,13 @@ import {
   writeFileSync
 } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { homedir } from 'node:os';
 
 import {
   GATE_STEPS,
+  PUBLISH_KILL_FILE,
   PUBLISH_MODES,
   SCHEDULE_LOOKBACK_MS,
   buildStatus,
@@ -79,6 +80,8 @@ import {
   mergeDiscoveredSessions,
   planPublish,
   planSync,
+  publishKillSwitch,
+  publishNeed,
   recordAttempt,
   reconcileState,
   seasonCurationFlag,
@@ -599,6 +602,17 @@ const main = async () => {
       if (sync.action === 'refuse') return syncGateSkip(sync);
 
       say(`  sync: ${sync.action} — ${sync.detail}`);
+      // A publishing clone's only uncommitted changes are generated files an
+      // earlier run left (a failed gate, or timestamp churn). The roll rewrites
+      // them all, so they are put back to HEAD before a fast-forward that might
+      // otherwise trip over them.
+      if (publishMode === 'github' && sync.action === 'fast_forward') {
+        const tracked = classifyWorkingTree(gitPorcelain()).allowed.filter((entry) => entry.status !== '??').map((entry) => entry.path);
+        if (tracked.length) {
+          spawnSync('git', ['checkout', '--', ...tracked], { cwd: repoRoot });
+          logEvent({ type: 'sync_restored_generated', paths: tracked.length });
+        }
+      }
       const stepResults = [];
       let syncOk = sync.ok;
       for (const step of sync.steps) {
@@ -643,7 +657,15 @@ const main = async () => {
     // `npm run build` anyway would make a nothing-happened hour expensive, which
     // is exactly what an hourly unattended job must not be.
     const packageAfter = readJson(paths.packagePath, null);
-    const diff = diffPackageContent(packageBefore, packageAfter);
+    // A publishing run compares with what is published; a build-only run with
+    // the tree it started from, as before.
+    const published = publishMode === 'github' ? publishedState(`${syncRemote}/${publishBranch}`) : null;
+    const diff = diffPackageContent(published ? published.package : packageBefore, packageAfter);
+    const need =
+      publishMode === 'github'
+        ? publishNeed({ contentChanged: diff.changed, headAheadOfPublished: published.headAhead, productionPending: state.productionPending ?? null })
+        : { needed: diff.changed, reasons: diff.changed ? ['package content changed'] : [] };
+    run.publishNeed = need;
     run.contentDiff = {
       changed: diff.changed,
       beforeSignature: diff.beforeSignature,
@@ -653,8 +675,9 @@ const main = async () => {
       ignoredKeys: diff.ignoredKeys
     };
     say(`  package content: ${diff.changed ? `CHANGED (${diff.changedPaths.length}${diff.truncated ? '+' : ''} paths)` : 'unchanged (timestamp/hash churn ignored)'}`);
+    if (need.needed && !diff.changed) say(`  still to publish: ${need.reasons.join('; ')}`);
 
-    if (!diff.changed) {
+    if (!need.needed) {
       run.publish = { mode: publishMode, executed: false, reason: 'package content unchanged' };
       run.steps.push({ id: 'gate-set', ok: true, skipped: true, reason: 'package content unchanged' });
       say('  gate set skipped: nothing new upstream, nothing to rebuild or publish.');
@@ -678,6 +701,18 @@ const main = async () => {
     const tree = classifyWorkingTree(gitPorcelain());
     run.workingTree = { allowed: tree.allowed.map((entry) => entry.path), refused: tree.refused.map((entry) => entry.path) };
 
+    const killSwitch = publishKillSwitch({
+      env: process.env,
+      killFilePath: process.env.BRYCECAST_PUBLISH_KILL_FILE ?? join(homedir(), PUBLISH_KILL_FILE),
+      fileExists: existsSync
+    });
+    if (publishMode !== 'none' && killSwitch.off) {
+      say(`  publish: switched off (${killSwitch.reason}) — built and verified, nothing pushed.`);
+      run.publish = { mode: publishMode, executed: false, reason: `kill switch: ${killSwitch.reason}` };
+      logEvent({ type: 'publish_skipped', reason: run.publish.reason });
+      return finish(run, state, dueIds, true, 'built, not published (publishing switched off)', { discovered });
+    }
+
     if (publishMode === 'none') {
       say('  publish: none (build only) — the verified change is in the working tree for review.');
       run.publish = { mode: publishMode, executed: false, reason: 'build-only mode' };
@@ -687,6 +722,7 @@ const main = async () => {
     if (!tree.ok) {
       say(`  publish refused: working tree is dirty outside the generated-data allowlist: ${tree.refused.map((entry) => entry.path).join(', ')}`);
       run.publish = { mode: publishMode, executed: false, reason: 'working tree dirty outside allowlist', refused: run.workingTree.refused };
+      logEvent({ type: 'publish_refused', reason: run.publish.reason, paths: run.workingTree.refused });
       return finish(run, state, dueIds, false, 'dirty working tree outside allowlist', { discovered });
     }
 
@@ -704,8 +740,36 @@ const main = async () => {
       commitMessage: `Automated post-race data refresh (${run.asOfDate})\n\nSessions: ${dueIds.join(', ')}\nPackage content signature: ${diff.afterSignature?.slice(0, 12)}`
     });
     run.publish = { mode: publishMode, executed: false, plan: plan.commands.map(describeCommand), note: plan.note };
-    await executePlan(plan, run);
+    try {
+      await executePlan(plan, run);
+    } catch (error) {
+      // Nothing after the failed step ran. If the public push already landed and
+      // only production failed, production is still on its last good release and
+      // the next run retries the updater with the same commits.
+      const pushed = run.publish.steps?.some((step) => step.id === 'push' && step.exitCode === 0);
+      const failedStep = run.publish.steps?.at(-1)?.id ?? null;
+      if (publishMode === 'github' && pushed) state.productionPending = { sha: headSha(), privateSha: privateHeadSha(), at: new Date().toISOString() };
+      logEvent({
+        type: 'publish_failed',
+        failedStep,
+        reason: String(error?.message ?? error),
+        publicCommit: headSha(),
+        privateCommit: privateHeadSha(),
+        publicPushed: Boolean(pushed),
+        productionPending: state.productionPending ?? null
+      });
+      throw error;
+    }
     state.lastPublishAt = new Date().toISOString();
+    delete state.productionPending;
+    logEvent({
+      type: 'published',
+      mode: publishMode,
+      publicCommit: headSha(),
+      privateCommit: privateHeadSha(),
+      productionUpdate: run.publish.productionUpdate ?? null,
+      reasons: need.reasons
+    });
     return finish(run, state, dueIds, true, `published via ${publishMode}`, { discovered });
   } catch (error) {
     run.error = String(error?.stack ?? error?.message ?? error);
@@ -733,6 +797,8 @@ const finish = (run, state, dueIds, ok, summary, { discovered = [] } = {}) => {
   next.lastRunAt = run.startedAt;
   if (ok) next.lastSuccessAt = run.finishedAt;
   if (state.lastPublishAt) next.lastPublishAt = state.lastPublishAt;
+  if (state.productionPending) next.productionPending = state.productionPending;
+  else delete next.productionPending;
   writeAtomicJson(paths.statePath, next);
   writeAtomicJson(paths.statusPath, buildStatus({ state: next, run, now }));
   logEvent({ type: ok ? 'run_ok' : 'run_failed', summary, sessions: dueIds, steps: run.steps?.map((step) => ({ id: step.id, ok: step.ok, ms: step.durationMs })) });
@@ -746,6 +812,29 @@ const describeCommand = (command) => (command.internal ? `<internal:${command.in
 const gitPorcelain = () => {
   const result = spawnSync('git', ['status', '--porcelain'], { cwd: repoRoot, encoding: 'utf8' });
   return String(result.stdout ?? '').split('\n');
+};
+
+const headSha = () => String(spawnSync('git', ['rev-parse', 'HEAD'], { cwd: repoRoot, encoding: 'utf8' }).stdout ?? '').trim() || null;
+
+const privateHeadSha = () => {
+  if (!existsSync(join(repoRoot, '.private.git'))) return null;
+  const result = spawnSync('git', ['--git-dir', join(repoRoot, '.private.git'), 'rev-parse', 'HEAD'], { encoding: 'utf8' });
+  return result.status === 0 ? String(result.stdout).trim() : null;
+};
+
+/** The package at the published ref, and whether HEAD carries a commit the ref does not. */
+const publishedState = (ref) => {
+  const refSha = String(spawnSync('git', ['rev-parse', '--verify', '-q', ref], { cwd: repoRoot, encoding: 'utf8' }).stdout ?? '').trim();
+  const shown = refSha
+    ? spawnSync('git', ['show', `${refSha}:${relative(repoRoot, paths.packagePath)}`], { cwd: repoRoot, encoding: 'utf8', maxBuffer: 1 << 30 })
+    : null;
+  let pkg = null;
+  try {
+    pkg = shown?.status === 0 ? JSON.parse(shown.stdout) : null;
+  } catch {
+    pkg = null;
+  }
+  return { ref, sha: refSha || null, package: pkg, headAhead: Boolean(refSha) && headSha() !== refSha };
 };
 
 const currentBranch = () => {
@@ -830,13 +919,15 @@ const executePlan = async (plan, run) => {
     if (command.internal === 'production-update') {
       // Runs after the push, so HEAD is the commit production will fetch. The
       // configured command receives it as "$1"; nothing else is interpolated.
-      const sha = String(spawnSync('git', ['rev-parse', 'HEAD'], { cwd: repoRoot, encoding: 'utf8' }).stdout ?? '').trim();
-      const result = spawnSync('/bin/sh', ['-c', `${command.command} "$@"`, 'sh', sha], {
+      const sha = headSha();
+      const privateSha = privateHeadSha() ?? '';
+      const script = /\$\{?[12]\b/.test(command.command) ? command.command : `${command.command} "$@"`;
+      const result = spawnSync('/bin/sh', ['-c', script, 'sh', sha, ...(privateSha ? [privateSha] : [])], {
         cwd: repoRoot,
         stdio: asJson ? 'pipe' : 'inherit'
       });
       run.publish.steps = [...(run.publish.steps ?? []), { id: command.id, exitCode: result.status ?? 1 }];
-      run.publish.productionUpdate = { command: command.command, sha, exitCode: result.status ?? 1 };
+      run.publish.productionUpdate = { command: command.command, sha, privateSha: privateSha || null, exitCode: result.status ?? 1 };
       if (result.status !== 0) throw new Error(`Publish step ${command.id} failed (exit ${result.status}).`);
       continue;
     }

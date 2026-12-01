@@ -778,6 +778,37 @@ export const buildStatus = ({ state, run, now = Date.now() }) => {
 // ---------------------------------------------------------------------------
 
 /**
+ * The kill switch: publishing stops, building does not. Either an environment
+ * value or a file, so it can be thrown from a shell on the host without editing
+ * or reinstalling anything: `touch ~/.brycecast/postrace-publish.off`.
+ */
+export const PUBLISH_KILL_FILE = '.brycecast/postrace-publish.off';
+
+export const publishKillSwitch = ({ env = {}, killFilePath = null, fileExists = () => false } = {}) => {
+  if (['1', 'true', 'yes'].includes(String(env.BRYCECAST_PUBLISH_OFF ?? '').toLowerCase())) {
+    return { off: true, reason: 'BRYCECAST_PUBLISH_OFF is set' };
+  }
+  if (killFilePath && fileExists(killFilePath)) return { off: true, reason: `${killFilePath} exists` };
+  return { off: false, reason: null };
+};
+
+/**
+ * Whether a run has anything to publish. The comparison is with what is
+ * PUBLISHED, not with this clone's working tree: a gate that failed last hour
+ * leaves its unverified package in the tree, and a run that then compared with
+ * the tree would call it unchanged and never publish it. Two more things are
+ * unfinished business even when the package matches: a local commit an earlier
+ * run could not push, and a pushed commit production has not taken.
+ */
+export const publishNeed = ({ contentChanged, headAheadOfPublished = false, productionPending = null } = {}) => {
+  const reasons = [];
+  if (contentChanged) reasons.push('package content differs from the published commit');
+  if (headAheadOfPublished) reasons.push('a local commit is not pushed yet');
+  if (productionPending) reasons.push(`production has not taken ${String(productionPending.sha ?? '').slice(0, 12) || 'the last push'}`);
+  return { needed: reasons.length > 0, reasons };
+};
+
+/**
  * Publication is a plan, not an action. Each mode returns an ordered command
  * list; the shell executes it only when the flag asked for that mode. Keeping it
  * declarative is what lets the tests assert the exact sequence — including that
@@ -820,11 +851,16 @@ export const planPublish = ({
   // prefix. Enumerating what is actually dirty is the only version that is
   // provably neither too wide nor too narrow.
   const paths = (stagePaths ?? PUBLISHABLE_PATHS).filter((path) => isPublishablePath(path) || PUBLISHABLE_PATHS.includes(path));
-  if (!paths.length) throw new Error('Refusing to publish: nothing allowlisted to stage.');
-  const commit = [
-    { id: 'stage', argv: ['git', 'add', '--', ...paths], cwd: repoRoot },
-    { id: 'commit', argv: ['git', 'commit', '-m', commitMessage], cwd: repoRoot }
-  ];
+  // github mode may have nothing new to commit and still something to finish: a
+  // commit an earlier run made but could not push, or a pushed commit production
+  // has not taken yet. Every step after the commit is idempotent, so it re-runs.
+  if (!paths.length && mode !== 'github') throw new Error('Refusing to publish: nothing allowlisted to stage.');
+  const commit = paths.length
+    ? [
+        { id: 'stage', argv: ['git', 'add', '--', ...paths], cwd: repoRoot },
+        { id: 'commit', argv: ['git', 'commit', '-m', commitMessage], cwd: repoRoot }
+      ]
+    : [];
 
   // The pre-unification mode: bundle-over-SSH from a `master`-based checkout.
   // Superseded by `github`, kept working for an operator still on that layout.
@@ -866,20 +902,24 @@ export const planPublish = ({
           requiresAncestor: { of: `${remote}/${publishBranch}`, to: branch }
         },
         ...commit,
-        { id: 'push', argv: ['git', 'push', remote, `${publishBranch}:${publishBranch}`], cwd: repoRoot },
         // The private companion repo carries the raw corpus and the captures the
-        // same roll just rewrote. It is pushed second: the public commit is the
-        // one production fetches, and a private push failure must not leave the
-        // public history unpublished.
+        // same roll just rewrote, and production cannot build the public commit
+        // without it. It is pushed FIRST, so a failure anywhere leaves nothing
+        // public: a private push that fails stops the run before the public push,
+        // and a private commit nobody uses yet is invisible and harmless.
         ...(privateOverlay
           ? [
               { id: 'private-overlay-commit', argv: [privateOverlay, 'commit', '-m', commitMessage], cwd: repoRoot },
               { id: 'private-overlay-push', argv: [privateOverlay, 'push'], cwd: repoRoot }
             ]
           : []),
+        // Fast-forward only: a plain push is refused by the remote if it is not.
+        { id: 'push', argv: ['git', 'push', remote, `${publishBranch}:${publishBranch}`], cwd: repoRoot },
         // Finally, tell production to fetch what was just pushed. The command is
-        // configuration (BRYCECAST_PRODUCTION_UPDATE_CMD), not a hardcoded host,
-        // and it receives the pushed sha as its one argument.
+        // configuration (BRYCECAST_PRODUCTION_UPDATE_CMD), not a hardcoded host.
+        // It gets the public sha as $1 and the private overlay's as $2 (empty
+        // without an overlay); a command that does not mention $1 gets them
+        // appended, as it always has.
         ...(productionUpdateCmd
           ? [{ id: 'production-update', internal: 'production-update', command: productionUpdateCmd }]
           : [])
