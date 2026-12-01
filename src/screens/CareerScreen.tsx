@@ -262,7 +262,7 @@ const ODOMETER_GROUPS: OdoGroupSpec[] = [
   {
     key: 'people',
     title: 'The other drivers',
-    columns: '1.15fr 1fr 1fr',
+    columns: '1.09fr 1.09fr 1fr',
     visual: 'people',
     figures: [
       { id: 'otherDriverRecords', label: 'Drivers in his races', short: 'In his races' },
