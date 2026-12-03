@@ -2059,7 +2059,6 @@ assertSetEqual(
   'venueDossier venue set (Bryce INDY NXT race venues)'
 );
 
-const dossierWetDry = new Set(['dry', 'wet', 'damp', 'drying', null, undefined]);
 let dossierOrientedVenues = 0;
 let dossierWeatherVisits = 0;
 for (const venue of venueDossier.venues) {
@@ -2101,8 +2100,10 @@ for (const venue of venueDossier.venues) {
       if (visit.conditions.official !== false) {
         fail('venueDossier conditions must never be marked official (weather is near-track, modeled).');
       }
-      if (!dossierWetDry.has(visit.conditions.wetDry ?? null)) {
-        fail(`venueDossier ${venue.trackName} visit carries an unexpected wetDry value.`);
+      /* One wet or dry call per race: the dossier reads the race record's, and has none of its own. */
+      const recordWetDry = dataPackage.screens.careerLab.raceWeather?.[visit.sessionId]?.wetDry ?? null;
+      if ((visit.conditions.wetDry ?? null) !== recordWetDry) {
+        fail(`venueDossier ${venue.trackName} ${visit.sessionId} says ${visit.conditions.wetDry ?? 'nothing'}; the race record says ${recordWetDry ?? 'nothing'}.`);
       }
       const dirDeg = visit.conditions.windDirectionDeg;
       if (dirDeg !== null && (typeof dirDeg !== 'number' || dirDeg < 0 || dirDeg >= 360)) {

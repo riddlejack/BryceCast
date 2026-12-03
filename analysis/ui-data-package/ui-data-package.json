@@ -1,6 +1,6 @@
 {
   "schemaVersion": "brycecast.uiDataPackage.v1",
-  "generatedAt": "2026-12-03T21:31:09.399Z",
+  "generatedAt": "2026-12-03T21:31:26.440Z",
   "sourceHash": "e4ee9a9e0188f11a5d6cfdfe16e70320195b15156165a11f9943bef9fcfadcfc",
   "asOfDate": "2026-09-19",
   "baselineCommit": "edd1d1d",
@@ -573,15 +573,15 @@
     },
     "uiDataPackageBuilderScript": {
       "path": "scripts/build-ui-data-package.mjs",
-      "bytes": 210717,
-      "modifiedAt": "2026-12-03T21:31:08.056Z",
-      "sha256": "c6a9b14e2b17ebd932459eed206ac3c5e0423ce7073168f8214a2b3e4a5589e8"
+      "bytes": 211163,
+      "modifiedAt": "2026-12-03T21:31:24.750Z",
+      "sha256": "3ac85f8c8d1b7037fab64b0206b1da720eb5f50620c41c89a959430b7975dce2"
     },
     "uiDataPackageValidatorScript": {
       "path": "scripts/validate-ui-data-package.mjs",
-      "bytes": 112305,
-      "modifiedAt": "2026-12-01T00:01:46.919Z",
-      "sha256": "30f2150678dc42891ed892a5c04261f2474390a1aa23f15e429113c7a9c6379b"
+      "bytes": 112505,
+      "modifiedAt": "2026-12-03T21:31:24.754Z",
+      "sha256": "4bc8738a04a0804334a8551e46fa8a0b4c4ca027f6ffd5efcb2b7a5b63ad45a6"
     },
     "indyNxtCalendar": {
       "path": "public/data/indy-nxt-calendar.json",
@@ -58772,7 +58772,7 @@
                 "windDirectionDeg": 253,
                 "windCardinal": "WSW",
                 "sky": "light drizzle",
-                "wetDry": "wet",
+                "wetDry": "mixed",
                 "source": "Open-Meteo Historical Weather API hourly archive",
                 "sourceType": "modeled_reanalysis",
                 "official": false,
@@ -59141,7 +59141,7 @@
                 "windDirectionDeg": 138,
                 "windCardinal": "SE",
                 "sky": "moderate rain",
-                "wetDry": "wet",
+                "wetDry": "dry",
                 "source": "Open-Meteo Historical Weather API hourly archive",
                 "sourceType": "modeled_reanalysis",
                 "official": false,
@@ -59801,7 +59801,7 @@
                 "windDirectionDeg": 226,
                 "windCardinal": "SW",
                 "sky": "light drizzle",
-                "wetDry": "wet",
+                "wetDry": "dry",
                 "source": "Open-Meteo Historical Weather API hourly archive",
                 "sourceType": "modeled_reanalysis",
                 "official": false,
@@ -60679,7 +60679,7 @@
                 "windDirectionDeg": 157,
                 "windCardinal": "SSE",
                 "sky": "light drizzle",
-                "wetDry": "wet",
+                "wetDry": "dry",
                 "source": "Open-Meteo Historical Weather API hourly archive",
                 "sourceType": "modeled_reanalysis",
                 "official": false,
@@ -60720,6 +60720,11 @@
           "key": "canonicalDataset",
           "path": "data/career/career.dataset.json",
           "note": "Official INDY NXT results (grid, finish, field size, status) and per-race modeled weather observations, by venue and year."
+        },
+        {
+          "key": "careerRaceWeatherOutput",
+          "path": "analysis/career-weather/output/race-weather.json",
+          "note": "Each visit’s wet or dry call, the race record’s own."
         },
         {
           "key": "trackOutlineIndex",

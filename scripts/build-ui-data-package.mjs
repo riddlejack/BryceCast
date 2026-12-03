@@ -2750,10 +2750,13 @@ const loadTrackOutlineIndex = () => {
     }));
 };
 
-const buildVenueDossier = ({ canonicalDataset, asOfDate }) => {
+const buildVenueDossier = ({ canonicalDataset, careerRaceWeather, asOfDate }) => {
   const eventsById = new Map((canonicalDataset.events ?? []).map((row) => [row.id, row]));
   const tracksById = new Map((canonicalDataset.tracks ?? []).map((row) => [row.id, row]));
   const weatherBySession = new Map((canonicalDataset.weatherObservations ?? []).map((row) => [row.sessionId, row]));
+  /* Wet or dry is the race record's one call (series report, else observed, else
+   * the 0.5 mm reanalysis rule), never the weather observation's own label. */
+  const wetDryBySession = new Map((careerRaceWeather.races ?? []).map((row) => [row.sessionId, row.wetDry ?? null]));
   const bryceResultBySession = new Map(
     (canonicalDataset.results ?? [])
       .filter((row) => row.driverId === 'driver_bryce_aron')
@@ -2821,7 +2824,7 @@ const buildVenueDossier = ({ canonicalDataset, asOfDate }) => {
       windDirectionDeg: dirDeg,
       windCardinal: windCardinal(dirDeg),
       sky: humanizeSky(observation.ambientConditionRaw),
-      wetDry: observation.wetDry ?? null,
+      wetDry: wetDryBySession.get(observation.sessionId) ?? null,
       source: observation.source ?? 'Open-Meteo Historical Weather API hourly archive',
       sourceType: 'modeled_reanalysis',
       official: false,
@@ -2956,6 +2959,7 @@ const buildVenueDossier = ({ canonicalDataset, asOfDate }) => {
     ],
     sourceRefs: [
       sourceRef('canonicalDataset', 'Official INDY NXT results (grid, finish, field size, status) and per-race modeled weather observations, by venue and year.'),
+      sourceRef('careerRaceWeatherOutput', 'Each visit’s wet or dry call, the race record’s own.'),
       sourceRef('trackOutlineIndex', 'OpenStreetMap-traced outlines (ODbL) carry the north offset used to draw the wind bearing on real-geo venues; street circuits omit it.'),
       { key: 'api-weather-upcoming', path: '/api/weather/upcoming', note: 'Runtime NWS current conditions + hourly forecast for the race-week venue (near-track, not official).' }
     ]
@@ -4020,7 +4024,7 @@ const buildPackage = () => {
           sourceRef('indyNxtLapTimeline', 'Bryce per-lap official positions across all INDY NXT races.')
         ]
       },
-      venueDossier: buildVenueDossier({ canonicalDataset, asOfDate: predictiveSummary.asOfDate }),
+      venueDossier: buildVenueDossier({ canonicalDataset, careerRaceWeather, asOfDate: predictiveSummary.asOfDate }),
       sourceOps: {
         title: 'Source Ops Baseline',
         predictiveRaceIntelligence: {
