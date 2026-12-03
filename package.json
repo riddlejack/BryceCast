@@ -126,6 +126,7 @@
     "career:backfill:indy-nxt-weather:refresh": "node scripts/backfill-indy-nxt-weather.mjs --refresh",
     "career:race-weather": "node scripts/build-career-race-weather.mjs",
     "career:race-weather:refresh": "node scripts/build-career-race-weather.mjs --refresh",
+    "career:race-weather:check": "node scripts/check-race-weather-clock.mjs",
     "career:crosscheck:indy-nxt-weather-stations": "node scripts/crosscheck-indy-nxt-weather-stations.mjs",
     "career:crosscheck:indy-nxt-weather-stations:refresh": "node scripts/crosscheck-indy-nxt-weather-stations.mjs --refresh",
     "career:backfill:session-windows": "node scripts/backfill-session-windows.mjs",

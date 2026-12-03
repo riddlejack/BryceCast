@@ -1,11 +1,12 @@
 #!/usr/bin/env node
 /** Offline checks of the weather archive reader: an unfinished day is never cached, never
- *  replaces a finished one, and is never reported as finished. */
+ *  replaces a finished one, and is never reported as finished; and an hour is read at its
+ *  instant, whatever UTC offset the raw day was labelled in. */
 import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { archiveDayIsComplete, CORE_HOURLY_VARIABLES, loadArchiveDay } from './lib/open-meteo-archive.mjs';
+import { archiveDayIsComplete, clockFaults, CORE_HOURLY_VARIABLES, loadArchiveDay, loadHours, localToUtcMs, utcMsToLocal, zoneOffsetSeconds } from './lib/open-meteo-archive.mjs';
 
 const work = mkdtempSync(join(tmpdir(), 'open-meteo-archive-test-'));
 let passed = 0;
@@ -82,6 +83,72 @@ await check('a refresh that comes back unfinished keeps the finished copy', asyn
     assert.equal(result.onDisk.tag, 'good');
     assert.equal(result.report.notReady, 0);
   }
+});
+
+/* A raw day for one date, labelled in `offsetHours`; every value is its UTC hour since the epoch. */
+const rawDay = (date, offsetHours) => {
+  const start = Date.parse(`${date}T00:00:00Z`);
+  const time = Array.from({ length: 24 }, (_, h) => new Date(start + h * 3600e3).toISOString().slice(0, 16));
+  const utcHour = time.map((_, h) => start / 3600e3 + h - offsetHours);
+  return { responseOk: true, response: { utc_offset_seconds: offsetHours * 3600, hourly: { time, ...Object.fromEntries(CORE_HOURLY_VARIABLES.map((key) => [key, utcHour])) } } };
+};
+const read = async (local, timezone, offsetHours) => {
+  const utcMs = localToUtcMs(local, timezone);
+  const asked = [];
+  const result = await loadHours({
+    stamps: [utcMs],
+    timezone,
+    loadDay: async (date) => {
+      asked.push(date);
+      return { rawPath: date, payload: rawDay(date, offsetHours), complete: true };
+    }
+  });
+  const hour = result.hours.get(utcMs);
+  return { asked, result, value: hour?.payload.response.hourly.temperature_2m[hour.index], expected: utcMs / 3600e3 };
+};
+await check('a zone has its own offset on each date, and wall clock and UTC convert both ways', () => {
+  const at = (zone, date) => zoneOffsetSeconds(zone, Date.parse(`${date}T12:00:00Z`)) / 3600;
+  assert.equal(at('Europe/London', '2020-07-04'), 1);
+  assert.equal(at('Europe/London', '2020-11-01'), 0);
+  assert.equal(at('America/New_York', '2025-03-02'), -5);
+  assert.equal(at('America/New_York', '2025-07-06'), -4);
+  assert.equal(at('Pacific/Auckland', '2024-02-17'), 13);
+  for (const [local, zone] of [['2020-07-04T14:08', 'Europe/London'], ['2025-03-09T10:00', 'America/New_York'], ['2024-02-11T00:00', 'Pacific/Auckland']]) {
+    assert.equal(utcMsToLocal(localToUtcMs(local, zone), zone), local);
+  }
+});
+await check('an hour is read at its instant from a raw day labelled in the other half of the year', async () => {
+  for (const [local, zone, right, wrong] of [['2020-07-04T14:00', 'Europe/London', 1, 0], ['2025-03-02T10:00', 'America/New_York', -5, -4], ['2024-02-17T16:00', 'Pacific/Auckland', 13, 12]]) {
+    for (const offset of [right, wrong]) {
+      const { value, expected, asked } = await read(local, zone, offset);
+      assert.equal(value, expected, `${local} ${zone} labelled ${offset}`);
+      assert.deepEqual(asked, [local.slice(0, 10)]);
+    }
+  }
+});
+await check('an hour by the track’s midnight comes from the neighboring raw day, and only then is it asked for', async () => {
+  const early = await read('2020-07-05T00:00', 'Europe/London', 0);
+  assert.equal(early.value, early.expected);
+  assert.deepEqual(early.asked, ['2020-07-05', '2020-07-04']);
+  const late = await read('2025-03-02T23:00', 'America/New_York', -4);
+  assert.equal(late.value, late.expected);
+  assert.deepEqual(late.asked, ['2025-03-02', '2025-03-03']);
+});
+await check('a day that is not published leaves its hours missing, never guessed', async () => {
+  const utcMs = localToUtcMs('2020-07-04T14:00', 'Europe/London');
+  const result = await loadHours({ stamps: [utcMs], timezone: 'Europe/London', loadDay: async () => ({ rawPath: null, payload: null, complete: false }) });
+  assert.deepEqual(result.unfinishedDays, ['2020-07-04']);
+  assert.deepEqual(result.missing, [utcMs]);
+});
+await check('the clock check fails a raw day read by its labels, and passes it converted', () => {
+  const zone = 'Europe/London';
+  const kept = (hourUtc) => [{ time: '2020-07-04T14:00', values: { temperature_2m: hourUtc } }];
+  const trueHour = localToUtcMs('2020-07-04T14:00', zone) / 3600e3;
+  const fetchedInWinter = [rawDay('2020-07-04', 0)];
+  assert.deepEqual(clockFaults({ kept: kept(trueHour), payloads: fetchedInWinter, timezone: zone }), []);
+  assert.match(clockFaults({ kept: kept(trueHour + 1), payloads: fetchedInWinter, timezone: zone })[0], /-1 h off the track's clock and was not converted/);
+  assert.deepEqual(clockFaults({ kept: kept(trueHour), payloads: [rawDay('2020-07-04', 1)], timezone: zone }), []);
+  assert.throws(() => clockFaults({ kept: kept(trueHour), payloads: [{ response: { hourly: { time: [] } } }], timezone: zone }), /utc_offset_seconds/);
 });
 
 rmSync(work, { recursive: true, force: true });

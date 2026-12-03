@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadArchiveDay } from './lib/open-meteo-archive.mjs';
+import { loadArchiveDay, loadHours, localToUtcMs } from './lib/open-meteo-archive.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = dirname(__dirname);
@@ -266,14 +266,22 @@ const main = async () => {
     }
 
     const timezone = session.timezone ?? track.timezone;
-    const { rawPath, payload, complete } = await fetchOrRead({ track, date, timezone, report });
+    // A raw day's labels carry the request date's UTC offset, so the hour is found by its instant.
+    const hourUtc = localToUtcMs(localHour, timezone);
+    const { hours, days, unfinishedDays } = await loadHours({
+      stamps: [hourUtc],
+      timezone,
+      loadDay: (day) => fetchOrRead({ track, date: day, timezone, report })
+    });
     // An unfinished archive day has no cached file and no row: a null hour would read as dry.
-    if (!complete) {
+    if (unfinishedDays.length) {
       skip('archive_day_not_published');
       continue;
     }
+    const found = hours.get(hourUtc);
+    const { rawPath, payload } = found ?? days[0];
     const hourly = payload.response?.hourly;
-    const index = asArray(hourly?.time).findIndex((time) => time === localHour);
+    const index = found?.index ?? -1;
     const requestUrl = payload.request?.url ?? buildOpenMeteoUrl({
       latitude: track.latitude,
       longitude: track.longitude,

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-30T23:54:50.679Z",
-  "source": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
+  "generatedAt": "2026-12-03T20:46:22.201Z",
+  "source": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modeled, hourly)",
   "refresh": false,
   "races": 175,
   "fetched": 0,
@@ -10,14 +10,14 @@
     "session_sheet": 175
   },
   "byWetDrySource": {
-    "reanalysis": 117,
-    "series_report": 51,
-    "observed": 7
+    "reanalysis": 116,
+    "observed": 8,
+    "series_report": 51
   },
   "bySky": {
+    "partly": 47,
     "overcast": 57,
     "clear": 52,
-    "partly": 47,
     "rain": 19
   },
   "pending": [],
@@ -156,11 +156,11 @@
   ],
   "calibration": {
     "races": 51,
-    "agree": 40,
+    "agree": 34,
     "officialWetOrMixed": 13,
-    "modelCaughtWetOrMixed": 3,
+    "modelCaughtWetOrMixed": 1,
     "officialDry": 38,
-    "modelCalledDry": 37,
+    "modelCalledDry": 33,
     "allDryBaselineAgree": 38,
     "skyRainAgree": 37
   }

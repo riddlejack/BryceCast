@@ -11,6 +11,11 @@
 // laps times the winner's best lap). Where a race has no clock start, the stated
 // race-day window 09:00 to 18:00 local is used instead (basis 'race_day').
 //
+// The window is turned into UTC with the track's true offset on the day, and each raw
+// day's hours with the offset that day carries, so a raw day asked for in the other
+// half of the year is read at the right hour (lib/open-meteo-archive.mjs;
+// npm run career:race-weather:check proves it against the raw days).
+//
 // Source tiers stay apart:
 //   - an official series condition report (weatherObservations of type
 //     series_report on the race session) decides wet or dry;
@@ -33,7 +38,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadArchiveDay } from './lib/open-meteo-archive.mjs';
+import { clockFaults, loadArchiveDay, loadHours, localToUtcMs, utcMsToLocal, zoneOffsetSeconds } from './lib/open-meteo-archive.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = dirname(__dirname);
@@ -67,7 +72,7 @@ const hourlyVariables = [
   'soil_temperature_0_to_7cm'
 ];
 
-const SOURCE_NAME = "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)";
+const SOURCE_NAME = "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modeled, hourly)";
 // Light drizzle (51) is left out: ECMWF IFS paints it over most British race days at
 // 0.1 mm, and the official reports call most of those races dry.
 const RAIN_CODES = new Set([53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82]);
@@ -85,19 +90,6 @@ const asArray = (value) => (Array.isArray(value) ? value : []);
 const slug = (value) => String(value).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const round = (value, digits = 1) => (value === null || value === undefined || !Number.isFinite(value) ? null : Number(value.toFixed(digits)));
-const pad2 = (value) => String(value).padStart(2, '0');
-
-// Local wall-clock arithmetic on "YYYY-MM-DDTHH:MM[:SS]" strings, done in UTC so
-// no machine timezone leaks in. Open-Meteo returns local times when given the
-// track's timezone, so both sides stay in local wall-clock time.
-const toMs = (local) => {
-  const m = String(local).match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?/);
-  return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +m[4], +m[5], +(m[6] ?? 0)) : NaN;
-};
-const fromMs = (ms) => {
-  const d = new Date(ms);
-  return `${d.getUTCFullYear()}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())}T${pad2(d.getUTCHours())}:${pad2(d.getUTCMinutes())}`;
-};
 const HOUR = 3600 * 1000;
 
 // "29:18.827", "1:08:11.4", "00:36:15.1240", "52'27.534", "21:12.996" -> seconds.
@@ -231,6 +223,9 @@ const main = async () => {
       continue;
     }
     const timezone = session.timezone ?? track.timezone;
+    // Every instant below is UTC ms; the track's wall clock only at the edges.
+    const toMs = (local) => localToUtcMs(local, timezone);
+    const fromMs = (ms) => utcMsToLocal(ms, timezone);
     const results = resultsBySession.get(sessionId) ?? [];
     const bryce = results.find((row) => row.driverId === BRYCE) ?? null;
     const winner = results.find((row) => Number(row.finishPosition) === 1) ?? null;
@@ -273,30 +268,15 @@ const main = async () => {
     // stamp, so the window's rain sums the stamps whose hour overlaps it.
     const firstStamp = Math.floor(startMs / HOUR) * HOUR;
     const lastStamp = Math.ceil(endMs / HOUR) * HOUR;
-    const days = new Set();
-    for (let t = firstStamp - 3 * HOUR; t <= lastStamp; t += HOUR) days.add(fromMs(t).slice(0, 10));
-    const hourly = new Map();
-    let requestUrl = null;
-    const rawPaths = [];
-    const unfinishedDays = [];
-    for (const date of [...days].sort()) {
-      const { rawPath, payload, complete } = await fetchDay({ track, date, timezone, isIndyNxt: event.seriesId === 'series_indy_nxt', report });
-      if (!complete) {
-        unfinishedDays.push(date);
-        continue;
-      }
-      rawPaths.push(relative(root, rawPath));
-      if (date === fromMs(startMs).slice(0, 10)) requestUrl = payload.request?.url ?? null;
-      const h = payload.response.hourly;
-      h.time.forEach((time, index) => {
-        const row = {};
-        for (const key of hourlyVariables) {
-          const value = h[key]?.[index];
-          row[key] = typeof value === 'number' && Number.isFinite(value) ? value : null;
-        }
-        hourly.set(toMs(time), row);
-      });
-    }
+    const stamps = [];
+    for (let t = firstStamp - 3 * HOUR; t <= lastStamp; t += HOUR) stamps.push(t);
+    const { hours, days, unfinishedDays, missing } = await loadHours({
+      stamps,
+      timezone,
+      loadDay: (date) => fetchDay({ track, date, timezone, isIndyNxt: event.seriesId === 'series_indy_nxt', report })
+    });
+    const rawPaths = days.map((day) => relative(root, day.rawPath));
+    const requestUrl = days.find((day) => day.date === fromMs(startMs).slice(0, 10))?.payload.request?.url ?? null;
     report.rawArtifacts.push(...rawPaths);
     if (unfinishedDays.length) {
       const raceDate = fromMs(startMs).slice(0, 10);
@@ -309,7 +289,20 @@ const main = async () => {
       });
       continue;
     }
-    const at = (t) => hourly.get(t) ?? null;
+    if (missing.length) {
+      report.skipped.push({ sessionId, reason: 'raw_days_do_not_cover_the_window', missing: missing.map(fromMs), rawPaths });
+      continue;
+    }
+    const at = (t) => {
+      const hour = hours.get(t);
+      if (!hour) return null;
+      const row = {};
+      for (const key of hourlyVariables) {
+        const value = hour.payload.response.hourly[key]?.[hour.index];
+        row[key] = typeof value === 'number' && Number.isFinite(value) ? value : null;
+      }
+      return row;
+    };
     const instant = [];
     for (let t = firstStamp; t <= lastStamp; t += HOUR) if (at(t)) instant.push({ t, ...at(t) });
     const rainStamps = [];
@@ -389,6 +382,9 @@ const main = async () => {
         latitude: track.latitude,
         longitude: track.longitude,
         rainInTwoHoursBeforeMm: round(rainBeforeMm, 1),
+        // The track's offset at the start, and the offset each raw day is labelled in.
+        utcOffsetSeconds: zoneOffsetSeconds(timezone, startMs),
+        rawUtcOffsetSeconds: days.map((day) => day.payload.response.utc_offset_seconds),
         hours: instant.map((row) => ({
           time: fromMs(row.t),
           tempC: row.temperature_2m,
@@ -402,6 +398,20 @@ const main = async () => {
         rawArtifactPaths: [...new Set(rawPaths)]
       }
     };
+    const kept = record.detail.hours.map((hour) => ({
+      time: hour.time,
+      values: {
+        temperature_2m: hour.tempC,
+        precipitation: hour.precipitationMm,
+        cloud_cover: hour.cloudPct,
+        wind_speed_10m: hour.windKph,
+        wind_gusts_10m: hour.gustKph,
+        wind_direction_10m: hour.windFromDeg,
+        weather_code: hour.weatherCode
+      }
+    }));
+    const faults = clockFaults({ kept, payloads: days.map((day) => day.payload), timezone });
+    if (faults.length) throw new Error(`${sessionId}: ${faults[0]}`);
     records.push(record);
     report.byBasis[basis] = (report.byBasis[basis] ?? 0) + 1;
     report.byWetDrySource[wetDrySource] = (report.byWetDrySource[wetDrySource] ?? 0) + 1;
@@ -442,6 +452,7 @@ const main = async () => {
     grain: 'hourly (the finest the Open-Meteo historical archive serves)',
     rules: {
       window: 'session_sheet: the official start (actualStart, else scheduledStart) to start + the race length (winner total time, else Bryce total time, else the sheet race format, else winner laps x best lap x 1.05, else 45 min). race_day: 09:00 to 18:00 local.',
+      clock: 'Hours are placed in UTC: the window with the track’s true offset on the day, each raw day with the one UTC offset its response carries (that of the request date, which is not the race date’s in the other half of the year).',
       aggregation: 'Instantaneous values (temperature, cloud, wind) average the hourly stamps from the hour at or before the start to the hour at or after the end; gust is the maximum; wind direction is the speed-weighted circular mean of the from-direction. Rain sums the hourly precipitation of the hours that overlap the window.',
       sky: 'storm: a thunderstorm code (95-99) in the window; rain: 0.3 mm or more, or a moderate drizzle, rain or shower code (light drizzle, code 51, alone is not rain); overcast: mean cloud 80% or more; partly: 30% or more; clear: below 30%.',
       wetDry: 'series_report: the official series condition report on the race session decides (wet; dry; damp, drying or mixed read as mixed). reanalysis: 0.5 mm or more in the window is wet, else dry; the model never says mixed.',

@@ -65,6 +65,14 @@
       "evidence": [
         { "kind": "station", "station": "USW00014748 ELMIRA CORNING RGNL AP (KELM)", "distanceKm": 20.1, "path": "data/career/raw/weather/noaa-ghcnh/career/GHCNh_USW00014748_2019-05-12_to_2019-05-12.psv", "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2019/psv/GHCNh_USW00014748_2019.psv" }
       ]
+    },
+    {
+      "sessionId": "session_euroformula_2023_06-monza-race-1",
+      "wetDry": "wet",
+      "summary": "Wet. The series' own Race 1 result sheet prints Track Status: WET (air 19.9 °C, track 21.2 °C, humidity 66%); the Race 2 and Race 3 sheets of the same weekend print DRY.",
+      "evidence": [
+        { "kind": "report", "source": "Euroformula Open, official Race 1 result sheet, Monza 2023", "path": "data/career/raw/euroformula-2023/pdf/06-monza-race-1.pdf", "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race%201%20-%20Monza.pdf" }
+      ]
     }
   ]
 }
