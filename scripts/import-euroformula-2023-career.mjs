@@ -129,7 +129,8 @@ const countryByNat = {
   AUT: 'Austria',
   BRA: 'Brazil',
   FRA: 'France',
-  ESP: 'Spain'
+  ESP: 'Spain',
+  HKG: 'Hong Kong'
 };
 
 const asArray = (value) => (Array.isArray(value) ? value : value ? [value] : []);
