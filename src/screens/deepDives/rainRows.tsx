@@ -62,7 +62,7 @@ const isWet = (row: CareerRow) => row.wetDry !== null && row.wetDry !== 'dry';
 const tierOf = (row: CareerRow): Tier =>
   row.wetDrySource === 'series_report' ? 'report' : row.wetDrySource === 'observed' ? 'observed' : row.wetDrySource === 'reanalysis' ? 'modelled' : 'none';
 /** The card's weather words, read through app/wetDry.ts like every other card on the site:
- *  "damp track (series report)", "dry track (modelled, Open-Meteo)", "wet track (observed, NOAA)". */
+ *  "damp track (series report)", "dry track (modeled, Open-Meteo)", "wet track (observed, NOAA)". */
 const weatherWords = (row: CareerRow): string | null => {
   const call = wetDryCall(uiDataPackage.screens.careerLab.raceWeather?.[row.sessionId]);
   if (call) return `${call.words} (${call.tierWords})`;
@@ -426,7 +426,7 @@ export const RainRows = ({ variant }: { variant: Variant }) => {
         {
           label: 'Weather for every race',
           path: 'analysis/ui-data-package/ui-data-package.json (screens.careerLab.raceWeather)',
-          note: `Wet or dry for each race: the official series condition report where there is one (${tierCount('series_report')}), else an observed call from the nearest weather station and race reports (${tierCount('observed')}), both drawn solid; else Open-Meteo reanalysis over the race window, modelled (${tierCount('reanalysis')}), drawn light. Each race's card names its source. ${all.dry.length} dry; ${all.wet.length} wet or mixed. A modelled dry is weak evidence: checked against the official reports, the reanalysis caught ${calibration?.modelCaughtWetOrMixed ?? '?'} of ${calibration?.officialWetOrMixed ?? '?'} wet or damp races.`
+          note: `Wet or dry for each race: the official series condition report where there is one (${tierCount('series_report')}), else an observed call from the nearest weather station and race reports (${tierCount('observed')}), both drawn solid; else Open-Meteo reanalysis over the race window, modeled (${tierCount('reanalysis')}), drawn light. Each race's card names its source. ${all.dry.length} dry; ${all.wet.length} wet or mixed. A modeled dry is weak evidence: checked against the official reports, the reanalysis caught ${calibration?.modelCaughtWetOrMixed ?? '?'} of ${calibration?.officialWetOrMixed ?? '?'} wet or damp races.`
         },
         {
           label: 'Career result conversion · share of the field beaten',
@@ -535,7 +535,7 @@ export const RainRows = ({ variant }: { variant: Variant }) => {
               <circle cx="6" cy="6" r="4" className="rr-key__ink" />
               <circle cx="20" cy="6" r="4" className="rr-key__ink rr-key__soft" />
             </svg>
-            weather reported or observed, modelled
+            weather reported or observed, modeled
           </span>
           <span className="rr-key">
             <svg width="14" height="12" aria-hidden>

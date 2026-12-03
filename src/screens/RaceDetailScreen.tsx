@@ -744,7 +744,7 @@ const TheDay = ({ story, pack, venue, visit }: { story: RaceStoryPack; pack: Arc
         precipitationMm: rw.rainMm,
         conditionRaw: scene ? (scene.skyWords ?? { clear: 'clear', partly: 'partly cloudy', overcast: 'overcast', rain: 'rain', storm: 'thunderstorm' }[scene.sky]) : null,
         source: rw.source.name,
-        caveat: `Modelled ambient weather over the race window (${rw.window.start.slice(11)} to ${rw.window.end.slice(11)} local), not track temperature.${call && call.tier !== 'modelled' ? ` Wet or dry: ${call.tierWords}.${rw.observed?.summary ? ` ${rw.observed.summary}` : ''}` : ''}`
+        caveat: `Modeled ambient weather over the race window (${rw.window.start.slice(11)} to ${rw.window.end.slice(11)} local), not track temperature.${call && call.tier !== 'modelled' ? ` Wet or dry: ${call.tierWords}.${rw.observed?.summary ? ` ${rw.observed.summary}` : ''}` : ''}`
       }
     : story.weather;
   const context = pack.raceContext;
@@ -795,7 +795,7 @@ const TheDay = ({ story, pack, venue, visit }: { story: RaceStoryPack; pack: Arc
             {
               label: rw ? 'Race weather · over the race' : 'Race weather · race hour',
               path: rw ? 'data/career/reports/career-race-weather-report.json' : 'data/career/career.dataset.json',
-              note: weather?.source ?? 'Modelled weather (Open-Meteo reanalysis).'
+              note: weather?.source ?? 'Modeled weather (Open-Meteo reanalysis).'
             },
             {
               label: 'Leader and incident context',
@@ -854,7 +854,7 @@ const TheDay = ({ story, pack, venue, visit }: { story: RaceStoryPack; pack: Arc
         {rw ? (
           // a report or the stations that call the race dry outrank the model's trace of rain: the sky, not a rain total
           rainMm !== null && rainMm > 0 && (!call || call.rainMayFall) ? (
-            <DayTile label="Rain over the race, modelled" value={`${formatNumber(rainMm)} mm`} note={call ? `${call.words} (${call.tierWords})` : sky} />
+            <DayTile label="Rain over the race, modeled" value={`${formatNumber(rainMm)} mm`} note={call ? `${call.words} (${call.tierWords})` : sky} />
           ) : sky ? (
             <DayTile label="Sky" value={sky} note={call ? `${call.words} (${call.tierWords})` : 'over the race'} />
           ) : null
@@ -1930,7 +1930,7 @@ export const RaceDetailScreen = ({ sessionId }: { sessionId: string }) => {
         if (hasOwnCapture) parts.push('our Race Control timing capture');
         if (hasRaceTools) parts.push('the RaceTools race-weekend capture');
         if (hasTiming71) parts.push('Timing71 normalised timing');
-        if (story?.weather) parts.push('modelled weather (the Open-Meteo reanalysis)');
+        if (story?.weather) parts.push('modeled weather (the Open-Meteo reanalysis)');
         const sources =
           parts.length === 1
             ? parts[0]

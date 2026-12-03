@@ -1414,7 +1414,7 @@ const VenueDossierModule = ({
           title="This place, other years"
           entries={[
             { label: 'Official INDY NXT results by venue and year', path: 'data/career/career.dataset.json', note: 'Grid, finish, gain, field size, and official status for every past visit.' },
-            { label: 'Race weather (modelled)', path: 'data/career/career.dataset.json', note: 'Open-Meteo hourly archive joined to the race hour. Not official series weather or track temperature.' }
+            { label: 'Race weather (modeled)', path: 'data/career/career.dataset.json', note: 'Open-Meteo hourly archive joined to the race hour. Not official series weather or track temperature.' }
           ]}
           caveats={getVenueDossier().caveats}
         />
@@ -1433,7 +1433,7 @@ const VenueDossierModule = ({
       </div>
       <p style={{ margin: '12px 0 0', fontSize: 12.5, color: 'var(--ink-muted)' }}>
         ▲▽ compare each year against the visit before it. A weather delta is a fact about the day, not a verdict on the drive.
-        Air, humidity, wind and sky are the Open-Meteo reanalysis for the race hour at the track, modelled, not the
+        Air, humidity, wind and sky are the Open-Meteo reanalysis for the race hour at the track, modeled, not the
         series’ own weather. Whether the track was wet is on each race’s page: from the series report, else a nearby
         station, else the same reanalysis, and the page says which.
       </p>

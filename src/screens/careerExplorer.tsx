@@ -590,7 +590,7 @@ export const CareerExplorer = () => {
             {
               label: 'Career result conversion table',
               path: 'analysis/career-parity/output/tables/career_result_conversion.csv',
-              note: 'Official/source-backed results across all series. Start-position views exclude races without a sourced grid position; condition lanes use each race’s wet/dry call: the series’ own report, else NOAA stations and race reports, else the Open-Meteo reanalysis (labelled modelled).'
+              note: 'Official/source-backed results across all series. Start-position views exclude races without a sourced grid position; condition lanes use each race’s wet/dry call: the series’ own report, else NOAA stations and race reports, else the Open-Meteo reanalysis (labelled modeled).'
             }
           ]}
           caveats={uiDataPackage.screens.careerLab.caveats}
@@ -1477,7 +1477,7 @@ export const RainDays = () => {
             {
               label: 'Per-session condition reports',
               path: 'analysis/context-event-narrative-layer/output/weather_condition_context.csv',
-              note: `Each race's wet/dry call: the series' own report, else NOAA stations and race reports, else the Open-Meteo reanalysis (labelled modelled). ${reported.length} of ${rows.length} career races carry a sourced report; the rest stay out of both lanes.`
+              note: `Each race's wet/dry call: the series' own report, else NOAA stations and race reports, else the Open-Meteo reanalysis (labelled modeled). ${reported.length} of ${rows.length} career races carry a sourced report; the rest stay out of both lanes.`
             }
           ]}
           caveats={uiDataPackage.screens.careerLab.caveats}

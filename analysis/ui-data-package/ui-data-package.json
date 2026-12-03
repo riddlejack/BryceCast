@@ -1,6 +1,6 @@
 {
   "schemaVersion": "brycecast.uiDataPackage.v1",
-  "generatedAt": "2026-12-03T20:56:09.019Z",
+  "generatedAt": "2026-12-03T21:31:09.399Z",
   "sourceHash": "e4ee9a9e0188f11a5d6cfdfe16e70320195b15156165a11f9943bef9fcfadcfc",
   "asOfDate": "2026-09-19",
   "baselineCommit": "edd1d1d",
@@ -573,9 +573,9 @@
     },
     "uiDataPackageBuilderScript": {
       "path": "scripts/build-ui-data-package.mjs",
-      "bytes": 210726,
-      "modifiedAt": "2026-11-18T09:46:08.704Z",
-      "sha256": "766b1ae3c319f4f1c5d79394eb5ebc7e456afa4fc2f2f668193527c057873e97"
+      "bytes": 210717,
+      "modifiedAt": "2026-12-03T21:31:08.056Z",
+      "sha256": "c6a9b14e2b17ebd932459eed206ac3c5e0423ce7073168f8214a2b3e4a5589e8"
     },
     "uiDataPackageValidatorScript": {
       "path": "scripts/validate-ui-data-package.mjs",
@@ -46220,7 +46220,7 @@
           {
             "key": "careerRaceWeatherOutput",
             "path": "analysis/career-weather/output/race-weather.json",
-            "note": "Per-race weather over the official session window: Open-Meteo reanalysis (modelled) with the official series condition report deciding wet or dry where one exists."
+            "note": "Per-race weather over the official session window: Open-Meteo reanalysis (modeled) with the official series condition report deciding wet or dry where one exists."
           },
           {
             "key": "careerRaceWeatherObservedCalls",
@@ -58212,7 +58212,7 @@
         "caveats": [
           "Every canonical Bryce race row counts. Daytona uses Bryce’s 142 Al Kamel-derived driver-stint laps, never the shared car’s 780 laps.",
           "The physical-session number is a floor: exact observations and F1600 lower bounds stay separate; FROC and private-test gaps remain unknown.",
-          "Travel is a minimum venue-to-venue displacement. The route adjustment is a modelled range; actual travel is blocked pending seasonBase and returnHomeFrequency."
+          "Travel is a minimum venue-to-venue displacement. The route adjustment is a modeled range; actual travel is blocked pending seasonBase and returnHomeFrequency."
         ],
         "sourceRefs": [
           {
@@ -58263,12 +58263,12 @@
           {
             "key": "careerLifeStatsFuelEstimate",
             "path": "analysis/career-life-stats/output/tables/estimated_fuel_burned.csv",
-            "note": "Modelled low/base/high fuel estimates by series and chassis."
+            "note": "Modeled low/base/high fuel estimates by series and chassis."
           },
           {
             "key": "careerLifeStatsTireEstimate",
             "path": "analysis/career-life-stats/output/tables/estimated_unique_tires.csv",
-            "note": "Modelled low/base/high unique-tire estimates by series and year."
+            "note": "Modeled low/base/high unique-tire estimates by series and year."
           },
           {
             "key": "careerLifeStatsFigures",
@@ -58285,7 +58285,7 @@
       "caveats": [
         "Career analytics must use metric-family parity states; older series do not expose INDY NXT-grade depth.",
         "Result-conversion rows are source-bounded historical context, not a universal driver-strength model.",
-        "Weather joins cover only sessions with a sourced condition report (official series reports or labelled modelled observations); rows without one carry null and are excluded from wet/dry splits.",
+        "Weather joins cover only sessions with a sourced condition report (official series reports or labelled modeled observations); rows without one carry null and are excluded from wet/dry splits.",
         "Head-to-head records cover INDY NXT grids only and count official classified finishes, not lap-by-lap battles."
       ],
       "sourceRefs": [
@@ -58379,7 +58379,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": null
             },
@@ -58417,7 +58417,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2024,
@@ -58467,7 +58467,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2025,
@@ -58517,7 +58517,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2026,
@@ -58589,7 +58589,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": null
             },
@@ -58627,7 +58627,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2024,
@@ -58677,7 +58677,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2024,
@@ -58727,7 +58727,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2025,
@@ -58777,7 +58777,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2025,
@@ -58827,7 +58827,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2026,
@@ -58899,7 +58899,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": null
             },
@@ -58937,7 +58937,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2024,
@@ -59008,7 +59008,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": null
             },
@@ -59046,7 +59046,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2024,
@@ -59096,7 +59096,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2025,
@@ -59146,7 +59146,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2026,
@@ -59218,7 +59218,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": null
             },
@@ -59256,7 +59256,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2024,
@@ -59306,7 +59306,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2025,
@@ -59378,7 +59378,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": null
             },
@@ -59416,7 +59416,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2024,
@@ -59466,7 +59466,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2025,
@@ -59538,7 +59538,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": null
             },
@@ -59576,7 +59576,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2024,
@@ -59626,7 +59626,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2025,
@@ -59676,7 +59676,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2026,
@@ -59748,7 +59748,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": null
             }
@@ -59806,7 +59806,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": null
             },
@@ -59844,7 +59844,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2024,
@@ -59894,7 +59894,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2025,
@@ -59966,7 +59966,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": null
             },
@@ -60004,7 +60004,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2024,
@@ -60054,7 +60054,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2025,
@@ -60126,7 +60126,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": null
             },
@@ -60164,7 +60164,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2024,
@@ -60214,7 +60214,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2025,
@@ -60286,7 +60286,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": null
             },
@@ -60324,7 +60324,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2024,
@@ -60374,7 +60374,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2024,
@@ -60424,7 +60424,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2025,
@@ -60474,7 +60474,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2025,
@@ -60524,7 +60524,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2026,
@@ -60596,7 +60596,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": null
             },
@@ -60634,7 +60634,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2024,
@@ -60684,7 +60684,7 @@
                 "sourceType": "modeled_reanalysis",
                 "official": false,
                 "confidence": "modeled_medium",
-                "caveat": "Modelled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
+                "caveat": "Modeled near-track weather for the race hour (Open-Meteo hourly archive), not official series weather or track temperature."
               },
               "deltaVsPrior": {
                 "priorSeasonYear": 2025,
@@ -60711,7 +60711,7 @@
       ],
       "venueCount": 13,
       "caveats": [
-        "Conditions are modelled near-track weather joined to the race hour (Open-Meteo hourly archive) — never official INDY NXT session weather or track temperature.",
+        "Conditions are modeled near-track weather joined to the race hour (Open-Meteo hourly archive) — never official INDY NXT session weather or track temperature.",
         "Deltas compare each visit to Bryce’s previous INDY NXT race at the same venue; a weather delta is a fact about the day, not a verdict on the drive.",
         "This weekend’s forecast and current conditions come from the runtime weather routes, not this static package."
       ],
@@ -60719,7 +60719,7 @@
         {
           "key": "canonicalDataset",
           "path": "data/career/career.dataset.json",
-          "note": "Official INDY NXT results (grid, finish, field size, status) and per-race modelled weather observations, by venue and year."
+          "note": "Official INDY NXT results (grid, finish, field size, status) and per-race modeled weather observations, by venue and year."
         },
         {
           "key": "trackOutlineIndex",

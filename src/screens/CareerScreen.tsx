@@ -107,7 +107,7 @@ const useClock = (active: boolean, durationMs: number, reduced: boolean): number
 const classWord: Record<UiCareerFigureClass, string> = {
   counted: 'Counted',
   lower_bound: 'At least',
-  modelled_range: 'Modelled'
+  modelled_range: 'Modeled'
 };
 
 /** Review switch `odocolour` (round 3): the odometer in one colour set (ink, a
@@ -1221,7 +1221,7 @@ const OdometerMethod = ({ lifeStats }: { lifeStats: UiCareerLifeStats }) => {
           and real laps are slower than a best lap.
         </p>
         <p>
-          <strong>Modelled</strong> figures are ranges built on stated guesses. Fuel uses a low, a middle and a high guess at what each car
+          <strong>Modeled</strong> figures are ranges built on stated guesses. Fuel uses a low, a middle and a high guess at what each car
           burns per mile.
         </p>
       </div>
@@ -1293,7 +1293,7 @@ const Odometer = ({ lifeStats, live }: { lifeStats: UiCareerLifeStats; live: Liv
       <div className="odo-keyline">
         <p className="odo-keyline__key">
           Counted exactly unless marked. <span className="odo-plus">+</span> means at least: the true figure is higher. A range is
-          modelled. <PointerWord mouse="Click" touch="Tap" /> a figure to see how it was counted.
+          modeled. <PointerWord mouse="Click" touch="Tap" /> a figure to see how it was counted.
         </p>
         <button
           type="button"

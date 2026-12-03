@@ -424,7 +424,7 @@ export const RainDeepDiveOld = () => {
         {
           label: 'Weather for every race',
           path: 'analysis/ui-data-package/ui-data-package.json (screens.careerLab.raceWeather)',
-          note: `Wet or dry for each race: the official series condition report where there is one (${tierCount('series_report')}), else an observed call from the nearest weather station and race reports (${tierCount('observed')}), else Open-Meteo reanalysis over the race window, modelled (${tierCount('reanalysis')}). ${dry.length} dry; ${wet.length} wet or mixed. A modelled dry is weak evidence: checked against the official reports, the reanalysis caught ${calibration?.modelCaughtWetOrMixed ?? '?'} of ${calibration?.officialWetOrMixed ?? '?'} wet or damp races.`
+          note: `Wet or dry for each race: the official series condition report where there is one (${tierCount('series_report')}), else an observed call from the nearest weather station and race reports (${tierCount('observed')}), else Open-Meteo reanalysis over the race window, modeled (${tierCount('reanalysis')}). ${dry.length} dry; ${wet.length} wet or mixed. A modeled dry is weak evidence: checked against the official reports, the reanalysis caught ${calibration?.modelCaughtWetOrMixed ?? '?'} of ${calibration?.officialWetOrMixed ?? '?'} wet or damp races.`
         },
         {
           label: 'Career result conversion · share of the field beaten',

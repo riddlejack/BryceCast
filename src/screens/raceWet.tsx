@@ -7,7 +7,7 @@
  * else the stations and race reports, else the reanalysis rain over the race
  * window), then the older resultConversion.wetDry for any race raceWeather
  * lacks. A dry or unknown race gets no mark. Words name their tier: "(observed)"
- * for stations or race reports, "(modelled)" for the reanalysis. */
+ * for stations or race reports, "(modeled)" for the reanalysis. */
 
 import { uiDataPackage } from '../data/uiDataPackage';
 import { wetCallFor, wetDryCall, wetPhrase, type WetTier } from '../app/wetDry';
@@ -21,7 +21,7 @@ export interface WetRead {
   /** Who made the call: the series' report, observations (stations, race reports), or the model. */
   tier: WetTier;
   /** For a card, the track and who called it: "damp track (series report)", "wet track (observed, NOAA)",
-   *  "wet track (modelled, Open-Meteo)" (app/wetDry.ts wetPhrase). */
+   *  "wet track (modeled, Open-Meteo)" (app/wetDry.ts wetPhrase). */
   words: string;
   /** The track alone ("damp track", "dry at the start, then rain") and who called it ("series report"). */
   track: string;
@@ -47,7 +47,7 @@ const build = (): Map<string, WetRead> => {
     const modelled = entry.weatherConfidence !== 'official';
     const call = wetCallFor(null, wetDry);
     if (!call || call.state === 'dry') continue;
-    const tierWords = modelled ? 'modelled' : 'series report';
+    const tierWords = modelled ? 'modeled' : 'series report';
     map.set(sessionId, { state: call.state, modelled, tier: modelled ? 'modelled' : 'series', words: `${call.words} (${tierWords})`, track: call.words, tierWords });
   }
   return map;

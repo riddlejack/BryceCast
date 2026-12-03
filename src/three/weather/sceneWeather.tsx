@@ -280,12 +280,12 @@ export const weatherWords = (w: SceneWeather): string => {
 };
 
 /** One clause for the model's caption, each part naming its source:
- *  "During the race: overcast, wind 8 mph W (modelled, Open-Meteo); dry track (observed, NOAA)." */
+ *  "During the race: overcast, wind 8 mph W (modeled, Open-Meteo); dry track (observed, NOAA)." */
 export const weatherCaption = (w: SceneWeather): string => {
   const who = /open-meteo/i.test(w.source.name) ? 'Open-Meteo' : w.source.name;
   const when = w.span === 'race' ? 'During the race' : w.span === 'day' ? 'On race day' : 'Race hour';
   const track = w.track && w.track.tier !== 'modelled' ? `; ${w.track.words} (${w.track.tierWords})` : '';
-  return `${when}: ${weatherWords(w)} (${w.source.tier}, ${who})${track}.`;
+  return `${when}: ${weatherWords(w)} (${w.source.tier === 'modelled' ? 'modeled' : w.source.tier}, ${who})${track}.`;
 };
 
 /* ---------- the page says which race the models below it show ---------- */

@@ -19,7 +19,7 @@ export interface WetDryCall {
   tier: WetTier;
   /** The track in the source's own terms: "wet track", "damp track", "wet, drying track", "dry at the start, then rain". */
   words: string;
-  /** Who made the call, for a caption's brackets: "series report", "observed, NOAA", "race report", "modelled, Open-Meteo". */
+  /** Who made the call, for a caption's brackets: "series report", "observed, NOAA", "race report", "modeled, Open-Meteo". */
   tierWords: string;
   /** False when a report or the stations say dry: no rain is drawn, whatever the model's sky. */
   rainMayFall: boolean;
@@ -50,7 +50,7 @@ const tierOf = (row: Pick<UiRaceWeather, 'wetDrySource'>): WetTier =>
 
 const tierWordsOf = (tier: WetTier, row: Partial<Pick<UiRaceWeather, 'observed'>>): string => {
   if (tier === 'series') return 'series report';
-  if (tier === 'modelled') return 'modelled, Open-Meteo';
+  if (tier === 'modelled') return 'modeled, Open-Meteo';
   const kinds = new Set((row.observed?.evidence ?? []).map((e) => e.kind));
   return kinds.has('station') ? 'observed, NOAA' : 'race report';
 };
@@ -84,7 +84,7 @@ export const wetCallFor = (sessionId: string | null | undefined, raw?: string | 
   return { state: 'mixed', tier: 'modelled', words: said ? `${said} track` : 'wet for part of the race', tierWords: '', rainMayFall: true };
 };
 
-/** "damp track (series report)", "dry at the start, then rain (observed, NOAA)", "wet track (modelled, Open-Meteo)":
+/** "damp track (series report)", "dry at the start, then rain (observed, NOAA)", "wet track (modeled, Open-Meteo)":
  *  the words every card and tip puts a race's track in. */
 export const wetPhrase = (call: WetDryCall): string => (call.tierWords ? `${call.words} (${call.tierWords})` : call.words);
 

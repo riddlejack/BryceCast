@@ -387,7 +387,7 @@ const archiveSources = (races: ArchiveRace[]) => {
     },
     {
       label: 'Track pictures',
-      note: 'The 3D model of the venue with the lap drawn bold on its centreline; a venue not modelled yet shows a quiet blank tile.'
+      note: 'The 3D model of the venue with the lap drawn bold on its centreline; a venue not modeled yet shows a quiet blank tile.'
     }
   ];
 };
