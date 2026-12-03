@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadArchiveDay, loadHours, localToUtcMs } from './lib/open-meteo-archive.mjs';
+import { loadArchiveDay, loadHours, localToUtcMs, sessionRain, utcMsToLocal, windowStamps } from './lib/open-meteo-archive.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = dirname(__dirname);
@@ -268,8 +268,12 @@ const main = async () => {
     const timezone = session.timezone ?? track.timezone;
     // A raw day's labels carry the request date's UTC offset, so the hour is found by its instant.
     const hourUtc = localToUtcMs(localHour, timezone);
+    const startMs = localToUtcMs(start, timezone);
+    const end = session.actualEnd ?? session.scheduledEnd ?? null;
+    const endText = typeof end === 'string' && end.includes('T') ? end : null;
+    const endMs = endText ? localToUtcMs(endText, timezone) : null;
     const { hours, days, unfinishedDays } = await loadHours({
-      stamps: [hourUtc],
+      stamps: [hourUtc, ...windowStamps(startMs, Math.max(endMs ?? 0, startMs + 1)).precedingHour],
       timezone,
       loadDay: (day) => fetchOrRead({ track, date: day, timezone, report })
     });
@@ -301,9 +305,16 @@ const main = async () => {
     const evidenceId = `${sourcePrefix}${slug(track.id)}_${date.replaceAll('-', '')}`;
     sourceEvidenceById.set(evidenceId, sourceEvidence({ id: evidenceId, rawPath, track, date, requestUrl, generatedAt }));
 
-    const weatherCode = valueAt(hourly, 'weather_code', index);
-    const precipitationMm = valueAt(hourly, 'precipitation', index);
-    const rainMm = valueAt(hourly, 'rain', index);
+    // Rain and rain codes are the hour BEFORE their label: they are read for the hours the session ran in.
+    const hourAt = (utcMs) => {
+      const hour = hours.get(utcMs);
+      return hour ? Object.fromEntries(hourlyVariables.map((key) => [key, valueAt(hour.payload.response.hourly, key, hour.index)])) : null;
+    };
+    const { stamps: rainStamps, precipitationMm, rainMm, weatherCode } = sessionRain({ startMs, endMs, nearestMs: hourUtc, hourAt });
+    if (precipitationMm === null) {
+      report.skipped.push({ sessionId: session.id, reason: 'rain_hour_missing', rawArtifactPath: relative(root, rawPath) });
+      continue;
+    }
     const apparentTempC = valueAt(hourly, 'apparent_temperature', index);
     const windSpeedKph = valueAt(hourly, 'wind_speed_10m', index);
     const windGustKph = valueAt(hourly, 'wind_gusts_10m', index);
@@ -335,6 +346,9 @@ const main = async () => {
       windDirectionDeg: valueAt(hourly, 'wind_direction_10m', index),
       precipitationMm,
       rainMm,
+      // The hours, by their end, that the rain and any rain code were read from.
+      rainHours: rainStamps.map((utcMs) => utcMsToLocal(utcMs, timezone)),
+      rainWindowEnd: endText,
       precipitationType: precipitationMm && precipitationMm > 0 ? 'precipitation' : null,
       pressureHpa: valueAt(hourly, 'pressure_msl', index),
       cloudCoverPct: valueAt(hourly, 'cloud_cover', index),
@@ -354,7 +368,7 @@ const main = async () => {
       weatherSourceType: 'grid_reanalysis',
       timeConfidence: 'exact_session_hour',
       locationConfidence: 'track_coordinate',
-      joinNotes: 'Non-official Open-Meteo hourly archive joined to the nearest local hour at track coordinates. Do not treat as official INDY NXT weather or track temperature.',
+      joinNotes: 'Non-official Open-Meteo hourly archive joined to the nearest local hour at track coordinates; rain is the sum of the hours the session ran in (the hour it started in when its end is not known). Do not treat as official INDY NXT weather or track temperature.',
       caveats: [
         'non_official_modeled_weather',
         'track_temperature_unavailable',

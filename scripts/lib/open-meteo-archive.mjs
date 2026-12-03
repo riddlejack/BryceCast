@@ -174,6 +174,28 @@ export const skyFromRain = ({ rainMm, codes }) => {
   return rainMm >= SKY_RAIN_MM || codes.some((code) => RAIN_CODES.has(code)) ? 'rain' : null;
 };
 
+/** WMO codes from 51 up are drizzle, rain, snow, showers and thunder; below are cloud and fog. */
+const isPrecipitationCode = (code) => code !== null && code >= 51;
+/**
+ * The rain of a session that has one hourly row: the sum over the hours it ran in, or the
+ * hour it started in when its end is not known. `weatherCode` is the cloud or fog code at
+ * the label nearest the start unless rain fell in those hours; a rain code at that label
+ * that belongs to an hour before the start is not used.
+ *
+ * @param {number} nearestMs the label the row's instant values are read at
+ * @param {(utcMs: number) => object|null} hourAt the raw values at a label
+ */
+export const sessionRain = ({ startMs, endMs, nearestMs, hourAt }) => {
+  const stamps = windowStamps(startMs, Math.max(endMs ?? 0, startMs + 1)).precedingHour;
+  const rows = stamps.map(hourAt);
+  const value = (row, key) => (typeof row?.[key] === 'number' && Number.isFinite(row[key]) ? row[key] : null);
+  const sum = (key) => (rows.some((row) => value(row, key) === null) ? null : Math.round(rows.reduce((total, row) => total + row[key], 0) * 100) / 100);
+  const wettest = rows.filter((row) => isPrecipitationCode(value(row, 'weather_code'))).sort((a, b) => (value(b, 'precipitation') ?? 0) - (value(a, 'precipitation') ?? 0))[0];
+  const nearest = value(hourAt(nearestMs), 'weather_code');
+  const weatherCode = wettest ? wettest.weather_code : isPrecipitationCode(nearest) ? value(rows[0], 'weather_code') : nearest;
+  return { stamps, precipitationMm: sum('precipitation'), rainMm: sum('rain'), weatherCode };
+};
+
 /**
  * Why a race's rain or rainy sky cannot be trusted; empty when it can. Both must come from
  * the hours the window overlaps and no others.

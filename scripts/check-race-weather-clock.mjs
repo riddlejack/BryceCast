@@ -5,16 +5,17 @@
  * A raw day from the Open-Meteo archive is labelled in one UTC offset, the zone's
  * offset on the day of the request. For each race this fails when a raw day's offset
  * is not the track's true offset and the kept hours were not converted through it:
- * the stored value must be the raw value at that instant.
+ * the stored value must be the raw value at that instant. Rain, and a rain code, must
+ * come from the hours the race or session ran in, each labelled at its end.
  *
  *   npm run career:race-weather:check                 the race record (needs the raw days)
- *   npm run career:race-weather:check -- --dataset    also the INDY NXT rows of the canonical dataset
+ *   npm run career:race-weather:check -- --dataset    also the INDY NXT rows of the canonical dataset (or of the dataset named after it)
  *   node scripts/check-race-weather-clock.mjs --file <race-weather.json>
  */
 import { readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { clockFaults, localToUtcMs, rainFaults, windowStamps, zoneOffsetSeconds } from './lib/open-meteo-archive.mjs';
+import { clockFaults, hoursByUtc, localToUtcMs, rainFaults, sessionRain, utcMsToLocal, windowStamps, zoneOffsetSeconds } from './lib/open-meteo-archive.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const readJson = async (path) => JSON.parse(await readFile(path, 'utf8'));
@@ -60,23 +61,44 @@ for (const race of record.races) {
 console.log(`race record: ${checked} races, ${converted} on raw days labelled in another offset, ${faults.length} with a wrong hour, ${rainWrong} with rain or a rainy sky from outside the window`);
 
 if (process.argv.includes('--dataset')) {
-  const dataset = await readJson(join(root, 'data/career/career.dataset.json'));
+  const named = argAfter('--dataset');
+  const datasetPath = named && !named.startsWith('--') ? named : join(root, 'data/career/career.dataset.json');
+  const dataset = await readJson(datasetPath);
   const sessions = new Map(dataset.sessions.map((row) => [row.id, row]));
   const tracks = new Map(dataset.tracks.map((row) => [row.id, row]));
-  const FIELDS = { ambientTempC: 'temperature_2m', precipitationMm: 'precipitation', cloudCoverPct: 'cloud_cover', windSpeedKph: 'wind_speed_10m', windGustKph: 'wind_gusts_10m', windDirectionDeg: 'wind_direction_10m', weatherCode: 'weather_code' };
+  const FIELDS = { ambientTempC: 'temperature_2m', cloudCoverPct: 'cloud_cover', windSpeedKph: 'wind_speed_10m', windGustKph: 'wind_gusts_10m', windDirectionDeg: 'wind_direction_10m' };
   const rows = dataset.weatherObservations.filter((row) => row.weatherSourceType === 'grid_reanalysis');
   let wrong = 0;
+  let rowsWrongRain = 0;
   for (const row of rows) {
+    const session = sessions.get(row.sessionId);
+    const timezone = session?.timezone ?? tracks.get(row.trackId)?.timezone;
+    const payload = await rawDay(row.rawArtifactPath);
     const found = clockFaults({
-      timezone: sessions.get(row.sessionId)?.timezone ?? tracks.get(row.trackId)?.timezone,
-      payloads: [await rawDay(row.rawArtifactPath)],
+      timezone,
+      payloads: [payload],
       kept: [{ time: row.observedAt, values: Object.fromEntries(Object.entries(FIELDS).map(([key, raw]) => [raw, row[key]])) }]
     });
+    if (found.length) wrong += 1;
+    // Rain: the hours the session ran in, by the hour before each label.
+    const indexByUtc = hoursByUtc(payload);
+    const hourAt = (utcMs) => (indexByUtc.has(utcMs) ? Object.fromEntries(['precipitation', 'rain', 'weather_code'].map((key) => [key, payload.response.hourly[key]?.[indexByUtc.get(utcMs)] ?? null])) : null);
+    const end = session?.actualEnd ?? session?.scheduledEnd ?? null;
+    const rain = sessionRain({
+      startMs: localToUtcMs(row.sourceSessionStart, timezone),
+      endMs: typeof end === 'string' && end.includes('T') ? localToUtcMs(end, timezone) : null,
+      nearestMs: localToUtcMs(row.observedAt, timezone),
+      hourAt
+    });
+    const rainHours = rain.stamps.map((utcMs) => utcMsToLocal(utcMs, timezone));
+    const wrongRain = ['precipitationMm', 'rainMm', 'weatherCode'].filter((key) => row[key] !== rain[key]).map((key) => `${key} is ${row[key]}, the hours it ran in say ${rain[key]}`);
+    if (JSON.stringify(row.rainHours) !== JSON.stringify(rainHours)) wrongRain.push(`rainHours is ${JSON.stringify(row.rainHours)}, the session ran in the hours ending ${rainHours.join(', ')}`);
+    if (wrongRain.length) rowsWrongRain += 1;
+    found.push(...wrongRain);
     if (!found.length) continue;
-    wrong += 1;
     faults.push({ id: row.id, found });
   }
-  console.log(`canonical dataset: ${rows.length} INDY NXT rows, ${wrong} with a wrong hour`);
+  console.log(`canonical dataset: ${rows.length} INDY NXT rows, ${wrong} with a wrong hour, ${rowsWrongRain} without the rain of the hours the session ran in`);
 }
 
 for (const { id, found } of faults.slice(0, 12)) console.error(`FAIL ${id}: ${found[0]}${found.length > 1 ? ` (and ${found.length - 1} more)` : ''}`);

@@ -3,6 +3,7 @@ import { constants } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
+import { parseConditions, wetDryFromTrackStatus } from './lib/euroformula-conditions.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = dirname(__dirname);
@@ -479,16 +480,6 @@ const parseSessionStartInference = (text, sessionDate) => {
   };
 };
 
-const parseConditions = (text) => {
-  const match = text.match(/Track Temp:\s*([\d.]+)\s*C\s+Air Temp:\s*([\d.]+)\s*C\s+Humidity:\s*([\d.]+)\s*%\s+Track Status:\s*([A-Z]+)/s);
-  return {
-    trackTempC: match ? safeNumber(match[1]) : null,
-    airTempC: match ? safeNumber(match[2]) : null,
-    humidityPct: match ? safeNumber(match[3]) : null,
-    trackStatus: match ? String(match[4]).toLowerCase() : null
-  };
-};
-
 const parseDriverName = (value) =>
   clean(value)
     .replace(/\s+a\s+/g, ' a ')
@@ -731,6 +722,7 @@ const main = async () => {
     bryceQualifyingResultsImported: 0,
     gridPositionsImported: 0,
     sessionStartWindowsImported: 0,
+    weatherObservationsImported: 0,
     championshipStandingsImported: 0,
     mediaAssetsImported: 0,
     rawArtifacts: [],
@@ -912,6 +904,9 @@ const main = async () => {
   const mediaAssets = new Map(asArray(existing.mediaAssets)
     .filter((row) => !String(row.id ?? '').startsWith(`asset_euroformula_${year}_`))
     .map((row) => [row.id, row]));
+  const weatherObservations = new Map(asArray(existing.weatherObservations)
+    .filter((row) => !String(row.id ?? '').startsWith(`weather_euroformula_${year}_`))
+    .map((row) => [row.id, row]));
 
   upsert(sourceEvidenceMap, sourceEvidence({
     id: 'source_euroformula_2023_race_documents_page',
@@ -1069,6 +1064,9 @@ const main = async () => {
     });
     report.mediaAssetsImported += 1;
 
+    // The sheet's conditions line, for the sheets that print a wet or dry track.
+    const wetDry = wetDryFromTrackStatus(parsedSession.conditions.trackStatus);
+    const weatherId = wetDry ? `weather_euroformula_${year}_${parsedSession.sessionSlug}_official_conditions` : null;
     upsert(sessions, {
       id: sessionId,
       eventId,
@@ -1086,7 +1084,7 @@ const main = async () => {
       timeSource: parsedSession.sessionStartInference.actualStart
         ? 'official_cronococa_pdf_time_of_day_minus_session_time'
         : 'official_cronococa_pdf_classification_date',
-      weatherObservationRefs: [],
+      weatherObservationRefs: weatherId ? [weatherId] : [],
       ingestionState: 'provisional',
       broadcastRouteRefs: [],
       notificationRefs: [],
@@ -1106,6 +1104,50 @@ const main = async () => {
       provenanceRefs: ['source_euroformula_2023_race_documents_page', evidenceId]
     });
     report.sessionsImported += 1;
+    if (weatherId) {
+      const track = tracks.get(parsedSession.trackId);
+      const sessionStart = parsedSession.sessionStartInference.actualStart ?? parsedSession.sessionDate;
+      upsert(weatherObservations, {
+        id: weatherId,
+        trackId: parsedSession.trackId,
+        sessionId,
+        observedAt: sessionStart,
+        source: 'Euroformula (Cronococa) official results sheet, conditions line',
+        stationId: 'official_session_report',
+        latitude: track?.latitude ?? null,
+        longitude: track?.longitude ?? null,
+        distanceFromTrackKm: 0,
+        ambientTempC: parsedSession.conditions.airTempC,
+        ambientConditionRaw: null,
+        trackTempC: parsedSession.conditions.trackTempC,
+        trackTempSource: 'official_timing',
+        trackCondition: parsedSession.conditions.trackStatus,
+        trackConditionRaw: parsedSession.conditions.trackStatus.toUpperCase(),
+        gripLevel: 'unknown',
+        airDensityKgM3: null,
+        relativeHumidityPct: parsedSession.conditions.humidityPct,
+        dewPointC: null,
+        windSpeedKph: null,
+        windGustKph: null,
+        windDirectionDeg: null,
+        precipitationMm: null,
+        precipitationType: null,
+        pressureHpa: null,
+        cloudCoverPct: null,
+        wetDry,
+        confidence: 'official',
+        timeWindowStart: sessionStart,
+        timeWindowEnd: sessionStart,
+        timeWindowReason: 'exact_session_report',
+        trackCoordinateSource: 'manual_public_track_reference',
+        weatherSourceType: 'series_report',
+        timeConfidence: 'high',
+        locationConfidence: 'track_exact',
+        joinNotes: 'Track Temp, Air Temp, Humidity and Track Status as printed on the official results sheet. The sheet does not say at what minute they were read.',
+        provenanceRefs: [evidenceId]
+      });
+      report.weatherObservationsImported += 1;
+    }
     if (parsedSession.sessionStartInference.actualStart) report.sessionStartWindowsImported += 1;
     if (parsedSession.sessionType === 'race') report.raceSessionsImported += 1;
     if (parsedSession.sessionType === 'qualifying') report.qualifyingSessionsImported += 1;
@@ -1337,7 +1379,7 @@ const main = async () => {
     racecraftEvents: asArray(existing.racecraftEvents),
     penalties: asArray(existing.penalties),
     incidents: asArray(existing.incidents),
-    weatherObservations: asArray(existing.weatherObservations),
+    weatherObservations: Array.from(weatherObservations.values()).sort((a, b) => a.id.localeCompare(b.id)),
     mediaAssets: Array.from(mediaAssets.values()).sort((a, b) => a.id.localeCompare(b.id)),
     broadcastRoutes: asArray(existing.broadcastRoutes),
     notificationRules: asArray(existing.notificationRules),
@@ -1373,6 +1415,7 @@ const main = async () => {
     sessions: dataset.sessions.length,
     results: dataset.results.length,
     qualifyingResults: dataset.qualifyingResults.length,
+    weatherObservations: dataset.weatherObservations.length,
     mediaAssets: dataset.mediaAssets.length,
     sourceEvidence: dataset.sourceEvidence.length,
     gaps: dataset.gaps.length

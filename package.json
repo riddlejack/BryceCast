@@ -39,6 +39,7 @@
     "postrace:auto:dry": "node scripts/postrace-auto.mjs --dry-run",
     "postrace:auto:status": "node -e \"console.log(require('fs').readFileSync('data/live/postrace-auto-status.json','utf8'))\"",
     "test:open-meteo-archive": "node scripts/test-open-meteo-archive.mjs",
+    "test:euroformula-conditions": "node scripts/test-euroformula-conditions.mjs",
     "test:postrace-roll": "node scripts/test-postrace-roll.mjs",
     "test:postrace-auto": "node scripts/test-postrace-auto.mjs",
     "test:live-readiness": "node scripts/test-live-readiness.mjs",

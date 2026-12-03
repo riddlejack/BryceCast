@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { archiveDayIsComplete, clockFaults, CORE_HOURLY_VARIABLES, loadArchiveDay, loadHours, localToUtcMs, rainFaults, utcMsToLocal, windowStamps, zoneOffsetSeconds } from './lib/open-meteo-archive.mjs';
+import { archiveDayIsComplete, clockFaults, CORE_HOURLY_VARIABLES, loadArchiveDay, loadHours, localToUtcMs, rainFaults, sessionRain, utcMsToLocal, windowStamps, zoneOffsetSeconds } from './lib/open-meteo-archive.mjs';
 
 const work = mkdtempSync(join(tmpdir(), 'open-meteo-archive-test-'));
 let passed = 0;
@@ -150,6 +150,26 @@ await check('the rain check fails rain or a rain code taken from outside the win
   assert.match(rainFaults({ precedingHours: inside, rainMm: 0.1, sky: 'rain' })[0], /sky is rain but no hour of the window/);
   assert.deepEqual(rainFaults({ precedingHours: hours, rainMm: 0.7, sky: 'rain' }), []);
   assert.match(rainFaults({ precedingHours: hours, rainMm: 0.7, sky: 'overcast' })[0], /sky is overcast/);
+});
+await check('a session row takes its rain from the hours it ran in, not from the label nearest its start', () => {
+  const at = (hhmm) => Date.parse(`2026-07-05T${hhmm}:00Z`);
+  // Mid-Ohio, July 5, 2026: the 10:00 label is 09:00 to 10:00, over before the 10:08 start.
+  const raw = { '10:00': { precipitation: 2.8, rain: 2.8, weather_code: 63 }, '11:00': { precipitation: 0.2, rain: 0.2, weather_code: 51 }, '12:00': { precipitation: 0, rain: 0, weather_code: 3 } };
+  const hourAt = (t) => raw[new Date(t).toISOString().slice(11, 16)] ?? null;
+  const read = (start, end) => {
+    const { stamps, ...rest } = sessionRain({ startMs: at(start), endMs: end ? at(end) : null, nearestMs: Math.round(at(start) / 3600e3) * 3600e3, hourAt });
+    return { hours: stamps.map((t) => new Date(t).toISOString().slice(11, 16)), ...rest };
+  };
+  assert.deepEqual(read('10:08'), { hours: ['11:00'], precipitationMm: 0.2, rainMm: 0.2, weatherCode: 51 });
+  assert.deepEqual(read('10:08', '11:05'), { hours: ['11:00', '12:00'], precipitationMm: 0.2, rainMm: 0.2, weatherCode: 51 });
+  // On the hour: the hour that begins then, and no rain code left over from the hour before.
+  assert.deepEqual(read('11:00'), { hours: ['12:00'], precipitationMm: 0, rainMm: 0, weatherCode: 3 });
+  // A cloud code at the nearest label is an instant and is kept.
+  assert.equal(read('11:50').weatherCode, 3);
+  // The hour with the most rain names the rain.
+  assert.deepEqual(read('09:30', '10:40'), { hours: ['10:00', '11:00'], precipitationMm: 3, rainMm: 3, weatherCode: 63 });
+  // A missing hour is missing, never dry.
+  assert.equal(read('12:10').precipitationMm, null);
 });
 await check('a day that is not published leaves its hours missing, never guessed', async () => {
   const utcMs = localToUtcMs('2020-07-04T14:00', 'Europe/London');
