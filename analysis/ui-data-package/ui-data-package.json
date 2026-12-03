@@ -1,6 +1,6 @@
 {
   "schemaVersion": "brycecast.uiDataPackage.v1",
-  "generatedAt": "2026-12-03T23:15:22.136Z",
+  "generatedAt": "2026-12-03T23:25:31.962Z",
   "sourceHash": "550e61140463305e3036dddfed638b21dc2f47cb226f60481b0ac90461a5a44a",
   "asOfDate": "2026-09-19",
   "baselineCommit": "d21d022",
@@ -267,21 +267,21 @@
     },
     "careerRaceWeatherOutput": {
       "path": "analysis/career-weather/output/race-weather.json",
-      "bytes": 440565,
-      "modifiedAt": "2026-12-03T23:10:29.220Z",
-      "sha256": "f7fe91b8909bb483013a93ae9cfb77ac4e196efdc4fdfb97a114533fe81d0768"
+      "bytes": 440557,
+      "modifiedAt": "2026-12-03T23:25:30.548Z",
+      "sha256": "9b3fa971c82989216e32a80096a2ac3fdf7cdd140f2d70ccf3edb16f09ad769f"
     },
     "careerRaceWeatherBuilderScript": {
       "path": "scripts/build-career-race-weather.mjs",
-      "bytes": 24169,
-      "modifiedAt": "2026-12-03T20:55:55.833Z",
-      "sha256": "92e83221410ef156bd438b8872187150f69e676c4d9d04f1ed8d4aac4c5332fc"
+      "bytes": 24166,
+      "modifiedAt": "2026-12-03T23:25:21.963Z",
+      "sha256": "bfa1dd9cde02ab171621fc310eef608fcb9fd7dc2d5110b84e631eb5d6a3dfe5"
     },
     "careerRaceWeatherObservedCalls": {
       "path": "analysis/career-weather/data/observed_calls.json",
-      "bytes": 6852,
-      "modifiedAt": "2026-12-03T21:37:59.265Z",
-      "sha256": "1184e65ad1822547ffbf511d06de7f5804b1eb7b9ca9fd5b92867e68992f7322"
+      "bytes": 6847,
+      "modifiedAt": "2026-12-03T23:25:13.669Z",
+      "sha256": "522c888fd4eefed211e04e5dc7a9f153dbaf67ab3c47acddbb1505e5afd19a65"
     },
     "careerAtlasOutput": {
       "path": "analysis/career-atlas/output/atlas.json",
@@ -573,9 +573,9 @@
     },
     "uiDataPackageBuilderScript": {
       "path": "scripts/build-ui-data-package.mjs",
-      "bytes": 211163,
-      "modifiedAt": "2026-12-03T21:31:24.750Z",
-      "sha256": "3ac85f8c8d1b7037fab64b0206b1da720eb5f50620c41c89a959430b7975dce2"
+      "bytes": 211176,
+      "modifiedAt": "2026-12-03T23:25:13.669Z",
+      "sha256": "bc3987917985d7f2f84bca2911d4066615bb40078739e4ddcadff5f392473993"
     },
     "uiDataPackageValidatorScript": {
       "path": "scripts/validate-ui-data-package.mjs",
@@ -45702,7 +45702,7 @@
           },
           "seriesReport": null,
           "observed": {
-            "summary": "Mixed. Dry at the start: Eagle Creek (KEYE, 6 km) and Indianapolis International (KIND, 10 km) report no present weather to 19:54 UTC, then light rain at 20:53-20:54 UTC, inside the 20:00-20:55 UTC race window, and moderate rain by 21:53. The season record says the race was halted when it started to rain and every driver switched to wet tyres.",
+            "summary": "Mixed. Dry at the start: Eagle Creek (KEYE, 6 km) and Indianapolis International (KIND, 10 km) report no present weather to 19:54 UTC, then light rain at 20:53-20:54 UTC, inside the 20:00-20:55 UTC race window, and moderate rain by 21:53. The season record says the race was halted when it started to rain and every driver switched to wet tires.",
             "evidence": [
               {
                 "kind": "station",
@@ -45825,7 +45825,7 @@
           },
           "seriesReport": null,
           "observed": {
-            "summary": "Dry. Mansfield Lahm airport (KMFD, 18 km) reports no precipitation and no present weather from a thunderstorm in the vicinity at 19:20 UTC on July 4 through the 14:08-14:44 UTC race, with 16 km visibility all morning. The reanalysis's 2.8 mm in the hour before the start is not observed. The race ran all-green (Andretti Global; INDYCAR: 'went ahead without interruption').",
+            "summary": "Dry. Mansfield Lahm airport (KMFD, 18 km) reports no precipitation and no present weather from a thunderstorm in the vicinity at 19:20 UTC on July 4 through the 14:08-14:44 UTC race, with 16 km visibility all morning. The model's 2.8 mm in the hour before the start is not observed. The race ran all-green (Andretti Global; INDYCAR: 'went ahead without interruption').",
             "evidence": [
               {
                 "kind": "station",
@@ -46246,7 +46246,7 @@
           "sky": "storm: a thunderstorm code (95-99) in an hour that overlaps the window; rain: 0.3 mm or more, or a moderate drizzle, rain or shower code in such an hour (a code speaks for the hour before its stamp; light drizzle, code 51, alone is not rain); overcast: mean cloud 80% or more; partly: 30% or more; clear: below 30%.",
           "wetDry": "series_report: the official series condition report on the race session decides (wet; dry; damp, drying or mixed read as mixed). reanalysis: 0.5 mm or more in the window is wet, else dry; the model never says mixed.",
           "pending": "The archive trails real time. A race whose day it has not finished publishing has no record here, is listed under coverage.pending, and is asked for again on the next run; an unfinished day is never read as clear or dry.",
-          "tiers": "Reanalysis is modelled, never observed. An official series report decides wet or dry where one exists; then an observed call (nearest station reports and race reports, analysis/career-weather/data/observed_calls.json); else the reanalysis."
+          "tiers": "The ECMWF IFS model is modeled, never observed. An official series report decides wet or dry where one exists; then an observed call (nearest station reports and race reports, analysis/career-weather/data/observed_calls.json); else the model."
         },
         "coverage": {
           "races": 175,
@@ -46276,13 +46276,13 @@
           "modelCalledDry": 50,
           "allDryBaselineAgree": 55,
           "skyRainAgree": 52,
-          "note": "Wet-or-dry agreement of the reanalysis rule with the official series reports on the same races (wet, damp and drying count as not dry). allDryBaselineAgree is what calling every race dry would score. A modelled dry is weak evidence."
+          "note": "Wet-or-dry agreement of the model rule with the official series reports on the same races (wet, damp and drying count as not dry). allDryBaselineAgree is what calling every race dry would score. A modeled dry is weak evidence."
         },
         "sourceRefs": [
           {
             "key": "careerRaceWeatherOutput",
             "path": "analysis/career-weather/output/race-weather.json",
-            "note": "Per-race weather over the official session window: Open-Meteo reanalysis (modeled) with the official series condition report deciding wet or dry where one exists."
+            "note": "Per-race weather over the official session window: the ECMWF IFS model via Open-Meteo (modeled) with the official series condition report deciding wet or dry where one exists."
           },
           {
             "key": "careerRaceWeatherObservedCalls",

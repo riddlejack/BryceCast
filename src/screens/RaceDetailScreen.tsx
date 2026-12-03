@@ -795,7 +795,7 @@ const TheDay = ({ story, pack, venue, visit }: { story: RaceStoryPack; pack: Arc
             {
               label: rw ? 'Race weather · over the race' : 'Race weather · race hour',
               path: rw ? 'data/career/reports/career-race-weather-report.json' : 'data/career/career.dataset.json',
-              note: weather?.source ?? 'Modeled weather (Open-Meteo reanalysis).'
+              note: weather?.source ?? 'Modeled weather (ECMWF IFS via Open-Meteo).'
             },
             {
               label: 'Leader and incident context',
@@ -1930,7 +1930,7 @@ export const RaceDetailScreen = ({ sessionId }: { sessionId: string }) => {
         if (hasOwnCapture) parts.push('our Race Control timing capture');
         if (hasRaceTools) parts.push('the RaceTools race-weekend capture');
         if (hasTiming71) parts.push('Timing71 normalised timing');
-        if (story?.weather) parts.push('modeled weather (the Open-Meteo reanalysis)');
+        if (story?.weather) parts.push('modeled weather (the ECMWF IFS model via Open-Meteo)');
         const sources =
           parts.length === 1
             ? parts[0]

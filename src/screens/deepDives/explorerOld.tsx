@@ -513,7 +513,7 @@ export const ExplorerDeepDiveOld = () => {
               },
               {
                 label: 'Weather rows',
-                note: `Wet, damp and drying share one row, "wet or mixed". Each race's call is the series' own condition report where it printed one, else NOAA weather stations near the track and race reports, else the Open-Meteo reanalysis rain over the race window (labelled modeled).${noReport > 0 ? ` The ${noReport} races with no call sit in their own row rather than being guessed.` : ''}`
+                note: `Wet, damp and drying share one row, "wet or mixed". Each race's call is the series' own condition report where it printed one, else NOAA weather stations near the track and race reports, else the ECMWF IFS model's rain over the race window (via Open-Meteo, labelled modeled).${noReport > 0 ? ` The ${noReport} races with no call sit in their own row rather than being guessed.` : ''}`
               },
               {
                 label: 'Start → finish',

@@ -16,7 +16,7 @@
     {
       "sessionId": "session_indy_nxt_2026_6760",
       "wetDry": "dry",
-      "summary": "Dry. Mansfield Lahm airport (KMFD, 18 km) reports no precipitation and no present weather from a thunderstorm in the vicinity at 19:20 UTC on July 4 through the 14:08-14:44 UTC race, with 16 km visibility all morning. The reanalysis's 2.8 mm in the hour before the start is not observed. The race ran all-green (Andretti Global; INDYCAR: 'went ahead without interruption')."
+      "summary": "Dry. Mansfield Lahm airport (KMFD, 18 km) reports no precipitation and no present weather from a thunderstorm in the vicinity at 19:20 UTC on July 4 through the 14:08-14:44 UTC race, with 16 km visibility all morning. The model's 2.8 mm in the hour before the start is not observed. The race ran all-green (Andretti Global; INDYCAR: 'went ahead without interruption')."
       ,
       "evidence": [
         { "kind": "station", "station": "USW00014891 MANSFIELD LAHM RGNL AP (KMFD)", "distanceKm": 17.6, "path": "data/career/raw/weather/noaa-ghcnh/career/GHCNh_USW00014891_2026-07-04_to_2026-07-05.psv", "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/psv/GHCNh_USW00014891_2026.psv" },
@@ -27,7 +27,7 @@
     {
       "sessionId": "session_indy_nxt_2026_6756",
       "wetDry": "mixed",
-      "summary": "Mixed. Dry at the start: Eagle Creek (KEYE, 6 km) and Indianapolis International (KIND, 10 km) report no present weather to 19:54 UTC, then light rain at 20:53-20:54 UTC, inside the 20:00-20:55 UTC race window, and moderate rain by 21:53. The season record says the race was halted when it started to rain and every driver switched to wet tyres.",
+      "summary": "Mixed. Dry at the start: Eagle Creek (KEYE, 6 km) and Indianapolis International (KIND, 10 km) report no present weather to 19:54 UTC, then light rain at 20:53-20:54 UTC, inside the 20:00-20:55 UTC race window, and moderate rain by 21:53. The season record says the race was halted when it started to rain and every driver switched to wet tires.",
       "evidence": [
         { "kind": "station", "station": "USW00053842 INDIANAPOLIS EAGLE CREEK AP (KEYE)", "distanceKm": 6.2, "path": "data/career/raw/weather/noaa-ghcnh/career/GHCNh_USW00053842_2026-05-08_to_2026-05-08.psv", "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/psv/GHCNh_USW00053842_2026.psv" },
         { "kind": "station", "station": "USW00093819 INDIANAPOLIS (KIND)", "distanceKm": 10.3, "path": "data/career/raw/weather/noaa-ghcnh/career/GHCNh_USW00093819_2026-05-08_to_2026-05-08.psv", "url": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/access/by-year/2026/psv/GHCNh_USW00093819_2026.psv" },

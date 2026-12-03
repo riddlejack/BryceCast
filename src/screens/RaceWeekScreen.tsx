@@ -1433,9 +1433,9 @@ const VenueDossierModule = ({
       </div>
       <p style={{ margin: '12px 0 0', fontSize: 12.5, color: 'var(--ink-muted)' }}>
         ▲▽ compare each year against the visit before it. A weather delta is a fact about the day, not a verdict on the drive.
-        Air, humidity, wind and sky are the Open-Meteo reanalysis for the race hour at the track, modeled, not the
+        Air, humidity, wind and sky are the ECMWF IFS model via Open-Meteo for the race hour at the track, modeled, not the
         series’ own weather. Whether the track was wet is on each race’s page: from the series report, else a nearby
-        station, else the same reanalysis, and the page says which.
+        station, else the same model, and the page says which.
       </p>
     </Card>
   );

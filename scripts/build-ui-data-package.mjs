@@ -3918,7 +3918,7 @@ const buildPackage = () => {
           coverage: careerRaceWeather.coverage,
           calibration: careerRaceWeather.calibration,
           sourceRefs: [
-            sourceRef('careerRaceWeatherOutput', 'Per-race weather over the official session window: Open-Meteo reanalysis (modeled) with the official series condition report deciding wet or dry where one exists.'),
+            sourceRef('careerRaceWeatherOutput', 'Per-race weather over the official session window: the ECMWF IFS model via Open-Meteo (modeled) with the official series condition report deciding wet or dry where one exists.'),
             sourceRef('careerRaceWeatherObservedCalls', 'Observed wet/dry calls (NOAA GHCNh station reports and race reports) for disputed races with no official report.'),
             sourceRef('careerRaceWeatherBuilderScript', 'Windowing, hourly aggregation, sky and wet/dry rules, and the calibration against official reports.')
           ]

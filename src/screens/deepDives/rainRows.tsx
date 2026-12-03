@@ -426,7 +426,7 @@ export const RainRows = ({ variant }: { variant: Variant }) => {
         {
           label: 'Weather for every race',
           path: 'analysis/ui-data-package/ui-data-package.json (screens.careerLab.raceWeather)',
-          note: `Wet or dry for each race: the official series condition report where there is one (${tierCount('series_report')}), else an observed call from the nearest weather station and race reports (${tierCount('observed')}), both drawn solid; else Open-Meteo reanalysis over the race window, modeled (${tierCount('reanalysis')}), drawn light. Each race's card names its source. ${all.dry.length} dry; ${all.wet.length} wet or mixed. A modeled dry is weak evidence: checked against the official reports, the reanalysis caught ${calibration?.modelCaughtWetOrMixed ?? '?'} of ${calibration?.officialWetOrMixed ?? '?'} wet or damp races.`
+          note: `Wet or dry for each race: the official series condition report where there is one (${tierCount('series_report')}), else an observed call from the nearest weather station and race reports (${tierCount('observed')}), both drawn solid; else the ECMWF IFS model over the race window (via Open-Meteo), modeled (${tierCount('reanalysis')}), drawn light. Each race's card names its source. ${all.dry.length} dry; ${all.wet.length} wet or mixed. A modeled dry is weak evidence: checked against the official reports, the model caught ${calibration?.modelCaughtWetOrMixed ?? '?'} of ${calibration?.officialWetOrMixed ?? '?'} wet or damp races.`
         },
         {
           label: 'Career result conversion · share of the field beaten',
