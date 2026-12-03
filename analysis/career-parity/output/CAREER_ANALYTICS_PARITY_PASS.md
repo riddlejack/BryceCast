@@ -1,6 +1,6 @@
 # Career Analytics Parity Pass
 
-Generated from canonical career dataset updated `2026-11-18T07:35:39.711Z`.
+Generated from canonical career dataset updated `2026-12-03T23:09:55.410Z`.
 
 ## Series Result Summary
 
@@ -24,7 +24,7 @@ Generated from canonical career dataset updated `2026-11-18T07:35:39.711Z`.
 | Euroformula Open | result_conversion | 17 | production_safe | Use in Career Analytics Lab. | Use percentiles alongside raw finish because field sizes and formats vary by series. |
 | Euroformula Open | qualifying_conversion | 6 | production_safe | Use in Career Analytics Lab. | Qualifying rows exist; display session-format and group caveats where applicable. |
 | Euroformula Open | track_venue_history | 6 | production_safe | Use in Career Analytics Lab. | Venue and track-type coverage comes from canonical event and track metadata. |
-| Euroformula Open | weather_context | 0 | unavailable | Show unavailable or omit from comparison charts. | No trustworthy source-backed weather rows currently available for this series. |
+| Euroformula Open | weather_context | 28 | source_bounded_partial | Use with coverage badge and denominators. | Use as ambient/session context with source and confidence labels; do not claim causal weather effects. |
 | Euroformula Open | lap_shape | 0 | unavailable | Show unavailable or omit from comparison charts. | No lap-sample rows currently available for Bryce in this series. |
 | Euroformula Open | team_teammate_context | 160 | source_bounded_partial | Use with coverage badge and denominators. | Full-field results support descriptive team/teammate context, not engineering root-cause attribution. |
 | Euroformula Open | section_pace | 0 | unavailable | Show unavailable or omit from comparison charts. | No official section-metric rows currently available for this series. |
@@ -88,8 +88,8 @@ Generated from canonical career dataset updated `2026-11-18T07:35:39.711Z`.
 | --- | --- | --- | --- |
 | GB3 Championship | 45 | 17 | next_deep_dive_candidate |
 | INDY NXT | 45 | 21 | reference_model_complete_for_ui_contract |
+| Euroformula Open | 17 | 14.7 | result_conversion_pass |
 | Formula Ford | 23 | 14.3 | lap_weather_specialist_pass |
-| Euroformula Open | 17 | 12.7 | result_conversion_pass |
 | IMSA WeatherTech SportsCar Championship | 1 | 12.1 | standalone_daytona_feature |
 | F1600 Championship Series | 20 | 10 | result_conversion_pass |
 | SCCA U.S. Majors Tour | 8 | 8.8 | lightweight_context_only |
@@ -100,7 +100,7 @@ Generated from canonical career dataset updated `2026-11-18T07:35:39.711Z`.
 ## Interpretation
 
 - Production-safe metric-family rows: 23.
-- Source-bounded partial metric-family rows: 18.
+- Source-bounded partial metric-family rows: 19.
 - GB3 is the best next historic deep-dive candidate because it has the largest non-INDY race-result set plus qualifying and weather support.
 - Formula Ford is valuable for weather and lap-shape context, but its source shape differs from INDY NXT and should be labeled separately.
 - IMSA should remain a standalone Daytona feature rather than a broad career comparison axis.

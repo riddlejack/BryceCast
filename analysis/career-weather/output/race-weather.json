@@ -1,7 +1,7 @@
 {
   "schemaVersion": "career-race-weather.v1",
-  "generatedAt": "2026-12-03T20:55:55.893Z",
-  "datasetUpdatedAt": "2026-11-18T07:35:39.711Z",
+  "generatedAt": "2026-12-03T23:10:28.298Z",
+  "datasetUpdatedAt": "2026-12-03T23:09:55.410Z",
   "source": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modeled, hourly)",
   "grain": "hourly (the finest the Open-Meteo historical archive serves)",
   "rules": {
@@ -19,9 +19,9 @@
       "session_sheet": 175
     },
     "byWetDrySource": {
-      "reanalysis": 116,
-      "observed": 8,
-      "series_report": 51
+      "series_report": 69,
+      "observed": 7,
+      "reanalysis": 99
     },
     "bySky": {
       "partly": 47,
@@ -33,14 +33,14 @@
     "skipped": []
   },
   "calibration": {
-    "races": 51,
-    "agree": 34,
-    "officialWetOrMixed": 13,
-    "modelCaughtWetOrMixed": 1,
-    "officialDry": 38,
-    "modelCalledDry": 33,
-    "allDryBaselineAgree": 38,
-    "skyRainAgree": 34,
+    "races": 69,
+    "agree": 52,
+    "officialWetOrMixed": 14,
+    "modelCaughtWetOrMixed": 2,
+    "officialDry": 55,
+    "modelCalledDry": 50,
+    "allDryBaselineAgree": 55,
+    "skyRainAgree": 52,
     "note": "Wet-or-dry agreement of the reanalysis rule with the official series reports on the same races (wet, damp and drying count as not dry). allDryBaselineAgree is what calling every race dry would score. A modelled dry is weak evidence."
   },
   "races": [
@@ -53,7 +53,7 @@
       },
       "sky": "partly",
       "wetDry": "dry",
-      "wetDrySource": "reanalysis",
+      "wetDrySource": "series_report",
       "rainMm": 0,
       "cloudPct": 69,
       "windKph": 21.1,
@@ -65,7 +65,12 @@
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=37.227&longitude=-8.6267&start_date=2023-04-29&end_date=2023-04-29&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLisbon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
-      "seriesReport": null,
+      "seriesReport": {
+        "conditionRaw": "DRY",
+        "weatherObservationId": "weather_euroformula_2023_01-portimao-race-1_official_conditions",
+        "source": "Euroformula (Cronococa) official results sheet, conditions line",
+        "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 1 - Portimao.pdf"
+      },
       "observed": null,
       "modelWetDry": "dry",
       "detail": {
@@ -125,7 +130,7 @@
       },
       "sky": "overcast",
       "wetDry": "dry",
-      "wetDrySource": "reanalysis",
+      "wetDrySource": "series_report",
       "rainMm": 0,
       "cloudPct": 98,
       "windKph": 14.2,
@@ -137,7 +142,12 @@
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=37.227&longitude=-8.6267&start_date=2023-04-30&end_date=2023-04-30&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLisbon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
-      "seriesReport": null,
+      "seriesReport": {
+        "conditionRaw": "DRY",
+        "weatherObservationId": "weather_euroformula_2023_01-portimao-race-2_official_conditions",
+        "source": "Euroformula (Cronococa) official results sheet, conditions line",
+        "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 2 - Portimao.pdf"
+      },
       "observed": null,
       "modelWetDry": "dry",
       "detail": {
@@ -187,7 +197,7 @@
       },
       "sky": "clear",
       "wetDry": "dry",
-      "wetDrySource": "reanalysis",
+      "wetDrySource": "series_report",
       "rainMm": 0,
       "cloudPct": 0,
       "windKph": 23.9,
@@ -199,7 +209,12 @@
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=37.227&longitude=-8.6267&start_date=2023-04-30&end_date=2023-04-30&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLisbon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
-      "seriesReport": null,
+      "seriesReport": {
+        "conditionRaw": "DRY",
+        "weatherObservationId": "weather_euroformula_2023_01-portimao-race-3_official_conditions",
+        "source": "Euroformula (Cronococa) official results sheet, conditions line",
+        "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 3 - Portimao.pdf"
+      },
       "observed": null,
       "modelWetDry": "dry",
       "detail": {
@@ -249,7 +264,7 @@
       },
       "sky": "clear",
       "wetDry": "dry",
-      "wetDrySource": "reanalysis",
+      "wetDrySource": "series_report",
       "rainMm": 0,
       "cloudPct": 0,
       "windKph": 12.7,
@@ -261,7 +276,12 @@
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=50.4372&longitude=5.9714&start_date=2023-05-27&end_date=2023-05-27&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBrussels&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
-      "seriesReport": null,
+      "seriesReport": {
+        "conditionRaw": "DRY",
+        "weatherObservationId": "weather_euroformula_2023_02-spa_francorchamps-race-1_official_conditions",
+        "source": "Euroformula (Cronococa) official results sheet, conditions line",
+        "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 1 - Spa-Francorchamps.pdf"
+      },
       "observed": null,
       "modelWetDry": "dry",
       "detail": {
@@ -321,7 +341,7 @@
       },
       "sky": "clear",
       "wetDry": "dry",
-      "wetDrySource": "reanalysis",
+      "wetDrySource": "series_report",
       "rainMm": 0,
       "cloudPct": 24,
       "windKph": 10.8,
@@ -333,7 +353,12 @@
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=50.4372&longitude=5.9714&start_date=2023-05-28&end_date=2023-05-28&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBrussels&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
-      "seriesReport": null,
+      "seriesReport": {
+        "conditionRaw": "DRY",
+        "weatherObservationId": "weather_euroformula_2023_02-spa_francorchamps-race-2_official_conditions",
+        "source": "Euroformula (Cronococa) official results sheet, conditions line",
+        "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 2 - Spa-Francorchamps.pdf"
+      },
       "observed": null,
       "modelWetDry": "dry",
       "detail": {
@@ -383,7 +408,7 @@
       },
       "sky": "overcast",
       "wetDry": "dry",
-      "wetDrySource": "reanalysis",
+      "wetDrySource": "series_report",
       "rainMm": 0,
       "cloudPct": 93,
       "windKph": 14.5,
@@ -395,7 +420,12 @@
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=50.4372&longitude=5.9714&start_date=2023-05-28&end_date=2023-05-28&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBrussels&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
-      "seriesReport": null,
+      "seriesReport": {
+        "conditionRaw": "DRY",
+        "weatherObservationId": "weather_euroformula_2023_02-spa_francorchamps-race-3_official_conditions",
+        "source": "Euroformula (Cronococa) official results sheet, conditions line",
+        "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 3 - Spa-Francorchamps.pdf"
+      },
       "observed": null,
       "modelWetDry": "dry",
       "detail": {
@@ -455,7 +485,7 @@
       },
       "sky": "overcast",
       "wetDry": "dry",
-      "wetDrySource": "reanalysis",
+      "wetDrySource": "series_report",
       "rainMm": 0,
       "cloudPct": 100,
       "windKph": 15.4,
@@ -467,7 +497,12 @@
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.583&longitude=19.2526&start_date=2023-06-17&end_date=2023-06-17&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBudapest&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
-      "seriesReport": null,
+      "seriesReport": {
+        "conditionRaw": "DRY",
+        "weatherObservationId": "weather_euroformula_2023_03-hungaroring-race-1_official_conditions",
+        "source": "Euroformula (Cronococa) official results sheet, conditions line",
+        "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 1 - Hungaroring.pdf"
+      },
       "observed": null,
       "modelWetDry": "dry",
       "detail": {
@@ -517,7 +552,7 @@
       },
       "sky": "clear",
       "wetDry": "dry",
-      "wetDrySource": "reanalysis",
+      "wetDrySource": "series_report",
       "rainMm": 0,
       "cloudPct": 10,
       "windKph": 12,
@@ -529,7 +564,12 @@
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.583&longitude=19.2526&start_date=2023-06-18&end_date=2023-06-18&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBudapest&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
-      "seriesReport": null,
+      "seriesReport": {
+        "conditionRaw": "DRY",
+        "weatherObservationId": "weather_euroformula_2023_03-hungaroring-race-2_official_conditions",
+        "source": "Euroformula (Cronococa) official results sheet, conditions line",
+        "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 2 - Hungaroring.pdf"
+      },
       "observed": null,
       "modelWetDry": "dry",
       "detail": {
@@ -579,7 +619,7 @@
       },
       "sky": "clear",
       "wetDry": "dry",
-      "wetDrySource": "reanalysis",
+      "wetDrySource": "series_report",
       "rainMm": 0,
       "cloudPct": 24,
       "windKph": 12.9,
@@ -591,7 +631,12 @@
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.583&longitude=19.2526&start_date=2023-06-18&end_date=2023-06-18&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBudapest&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
-      "seriesReport": null,
+      "seriesReport": {
+        "conditionRaw": "DRY",
+        "weatherObservationId": "weather_euroformula_2023_03-hungaroring-race-3_official_conditions",
+        "source": "Euroformula (Cronococa) official results sheet, conditions line",
+        "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 3 - Hungaroring.pdf"
+      },
       "observed": null,
       "modelWetDry": "dry",
       "detail": {
@@ -641,7 +686,7 @@
       },
       "sky": "clear",
       "wetDry": "dry",
-      "wetDrySource": "reanalysis",
+      "wetDrySource": "series_report",
       "rainMm": 0,
       "cloudPct": 21,
       "windKph": 19.2,
@@ -653,7 +698,12 @@
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=43.2506&longitude=5.7917&start_date=2023-07-22&end_date=2023-07-22&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FParis&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
-      "seriesReport": null,
+      "seriesReport": {
+        "conditionRaw": "DRY",
+        "weatherObservationId": "weather_euroformula_2023_04-paul_ricard-race-1_official_conditions",
+        "source": "Euroformula (Cronococa) official results sheet, conditions line",
+        "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 1 - Paul Ricard.pdf"
+      },
       "observed": null,
       "modelWetDry": "dry",
       "detail": {
@@ -713,7 +763,7 @@
       },
       "sky": "clear",
       "wetDry": "dry",
-      "wetDrySource": "reanalysis",
+      "wetDrySource": "series_report",
       "rainMm": 0,
       "cloudPct": 0,
       "windKph": 8.2,
@@ -725,7 +775,12 @@
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=43.2506&longitude=5.7917&start_date=2023-07-23&end_date=2023-07-23&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FParis&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
-      "seriesReport": null,
+      "seriesReport": {
+        "conditionRaw": "DRY",
+        "weatherObservationId": "weather_euroformula_2023_04-paul_ricard-race-2_official_conditions",
+        "source": "Euroformula (Cronococa) official results sheet, conditions line",
+        "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 2 - Paul Ricard.pdf"
+      },
       "observed": null,
       "modelWetDry": "dry",
       "detail": {
@@ -775,7 +830,7 @@
       },
       "sky": "partly",
       "wetDry": "dry",
-      "wetDrySource": "reanalysis",
+      "wetDrySource": "series_report",
       "rainMm": 0,
       "cloudPct": 49,
       "windKph": 8.6,
@@ -787,7 +842,12 @@
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=43.2506&longitude=5.7917&start_date=2023-07-23&end_date=2023-07-23&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FParis&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
-      "seriesReport": null,
+      "seriesReport": {
+        "conditionRaw": "DRY",
+        "weatherObservationId": "weather_euroformula_2023_04-paul_ricard-race-3_official_conditions",
+        "source": "Euroformula (Cronococa) official results sheet, conditions line",
+        "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 3 - Paul Ricard.pdf"
+      },
       "observed": null,
       "modelWetDry": "dry",
       "detail": {
@@ -847,7 +907,7 @@
       },
       "sky": "clear",
       "wetDry": "dry",
-      "wetDrySource": "reanalysis",
+      "wetDrySource": "series_report",
       "rainMm": 0,
       "cloudPct": 0,
       "windKph": 3.1,
@@ -859,7 +919,12 @@
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.2197&longitude=14.7647&start_date=2023-09-09&end_date=2023-09-09&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FVienna&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
-      "seriesReport": null,
+      "seriesReport": {
+        "conditionRaw": "DRY",
+        "weatherObservationId": "weather_euroformula_2023_05-red_bull_ring-race-1_official_conditions",
+        "source": "Euroformula (Cronococa) official results sheet, conditions line",
+        "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 1 - Red Bull Ring.pdf"
+      },
       "observed": null,
       "modelWetDry": "dry",
       "detail": {
@@ -909,7 +974,7 @@
       },
       "sky": "clear",
       "wetDry": "dry",
-      "wetDrySource": "reanalysis",
+      "wetDrySource": "series_report",
       "rainMm": 0,
       "cloudPct": 0,
       "windKph": 1.1,
@@ -921,7 +986,12 @@
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.2197&longitude=14.7647&start_date=2023-09-10&end_date=2023-09-10&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FVienna&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
-      "seriesReport": null,
+      "seriesReport": {
+        "conditionRaw": "DRY",
+        "weatherObservationId": "weather_euroformula_2023_05-red_bull_ring-race-2_official_conditions",
+        "source": "Euroformula (Cronococa) official results sheet, conditions line",
+        "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 2 - Red Bull Ring.pdf"
+      },
       "observed": null,
       "modelWetDry": "dry",
       "detail": {
@@ -981,7 +1051,7 @@
       },
       "sky": "clear",
       "wetDry": "dry",
-      "wetDrySource": "reanalysis",
+      "wetDrySource": "series_report",
       "rainMm": 0,
       "cloudPct": 9,
       "windKph": 5.9,
@@ -993,7 +1063,12 @@
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.2197&longitude=14.7647&start_date=2023-09-10&end_date=2023-09-10&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FVienna&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
-      "seriesReport": null,
+      "seriesReport": {
+        "conditionRaw": "DRY",
+        "weatherObservationId": "weather_euroformula_2023_05-red_bull_ring-race-3_official_conditions",
+        "source": "Euroformula (Cronococa) official results sheet, conditions line",
+        "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 3 - Red Bull Ring.pdf"
+      },
       "observed": null,
       "modelWetDry": "dry",
       "detail": {
@@ -1043,7 +1118,7 @@
       },
       "sky": "rain",
       "wetDry": "wet",
-      "wetDrySource": "observed",
+      "wetDrySource": "series_report",
       "rainMm": 0.5,
       "cloudPct": 59,
       "windKph": 11.1,
@@ -1055,18 +1130,13 @@
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=45.6156&longitude=9.2811&start_date=2023-09-23&end_date=2023-09-23&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FRome&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
-      "seriesReport": null,
-      "observed": {
-        "summary": "Wet. The series' own Race 1 result sheet prints Track Status: WET (air 19.9 °C, track 21.2 °C, humidity 66%); the Race 2 and Race 3 sheets of the same weekend print DRY.",
-        "evidence": [
-          {
-            "kind": "report",
-            "source": "Euroformula Open, official Race 1 result sheet, Monza 2023",
-            "path": "data/career/raw/euroformula-2023/pdf/06-monza-race-1.pdf",
-            "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race%201%20-%20Monza.pdf"
-          }
-        ]
+      "seriesReport": {
+        "conditionRaw": "WET",
+        "weatherObservationId": "weather_euroformula_2023_06-monza-race-1_official_conditions",
+        "source": "Euroformula (Cronococa) official results sheet, conditions line",
+        "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 1 - Monza.pdf"
       },
+      "observed": null,
       "modelWetDry": "wet",
       "detail": {
         "timezone": "Europe/Rome",
@@ -1125,7 +1195,7 @@
       },
       "sky": "clear",
       "wetDry": "dry",
-      "wetDrySource": "reanalysis",
+      "wetDrySource": "series_report",
       "rainMm": 0,
       "cloudPct": 0,
       "windKph": 4.3,
@@ -1137,7 +1207,12 @@
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=45.6156&longitude=9.2811&start_date=2023-09-24&end_date=2023-09-24&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FRome&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
-      "seriesReport": null,
+      "seriesReport": {
+        "conditionRaw": "DRY",
+        "weatherObservationId": "weather_euroformula_2023_06-monza-race-2_official_conditions",
+        "source": "Euroformula (Cronococa) official results sheet, conditions line",
+        "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 2 - Monza.pdf"
+      },
       "observed": null,
       "modelWetDry": "dry",
       "detail": {
@@ -1187,7 +1262,7 @@
       },
       "sky": "clear",
       "wetDry": "dry",
-      "wetDrySource": "reanalysis",
+      "wetDrySource": "series_report",
       "rainMm": 0,
       "cloudPct": 0,
       "windKph": 6,
@@ -1199,7 +1274,12 @@
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=45.6156&longitude=9.2811&start_date=2023-09-24&end_date=2023-09-24&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FRome&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
-      "seriesReport": null,
+      "seriesReport": {
+        "conditionRaw": "DRY",
+        "weatherObservationId": "weather_euroformula_2023_06-monza-race-3_official_conditions",
+        "source": "Euroformula (Cronococa) official results sheet, conditions line",
+        "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 3 - Monza.pdf"
+      },
       "observed": null,
       "modelWetDry": "dry",
       "detail": {

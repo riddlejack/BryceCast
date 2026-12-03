@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T20:55:55.893Z",
+  "generatedAt": "2026-12-03T23:10:28.298Z",
   "source": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modeled, hourly)",
   "refresh": false,
   "races": 175,
@@ -10,9 +10,9 @@
     "session_sheet": 175
   },
   "byWetDrySource": {
-    "reanalysis": 116,
-    "observed": 8,
-    "series_report": 51
+    "series_report": 69,
+    "observed": 7,
+    "reanalysis": 99
   },
   "bySky": {
     "partly": 47,
@@ -155,13 +155,13 @@
     "data/career/raw/weather/open-meteo/indy-nxt/track_world_wide_technology_raceway/2026-06-07.json"
   ],
   "calibration": {
-    "races": 51,
-    "agree": 34,
-    "officialWetOrMixed": 13,
-    "modelCaughtWetOrMixed": 1,
-    "officialDry": 38,
-    "modelCalledDry": 33,
-    "allDryBaselineAgree": 38,
-    "skyRainAgree": 34
+    "races": 69,
+    "agree": 52,
+    "officialWetOrMixed": 14,
+    "modelCaughtWetOrMixed": 2,
+    "officialDry": 55,
+    "modelCalledDry": 50,
+    "allDryBaselineAgree": 55,
+    "skyRainAgree": 52
   }
 }

@@ -1,17 +1,17 @@
 {
   "schemaVersion": "brycecast.uiDataPackage.v1",
-  "generatedAt": "2026-12-03T21:31:26.440Z",
-  "sourceHash": "e4ee9a9e0188f11a5d6cfdfe16e70320195b15156165a11f9943bef9fcfadcfc",
+  "generatedAt": "2026-12-03T23:15:22.136Z",
+  "sourceHash": "550e61140463305e3036dddfed638b21dc2f47cb226f60481b0ac90461a5a44a",
   "asOfDate": "2026-09-19",
-  "baselineCommit": "edd1d1d",
+  "baselineCommit": "d21d022",
   "metricManifestBaselineCommit": "5636bb6",
-  "predictiveRaceIntelligenceRepoHead": "edd1d1d",
+  "predictiveRaceIntelligenceRepoHead": "d21d022",
   "sourceInventory": {
     "canonicalDataset": {
       "path": "data/career/career.dataset.json",
-      "bytes": 366436986,
-      "modifiedAt": "2026-11-18T09:45:39.821Z",
-      "sha256": "e4ee9a9e0188f11a5d6cfdfe16e70320195b15156165a11f9943bef9fcfadcfc"
+      "bytes": 366511840,
+      "modifiedAt": "2026-12-03T23:10:05.697Z",
+      "sha256": "550e61140463305e3036dddfed638b21dc2f47cb226f60481b0ac90461a5a44a"
     },
     "manifest": {
       "path": "analysis/ui-contract/ui-metric-manifest.json",
@@ -28,20 +28,20 @@
     "validationReport": {
       "path": "data/career/reports/validation-report.json",
       "bytes": 1167,
-      "modifiedAt": "2026-11-18T09:47:01.185Z",
-      "sha256": "94637ce73985df075b9b6e593fa155b18f8d494dc1ed954a55936fd66e2c20d0"
+      "modifiedAt": "2026-12-03T23:14:48.698Z",
+      "sha256": "1573c6d176bc4ef2a811e60e9bd8b52b6b5957c55d4cfe95607893eec72ef0c2"
     },
     "ingestionSummary": {
       "path": "data/career/reports/ingestion-summary.json",
       "bytes": 48790,
-      "modifiedAt": "2026-11-18T09:47:01.876Z",
-      "sha256": "24ca9891dfc20b165dda96a8a24eb51d3d7e43a087556632f82721a48fb8782a"
+      "modifiedAt": "2026-12-03T23:14:49.345Z",
+      "sha256": "b2c1654d57502513f9172457e0269fddeee614bbfcd5572c5b43ac17b1d2efda"
     },
     "coverageMatrix": {
       "path": "data/career/reports/career-coverage-matrix.json",
-      "bytes": 1501685,
-      "modifiedAt": "2026-11-18T09:47:02.826Z",
-      "sha256": "90d7f5d3fe264507e4c2fbc79cf90cd9a0177be86e565c8c93d374e7ea64bd56"
+      "bytes": 1501690,
+      "modifiedAt": "2026-12-03T23:14:50.192Z",
+      "sha256": "21e107e7a732e0bee1c3248924eb846f3159e428ff0464ceb1482114c8c9d587"
     },
     "historyBryce": {
       "path": "public/data/history-bryce.json",
@@ -57,9 +57,9 @@
     },
     "raceDebriefScores": {
       "path": "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
-      "bytes": 21641,
-      "modifiedAt": "2026-09-19T22:47:02.904Z",
-      "sha256": "e689a96a3f8adb9195458ea635eb39f6b6bb2586460c29f42c9303acff97f8c9"
+      "bytes": 21645,
+      "modifiedAt": "2026-12-03T23:14:57.449Z",
+      "sha256": "95ca2b6bd3966e7eb6f268e17ae7ed760bfc6ad593786cc2d8909da8faa000c8"
     },
     "indyNxtLapTimeline": {
       "path": "analysis/indy-nxt-discovery/output/tables/indy_nxt_lap_timeline.csv",
@@ -100,14 +100,14 @@
     "contextEventGapBoundary": {
       "path": "analysis/context-event-narrative-layer/output/gap_source_boundary_context.csv",
       "bytes": 9691,
-      "modifiedAt": "2026-11-18T09:48:03.432Z",
-      "sha256": "b408758511393779578a22bb957c9eaaa6dd87db47540365b7b8608b829c508e"
+      "modifiedAt": "2026-12-03T23:14:51.608Z",
+      "sha256": "888c68a1d6d3c24a78021d3d9426ef2a1154e504aa7e7d03495fbc55de77db0e"
     },
     "contextEventWeatherConditions": {
       "path": "analysis/context-event-narrative-layer/output/weather_condition_context.csv",
-      "bytes": 182015,
-      "modifiedAt": "2026-11-18T09:48:03.411Z",
-      "sha256": "40cf9c55d0f79164d1078954047de226889ec043f348a01845a8af187c2025df"
+      "bytes": 216721,
+      "modifiedAt": "2026-12-03T23:14:51.589Z",
+      "sha256": "abe13f4bd75f8645e7b96716e8bf259e453750a8e10e9ad0561634353ec5194f"
     },
     "prepSessionSignals": {
       "path": "analysis/indy-nxt-discovery/output/deep_dive/tables/prep_session_signals.csv",
@@ -177,9 +177,9 @@
     },
     "careerMetricParity": {
       "path": "analysis/career-parity/output/tables/career_metric_family_parity.csv",
-      "bytes": 17442,
-      "modifiedAt": "2026-11-18T04:33:24.463Z",
-      "sha256": "133faac8a137abe25e349c866a37b0215090db3fd3e1259df29777ea62ce2f37"
+      "bytes": 17471,
+      "modifiedAt": "2026-12-03T23:14:58.663Z",
+      "sha256": "e2ae40633068f1071e12a32a41f5f2b888bc91316f3fc8410b00dc9b825f765a"
     },
     "careerResultConversion": {
       "path": "analysis/career-parity/output/tables/career_result_conversion.csv",
@@ -267,9 +267,9 @@
     },
     "careerRaceWeatherOutput": {
       "path": "analysis/career-weather/output/race-weather.json",
-      "bytes": 435391,
-      "modifiedAt": "2026-12-03T20:55:56.459Z",
-      "sha256": "6c6c7f1b103663826a29797ea0fa77976ba6a0e0634fb851a7fc6c3aafc14b3e"
+      "bytes": 440565,
+      "modifiedAt": "2026-12-03T23:10:29.220Z",
+      "sha256": "f7fe91b8909bb483013a93ae9cfb77ac4e196efdc4fdfb97a114533fe81d0768"
     },
     "careerRaceWeatherBuilderScript": {
       "path": "scripts/build-career-race-weather.mjs",
@@ -279,9 +279,9 @@
     },
     "careerRaceWeatherObservedCalls": {
       "path": "analysis/career-weather/data/observed_calls.json",
-      "bytes": 7425,
-      "modifiedAt": "2026-12-03T20:46:22.159Z",
-      "sha256": "f41f7303b782ebad66aa90c487154f896fa25a4cb19e75948c6bb97ecd5a7068"
+      "bytes": 6852,
+      "modifiedAt": "2026-12-03T21:37:59.265Z",
+      "sha256": "1184e65ad1822547ffbf511d06de7f5804b1eb7b9ca9fd5b92867e68992f7322"
     },
     "careerAtlasOutput": {
       "path": "analysis/career-atlas/output/atlas.json",
@@ -460,38 +460,38 @@
     "predictiveSummary": {
       "path": "analysis/predictive-race-intelligence/output/summary.json",
       "bytes": 5025,
-      "modifiedAt": "2026-11-18T09:48:21.196Z",
-      "sha256": "c10a789160de6a64f963b8fb0a9eb8ebc481120c7ed63650d0767d9d14a53c6f"
+      "modifiedAt": "2026-12-03T23:15:08.627Z",
+      "sha256": "dcf07c7412ee67439433596986f1ae7196e20c5df87848a594264d63d38642e8"
     },
     "predictiveInventory": {
       "path": "analysis/predictive-race-intelligence/output/analytics_inventory_registry.json",
-      "bytes": 55526,
-      "modifiedAt": "2026-11-18T09:48:12.729Z",
-      "sha256": "91857f8bc812dbd4c1013dac72afe9dfd6d1397170c44614a3a1eae9899757d6"
+      "bytes": 55525,
+      "modifiedAt": "2026-12-03T23:15:00.447Z",
+      "sha256": "4dfed6635a86f7f8050830a164c081cf356d4bf8b27b6f257ff4c696ebd1af3f"
     },
     "predictiveModelScorecard": {
       "path": "analysis/predictive-race-intelligence/output/model_scorecard.json",
       "bytes": 8920,
-      "modifiedAt": "2026-11-18T09:48:13.120Z",
-      "sha256": "f3ec203eab5e06a5d0a3d8bdacc1a9012b2cd7602b23516ffecf5b8ff83e4f3b"
+      "modifiedAt": "2026-12-03T23:15:00.828Z",
+      "sha256": "d4f0d8dd4be667041087acbc334017e6cff260f7a6b04b6bff5db86531fbdd2d"
     },
     "predictiveContextPackManifest": {
       "path": "analysis/predictive-race-intelligence/output/context-packs/context-pack-manifest.json",
       "bytes": 62773,
-      "modifiedAt": "2026-11-18T09:48:39.570Z",
-      "sha256": "564aa76619075ea5256d43d5b71d0e905b1b6f28b22e805b07ed7c810ab6ecb8"
+      "modifiedAt": "2026-12-03T23:15:08.469Z",
+      "sha256": "254b826304514f681b11e5a318f545235354c9c927e83fce85dc866fa38dd6d4"
     },
     "predictiveCareerPriorMatrix": {
       "path": "analysis/predictive-race-intelligence/output/career_prior_matrix.csv",
-      "bytes": 32717,
-      "modifiedAt": "2026-11-18T09:48:12.870Z",
-      "sha256": "80c8f95d0fed049fd0a1585193126dc5c6cb217e5bae6dcecbbc33428cabf3b6"
+      "bytes": 32765,
+      "modifiedAt": "2026-12-03T23:15:00.581Z",
+      "sha256": "3fcbb3971a77d9b1bd3b3363508afb6810e24bf29b3b7e3187735c7f94ee66ea"
     },
     "predictiveIndyFeatureMatrix": {
       "path": "analysis/predictive-race-intelligence/output/indy_nxt_feature_matrix.csv",
-      "bytes": 42323,
-      "modifiedAt": "2026-11-18T09:48:12.881Z",
-      "sha256": "b465d866f0856906b0b6fc47335453a359f26f6f9e1d81cefc021e9cc8cfd5a6"
+      "bytes": 42327,
+      "modifiedAt": "2026-12-03T23:15:00.591Z",
+      "sha256": "40b3df1b9c805247facfa150ed68b3020cc56bab8a72364fd3de5b4fb332bb5e"
     },
     "predictiveBuilderScript": {
       "path": "analysis/predictive-race-intelligence/scripts/build_predictive_race_intelligence.py",
@@ -586,8 +586,8 @@
     "indyNxtCalendar": {
       "path": "public/data/indy-nxt-calendar.json",
       "bytes": 37393,
-      "modifiedAt": "2026-11-18T07:46:42.242Z",
-      "sha256": "3a0f7d53a777a83c85eb89ada44d5b30c80c4609ee884554cb1ff017619f3208"
+      "modifiedAt": "2026-12-03T23:15:21.646Z",
+      "sha256": "361cd51691f77cc39269ff11adfcda780a43ee4b803c78497ae6b55051980190"
     },
     "timingCoverageLedger": {
       "path": "data/historical-data-lake/catalog/timing-coverage-ledger.json",
@@ -613,7 +613,7 @@
   ],
   "predictiveRaceIntelligence": {
     "schemaVersion": "brycecast.predictiveRaceIntelligence.summary.v1",
-    "generatedAt": "2026-11-18T09:48:21Z",
+    "generatedAt": "2026-12-03T23:15:08Z",
     "asOfDate": "2026-09-19",
     "inventoryItems": 77,
     "careerPriorRows": 95,
@@ -709,10 +709,10 @@
     ],
     "contextPackRefs": [
       {
-        "bytes": 145334,
+        "bytes": 145363,
         "id": "career_lab_context",
         "path": "analysis/predictive-race-intelligence/output/context-packs/career-lab-context.json",
-        "sha256": "e29b0979d78fe2b0cbf859e0b4bd6b6f258fd4ebcc71315d30bf3bafe2d62b43",
+        "sha256": "2cfbebc012cb61b2f36bcf1036ca5ca684dc20f6e86e098d7d3df5a88d7da822",
         "sourceRefs": [
           "analysis/career-parity/output/tables/career_series_result_summary.csv",
           "analysis/career-parity/output/tables/career_metric_family_parity.csv",
@@ -720,20 +720,20 @@
           "analysis/predictive-race-intelligence/output/career_prior_matrix.csv"
         ],
         "type": "career_lab",
-        "modifiedAt": "2026-11-18T09:48:20.605Z"
+        "modifiedAt": "2026-12-03T23:15:08.070Z"
       },
       {
         "bytes": 2913,
         "id": "live_race_day_context",
         "path": "analysis/predictive-race-intelligence/output/context-packs/live-race-day-context.json",
-        "sha256": "a3ed52a7d65101033e13f2e1dddeb0106ba80b1798b7fd28e8f6255f08e143c4",
+        "sha256": "e9a7a4d4a0f8be50e21b469458d0edc605740df9c60bdad8ce5d4dd1d6f5ccc7",
         "sourceRefs": [
           "docs/contracts/LIVE_RACE_DAY_PRODUCT_CONTRACT.md",
           "scripts/api-server.mjs",
           "scripts/live-source-endpoints.mjs"
         ],
         "type": "live_race_day",
-        "modifiedAt": "2026-11-18T09:48:39.292Z"
+        "modifiedAt": "2026-12-03T23:15:08.197Z"
       },
       {
         "bytes": 5742,
@@ -743,7 +743,7 @@
         "roundIndex": 2,
         "seasonYear": 2024,
         "sessionId": "session_indy_nxt_2024_6314",
-        "sha256": "9be5911f7a7556355b55f72f37c8626597c9617e2ac8e071c741aec3b31b2f07",
+        "sha256": "6b2820af28797063261d6bf5105c5b728e2ef8cd29abd9267031e92ae2c1d646",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -756,7 +756,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:14.690Z"
+        "modifiedAt": "2026-12-03T23:15:02.321Z"
       },
       {
         "bytes": 5781,
@@ -766,7 +766,7 @@
         "roundIndex": 3,
         "seasonYear": 2024,
         "sessionId": "session_indy_nxt_2024_6315",
-        "sha256": "6c0fab5ec3e9aa1bbb6251a2b1d831e113defe5bdd5445f73dd3f7a1fd3276d9",
+        "sha256": "b8f76c90f0c124d60aafc90e85144b2251e69e8616d3951c88d994d3af0fb7bf",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -779,7 +779,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:14.820Z"
+        "modifiedAt": "2026-12-03T23:15:02.449Z"
       },
       {
         "bytes": 5753,
@@ -789,7 +789,7 @@
         "roundIndex": 6,
         "seasonYear": 2024,
         "sessionId": "session_indy_nxt_2024_6316",
-        "sha256": "e7d367ec9a6a5ee0387e5a1aa7d90d5c954e2d65b631f1b9c5c553c4a92a3afa",
+        "sha256": "a9a58730783b5db58d17c52457ce6383b6c47a514be823b4fed12e25530d1fa4",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -802,7 +802,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:15.227Z"
+        "modifiedAt": "2026-12-03T23:15:02.835Z"
       },
       {
         "bytes": 5764,
@@ -812,7 +812,7 @@
         "roundIndex": 7,
         "seasonYear": 2024,
         "sessionId": "session_indy_nxt_2024_6317",
-        "sha256": "b4bafe85c018b411ae993ab6f72fd6c5c6419de2c61e88866b0803db68c7fbd1",
+        "sha256": "e1631f58a28e245312a7cd6f97704489a5b38522b84bac41c7d0ef04bf8605ed",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -825,7 +825,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:15.358Z"
+        "modifiedAt": "2026-12-03T23:15:02.963Z"
       },
       {
         "bytes": 5753,
@@ -835,7 +835,7 @@
         "roundIndex": 9,
         "seasonYear": 2024,
         "sessionId": "session_indy_nxt_2024_6318",
-        "sha256": "beccc669a2c6058c34e4b5c72a58c90ea72f089058ee5ba5db6fb99cb31103e6",
+        "sha256": "e081d03ca83e720a45343a859a853ee4869ac07e8889558e65493df9cb7a091f",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -848,7 +848,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:15.625Z"
+        "modifiedAt": "2026-12-03T23:15:03.220Z"
       },
       {
         "bytes": 5757,
@@ -858,7 +858,7 @@
         "roundIndex": 10,
         "seasonYear": 2024,
         "sessionId": "session_indy_nxt_2024_6319",
-        "sha256": "02a6780d48c7a5a26bcfe9255facb719ce45d568ae9b164ecc2130aea487cde3",
+        "sha256": "db5fdbecdef5a923bdb6e9f950189b4a8398bf7ad7c33f9938d99625f38e4fb4",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -871,7 +871,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:15.757Z"
+        "modifiedAt": "2026-12-03T23:15:03.349Z"
       },
       {
         "bytes": 5730,
@@ -881,7 +881,7 @@
         "roundIndex": 11,
         "seasonYear": 2024,
         "sessionId": "session_indy_nxt_2024_6320",
-        "sha256": "8af1eaff3ca0f4a21d35e70fe55b6dd9890cce00848a5e46b4a3bde24db0358a",
+        "sha256": "076af42d98232f3bd1c836e600ea7a0f38882cd783390457d57b8aeec60539e7",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -894,7 +894,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:15.889Z"
+        "modifiedAt": "2026-12-03T23:15:03.477Z"
       },
       {
         "bytes": 5756,
@@ -904,7 +904,7 @@
         "roundIndex": 12,
         "seasonYear": 2024,
         "sessionId": "session_indy_nxt_2024_6321",
-        "sha256": "cc15f1f6dde049ad251c62fcfdfec0b7badce5ebef263e6cdd252e9a8e22f317",
+        "sha256": "b696e3b82bfe07c4bd3c8279a2919fcdc3766deb10636e2903821491bffa073c",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -917,7 +917,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:16.020Z"
+        "modifiedAt": "2026-12-03T23:15:03.606Z"
       },
       {
         "bytes": 5774,
@@ -927,7 +927,7 @@
         "roundIndex": 13,
         "seasonYear": 2024,
         "sessionId": "session_indy_nxt_2024_6322",
-        "sha256": "89ee17d3f28eb01595abf9f7d44e871578435c27055ebd924dcaa3e705d90131",
+        "sha256": "d5c2dfc70cbaf617f4e252d458e7a95f015ab5d604a3bada4175eac821f4aad5",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -940,7 +940,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:16.156Z"
+        "modifiedAt": "2026-12-03T23:15:03.735Z"
       },
       {
         "bytes": 5796,
@@ -950,7 +950,7 @@
         "roundIndex": 14,
         "seasonYear": 2024,
         "sessionId": "session_indy_nxt_2024_6323",
-        "sha256": "0706c3fbdefa567741a1d86de62295b740800cc69a50f978ceefe6e558a0feb0",
+        "sha256": "6d6bfa58ee7e0a19a0c254c9d8116e3d0a97b4133f9808e71a524d849a811451",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -963,7 +963,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:16.289Z"
+        "modifiedAt": "2026-12-03T23:15:03.863Z"
       },
       {
         "bytes": 5785,
@@ -973,7 +973,7 @@
         "roundIndex": 1,
         "seasonYear": 2024,
         "sessionId": "session_indy_nxt_2024_6324",
-        "sha256": "cf3a56e6a486f0cc01bcecd56bcfc44cfc976c78e067fb565f886f35e887f39d",
+        "sha256": "6672104ba79809c3648d259f13b6178aedb980e372041fad8405d85b904637cf",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -986,7 +986,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:14.553Z"
+        "modifiedAt": "2026-12-03T23:15:02.192Z"
       },
       {
         "bytes": 5675,
@@ -996,7 +996,7 @@
         "roundIndex": 4,
         "seasonYear": 2024,
         "sessionId": "session_indy_nxt_2024_6325",
-        "sha256": "3bb834760375fd109bc7a1fd71aef35cc57a42c6b9dcd8eafa86c687adf625d6",
+        "sha256": "e15a84352b48efd238d7734509d34278976da19808ca74777993e410b8bbc140",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1009,7 +1009,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:14.956Z"
+        "modifiedAt": "2026-12-03T23:15:02.578Z"
       },
       {
         "bytes": 5795,
@@ -1019,7 +1019,7 @@
         "roundIndex": 5,
         "seasonYear": 2024,
         "sessionId": "session_indy_nxt_2024_6326",
-        "sha256": "1a345ff27757822a86c4bdd00584d9ec04bb5f58ff4928a90168b79d0a6b9e79",
+        "sha256": "0a352a207714ceea32588881567bab01d295c0d3f6a4aeef0e2d1386e25a299a",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1032,7 +1032,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:15.087Z"
+        "modifiedAt": "2026-12-03T23:15:02.706Z"
       },
       {
         "bytes": 5779,
@@ -1042,7 +1042,7 @@
         "roundIndex": 8,
         "seasonYear": 2024,
         "sessionId": "session_indy_nxt_2024_6327",
-        "sha256": "6e5ebf6f350e151428e9c6ec55d34b1a72fd57658da8636876a9033d2b0915df",
+        "sha256": "b45769aa155760a53d2800987843ad24e13ab7212d6cc67e6028ff4ebc7a2297",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1055,7 +1055,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:15.489Z"
+        "modifiedAt": "2026-12-03T23:15:03.092Z"
       },
       {
         "bytes": 5751,
@@ -1065,7 +1065,7 @@
         "roundIndex": 10,
         "seasonYear": 2025,
         "sessionId": "session_indy_nxt_2025_6442",
-        "sha256": "462c90f6e0c0f769bac51423b7f584d8eb4f5a877b8d65ad8a52e6a84548d4c7",
+        "sha256": "3d61aa17140b2484189ba71b4dda71dfc837896f5142bb9e8609f544898e2cc4",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1078,7 +1078,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:17.612Z"
+        "modifiedAt": "2026-12-03T23:15:05.169Z"
       },
       {
         "bytes": 5767,
@@ -1088,7 +1088,7 @@
         "roundIndex": 4,
         "seasonYear": 2025,
         "sessionId": "session_indy_nxt_2025_6443",
-        "sha256": "75b00225455551df33a2a5162502bb61fea7201fbe06ae178a79570b447823c3",
+        "sha256": "b48516b2b13128148bed3e21569fb021b73c15270bcee21273eef1ef488b6cfd",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1101,7 +1101,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:16.820Z"
+        "modifiedAt": "2026-12-03T23:15:04.380Z"
       },
       {
         "bytes": 5774,
@@ -1111,7 +1111,7 @@
         "roundIndex": 3,
         "seasonYear": 2025,
         "sessionId": "session_indy_nxt_2025_6444",
-        "sha256": "aaaa3352bd1bc8ba8cbed6632905a3068fd5badfab73682a8c1d190ea779219c",
+        "sha256": "f949b6d59022c384140446d27a67de6da4c921d1e639afd5b2fcd19b4c6c121f",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1124,7 +1124,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:16.686Z"
+        "modifiedAt": "2026-12-03T23:15:04.251Z"
       },
       {
         "bytes": 5734,
@@ -1134,7 +1134,7 @@
         "roundIndex": 2,
         "seasonYear": 2025,
         "sessionId": "session_indy_nxt_2025_6445",
-        "sha256": "0358b0eb485d9590e15f6652dba5e3604a5d9b5c65bc274e896052f014a436fa",
+        "sha256": "2cc9ea619d036ba72da5b8e4d8ed69925a27c3458002a795a41af213a5c5b991",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1147,7 +1147,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:16.552Z"
+        "modifiedAt": "2026-12-03T23:15:04.122Z"
       },
       {
         "bytes": 5833,
@@ -1157,7 +1157,7 @@
         "roundIndex": 1,
         "seasonYear": 2025,
         "sessionId": "session_indy_nxt_2025_6446",
-        "sha256": "d5ea198399bba0114e2068fcd043adb1f9e5bb2dc666ed59867812c601d3a824",
+        "sha256": "44e4507a38bbb63f48ba26f5b5a42b7e7943d3a8faa9df8c0057e8b74d20c77c",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1170,7 +1170,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:16.421Z"
+        "modifiedAt": "2026-12-03T23:15:03.992Z"
       },
       {
         "bytes": 5762,
@@ -1180,7 +1180,7 @@
         "roundIndex": 14,
         "seasonYear": 2025,
         "sessionId": "session_indy_nxt_2025_6447",
-        "sha256": "380e7818b07c64b114ce5630bd6890b8656678bba918acf2039211d87d6fb2ce",
+        "sha256": "d2e49b3383b1ae64d3d1374e6e73a1e909a75fe63e84b6eaffbe43cbd7e94892",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1193,7 +1193,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:18.137Z"
+        "modifiedAt": "2026-12-03T23:15:05.683Z"
       },
       {
         "bytes": 5761,
@@ -1203,7 +1203,7 @@
         "roundIndex": 13,
         "seasonYear": 2025,
         "sessionId": "session_indy_nxt_2025_6448",
-        "sha256": "dd43b705f9125dd638f619131fa75725d205aff64a7d9767a9acee27e8d97a29",
+        "sha256": "2e70028b36f538cc9c3d6120341b0dbc77eb3eebef98b809abbfd541dcac2fea",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1216,7 +1216,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:18.005Z"
+        "modifiedAt": "2026-12-03T23:15:05.554Z"
       },
       {
         "bytes": 5752,
@@ -1226,7 +1226,7 @@
         "roundIndex": 12,
         "seasonYear": 2025,
         "sessionId": "session_indy_nxt_2025_6449",
-        "sha256": "9494055f6e1d92db9669dcf304c9dcd581c5bc0523a6c4c72704fb47a91a6aae",
+        "sha256": "c6407dbe5563af951af5996977f07142dd6cf7091c5ad4f96175d0ccd4638e29",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1239,7 +1239,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:17.874Z"
+        "modifiedAt": "2026-12-03T23:15:05.426Z"
       },
       {
         "bytes": 5782,
@@ -1249,7 +1249,7 @@
         "roundIndex": 11,
         "seasonYear": 2025,
         "sessionId": "session_indy_nxt_2025_6450",
-        "sha256": "cdb3f3b853a7142c32dc12eadac50c510d1f3bd4c86d1f43439d9c46d1efd1a8",
+        "sha256": "3d299ce6223a6ddc1b4c0d68d8718f5a9a9f26ed663393fc6edc0f572fe563b1",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1262,7 +1262,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:17.743Z"
+        "modifiedAt": "2026-12-03T23:15:05.298Z"
       },
       {
         "bytes": 5746,
@@ -1272,7 +1272,7 @@
         "roundIndex": 9,
         "seasonYear": 2025,
         "sessionId": "session_indy_nxt_2025_6451",
-        "sha256": "cce5d3023db6a030ad764ecfb4589108f20a7732a0dceca7ea819ce407ebbeb2",
+        "sha256": "b7e10d3d4db658d7bf4740a087230ac5a3cb54a27f953b863bf9514f4eba48f1",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1285,7 +1285,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:17.481Z"
+        "modifiedAt": "2026-12-03T23:15:05.040Z"
       },
       {
         "bytes": 5750,
@@ -1295,7 +1295,7 @@
         "roundIndex": 8,
         "seasonYear": 2025,
         "sessionId": "session_indy_nxt_2025_6452",
-        "sha256": "091e25dbb4521eb9da82a749834c5a791025110a652384b274a8a9fe6e01174c",
+        "sha256": "9ebd508cf899ac2bb67b3c785f1aac3af85fae8156af8f54ecc01d3a1519790d",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1308,7 +1308,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:17.349Z"
+        "modifiedAt": "2026-12-03T23:15:04.897Z"
       },
       {
         "bytes": 5736,
@@ -1318,7 +1318,7 @@
         "roundIndex": 7,
         "seasonYear": 2025,
         "sessionId": "session_indy_nxt_2025_6453",
-        "sha256": "c71b9769c17825f6662623d1fa31c54c88dbb44f5106367956fc740ada0cbf1e",
+        "sha256": "52651369305bb0c21bd5000504e5eab67b87cb69b7cd9d1a73781d2e07838fc3",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1331,7 +1331,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:17.218Z"
+        "modifiedAt": "2026-12-03T23:15:04.767Z"
       },
       {
         "bytes": 5762,
@@ -1341,7 +1341,7 @@
         "roundIndex": 6,
         "seasonYear": 2025,
         "sessionId": "session_indy_nxt_2025_6454",
-        "sha256": "3d2fd024cb9c0a52a11d048fa250a9d84493d8b24a7808bcdce1518c20e4d23f",
+        "sha256": "9fef494637549016da631aa03f734c52704ffbc8c6d5148b7f1a3908e3e73954",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1354,7 +1354,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:17.086Z"
+        "modifiedAt": "2026-12-03T23:15:04.638Z"
       },
       {
         "bytes": 5737,
@@ -1364,7 +1364,7 @@
         "roundIndex": 5,
         "seasonYear": 2025,
         "sessionId": "session_indy_nxt_2025_6455",
-        "sha256": "99da03a3a02b920d24a0cbc22b6326a2c5aca72aabde6699c2e09fb8592571da",
+        "sha256": "38fc9954fdbe707239e87cb85421a951ed81654ab7922efe7e28083e96f98ddc",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1377,7 +1377,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:16.954Z"
+        "modifiedAt": "2026-12-03T23:15:04.509Z"
       },
       {
         "bytes": 5777,
@@ -1387,7 +1387,7 @@
         "roundIndex": 7,
         "seasonYear": 2026,
         "sessionId": "session_indy_nxt_2026_6749",
-        "sha256": "0c86d92f5b25489f223effb1f1f8d5dcefe51915177fa1d942013dd70a724326",
+        "sha256": "d52a2b9bef66550cbdcaac35f48089355770c1f668608ec33baf4a032a7a8aa1",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1400,7 +1400,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:19.059Z"
+        "modifiedAt": "2026-12-03T23:15:06.583Z"
       },
       {
         "bytes": 5768,
@@ -1410,7 +1410,7 @@
         "roundIndex": 3,
         "seasonYear": 2026,
         "sessionId": "session_indy_nxt_2026_6750",
-        "sha256": "3b3a7e87b3fc086c38ee3a4e77f41bda1cc6e31e1a72de7009e2f505f011c5af",
+        "sha256": "00eac1524bc94c85b897e2479ae41c1e612e99594d47938993aed0d6c07b3f0a",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1423,17 +1423,17 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:18.536Z"
+        "modifiedAt": "2026-12-03T23:15:06.069Z"
       },
       {
-        "bytes": 5785,
+        "bytes": 5789,
         "eventStartDate": "2026-02-27",
         "id": "debrief_session_indy_nxt_2026_6751",
         "path": "analysis/predictive-race-intelligence/output/context-packs/race-debriefs/debrief_session_indy_nxt_2026_6751.json",
         "roundIndex": 1,
         "seasonYear": 2026,
         "sessionId": "session_indy_nxt_2026_6751",
-        "sha256": "c6e73c9f37320338459a2c327d0eaf0fc4a6616079f086363699adb8d6be6d12",
+        "sha256": "88648184bf0bd91d9aef893ba625cd61fee2d4f050c05e9067fe97fcd8ac09e9",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1446,7 +1446,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:18.271Z"
+        "modifiedAt": "2026-12-03T23:15:05.812Z"
       },
       {
         "bytes": 5774,
@@ -1456,7 +1456,7 @@
         "roundIndex": 4,
         "seasonYear": 2026,
         "sessionId": "session_indy_nxt_2026_6752",
-        "sha256": "0807672beb374a0bcb506745fb010a9e3dcb0bbabe42605f25c6a1c5ea91944b",
+        "sha256": "f00b176c96e5dde9161d96be86221847b2cd87f7cece421d9cd3549d23a02ffa",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1469,7 +1469,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:18.667Z"
+        "modifiedAt": "2026-12-03T23:15:06.198Z"
       },
       {
         "bytes": 5784,
@@ -1479,7 +1479,7 @@
         "roundIndex": 2,
         "seasonYear": 2026,
         "sessionId": "session_indy_nxt_2026_6753",
-        "sha256": "366cb49346eef94e45e4302ec9562bedcd506ce8a3ac7404be0569446a43b013",
+        "sha256": "1c8e1c9a1a3174e294e065260e1a6a59a196bd0aeddcd5ad12b0f45e4328d552",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1492,7 +1492,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:18.405Z"
+        "modifiedAt": "2026-12-03T23:15:05.940Z"
       },
       {
         "bytes": 5753,
@@ -1502,7 +1502,7 @@
         "roundIndex": 10,
         "seasonYear": 2026,
         "sessionId": "session_indy_nxt_2026_6754",
-        "sha256": "423ee1ae70bb04dc3f299cdbf80882df86ac36235ed22ace9a9b97d0eb47bd0a",
+        "sha256": "eaaf097b840c61897ae48717d3570c4368adb2e351075897afa51e016f3d262e",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1515,7 +1515,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:19.450Z"
+        "modifiedAt": "2026-12-03T23:15:06.969Z"
       },
       {
         "bytes": 5800,
@@ -1525,7 +1525,7 @@
         "roundIndex": 13,
         "seasonYear": 2026,
         "sessionId": "session_indy_nxt_2026_6755",
-        "sha256": "459f9ef85f09ab04b2026785b7c6a1805f080bf7b65745cadf49a37cf870c5c4",
+        "sha256": "c3599fa69eed7f0ddaeb57b0fecf6d675c917a670a662a777cc10846180c0a47",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1538,7 +1538,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:19.854Z"
+        "modifiedAt": "2026-12-03T23:15:07.355Z"
       },
       {
         "bytes": 5797,
@@ -1548,7 +1548,7 @@
         "roundIndex": 5,
         "seasonYear": 2026,
         "sessionId": "session_indy_nxt_2026_6756",
-        "sha256": "a01993f4a04464412dc14e6f34f03774fa88f4137e287c46385f06f5808f47ad",
+        "sha256": "53d87182324b653e07f1b1760b710a80c9fb1f0e8a265669822367d634b64d6f",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1561,7 +1561,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:18.797Z"
+        "modifiedAt": "2026-12-03T23:15:06.326Z"
       },
       {
         "bytes": 5779,
@@ -1571,7 +1571,7 @@
         "roundIndex": 15,
         "seasonYear": 2026,
         "sessionId": "session_indy_nxt_2026_6757",
-        "sha256": "a74eda47996d4a440b2306753b122d2512caa89acb6c7ddb5664983820b23983",
+        "sha256": "8eb88fee3668313c2fd0205659a3a989919568f1b1573a7c2c9027eab4ad975b",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1584,7 +1584,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:20.118Z"
+        "modifiedAt": "2026-12-03T23:15:07.612Z"
       },
       {
         "bytes": 5780,
@@ -1594,7 +1594,7 @@
         "roundIndex": 17,
         "seasonYear": 2026,
         "sessionId": "session_indy_nxt_2026_6758",
-        "sha256": "1764751d00d518720afd51d1bb3ebc03179380b46861e416b8ee85ed32ea5ac3",
+        "sha256": "cebce3fe35aae8f7090521fe7aab44f2b6604964dc0086f66b090e2a5a1f6175",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1607,7 +1607,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:20.387Z"
+        "modifiedAt": "2026-12-03T23:15:07.869Z"
       },
       {
         "bytes": 5779,
@@ -1617,7 +1617,7 @@
         "roundIndex": 16,
         "seasonYear": 2026,
         "sessionId": "session_indy_nxt_2026_6759",
-        "sha256": "eb92c3d71d8d0260e552064bc885e9a7153694c24f5e8aab0aff51e65bba184c",
+        "sha256": "139b6785bcf72a9cc1e02bf4d4132a6a439a7db7390acbffa959d35a4e89f864",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1630,7 +1630,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:20.249Z"
+        "modifiedAt": "2026-12-03T23:15:07.740Z"
       },
       {
         "bytes": 5787,
@@ -1640,7 +1640,7 @@
         "roundIndex": 12,
         "seasonYear": 2026,
         "sessionId": "session_indy_nxt_2026_6760",
-        "sha256": "872597ad45b2c66568a7e26ed8c7ef978d5556acd67bad079b7ae9c4720ee525",
+        "sha256": "e47ad1ce0d0efabedf67b00654c496a6aa788ff95b0153d9a0bbd2812efe573c",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1653,7 +1653,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:19.715Z"
+        "modifiedAt": "2026-12-03T23:15:07.227Z"
       },
       {
         "bytes": 5784,
@@ -1663,7 +1663,7 @@
         "roundIndex": 11,
         "seasonYear": 2026,
         "sessionId": "session_indy_nxt_2026_6761",
-        "sha256": "e1c654cbe1b4569f8e2e2910b6db1e58c6afcb67b5ec5860f5906ef730e351dd",
+        "sha256": "9701845513349e31efe7a1bc616fd576d250223d5767c45cf37e3ce674a4dc53",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1676,7 +1676,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:19.580Z"
+        "modifiedAt": "2026-12-03T23:15:07.098Z"
       },
       {
         "bytes": 5793,
@@ -1686,7 +1686,7 @@
         "roundIndex": 9,
         "seasonYear": 2026,
         "sessionId": "session_indy_nxt_2026_6762",
-        "sha256": "525e2334cd8b68ad50bc1a2d1de2b8dc2979465205f5f5fc8a9acdcbe7d71dd8",
+        "sha256": "86aba4020e236df5b76a45afffad08c188d0d3268fde093d2080891bf0ef3173",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1699,7 +1699,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:19.319Z"
+        "modifiedAt": "2026-12-03T23:15:06.841Z"
       },
       {
         "bytes": 5807,
@@ -1709,7 +1709,7 @@
         "roundIndex": 8,
         "seasonYear": 2026,
         "sessionId": "session_indy_nxt_2026_6763",
-        "sha256": "36405d1f0f8c95d6e1f46e5e7096bd4a6c72ede43eaf34e632683ff66cbb4c27",
+        "sha256": "db72e99e62d90c57b5bfd3d1bb9422d3ca862102c4c859792a25fbe4e8861de6",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1722,7 +1722,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:19.188Z"
+        "modifiedAt": "2026-12-03T23:15:06.712Z"
       },
       {
         "bytes": 5780,
@@ -1732,7 +1732,7 @@
         "roundIndex": 14,
         "seasonYear": 2026,
         "sessionId": "session_indy_nxt_2026_6764",
-        "sha256": "339cdf9b42579c8ae2dedf7933d22296a0b079c6b91faecf8a45e58d5ef98db9",
+        "sha256": "746ed2e3002c7108a2310e4730597f1c7c5ac2ab0dae5bccaa3b973fa26b1902",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1745,7 +1745,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:19.985Z"
+        "modifiedAt": "2026-12-03T23:15:07.483Z"
       },
       {
         "bytes": 5814,
@@ -1755,7 +1755,7 @@
         "roundIndex": 6,
         "seasonYear": 2026,
         "sessionId": "session_indy_nxt_2026_6765",
-        "sha256": "6740d2f68d047d8d54adfa9f8b880f935587fbc85087bfe47dd596a0ab137e62",
+        "sha256": "665ac738f051ae3d110fd1c8ade5afbe12c993a2572d1014cdad74fa433cf432",
         "sourceRefs": [
           "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
           "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -1768,7 +1768,7 @@
           "data/career/career.dataset.json"
         ],
         "type": "race_debrief",
-        "modifiedAt": "2026-11-18T09:48:18.928Z"
+        "modifiedAt": "2026-12-03T23:15:06.455Z"
       }
     ],
     "sourceRefs": [
@@ -2324,14 +2324,14 @@
         "bytes": 2913,
         "id": "live_race_day_context",
         "path": "analysis/predictive-race-intelligence/output/context-packs/live-race-day-context.json",
-        "sha256": "a3ed52a7d65101033e13f2e1dddeb0106ba80b1798b7fd28e8f6255f08e143c4",
+        "sha256": "e9a7a4d4a0f8be50e21b469458d0edc605740df9c60bdad8ce5d4dd1d6f5ccc7",
         "sourceRefs": [
           "docs/contracts/LIVE_RACE_DAY_PRODUCT_CONTRACT.md",
           "scripts/api-server.mjs",
           "scripts/live-source-endpoints.mjs"
         ],
         "type": "live_race_day",
-        "modifiedAt": "2026-11-18T09:48:39.292Z"
+        "modifiedAt": "2026-12-03T23:15:08.197Z"
       },
       "fixtures": [
         {
@@ -14518,7 +14518,7 @@
             "roundIndex": 17,
             "seasonYear": 2026,
             "sessionId": "session_indy_nxt_2026_6758",
-            "sha256": "1764751d00d518720afd51d1bb3ebc03179380b46861e416b8ee85ed32ea5ac3",
+            "sha256": "cebce3fe35aae8f7090521fe7aab44f2b6604964dc0086f66b090e2a5a1f6175",
             "sourceRefs": [
               "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
               "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -14531,7 +14531,7 @@
               "data/career/career.dataset.json"
             ],
             "type": "race_debrief",
-            "modifiedAt": "2026-11-18T09:48:20.387Z"
+            "modifiedAt": "2026-12-03T23:15:07.869Z"
           },
           "sessionId": "session_indy_nxt_2026_6758",
           "raceLabel": "2026 Grand Prix of Monterey Race 2 R2",
@@ -14650,8 +14650,8 @@
               "key": "context-pack:analysis_indy_nxt_discovery_output_deep_dive_tables_race_debrief_scores_csv",
               "path": "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
               "note": "debrief score",
-              "bytes": 21641,
-              "sha256": "e689a96a3f8adb9195458ea635eb39f6b6bb2586460c29f42c9303acff97f8c9"
+              "bytes": 21645,
+              "sha256": "95ca2b6bd3966e7eb6f268e17ae7ed760bfc6ad593786cc2d8909da8faa000c8"
             },
             {
               "key": "context-pack:analysis_indy_nxt_discovery_output_deep_dive_tables_full_field_lap_dynamics_by_r",
@@ -14706,8 +14706,8 @@
               "key": "context-pack:data_career_career_dataset_json",
               "path": "data/career/career.dataset.json",
               "note": "canonical event/session chronology",
-              "bytes": 366436986,
-              "sha256": "e4ee9a9e0188f11a5d6cfdfe16e70320195b15156165a11f9943bef9fcfadcfc"
+              "bytes": 366511840,
+              "sha256": "550e61140463305e3036dddfed638b21dc2f47cb226f60481b0ac90461a5a44a"
             }
           ]
         },
@@ -14722,7 +14722,7 @@
             "roundIndex": 8,
             "seasonYear": 2024,
             "sessionId": "session_indy_nxt_2024_6327",
-            "sha256": "6e5ebf6f350e151428e9c6ec55d34b1a72fd57658da8636876a9033d2b0915df",
+            "sha256": "b45769aa155760a53d2800987843ad24e13ab7212d6cc67e6028ff4ebc7a2297",
             "sourceRefs": [
               "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
               "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -14735,7 +14735,7 @@
               "data/career/career.dataset.json"
             ],
             "type": "race_debrief",
-            "modifiedAt": "2026-11-18T09:48:15.489Z"
+            "modifiedAt": "2026-12-03T23:15:03.092Z"
           },
           "sessionId": "session_indy_nxt_2024_6327",
           "raceLabel": "2024 Grand Prix of Monterey Race 2 R2",
@@ -14854,8 +14854,8 @@
               "key": "context-pack:analysis_indy_nxt_discovery_output_deep_dive_tables_race_debrief_scores_csv",
               "path": "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
               "note": "debrief score",
-              "bytes": 21641,
-              "sha256": "e689a96a3f8adb9195458ea635eb39f6b6bb2586460c29f42c9303acff97f8c9"
+              "bytes": 21645,
+              "sha256": "95ca2b6bd3966e7eb6f268e17ae7ed760bfc6ad593786cc2d8909da8faa000c8"
             },
             {
               "key": "context-pack:analysis_indy_nxt_discovery_output_deep_dive_tables_full_field_lap_dynamics_by_r",
@@ -14910,8 +14910,8 @@
               "key": "context-pack:data_career_career_dataset_json",
               "path": "data/career/career.dataset.json",
               "note": "canonical event/session chronology",
-              "bytes": 366436986,
-              "sha256": "e4ee9a9e0188f11a5d6cfdfe16e70320195b15156165a11f9943bef9fcfadcfc"
+              "bytes": 366511840,
+              "sha256": "550e61140463305e3036dddfed638b21dc2f47cb226f60481b0ac90461a5a44a"
             }
           ]
         },
@@ -14926,7 +14926,7 @@
             "roundIndex": 12,
             "seasonYear": 2025,
             "sessionId": "session_indy_nxt_2025_6449",
-            "sha256": "9494055f6e1d92db9669dcf304c9dcd581c5bc0523a6c4c72704fb47a91a6aae",
+            "sha256": "c6407dbe5563af951af5996977f07142dd6cf7091c5ad4f96175d0ccd4638e29",
             "sourceRefs": [
               "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
               "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -14939,7 +14939,7 @@
               "data/career/career.dataset.json"
             ],
             "type": "race_debrief",
-            "modifiedAt": "2026-11-18T09:48:17.874Z"
+            "modifiedAt": "2026-12-03T23:15:05.426Z"
           },
           "sessionId": "session_indy_nxt_2025_6449",
           "raceLabel": "2025 Grand Prix of Portland",
@@ -15058,8 +15058,8 @@
               "key": "context-pack:analysis_indy_nxt_discovery_output_deep_dive_tables_race_debrief_scores_csv",
               "path": "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
               "note": "debrief score",
-              "bytes": 21641,
-              "sha256": "e689a96a3f8adb9195458ea635eb39f6b6bb2586460c29f42c9303acff97f8c9"
+              "bytes": 21645,
+              "sha256": "95ca2b6bd3966e7eb6f268e17ae7ed760bfc6ad593786cc2d8909da8faa000c8"
             },
             {
               "key": "context-pack:analysis_indy_nxt_discovery_output_deep_dive_tables_full_field_lap_dynamics_by_r",
@@ -15114,8 +15114,8 @@
               "key": "context-pack:data_career_career_dataset_json",
               "path": "data/career/career.dataset.json",
               "note": "canonical event/session chronology",
-              "bytes": 366436986,
-              "sha256": "e4ee9a9e0188f11a5d6cfdfe16e70320195b15156165a11f9943bef9fcfadcfc"
+              "bytes": 366511840,
+              "sha256": "550e61140463305e3036dddfed638b21dc2f47cb226f60481b0ac90461a5a44a"
             }
           ]
         }
@@ -15133,7 +15133,7 @@
           "roundIndex": 2,
           "seasonYear": 2024,
           "sessionId": "session_indy_nxt_2024_6314",
-          "sha256": "9be5911f7a7556355b55f72f37c8626597c9617e2ac8e071c741aec3b31b2f07",
+          "sha256": "6b2820af28797063261d6bf5105c5b728e2ef8cd29abd9267031e92ae2c1d646",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15146,7 +15146,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:14.690Z"
+          "modifiedAt": "2026-12-03T23:15:02.321Z"
         },
         {
           "bytes": 5781,
@@ -15156,7 +15156,7 @@
           "roundIndex": 3,
           "seasonYear": 2024,
           "sessionId": "session_indy_nxt_2024_6315",
-          "sha256": "6c0fab5ec3e9aa1bbb6251a2b1d831e113defe5bdd5445f73dd3f7a1fd3276d9",
+          "sha256": "b8f76c90f0c124d60aafc90e85144b2251e69e8616d3951c88d994d3af0fb7bf",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15169,7 +15169,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:14.820Z"
+          "modifiedAt": "2026-12-03T23:15:02.449Z"
         },
         {
           "bytes": 5753,
@@ -15179,7 +15179,7 @@
           "roundIndex": 6,
           "seasonYear": 2024,
           "sessionId": "session_indy_nxt_2024_6316",
-          "sha256": "e7d367ec9a6a5ee0387e5a1aa7d90d5c954e2d65b631f1b9c5c553c4a92a3afa",
+          "sha256": "a9a58730783b5db58d17c52457ce6383b6c47a514be823b4fed12e25530d1fa4",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15192,7 +15192,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:15.227Z"
+          "modifiedAt": "2026-12-03T23:15:02.835Z"
         },
         {
           "bytes": 5764,
@@ -15202,7 +15202,7 @@
           "roundIndex": 7,
           "seasonYear": 2024,
           "sessionId": "session_indy_nxt_2024_6317",
-          "sha256": "b4bafe85c018b411ae993ab6f72fd6c5c6419de2c61e88866b0803db68c7fbd1",
+          "sha256": "e1631f58a28e245312a7cd6f97704489a5b38522b84bac41c7d0ef04bf8605ed",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15215,7 +15215,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:15.358Z"
+          "modifiedAt": "2026-12-03T23:15:02.963Z"
         },
         {
           "bytes": 5753,
@@ -15225,7 +15225,7 @@
           "roundIndex": 9,
           "seasonYear": 2024,
           "sessionId": "session_indy_nxt_2024_6318",
-          "sha256": "beccc669a2c6058c34e4b5c72a58c90ea72f089058ee5ba5db6fb99cb31103e6",
+          "sha256": "e081d03ca83e720a45343a859a853ee4869ac07e8889558e65493df9cb7a091f",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15238,7 +15238,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:15.625Z"
+          "modifiedAt": "2026-12-03T23:15:03.220Z"
         },
         {
           "bytes": 5757,
@@ -15248,7 +15248,7 @@
           "roundIndex": 10,
           "seasonYear": 2024,
           "sessionId": "session_indy_nxt_2024_6319",
-          "sha256": "02a6780d48c7a5a26bcfe9255facb719ce45d568ae9b164ecc2130aea487cde3",
+          "sha256": "db5fdbecdef5a923bdb6e9f950189b4a8398bf7ad7c33f9938d99625f38e4fb4",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15261,7 +15261,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:15.757Z"
+          "modifiedAt": "2026-12-03T23:15:03.349Z"
         },
         {
           "bytes": 5730,
@@ -15271,7 +15271,7 @@
           "roundIndex": 11,
           "seasonYear": 2024,
           "sessionId": "session_indy_nxt_2024_6320",
-          "sha256": "8af1eaff3ca0f4a21d35e70fe55b6dd9890cce00848a5e46b4a3bde24db0358a",
+          "sha256": "076af42d98232f3bd1c836e600ea7a0f38882cd783390457d57b8aeec60539e7",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15284,7 +15284,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:15.889Z"
+          "modifiedAt": "2026-12-03T23:15:03.477Z"
         },
         {
           "bytes": 5756,
@@ -15294,7 +15294,7 @@
           "roundIndex": 12,
           "seasonYear": 2024,
           "sessionId": "session_indy_nxt_2024_6321",
-          "sha256": "cc15f1f6dde049ad251c62fcfdfec0b7badce5ebef263e6cdd252e9a8e22f317",
+          "sha256": "b696e3b82bfe07c4bd3c8279a2919fcdc3766deb10636e2903821491bffa073c",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15307,7 +15307,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:16.020Z"
+          "modifiedAt": "2026-12-03T23:15:03.606Z"
         },
         {
           "bytes": 5774,
@@ -15317,7 +15317,7 @@
           "roundIndex": 13,
           "seasonYear": 2024,
           "sessionId": "session_indy_nxt_2024_6322",
-          "sha256": "89ee17d3f28eb01595abf9f7d44e871578435c27055ebd924dcaa3e705d90131",
+          "sha256": "d5c2dfc70cbaf617f4e252d458e7a95f015ab5d604a3bada4175eac821f4aad5",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15330,7 +15330,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:16.156Z"
+          "modifiedAt": "2026-12-03T23:15:03.735Z"
         },
         {
           "bytes": 5796,
@@ -15340,7 +15340,7 @@
           "roundIndex": 14,
           "seasonYear": 2024,
           "sessionId": "session_indy_nxt_2024_6323",
-          "sha256": "0706c3fbdefa567741a1d86de62295b740800cc69a50f978ceefe6e558a0feb0",
+          "sha256": "6d6bfa58ee7e0a19a0c254c9d8116e3d0a97b4133f9808e71a524d849a811451",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15353,7 +15353,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:16.289Z"
+          "modifiedAt": "2026-12-03T23:15:03.863Z"
         },
         {
           "bytes": 5785,
@@ -15363,7 +15363,7 @@
           "roundIndex": 1,
           "seasonYear": 2024,
           "sessionId": "session_indy_nxt_2024_6324",
-          "sha256": "cf3a56e6a486f0cc01bcecd56bcfc44cfc976c78e067fb565f886f35e887f39d",
+          "sha256": "6672104ba79809c3648d259f13b6178aedb980e372041fad8405d85b904637cf",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15376,7 +15376,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:14.553Z"
+          "modifiedAt": "2026-12-03T23:15:02.192Z"
         },
         {
           "bytes": 5675,
@@ -15386,7 +15386,7 @@
           "roundIndex": 4,
           "seasonYear": 2024,
           "sessionId": "session_indy_nxt_2024_6325",
-          "sha256": "3bb834760375fd109bc7a1fd71aef35cc57a42c6b9dcd8eafa86c687adf625d6",
+          "sha256": "e15a84352b48efd238d7734509d34278976da19808ca74777993e410b8bbc140",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15399,7 +15399,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:14.956Z"
+          "modifiedAt": "2026-12-03T23:15:02.578Z"
         },
         {
           "bytes": 5795,
@@ -15409,7 +15409,7 @@
           "roundIndex": 5,
           "seasonYear": 2024,
           "sessionId": "session_indy_nxt_2024_6326",
-          "sha256": "1a345ff27757822a86c4bdd00584d9ec04bb5f58ff4928a90168b79d0a6b9e79",
+          "sha256": "0a352a207714ceea32588881567bab01d295c0d3f6a4aeef0e2d1386e25a299a",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15422,7 +15422,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:15.087Z"
+          "modifiedAt": "2026-12-03T23:15:02.706Z"
         },
         {
           "bytes": 5779,
@@ -15432,7 +15432,7 @@
           "roundIndex": 8,
           "seasonYear": 2024,
           "sessionId": "session_indy_nxt_2024_6327",
-          "sha256": "6e5ebf6f350e151428e9c6ec55d34b1a72fd57658da8636876a9033d2b0915df",
+          "sha256": "b45769aa155760a53d2800987843ad24e13ab7212d6cc67e6028ff4ebc7a2297",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15445,7 +15445,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:15.489Z"
+          "modifiedAt": "2026-12-03T23:15:03.092Z"
         },
         {
           "bytes": 5751,
@@ -15455,7 +15455,7 @@
           "roundIndex": 10,
           "seasonYear": 2025,
           "sessionId": "session_indy_nxt_2025_6442",
-          "sha256": "462c90f6e0c0f769bac51423b7f584d8eb4f5a877b8d65ad8a52e6a84548d4c7",
+          "sha256": "3d61aa17140b2484189ba71b4dda71dfc837896f5142bb9e8609f544898e2cc4",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15468,7 +15468,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:17.612Z"
+          "modifiedAt": "2026-12-03T23:15:05.169Z"
         },
         {
           "bytes": 5767,
@@ -15478,7 +15478,7 @@
           "roundIndex": 4,
           "seasonYear": 2025,
           "sessionId": "session_indy_nxt_2025_6443",
-          "sha256": "75b00225455551df33a2a5162502bb61fea7201fbe06ae178a79570b447823c3",
+          "sha256": "b48516b2b13128148bed3e21569fb021b73c15270bcee21273eef1ef488b6cfd",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15491,7 +15491,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:16.820Z"
+          "modifiedAt": "2026-12-03T23:15:04.380Z"
         },
         {
           "bytes": 5774,
@@ -15501,7 +15501,7 @@
           "roundIndex": 3,
           "seasonYear": 2025,
           "sessionId": "session_indy_nxt_2025_6444",
-          "sha256": "aaaa3352bd1bc8ba8cbed6632905a3068fd5badfab73682a8c1d190ea779219c",
+          "sha256": "f949b6d59022c384140446d27a67de6da4c921d1e639afd5b2fcd19b4c6c121f",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15514,7 +15514,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:16.686Z"
+          "modifiedAt": "2026-12-03T23:15:04.251Z"
         },
         {
           "bytes": 5734,
@@ -15524,7 +15524,7 @@
           "roundIndex": 2,
           "seasonYear": 2025,
           "sessionId": "session_indy_nxt_2025_6445",
-          "sha256": "0358b0eb485d9590e15f6652dba5e3604a5d9b5c65bc274e896052f014a436fa",
+          "sha256": "2cc9ea619d036ba72da5b8e4d8ed69925a27c3458002a795a41af213a5c5b991",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15537,7 +15537,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:16.552Z"
+          "modifiedAt": "2026-12-03T23:15:04.122Z"
         },
         {
           "bytes": 5833,
@@ -15547,7 +15547,7 @@
           "roundIndex": 1,
           "seasonYear": 2025,
           "sessionId": "session_indy_nxt_2025_6446",
-          "sha256": "d5ea198399bba0114e2068fcd043adb1f9e5bb2dc666ed59867812c601d3a824",
+          "sha256": "44e4507a38bbb63f48ba26f5b5a42b7e7943d3a8faa9df8c0057e8b74d20c77c",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15560,7 +15560,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:16.421Z"
+          "modifiedAt": "2026-12-03T23:15:03.992Z"
         },
         {
           "bytes": 5762,
@@ -15570,7 +15570,7 @@
           "roundIndex": 14,
           "seasonYear": 2025,
           "sessionId": "session_indy_nxt_2025_6447",
-          "sha256": "380e7818b07c64b114ce5630bd6890b8656678bba918acf2039211d87d6fb2ce",
+          "sha256": "d2e49b3383b1ae64d3d1374e6e73a1e909a75fe63e84b6eaffbe43cbd7e94892",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15583,7 +15583,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:18.137Z"
+          "modifiedAt": "2026-12-03T23:15:05.683Z"
         },
         {
           "bytes": 5761,
@@ -15593,7 +15593,7 @@
           "roundIndex": 13,
           "seasonYear": 2025,
           "sessionId": "session_indy_nxt_2025_6448",
-          "sha256": "dd43b705f9125dd638f619131fa75725d205aff64a7d9767a9acee27e8d97a29",
+          "sha256": "2e70028b36f538cc9c3d6120341b0dbc77eb3eebef98b809abbfd541dcac2fea",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15606,7 +15606,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:18.005Z"
+          "modifiedAt": "2026-12-03T23:15:05.554Z"
         },
         {
           "bytes": 5752,
@@ -15616,7 +15616,7 @@
           "roundIndex": 12,
           "seasonYear": 2025,
           "sessionId": "session_indy_nxt_2025_6449",
-          "sha256": "9494055f6e1d92db9669dcf304c9dcd581c5bc0523a6c4c72704fb47a91a6aae",
+          "sha256": "c6407dbe5563af951af5996977f07142dd6cf7091c5ad4f96175d0ccd4638e29",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15629,7 +15629,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:17.874Z"
+          "modifiedAt": "2026-12-03T23:15:05.426Z"
         },
         {
           "bytes": 5782,
@@ -15639,7 +15639,7 @@
           "roundIndex": 11,
           "seasonYear": 2025,
           "sessionId": "session_indy_nxt_2025_6450",
-          "sha256": "cdb3f3b853a7142c32dc12eadac50c510d1f3bd4c86d1f43439d9c46d1efd1a8",
+          "sha256": "3d299ce6223a6ddc1b4c0d68d8718f5a9a9f26ed663393fc6edc0f572fe563b1",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15652,7 +15652,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:17.743Z"
+          "modifiedAt": "2026-12-03T23:15:05.298Z"
         },
         {
           "bytes": 5746,
@@ -15662,7 +15662,7 @@
           "roundIndex": 9,
           "seasonYear": 2025,
           "sessionId": "session_indy_nxt_2025_6451",
-          "sha256": "cce5d3023db6a030ad764ecfb4589108f20a7732a0dceca7ea819ce407ebbeb2",
+          "sha256": "b7e10d3d4db658d7bf4740a087230ac5a3cb54a27f953b863bf9514f4eba48f1",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15675,7 +15675,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:17.481Z"
+          "modifiedAt": "2026-12-03T23:15:05.040Z"
         },
         {
           "bytes": 5750,
@@ -15685,7 +15685,7 @@
           "roundIndex": 8,
           "seasonYear": 2025,
           "sessionId": "session_indy_nxt_2025_6452",
-          "sha256": "091e25dbb4521eb9da82a749834c5a791025110a652384b274a8a9fe6e01174c",
+          "sha256": "9ebd508cf899ac2bb67b3c785f1aac3af85fae8156af8f54ecc01d3a1519790d",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15698,7 +15698,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:17.349Z"
+          "modifiedAt": "2026-12-03T23:15:04.897Z"
         },
         {
           "bytes": 5736,
@@ -15708,7 +15708,7 @@
           "roundIndex": 7,
           "seasonYear": 2025,
           "sessionId": "session_indy_nxt_2025_6453",
-          "sha256": "c71b9769c17825f6662623d1fa31c54c88dbb44f5106367956fc740ada0cbf1e",
+          "sha256": "52651369305bb0c21bd5000504e5eab67b87cb69b7cd9d1a73781d2e07838fc3",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15721,7 +15721,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:17.218Z"
+          "modifiedAt": "2026-12-03T23:15:04.767Z"
         },
         {
           "bytes": 5762,
@@ -15731,7 +15731,7 @@
           "roundIndex": 6,
           "seasonYear": 2025,
           "sessionId": "session_indy_nxt_2025_6454",
-          "sha256": "3d2fd024cb9c0a52a11d048fa250a9d84493d8b24a7808bcdce1518c20e4d23f",
+          "sha256": "9fef494637549016da631aa03f734c52704ffbc8c6d5148b7f1a3908e3e73954",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15744,7 +15744,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:17.086Z"
+          "modifiedAt": "2026-12-03T23:15:04.638Z"
         },
         {
           "bytes": 5737,
@@ -15754,7 +15754,7 @@
           "roundIndex": 5,
           "seasonYear": 2025,
           "sessionId": "session_indy_nxt_2025_6455",
-          "sha256": "99da03a3a02b920d24a0cbc22b6326a2c5aca72aabde6699c2e09fb8592571da",
+          "sha256": "38fc9954fdbe707239e87cb85421a951ed81654ab7922efe7e28083e96f98ddc",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15767,7 +15767,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:16.954Z"
+          "modifiedAt": "2026-12-03T23:15:04.509Z"
         },
         {
           "bytes": 5777,
@@ -15777,7 +15777,7 @@
           "roundIndex": 7,
           "seasonYear": 2026,
           "sessionId": "session_indy_nxt_2026_6749",
-          "sha256": "0c86d92f5b25489f223effb1f1f8d5dcefe51915177fa1d942013dd70a724326",
+          "sha256": "d52a2b9bef66550cbdcaac35f48089355770c1f668608ec33baf4a032a7a8aa1",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15790,7 +15790,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:19.059Z"
+          "modifiedAt": "2026-12-03T23:15:06.583Z"
         },
         {
           "bytes": 5768,
@@ -15800,7 +15800,7 @@
           "roundIndex": 3,
           "seasonYear": 2026,
           "sessionId": "session_indy_nxt_2026_6750",
-          "sha256": "3b3a7e87b3fc086c38ee3a4e77f41bda1cc6e31e1a72de7009e2f505f011c5af",
+          "sha256": "00eac1524bc94c85b897e2479ae41c1e612e99594d47938993aed0d6c07b3f0a",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15813,17 +15813,17 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:18.536Z"
+          "modifiedAt": "2026-12-03T23:15:06.069Z"
         },
         {
-          "bytes": 5785,
+          "bytes": 5789,
           "eventStartDate": "2026-02-27",
           "id": "debrief_session_indy_nxt_2026_6751",
           "path": "analysis/predictive-race-intelligence/output/context-packs/race-debriefs/debrief_session_indy_nxt_2026_6751.json",
           "roundIndex": 1,
           "seasonYear": 2026,
           "sessionId": "session_indy_nxt_2026_6751",
-          "sha256": "c6e73c9f37320338459a2c327d0eaf0fc4a6616079f086363699adb8d6be6d12",
+          "sha256": "88648184bf0bd91d9aef893ba625cd61fee2d4f050c05e9067fe97fcd8ac09e9",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15836,7 +15836,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:18.271Z"
+          "modifiedAt": "2026-12-03T23:15:05.812Z"
         },
         {
           "bytes": 5774,
@@ -15846,7 +15846,7 @@
           "roundIndex": 4,
           "seasonYear": 2026,
           "sessionId": "session_indy_nxt_2026_6752",
-          "sha256": "0807672beb374a0bcb506745fb010a9e3dcb0bbabe42605f25c6a1c5ea91944b",
+          "sha256": "f00b176c96e5dde9161d96be86221847b2cd87f7cece421d9cd3549d23a02ffa",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15859,7 +15859,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:18.667Z"
+          "modifiedAt": "2026-12-03T23:15:06.198Z"
         },
         {
           "bytes": 5784,
@@ -15869,7 +15869,7 @@
           "roundIndex": 2,
           "seasonYear": 2026,
           "sessionId": "session_indy_nxt_2026_6753",
-          "sha256": "366cb49346eef94e45e4302ec9562bedcd506ce8a3ac7404be0569446a43b013",
+          "sha256": "1c8e1c9a1a3174e294e065260e1a6a59a196bd0aeddcd5ad12b0f45e4328d552",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15882,7 +15882,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:18.405Z"
+          "modifiedAt": "2026-12-03T23:15:05.940Z"
         },
         {
           "bytes": 5753,
@@ -15892,7 +15892,7 @@
           "roundIndex": 10,
           "seasonYear": 2026,
           "sessionId": "session_indy_nxt_2026_6754",
-          "sha256": "423ee1ae70bb04dc3f299cdbf80882df86ac36235ed22ace9a9b97d0eb47bd0a",
+          "sha256": "eaaf097b840c61897ae48717d3570c4368adb2e351075897afa51e016f3d262e",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15905,7 +15905,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:19.450Z"
+          "modifiedAt": "2026-12-03T23:15:06.969Z"
         },
         {
           "bytes": 5800,
@@ -15915,7 +15915,7 @@
           "roundIndex": 13,
           "seasonYear": 2026,
           "sessionId": "session_indy_nxt_2026_6755",
-          "sha256": "459f9ef85f09ab04b2026785b7c6a1805f080bf7b65745cadf49a37cf870c5c4",
+          "sha256": "c3599fa69eed7f0ddaeb57b0fecf6d675c917a670a662a777cc10846180c0a47",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15928,7 +15928,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:19.854Z"
+          "modifiedAt": "2026-12-03T23:15:07.355Z"
         },
         {
           "bytes": 5797,
@@ -15938,7 +15938,7 @@
           "roundIndex": 5,
           "seasonYear": 2026,
           "sessionId": "session_indy_nxt_2026_6756",
-          "sha256": "a01993f4a04464412dc14e6f34f03774fa88f4137e287c46385f06f5808f47ad",
+          "sha256": "53d87182324b653e07f1b1760b710a80c9fb1f0e8a265669822367d634b64d6f",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15951,7 +15951,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:18.797Z"
+          "modifiedAt": "2026-12-03T23:15:06.326Z"
         },
         {
           "bytes": 5779,
@@ -15961,7 +15961,7 @@
           "roundIndex": 15,
           "seasonYear": 2026,
           "sessionId": "session_indy_nxt_2026_6757",
-          "sha256": "a74eda47996d4a440b2306753b122d2512caa89acb6c7ddb5664983820b23983",
+          "sha256": "8eb88fee3668313c2fd0205659a3a989919568f1b1573a7c2c9027eab4ad975b",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15974,7 +15974,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:20.118Z"
+          "modifiedAt": "2026-12-03T23:15:07.612Z"
         },
         {
           "bytes": 5780,
@@ -15984,7 +15984,7 @@
           "roundIndex": 17,
           "seasonYear": 2026,
           "sessionId": "session_indy_nxt_2026_6758",
-          "sha256": "1764751d00d518720afd51d1bb3ebc03179380b46861e416b8ee85ed32ea5ac3",
+          "sha256": "cebce3fe35aae8f7090521fe7aab44f2b6604964dc0086f66b090e2a5a1f6175",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -15997,7 +15997,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:20.387Z"
+          "modifiedAt": "2026-12-03T23:15:07.869Z"
         },
         {
           "bytes": 5779,
@@ -16007,7 +16007,7 @@
           "roundIndex": 16,
           "seasonYear": 2026,
           "sessionId": "session_indy_nxt_2026_6759",
-          "sha256": "eb92c3d71d8d0260e552064bc885e9a7153694c24f5e8aab0aff51e65bba184c",
+          "sha256": "139b6785bcf72a9cc1e02bf4d4132a6a439a7db7390acbffa959d35a4e89f864",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -16020,7 +16020,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:20.249Z"
+          "modifiedAt": "2026-12-03T23:15:07.740Z"
         },
         {
           "bytes": 5787,
@@ -16030,7 +16030,7 @@
           "roundIndex": 12,
           "seasonYear": 2026,
           "sessionId": "session_indy_nxt_2026_6760",
-          "sha256": "872597ad45b2c66568a7e26ed8c7ef978d5556acd67bad079b7ae9c4720ee525",
+          "sha256": "e47ad1ce0d0efabedf67b00654c496a6aa788ff95b0153d9a0bbd2812efe573c",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -16043,7 +16043,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:19.715Z"
+          "modifiedAt": "2026-12-03T23:15:07.227Z"
         },
         {
           "bytes": 5784,
@@ -16053,7 +16053,7 @@
           "roundIndex": 11,
           "seasonYear": 2026,
           "sessionId": "session_indy_nxt_2026_6761",
-          "sha256": "e1c654cbe1b4569f8e2e2910b6db1e58c6afcb67b5ec5860f5906ef730e351dd",
+          "sha256": "9701845513349e31efe7a1bc616fd576d250223d5767c45cf37e3ce674a4dc53",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -16066,7 +16066,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:19.580Z"
+          "modifiedAt": "2026-12-03T23:15:07.098Z"
         },
         {
           "bytes": 5793,
@@ -16076,7 +16076,7 @@
           "roundIndex": 9,
           "seasonYear": 2026,
           "sessionId": "session_indy_nxt_2026_6762",
-          "sha256": "525e2334cd8b68ad50bc1a2d1de2b8dc2979465205f5f5fc8a9acdcbe7d71dd8",
+          "sha256": "86aba4020e236df5b76a45afffad08c188d0d3268fde093d2080891bf0ef3173",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -16089,7 +16089,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:19.319Z"
+          "modifiedAt": "2026-12-03T23:15:06.841Z"
         },
         {
           "bytes": 5807,
@@ -16099,7 +16099,7 @@
           "roundIndex": 8,
           "seasonYear": 2026,
           "sessionId": "session_indy_nxt_2026_6763",
-          "sha256": "36405d1f0f8c95d6e1f46e5e7096bd4a6c72ede43eaf34e632683ff66cbb4c27",
+          "sha256": "db72e99e62d90c57b5bfd3d1bb9422d3ca862102c4c859792a25fbe4e8861de6",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -16112,7 +16112,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:19.188Z"
+          "modifiedAt": "2026-12-03T23:15:06.712Z"
         },
         {
           "bytes": 5780,
@@ -16122,7 +16122,7 @@
           "roundIndex": 14,
           "seasonYear": 2026,
           "sessionId": "session_indy_nxt_2026_6764",
-          "sha256": "339cdf9b42579c8ae2dedf7933d22296a0b079c6b91faecf8a45e58d5ef98db9",
+          "sha256": "746ed2e3002c7108a2310e4730597f1c7c5ac2ab0dae5bccaa3b973fa26b1902",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -16135,7 +16135,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:19.985Z"
+          "modifiedAt": "2026-12-03T23:15:07.483Z"
         },
         {
           "bytes": 5814,
@@ -16145,7 +16145,7 @@
           "roundIndex": 6,
           "seasonYear": 2026,
           "sessionId": "session_indy_nxt_2026_6765",
-          "sha256": "6740d2f68d047d8d54adfa9f8b880f935587fbc85087bfe47dd596a0ab137e62",
+          "sha256": "665ac738f051ae3d110fd1c8ade5afbe12c993a2572d1014cdad74fa433cf432",
           "sourceRefs": [
             "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
             "analysis/indy-nxt-discovery/output/deep_dive/tables/full_field_lap_dynamics_by_race.csv",
@@ -16158,7 +16158,7 @@
             "data/career/career.dataset.json"
           ],
           "type": "race_debrief",
-          "modifiedAt": "2026-11-18T09:48:18.928Z"
+          "modifiedAt": "2026-12-03T23:15:06.455Z"
         }
       ],
       "raceStoryRefs": [
@@ -18208,10 +18208,10 @@
       "readiness": "available",
       "sourcePayload": "career_lab_context_pack",
       "contextPackRef": {
-        "bytes": 145334,
+        "bytes": 145363,
         "id": "career_lab_context",
         "path": "analysis/predictive-race-intelligence/output/context-packs/career-lab-context.json",
-        "sha256": "e29b0979d78fe2b0cbf859e0b4bd6b6f258fd4ebcc71315d30bf3bafe2d62b43",
+        "sha256": "2cfbebc012cb61b2f36bcf1036ca5ca684dc20f6e86e098d7d3df5a88d7da822",
         "sourceRefs": [
           "analysis/career-parity/output/tables/career_series_result_summary.csv",
           "analysis/career-parity/output/tables/career_metric_family_parity.csv",
@@ -18219,7 +18219,7 @@
           "analysis/predictive-race-intelligence/output/career_prior_matrix.csv"
         ],
         "type": "career_lab",
-        "modifiedAt": "2026-11-18T09:48:20.605Z"
+        "modifiedAt": "2026-12-03T23:15:08.070Z"
       },
       "gb3DeepDiveRef": {
         "id": "gb3-deep-dive-context",
@@ -18407,10 +18407,10 @@
           {
             "metricFamily": "weather_context",
             "metricLabel": "Weather or conditions where source-backed",
-            "parityStatus": "unavailable",
-            "uiUse": "Show unavailable or omit from comparison charts.",
-            "caveat": "No trustworthy source-backed weather rows currently available for this series.",
-            "sourceRowsOrSessions": 0
+            "parityStatus": "source_bounded_partial",
+            "uiUse": "Use with coverage badge and denominators.",
+            "caveat": "Use as ambient/session context with source and confidence labels; do not claim causal weather effects.",
+            "sourceRowsOrSessions": 28
           },
           {
             "metricFamily": "lap_shape",
@@ -19042,8 +19042,8 @@
           "raceDate": "2023-04-29",
           "fieldSize": 10,
           "fieldBeatenShare": 0.5556,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 1 - Portimao",
@@ -19066,8 +19066,8 @@
           "raceDate": "2023-04-30",
           "fieldSize": 9,
           "fieldBeatenShare": 0.625,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 1 - Portimao",
@@ -19090,8 +19090,8 @@
           "raceDate": "2023-04-30",
           "fieldSize": 10,
           "fieldBeatenShare": 0.6667,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 2 - Spa-Francorchamps",
@@ -19114,8 +19114,8 @@
           "raceDate": "2023-05-27",
           "fieldSize": 10,
           "fieldBeatenShare": 0.7778,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 2 - Spa-Francorchamps",
@@ -19138,8 +19138,8 @@
           "raceDate": "2023-05-28",
           "fieldSize": 10,
           "fieldBeatenShare": 1,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 2 - Spa-Francorchamps",
@@ -19162,8 +19162,8 @@
           "raceDate": "2023-05-28",
           "fieldSize": 10,
           "fieldBeatenShare": 0.5556,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 3 - Hungaroring",
@@ -19186,8 +19186,8 @@
           "raceDate": "2023-06-17",
           "fieldSize": 10,
           "fieldBeatenShare": 0.4444,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 3 - Hungaroring",
@@ -19210,8 +19210,8 @@
           "raceDate": "2023-06-18",
           "fieldSize": 9,
           "fieldBeatenShare": 1,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 3 - Hungaroring",
@@ -19234,8 +19234,8 @@
           "raceDate": "2023-06-18",
           "fieldSize": 9,
           "fieldBeatenShare": 0.625,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 4 - Paul Ricard",
@@ -19258,8 +19258,8 @@
           "raceDate": "2023-07-22",
           "fieldSize": 7,
           "fieldBeatenShare": 0.6667,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 4 - Paul Ricard",
@@ -19282,8 +19282,8 @@
           "raceDate": "2023-07-23",
           "fieldSize": 7,
           "fieldBeatenShare": 1,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 4 - Paul Ricard",
@@ -19306,8 +19306,8 @@
           "raceDate": "2023-07-23",
           "fieldSize": 7,
           "fieldBeatenShare": 0.5,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 5 - Red Bull Ring",
@@ -19330,8 +19330,8 @@
           "raceDate": "2023-09-09",
           "fieldSize": 9,
           "fieldBeatenShare": 0.375,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 5 - Red Bull Ring",
@@ -19354,8 +19354,8 @@
           "raceDate": "2023-09-10",
           "fieldSize": 9,
           "fieldBeatenShare": 0.375,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 5 - Red Bull Ring",
@@ -19378,8 +19378,8 @@
           "raceDate": "2023-09-10",
           "fieldSize": 9,
           "fieldBeatenShare": 0.375,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 6 - Monza",
@@ -19402,8 +19402,8 @@
           "raceDate": "2023-09-23",
           "fieldSize": 7,
           "fieldBeatenShare": 0,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "wet",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 6 - Monza",
@@ -19426,8 +19426,8 @@
           "raceDate": "2023-09-24",
           "fieldSize": 7,
           "fieldBeatenShare": 0.3333,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "BRSCC Formula Ford Festival 2019",
@@ -22018,7 +22018,7 @@
           "raceDate": "2024-06-02",
           "fieldSize": 21,
           "fieldBeatenShare": 0.05,
-          "wetDry": "wet",
+          "wetDry": "dry",
           "weatherConfidence": "modeled_medium"
         },
         {
@@ -22546,7 +22546,7 @@
           "raceDate": "2026-07-19",
           "fieldSize": 23,
           "fieldBeatenShare": 0.5909,
-          "wetDry": "dry",
+          "wetDry": "wet",
           "weatherConfidence": "modeled_medium"
         },
         {
@@ -22690,7 +22690,7 @@
           "raceDate": "2026-07-04",
           "fieldSize": 24,
           "fieldBeatenShare": 0.3478,
-          "wetDry": "dry",
+          "wetDry": "wet",
           "weatherConfidence": "modeled_medium"
         },
         {
@@ -23052,8 +23052,8 @@
           "raceDate": "2023-04-29",
           "fieldSize": 10,
           "fieldBeatenShare": 0.5556,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 1 - Portimao",
@@ -23076,8 +23076,8 @@
           "raceDate": "2023-04-30",
           "fieldSize": 9,
           "fieldBeatenShare": 0.625,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 1 - Portimao",
@@ -23100,8 +23100,8 @@
           "raceDate": "2023-04-30",
           "fieldSize": 10,
           "fieldBeatenShare": 0.6667,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 2 - Spa-Francorchamps",
@@ -23124,8 +23124,8 @@
           "raceDate": "2023-05-27",
           "fieldSize": 10,
           "fieldBeatenShare": 0.7778,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 2 - Spa-Francorchamps",
@@ -23148,8 +23148,8 @@
           "raceDate": "2023-05-28",
           "fieldSize": 10,
           "fieldBeatenShare": 1,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 2 - Spa-Francorchamps",
@@ -23172,8 +23172,8 @@
           "raceDate": "2023-05-28",
           "fieldSize": 10,
           "fieldBeatenShare": 0.5556,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 3 - Hungaroring",
@@ -23196,8 +23196,8 @@
           "raceDate": "2023-06-17",
           "fieldSize": 10,
           "fieldBeatenShare": 0.4444,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 3 - Hungaroring",
@@ -23220,8 +23220,8 @@
           "raceDate": "2023-06-18",
           "fieldSize": 9,
           "fieldBeatenShare": 1,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 3 - Hungaroring",
@@ -23244,8 +23244,8 @@
           "raceDate": "2023-06-18",
           "fieldSize": 9,
           "fieldBeatenShare": 0.625,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 4 - Paul Ricard",
@@ -23268,8 +23268,8 @@
           "raceDate": "2023-07-22",
           "fieldSize": 7,
           "fieldBeatenShare": 0.6667,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 4 - Paul Ricard",
@@ -23292,8 +23292,8 @@
           "raceDate": "2023-07-23",
           "fieldSize": 7,
           "fieldBeatenShare": 1,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 4 - Paul Ricard",
@@ -23316,8 +23316,8 @@
           "raceDate": "2023-07-23",
           "fieldSize": 7,
           "fieldBeatenShare": 0.5,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 5 - Red Bull Ring",
@@ -23340,8 +23340,8 @@
           "raceDate": "2023-09-09",
           "fieldSize": 9,
           "fieldBeatenShare": 0.375,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 5 - Red Bull Ring",
@@ -23364,8 +23364,8 @@
           "raceDate": "2023-09-10",
           "fieldSize": 9,
           "fieldBeatenShare": 0.375,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 5 - Red Bull Ring",
@@ -23388,8 +23388,8 @@
           "raceDate": "2023-09-10",
           "fieldSize": 9,
           "fieldBeatenShare": 0.375,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 6 - Monza",
@@ -23412,8 +23412,8 @@
           "raceDate": "2023-09-23",
           "fieldSize": 7,
           "fieldBeatenShare": 0,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "wet",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "Euroformula Open 2023 Round 6 - Monza",
@@ -23436,8 +23436,8 @@
           "raceDate": "2023-09-24",
           "fieldSize": 7,
           "fieldBeatenShare": 0.3333,
-          "wetDry": null,
-          "weatherConfidence": null
+          "wetDry": "dry",
+          "weatherConfidence": "official"
         },
         {
           "eventName": "BRSCC Formula Ford Festival 2019",
@@ -41483,7 +41483,7 @@
           },
           "sky": "partly",
           "wetDry": "dry",
-          "wetDrySource": "reanalysis",
+          "wetDrySource": "series_report",
           "rainMm": 0,
           "cloudPct": 69,
           "windKph": 21.1,
@@ -41495,7 +41495,11 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=37.227&longitude=-8.6267&start_date=2023-04-29&end_date=2023-04-29&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLisbon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "seriesReport": null,
+          "seriesReport": {
+            "conditionRaw": "DRY",
+            "source": "Euroformula (Cronococa) official results sheet, conditions line",
+            "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 1 - Portimao.pdf"
+          },
           "observed": null,
           "modelWetDry": "dry"
         },
@@ -41508,7 +41512,7 @@
           },
           "sky": "overcast",
           "wetDry": "dry",
-          "wetDrySource": "reanalysis",
+          "wetDrySource": "series_report",
           "rainMm": 0,
           "cloudPct": 98,
           "windKph": 14.2,
@@ -41520,7 +41524,11 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=37.227&longitude=-8.6267&start_date=2023-04-30&end_date=2023-04-30&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLisbon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "seriesReport": null,
+          "seriesReport": {
+            "conditionRaw": "DRY",
+            "source": "Euroformula (Cronococa) official results sheet, conditions line",
+            "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 2 - Portimao.pdf"
+          },
           "observed": null,
           "modelWetDry": "dry"
         },
@@ -41533,7 +41541,7 @@
           },
           "sky": "clear",
           "wetDry": "dry",
-          "wetDrySource": "reanalysis",
+          "wetDrySource": "series_report",
           "rainMm": 0,
           "cloudPct": 0,
           "windKph": 23.9,
@@ -41545,7 +41553,11 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=37.227&longitude=-8.6267&start_date=2023-04-30&end_date=2023-04-30&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLisbon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "seriesReport": null,
+          "seriesReport": {
+            "conditionRaw": "DRY",
+            "source": "Euroformula (Cronococa) official results sheet, conditions line",
+            "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 3 - Portimao.pdf"
+          },
           "observed": null,
           "modelWetDry": "dry"
         },
@@ -41558,7 +41570,7 @@
           },
           "sky": "clear",
           "wetDry": "dry",
-          "wetDrySource": "reanalysis",
+          "wetDrySource": "series_report",
           "rainMm": 0,
           "cloudPct": 0,
           "windKph": 12.7,
@@ -41570,7 +41582,11 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=50.4372&longitude=5.9714&start_date=2023-05-27&end_date=2023-05-27&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBrussels&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "seriesReport": null,
+          "seriesReport": {
+            "conditionRaw": "DRY",
+            "source": "Euroformula (Cronococa) official results sheet, conditions line",
+            "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 1 - Spa-Francorchamps.pdf"
+          },
           "observed": null,
           "modelWetDry": "dry"
         },
@@ -41583,7 +41599,7 @@
           },
           "sky": "clear",
           "wetDry": "dry",
-          "wetDrySource": "reanalysis",
+          "wetDrySource": "series_report",
           "rainMm": 0,
           "cloudPct": 24,
           "windKph": 10.8,
@@ -41595,7 +41611,11 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=50.4372&longitude=5.9714&start_date=2023-05-28&end_date=2023-05-28&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBrussels&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "seriesReport": null,
+          "seriesReport": {
+            "conditionRaw": "DRY",
+            "source": "Euroformula (Cronococa) official results sheet, conditions line",
+            "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 2 - Spa-Francorchamps.pdf"
+          },
           "observed": null,
           "modelWetDry": "dry"
         },
@@ -41608,7 +41628,7 @@
           },
           "sky": "overcast",
           "wetDry": "dry",
-          "wetDrySource": "reanalysis",
+          "wetDrySource": "series_report",
           "rainMm": 0,
           "cloudPct": 93,
           "windKph": 14.5,
@@ -41620,7 +41640,11 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=50.4372&longitude=5.9714&start_date=2023-05-28&end_date=2023-05-28&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBrussels&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "seriesReport": null,
+          "seriesReport": {
+            "conditionRaw": "DRY",
+            "source": "Euroformula (Cronococa) official results sheet, conditions line",
+            "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 3 - Spa-Francorchamps.pdf"
+          },
           "observed": null,
           "modelWetDry": "dry"
         },
@@ -41633,7 +41657,7 @@
           },
           "sky": "overcast",
           "wetDry": "dry",
-          "wetDrySource": "reanalysis",
+          "wetDrySource": "series_report",
           "rainMm": 0,
           "cloudPct": 100,
           "windKph": 15.4,
@@ -41645,7 +41669,11 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.583&longitude=19.2526&start_date=2023-06-17&end_date=2023-06-17&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBudapest&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "seriesReport": null,
+          "seriesReport": {
+            "conditionRaw": "DRY",
+            "source": "Euroformula (Cronococa) official results sheet, conditions line",
+            "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 1 - Hungaroring.pdf"
+          },
           "observed": null,
           "modelWetDry": "dry"
         },
@@ -41658,7 +41686,7 @@
           },
           "sky": "clear",
           "wetDry": "dry",
-          "wetDrySource": "reanalysis",
+          "wetDrySource": "series_report",
           "rainMm": 0,
           "cloudPct": 10,
           "windKph": 12,
@@ -41670,7 +41698,11 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.583&longitude=19.2526&start_date=2023-06-18&end_date=2023-06-18&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBudapest&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "seriesReport": null,
+          "seriesReport": {
+            "conditionRaw": "DRY",
+            "source": "Euroformula (Cronococa) official results sheet, conditions line",
+            "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 2 - Hungaroring.pdf"
+          },
           "observed": null,
           "modelWetDry": "dry"
         },
@@ -41683,7 +41715,7 @@
           },
           "sky": "clear",
           "wetDry": "dry",
-          "wetDrySource": "reanalysis",
+          "wetDrySource": "series_report",
           "rainMm": 0,
           "cloudPct": 24,
           "windKph": 12.9,
@@ -41695,7 +41727,11 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.583&longitude=19.2526&start_date=2023-06-18&end_date=2023-06-18&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBudapest&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "seriesReport": null,
+          "seriesReport": {
+            "conditionRaw": "DRY",
+            "source": "Euroformula (Cronococa) official results sheet, conditions line",
+            "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 3 - Hungaroring.pdf"
+          },
           "observed": null,
           "modelWetDry": "dry"
         },
@@ -41708,7 +41744,7 @@
           },
           "sky": "clear",
           "wetDry": "dry",
-          "wetDrySource": "reanalysis",
+          "wetDrySource": "series_report",
           "rainMm": 0,
           "cloudPct": 21,
           "windKph": 19.2,
@@ -41720,7 +41756,11 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=43.2506&longitude=5.7917&start_date=2023-07-22&end_date=2023-07-22&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FParis&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "seriesReport": null,
+          "seriesReport": {
+            "conditionRaw": "DRY",
+            "source": "Euroformula (Cronococa) official results sheet, conditions line",
+            "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 1 - Paul Ricard.pdf"
+          },
           "observed": null,
           "modelWetDry": "dry"
         },
@@ -41733,7 +41773,7 @@
           },
           "sky": "clear",
           "wetDry": "dry",
-          "wetDrySource": "reanalysis",
+          "wetDrySource": "series_report",
           "rainMm": 0,
           "cloudPct": 0,
           "windKph": 8.2,
@@ -41745,7 +41785,11 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=43.2506&longitude=5.7917&start_date=2023-07-23&end_date=2023-07-23&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FParis&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "seriesReport": null,
+          "seriesReport": {
+            "conditionRaw": "DRY",
+            "source": "Euroformula (Cronococa) official results sheet, conditions line",
+            "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 2 - Paul Ricard.pdf"
+          },
           "observed": null,
           "modelWetDry": "dry"
         },
@@ -41758,7 +41802,7 @@
           },
           "sky": "partly",
           "wetDry": "dry",
-          "wetDrySource": "reanalysis",
+          "wetDrySource": "series_report",
           "rainMm": 0,
           "cloudPct": 49,
           "windKph": 8.6,
@@ -41770,7 +41814,11 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=43.2506&longitude=5.7917&start_date=2023-07-23&end_date=2023-07-23&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FParis&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "seriesReport": null,
+          "seriesReport": {
+            "conditionRaw": "DRY",
+            "source": "Euroformula (Cronococa) official results sheet, conditions line",
+            "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 3 - Paul Ricard.pdf"
+          },
           "observed": null,
           "modelWetDry": "dry"
         },
@@ -41783,7 +41831,7 @@
           },
           "sky": "clear",
           "wetDry": "dry",
-          "wetDrySource": "reanalysis",
+          "wetDrySource": "series_report",
           "rainMm": 0,
           "cloudPct": 0,
           "windKph": 3.1,
@@ -41795,7 +41843,11 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.2197&longitude=14.7647&start_date=2023-09-09&end_date=2023-09-09&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FVienna&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "seriesReport": null,
+          "seriesReport": {
+            "conditionRaw": "DRY",
+            "source": "Euroformula (Cronococa) official results sheet, conditions line",
+            "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 1 - Red Bull Ring.pdf"
+          },
           "observed": null,
           "modelWetDry": "dry"
         },
@@ -41808,7 +41860,7 @@
           },
           "sky": "clear",
           "wetDry": "dry",
-          "wetDrySource": "reanalysis",
+          "wetDrySource": "series_report",
           "rainMm": 0,
           "cloudPct": 0,
           "windKph": 1.1,
@@ -41820,7 +41872,11 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.2197&longitude=14.7647&start_date=2023-09-10&end_date=2023-09-10&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FVienna&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "seriesReport": null,
+          "seriesReport": {
+            "conditionRaw": "DRY",
+            "source": "Euroformula (Cronococa) official results sheet, conditions line",
+            "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 2 - Red Bull Ring.pdf"
+          },
           "observed": null,
           "modelWetDry": "dry"
         },
@@ -41833,7 +41889,7 @@
           },
           "sky": "clear",
           "wetDry": "dry",
-          "wetDrySource": "reanalysis",
+          "wetDrySource": "series_report",
           "rainMm": 0,
           "cloudPct": 9,
           "windKph": 5.9,
@@ -41845,7 +41901,11 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.2197&longitude=14.7647&start_date=2023-09-10&end_date=2023-09-10&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FVienna&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "seriesReport": null,
+          "seriesReport": {
+            "conditionRaw": "DRY",
+            "source": "Euroformula (Cronococa) official results sheet, conditions line",
+            "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 3 - Red Bull Ring.pdf"
+          },
           "observed": null,
           "modelWetDry": "dry"
         },
@@ -41858,7 +41918,7 @@
           },
           "sky": "rain",
           "wetDry": "wet",
-          "wetDrySource": "observed",
+          "wetDrySource": "series_report",
           "rainMm": 0.5,
           "cloudPct": 59,
           "windKph": 11.1,
@@ -41870,18 +41930,12 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=45.6156&longitude=9.2811&start_date=2023-09-23&end_date=2023-09-23&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FRome&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "seriesReport": null,
-          "observed": {
-            "summary": "Wet. The series' own Race 1 result sheet prints Track Status: WET (air 19.9 °C, track 21.2 °C, humidity 66%); the Race 2 and Race 3 sheets of the same weekend print DRY.",
-            "evidence": [
-              {
-                "kind": "report",
-                "source": "Euroformula Open, official Race 1 result sheet, Monza 2023",
-                "path": "data/career/raw/euroformula-2023/pdf/06-monza-race-1.pdf",
-                "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race%201%20-%20Monza.pdf"
-              }
-            ]
+          "seriesReport": {
+            "conditionRaw": "WET",
+            "source": "Euroformula (Cronococa) official results sheet, conditions line",
+            "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 1 - Monza.pdf"
           },
+          "observed": null,
           "modelWetDry": "wet"
         },
         "session_euroformula_2023_06-monza-race-2": {
@@ -41893,7 +41947,7 @@
           },
           "sky": "clear",
           "wetDry": "dry",
-          "wetDrySource": "reanalysis",
+          "wetDrySource": "series_report",
           "rainMm": 0,
           "cloudPct": 0,
           "windKph": 4.3,
@@ -41905,7 +41959,11 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=45.6156&longitude=9.2811&start_date=2023-09-24&end_date=2023-09-24&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FRome&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "seriesReport": null,
+          "seriesReport": {
+            "conditionRaw": "DRY",
+            "source": "Euroformula (Cronococa) official results sheet, conditions line",
+            "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 2 - Monza.pdf"
+          },
           "observed": null,
           "modelWetDry": "dry"
         },
@@ -41918,7 +41976,7 @@
           },
           "sky": "clear",
           "wetDry": "dry",
-          "wetDrySource": "reanalysis",
+          "wetDrySource": "series_report",
           "rainMm": 0,
           "cloudPct": 0,
           "windKph": 6,
@@ -41930,7 +41988,11 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=45.6156&longitude=9.2811&start_date=2023-09-24&end_date=2023-09-24&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FRome&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "seriesReport": null,
+          "seriesReport": {
+            "conditionRaw": "DRY",
+            "source": "Euroformula (Cronococa) official results sheet, conditions line",
+            "url": "https://gtsports-media.s3.eu-west-3.amazonaws.com/Race 3 - Monza.pdf"
+          },
           "observed": null,
           "modelWetDry": "dry"
         },
@@ -46192,9 +46254,9 @@
             "session_sheet": 175
           },
           "byWetDrySource": {
-            "reanalysis": 116,
-            "observed": 8,
-            "series_report": 51
+            "series_report": 69,
+            "observed": 7,
+            "reanalysis": 99
           },
           "bySky": {
             "partly": 47,
@@ -46206,14 +46268,14 @@
           "skipped": []
         },
         "calibration": {
-          "races": 51,
-          "agree": 34,
-          "officialWetOrMixed": 13,
-          "modelCaughtWetOrMixed": 1,
-          "officialDry": 38,
-          "modelCalledDry": 33,
-          "allDryBaselineAgree": 38,
-          "skyRainAgree": 34,
+          "races": 69,
+          "agree": 52,
+          "officialWetOrMixed": 14,
+          "modelCaughtWetOrMixed": 2,
+          "officialDry": 55,
+          "modelCalledDry": 50,
+          "allDryBaselineAgree": 55,
+          "skyRainAgree": 52,
           "note": "Wet-or-dry agreement of the reanalysis rule with the official series reports on the same races (wet, damp and drying count as not dry). allDryBaselineAgree is what calling every race dry would score. A modelled dry is weak evidence."
         },
         "sourceRefs": [
@@ -58771,7 +58833,7 @@
                 "windGustMph": 27,
                 "windDirectionDeg": 253,
                 "windCardinal": "WSW",
-                "sky": "light drizzle",
+                "sky": "moderate drizzle",
                 "wetDry": "mixed",
                 "source": "Open-Meteo Historical Weather API hourly archive",
                 "sourceType": "modeled_reanalysis",
@@ -59090,7 +59152,7 @@
                 "windGustMph": 22,
                 "windDirectionDeg": 260,
                 "windCardinal": "W",
-                "sky": "mainly clear",
+                "sky": "light drizzle",
                 "wetDry": "dry",
                 "source": "Open-Meteo Historical Weather API hourly archive",
                 "sourceType": "modeled_reanalysis",
@@ -59140,7 +59202,7 @@
                 "windGustMph": 11,
                 "windDirectionDeg": 138,
                 "windCardinal": "SE",
-                "sky": "moderate rain",
+                "sky": "light drizzle",
                 "wetDry": "dry",
                 "source": "Open-Meteo Historical Weather API hourly archive",
                 "sourceType": "modeled_reanalysis",
@@ -59300,7 +59362,7 @@
                 "windGustMph": 13,
                 "windDirectionDeg": 312,
                 "windCardinal": "NW",
-                "sky": "mainly clear",
+                "sky": "light drizzle",
                 "wetDry": "dry",
                 "source": "Open-Meteo Historical Weather API hourly archive",
                 "sourceType": "modeled_reanalysis",
@@ -59800,7 +59862,7 @@
                 "windGustMph": 18,
                 "windDirectionDeg": 226,
                 "windCardinal": "SW",
-                "sky": "light drizzle",
+                "sky": "overcast",
                 "wetDry": "dry",
                 "source": "Open-Meteo Historical Weather API hourly archive",
                 "sourceType": "modeled_reanalysis",
@@ -59988,16 +60050,16 @@
               },
               "conditions": {
                 "observedAt": "2025-03-02T10:00",
-                "ambientTempC": 18.7,
-                "ambientTempF": 66,
-                "apparentTempC": 18.9,
-                "humidityPct": 83,
-                "windSpeedKph": 12.3,
-                "windSpeedMph": 8,
-                "windGustKph": 26.3,
-                "windGustMph": 16,
-                "windDirectionDeg": 339,
-                "windCardinal": "NNW",
+                "ambientTempC": 19.6,
+                "ambientTempF": 67,
+                "apparentTempC": 19.5,
+                "humidityPct": 75,
+                "windSpeedKph": 11.6,
+                "windSpeedMph": 7,
+                "windGustKph": 26.6,
+                "windGustMph": 17,
+                "windDirectionDeg": 352,
+                "windCardinal": "N",
                 "sky": "clear sky",
                 "wetDry": "dry",
                 "source": "Open-Meteo Historical Weather API hourly archive",
@@ -60012,11 +60074,11 @@
                 "priorRaceLabel": "2024",
                 "finishDelta": 6,
                 "gridDelta": -12,
-                "tempDeltaF": -2,
-                "humidityDeltaPct": 3,
-                "windSpeedDeltaMph": -7,
+                "tempDeltaF": -1,
+                "humidityDeltaPct": -5,
+                "windSpeedDeltaMph": -8,
                 "windDirectionFrom": "NNW",
-                "windDirectionTo": "NNW",
+                "windDirectionTo": "N",
                 "windSwung": false
               }
             },
@@ -60038,17 +60100,17 @@
               },
               "conditions": {
                 "observedAt": "2026-03-01T10:00",
-                "ambientTempC": 17.6,
-                "ambientTempF": 64,
-                "apparentTempC": 16.8,
-                "humidityPct": 89,
-                "windSpeedKph": 19,
-                "windSpeedMph": 12,
-                "windGustKph": 38.2,
-                "windGustMph": 24,
-                "windDirectionDeg": 47,
-                "windCardinal": "NE",
-                "sky": "overcast",
+                "ambientTempC": 18.9,
+                "ambientTempF": 66,
+                "apparentTempC": 18.5,
+                "humidityPct": 85,
+                "windSpeedKph": 17.9,
+                "windSpeedMph": 11,
+                "windGustKph": 37.8,
+                "windGustMph": 23,
+                "windDirectionDeg": 59,
+                "windCardinal": "ENE",
+                "sky": "partly cloudy",
                 "wetDry": "dry",
                 "source": "Open-Meteo Historical Weather API hourly archive",
                 "sourceType": "modeled_reanalysis",
@@ -60062,11 +60124,11 @@
                 "priorRaceLabel": "2025",
                 "finishDelta": -5,
                 "gridDelta": 1,
-                "tempDeltaF": -2,
-                "humidityDeltaPct": 6,
+                "tempDeltaF": -1,
+                "humidityDeltaPct": 10,
                 "windSpeedDeltaMph": 4,
-                "windDirectionFrom": "NNW",
-                "windDirectionTo": "NE",
+                "windDirectionFrom": "N",
+                "windDirectionTo": "ENE",
                 "windSwung": true
               }
             }
@@ -60786,7 +60848,7 @@
         ]
       },
       "ingestion": {
-        "generatedAt": "2026-11-18T09:47:01.874Z",
+        "generatedAt": "2026-12-03T23:14:49.343Z",
         "openGapCount": 11,
         "priorityGaps": []
       },
@@ -60809,7 +60871,7 @@
             "rawKeys": "",
             "displayPolicy": "show_as_source_boundary_not_performance_metric",
             "productUse": "source_ops;coverage_badges;unavailable_state_copy",
-            "sourceHash": "e4ee9a9e0188f11a5d6cfdfe16e70320195b15156165a11f9943bef9fcfadcfc"
+            "sourceHash": "550e61140463305e3036dddfed638b21dc2f47cb226f60481b0ac90461a5a44a"
           },
           {
             "gapId": "gap_career_race_euroformula_2023_mugello_race_1_reported_only",
@@ -60821,7 +60883,7 @@
             "rawKeys": "countedInCareerFigures; country; date; evidenceLevel; known; series; venue",
             "displayPolicy": "show_as_source_boundary_not_performance_metric",
             "productUse": "source_ops;coverage_badges;unavailable_state_copy",
-            "sourceHash": "e4ee9a9e0188f11a5d6cfdfe16e70320195b15156165a11f9943bef9fcfadcfc"
+            "sourceHash": "550e61140463305e3036dddfed638b21dc2f47cb226f60481b0ac90461a5a44a"
           },
           {
             "gapId": "gap_career_race_euroformula_2023_mugello_race_2_reported_only",
@@ -60833,7 +60895,7 @@
             "rawKeys": "countedInCareerFigures; country; date; evidenceLevel; known; series; venue",
             "displayPolicy": "show_as_source_boundary_not_performance_metric",
             "productUse": "source_ops;coverage_badges;unavailable_state_copy",
-            "sourceHash": "e4ee9a9e0188f11a5d6cfdfe16e70320195b15156165a11f9943bef9fcfadcfc"
+            "sourceHash": "550e61140463305e3036dddfed638b21dc2f47cb226f60481b0ac90461a5a44a"
           },
           {
             "gapId": "gap_froc_2024_round_4_date_conflict",
@@ -60845,7 +60907,7 @@
             "rawKeys": "",
             "displayPolicy": "show_as_source_boundary_not_performance_metric",
             "productUse": "source_ops;coverage_badges;unavailable_state_copy",
-            "sourceHash": "e4ee9a9e0188f11a5d6cfdfe16e70320195b15156165a11f9943bef9fcfadcfc"
+            "sourceHash": "550e61140463305e3036dddfed638b21dc2f47cb226f60481b0ac90461a5a44a"
           },
           {
             "gapId": "gap_frp_f1600_2019_r5_01_qualifying_pdf_event_mismatch",
@@ -60857,7 +60919,7 @@
             "rawKeys": "archiveUrl; expectedEvent; expectedSession; linkedPdfUrl; observedHeader; observedStart; observedTrackLine; unavailableReason",
             "displayPolicy": "show_as_source_boundary_not_performance_metric",
             "productUse": "source_ops;coverage_badges;unavailable_state_copy",
-            "sourceHash": "e4ee9a9e0188f11a5d6cfdfe16e70320195b15156165a11f9943bef9fcfadcfc"
+            "sourceHash": "550e61140463305e3036dddfed638b21dc2f47cb226f60481b0ac90461a5a44a"
           },
           {
             "gapId": "gap_gb3_2022_session_1248_missing_json",
@@ -60869,7 +60931,7 @@
             "rawKeys": "alternateOfficialCheck; officialJsonUrl; officialManifestUrl; renderedResultsPageUrl; unavailableReason",
             "displayPolicy": "show_as_source_boundary_not_performance_metric",
             "productUse": "source_ops;coverage_badges;unavailable_state_copy",
-            "sourceHash": "e4ee9a9e0188f11a5d6cfdfe16e70320195b15156165a11f9943bef9fcfadcfc"
+            "sourceHash": "550e61140463305e3036dddfed638b21dc2f47cb226f60481b0ac90461a5a44a"
           },
           {
             "gapId": "gap_indy_nxt_qualifying_lap_reports",
@@ -60881,7 +60943,7 @@
             "rawKeys": "",
             "displayPolicy": "show_as_source_boundary_not_performance_metric",
             "productUse": "source_ops;coverage_badges;unavailable_state_copy",
-            "sourceHash": "e4ee9a9e0188f11a5d6cfdfe16e70320195b15156165a11f9943bef9fcfadcfc"
+            "sourceHash": "550e61140463305e3036dddfed638b21dc2f47cb226f60481b0ac90461a5a44a"
           },
           {
             "gapId": "gap_formula_ford_2020_grid_start_source_asymmetry_holdouts",
@@ -60893,7 +60955,7 @@
             "rawKeys": "holdouts; lapAnalysisHoldoutReason; lapAnalysisScope; resultIds",
             "displayPolicy": "show_as_source_boundary_not_performance_metric",
             "productUse": "source_ops;coverage_badges;unavailable_state_copy",
-            "sourceHash": "e4ee9a9e0188f11a5d6cfdfe16e70320195b15156165a11f9943bef9fcfadcfc"
+            "sourceHash": "550e61140463305e3036dddfed638b21dc2f47cb226f60481b0ac90461a5a44a"
           },
           {
             "gapId": "gap_froc_2024_session_times_missing",
@@ -60905,7 +60967,7 @@
             "rawKeys": "unavailableReason; unsourcedTestSessions",
             "displayPolicy": "show_as_source_boundary_not_performance_metric",
             "productUse": "source_ops;coverage_badges;unavailable_state_copy",
-            "sourceHash": "e4ee9a9e0188f11a5d6cfdfe16e70320195b15156165a11f9943bef9fcfadcfc"
+            "sourceHash": "550e61140463305e3036dddfed638b21dc2f47cb226f60481b0ac90461a5a44a"
           },
           {
             "gapId": "gap_froc_2024_start_positions_partial",
@@ -60917,7 +60979,7 @@
             "rawKeys": "",
             "displayPolicy": "show_as_source_boundary_not_performance_metric",
             "productUse": "source_ops;coverage_badges;unavailable_state_copy",
-            "sourceHash": "e4ee9a9e0188f11a5d6cfdfe16e70320195b15156165a11f9943bef9fcfadcfc"
+            "sourceHash": "550e61140463305e3036dddfed638b21dc2f47cb226f60481b0ac90461a5a44a"
           },
           {
             "gapId": "gap_euroformula_2023_championship_classification_pdf_current_mismatch",
@@ -60929,7 +60991,7 @@
             "rawKeys": "mutablePdfUrl; stableOfficialPdfUrl; unavailableReason",
             "displayPolicy": "show_as_source_boundary_not_performance_metric",
             "productUse": "source_ops;coverage_badges;unavailable_state_copy",
-            "sourceHash": "e4ee9a9e0188f11a5d6cfdfe16e70320195b15156165a11f9943bef9fcfadcfc"
+            "sourceHash": "550e61140463305e3036dddfed638b21dc2f47cb226f60481b0ac90461a5a44a"
           }
         ]
       },

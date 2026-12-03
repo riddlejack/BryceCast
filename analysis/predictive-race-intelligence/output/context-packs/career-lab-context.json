@@ -38,7 +38,7 @@
       "type": "small_multiple"
     }
   ],
-  "generatedAt": "2026-11-18T09:48:20Z",
+  "generatedAt": "2026-12-03T23:15:07Z",
   "id": "career_lab_context",
   "metricFamilyParity": [
     {
@@ -72,14 +72,14 @@
       "uiUse": "Use in Career Analytics Lab."
     },
     {
-      "caveat": "No trustworthy source-backed weather rows currently available for this series.",
+      "caveat": "Use as ambient/session context with source and confidence labels; do not claim causal weather effects.",
       "metricFamily": "weather_context",
       "metricLabel": "Weather or conditions where source-backed",
-      "parityStatus": "unavailable",
+      "parityStatus": "source_bounded_partial",
       "seriesId": "series_euroformula_open",
       "seriesName": "Euroformula Open",
-      "sourceRowsOrSessions": "0",
-      "uiUse": "Show unavailable or omit from comparison charts."
+      "sourceRowsOrSessions": "28",
+      "uiUse": "Use with coverage badge and denominators."
     },
     {
       "caveat": "No lap-sample rows currently available for Bryce in this series.",
@@ -3881,7 +3881,7 @@
     "Formula Ford lap/weather context is source-bounded and should be labeled separately.",
     "IMSA Daytona remains a standalone sports-car feature."
   ],
-  "sourceHash": "e4ee9a9e0188f11a5d6cfdfe16e70320195b15156165a11f9943bef9fcfadcfc",
+  "sourceHash": "550e61140463305e3036dddfed638b21dc2f47cb226f60481b0ac90461a5a44a",
   "sourceRefs": [
     {
       "bytes": 1204,
@@ -3890,10 +3890,10 @@
       "sha256": "2c33200ae5265221faed090315e2f649a73ecabe78c113cdd048afd45a037d4f"
     },
     {
-      "bytes": 17442,
+      "bytes": 17471,
       "path": "analysis/career-parity/output/tables/career_metric_family_parity.csv",
       "role": "metric parity",
-      "sha256": "133faac8a137abe25e349c866a37b0215090db3fd3e1259df29777ea62ce2f37"
+      "sha256": "e2ae40633068f1071e12a32a41f5f2b888bc91316f3fc8410b00dc9b825f765a"
     },
     {
       "bytes": 43897,
@@ -3902,10 +3902,10 @@
       "sha256": "ee93400ba24d4a7cc9a8c3a0d19dc89421f55311165e4d831142a31a2899cee4"
     },
     {
-      "bytes": 32717,
+      "bytes": 32765,
       "path": "analysis/predictive-race-intelligence/output/career_prior_matrix.csv",
       "role": "career prior matrix chart source",
-      "sha256": "80c8f95d0fed049fd0a1585193126dc5c6cb217e5bae6dcecbbc33428cabf3b6"
+      "sha256": "3fcbb3971a77d9b1bd3b3363508afb6810e24bf29b3b7e3187735c7f94ee66ea"
     }
   ],
   "topCareerStories": [

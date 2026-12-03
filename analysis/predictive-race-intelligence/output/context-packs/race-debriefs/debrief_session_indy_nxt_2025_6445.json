@@ -48,7 +48,7 @@
     "paceIndex": 0.332
   },
   "eventStartDate": "2025-05-02",
-  "generatedAt": "2026-11-18T09:48:16Z",
+  "generatedAt": "2026-12-03T23:15:03Z",
   "id": "debrief_session_indy_nxt_2025_6445",
   "lapStory": {
     "bryceBestRunningPosition": 8.0,
@@ -102,13 +102,13 @@
     "weakestSectionFamilies": "Turn 10:0.26; Turn 11:0.27; Turns 8-9:0.34; Turn 7:0.35"
   },
   "sessionId": "session_indy_nxt_2025_6445",
-  "sourceHash": "e4ee9a9e0188f11a5d6cfdfe16e70320195b15156165a11f9943bef9fcfadcfc",
+  "sourceHash": "550e61140463305e3036dddfed638b21dc2f47cb226f60481b0ac90461a5a44a",
   "sourceRefs": [
     {
-      "bytes": 21641,
+      "bytes": 21645,
       "path": "analysis/indy-nxt-discovery/output/deep_dive/tables/race_debrief_scores.csv",
       "role": "debrief score",
-      "sha256": "e689a96a3f8adb9195458ea635eb39f6b6bb2586460c29f42c9303acff97f8c9"
+      "sha256": "95ca2b6bd3966e7eb6f268e17ae7ed760bfc6ad593786cc2d8909da8faa000c8"
     },
     {
       "bytes": 11370,
@@ -153,10 +153,10 @@
       "sha256": "b1db72b354b2e4cc488091bb493c2bdc44c9f3353ff5c9e1f5084aa7c2928394"
     },
     {
-      "bytes": 366436986,
+      "bytes": 366511840,
       "path": "data/career/career.dataset.json",
       "role": "canonical event/session chronology",
-      "sha256": "e4ee9a9e0188f11a5d6cfdfe16e70320195b15156165a11f9943bef9fcfadcfc"
+      "sha256": "550e61140463305e3036dddfed638b21dc2f47cb226f60481b0ac90461a5a44a"
     }
   ],
   "sourceState": "derived_from_official_results_lap_chart_sections_and_modeled_weather",

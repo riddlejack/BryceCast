@@ -1,7 +1,7 @@
 # Context Event Narrative Layer
 
-Generated: 2026-11-18T09:48:03Z
-Source hash: `e4ee9a9e0188f11a5d6cfdfe16e70320195b15156165a11f9943bef9fcfadcfc`
+Generated: 2026-12-03T23:14:51Z
+Source hash: `550e61140463305e3036dddfed638b21dc2f47cb226f60481b0ac90461a5a44a`
 
 ## Source Scope
 
@@ -11,7 +11,7 @@ This lane normalizes canonical non-lap context collections into product-ready ar
 | --- | --- |
 | media | 1130 |
 | penalty | 94 |
-| weather | 252 |
+| weather | 280 |
 | incident | 166 |
 | racecraft | 44 |
 
@@ -82,7 +82,7 @@ This lane normalizes canonical non-lap context collections into product-ready ar
 
 ## Weather And Media
 
-- Weather/condition rows: 252.
+- Weather/condition rows: 280.
 - Media index rows: 1130.
 - Source-evidence rows: 1468.
 - Source-boundary gap rows: 11.
@@ -95,9 +95,9 @@ This lane normalizes canonical non-lap context collections into product-ready ar
 | INDY NXT | 2024; 2025; 2026 | 1273 | 44 | 88 | 166 | 135 | 840 |
 | GB3 Championship | 2021; 2022 | 194 | 0 | 0 | 0 | 44 | 150 |
 | Formula Ford | 2019; 2020 | 99 | 0 | 4 | 0 | 72 | 23 |
+| Euroformula Open | 2023 | 56 | 0 | 0 | 0 | 28 | 28 |
 | F1600 Championship Series | 2019 | 39 | 0 | 2 | 0 | 0 | 37 |
 | Castrol Toyota Formula Regional Oceania Championship | 2024 | 32 | 0 | 0 | 0 | 0 | 32 |
-| Euroformula Open | 2023 | 28 | 0 | 0 | 0 | 0 | 28 |
 | SCCA U.S. Majors Tour | 2019 | 8 | 0 | 0 | 0 | 0 | 8 |
 | Global / career context |  | 5 | 0 | 0 | 0 | 0 | 5 |
 | IMSA WeatherTech SportsCar Championship | 2025 | 5 | 0 | 0 | 0 | 1 | 4 |

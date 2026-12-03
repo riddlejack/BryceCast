@@ -192,12 +192,12 @@ Weather rows are modeled/non-official, so this should inform UI context rather t
 
 | dimension | segment | races | avgFinish | avgGain | top10Rate | dnfOrIssueRate | avgCautionShare |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| wetDry | dry | 41 | 11.49 | -0.12 | 0.54 | 0.07 | 0.15 |
-| wetDry | wet | 4 | 19.75 | -7.00 | 0.00 | 0.50 | 0.17 |
+| wetDry | dry | 40 | 11.62 | -0.23 | 0.53 | 0.10 | 0.15 |
+| wetDry | wet | 5 | 17.00 | -4.80 | 0.20 | 0.20 | 0.15 |
 | thermalStress | cold | 1 | 7.00 | 4.00 | 1.00 | 0.00 | 0.00 |
-| thermalStress | cool | 13 | 13.23 | -1.92 | 0.46 | 0.08 | 0.16 |
+| thermalStress | cool | 12 | 12.83 | -2.17 | 0.50 | 0.08 | 0.15 |
 | thermalStress | hot | 9 | 11.33 | -0.78 | 0.56 | 0.11 | 0.16 |
-| thermalStress | moderate | 22 | 12.23 | -0.23 | 0.45 | 0.14 | 0.15 |
+| thermalStress | moderate | 23 | 12.48 | -0.17 | 0.43 | 0.13 | 0.15 |
 | windRisk | high | 5 | 10.60 | -0.20 | 0.60 | 0.00 | 0.10 |
 | windRisk | low | 11 | 11.82 | 1.18 | 0.45 | 0.00 | 0.09 |
 | windRisk | medium | 29 | 12.66 | -1.55 | 0.48 | 0.17 | 0.18 |
@@ -216,9 +216,9 @@ These are scan lines for product ideation, not causal evidence.
 | bestLapRank | finishPosition | Best-lap rank vs finish | 43 | 0.48 | exploratory_correlation_not_causal |
 | cautionShare | positionGain | Caution share vs gain | 45 | -0.02 | exploratory_correlation_not_causal |
 | passesPerLap | positionGain | Race passing density vs gain | 45 | 0.00 | exploratory_correlation_not_causal |
-| ambientTempC | finishPosition | Ambient temp vs finish | 45 | -0.11 | exploratory_correlation_not_causal |
+| ambientTempC | finishPosition | Ambient temp vs finish | 45 | -0.10 | exploratory_correlation_not_causal |
 | windGustKph | positionGain | Wind gust vs gain | 45 | -0.10 | exploratory_correlation_not_causal |
-| precipitationMm | positionGain | Precipitation vs gain | 45 | -0.02 | exploratory_correlation_not_causal |
+| precipitationMm | positionGain | Precipitation vs gain | 45 | -0.36 | exploratory_correlation_not_causal |
 | pitStops | finishPosition | Pit stops vs finish | 45 | 0.01 | exploratory_correlation_not_causal |
 
 ## Exploratory Multivariate Model
@@ -228,15 +228,15 @@ This is intentionally framed as a scan, not a claim engine. It is useful for pro
 | feature | coefficient | sampleSize | rSquared | interpretation |
 | --- | --- | --- | --- | --- |
 | model | n/a | 41 | 0.38 | Exploratory OLS; finishPosition lower is better; continuous fields are standardized; coefficients are directional, not causal. |
-| qualifyingPosition | 0.75 | 41 | 0.38 | Negative coefficient means associated with better finishing position after included controls. |
-| startPosition | 0.92 | 41 | 0.38 | Negative coefficient means associated with better finishing position after included controls. |
-| bestLapRank | 1.72 | 41 | 0.38 | Negative coefficient means associated with better finishing position after included controls. |
-| cautionShare | 0.60 | 41 | 0.38 | Negative coefficient means associated with better finishing position after included controls. |
+| qualifyingPosition | 0.78 | 41 | 0.38 | Negative coefficient means associated with better finishing position after included controls. |
+| startPosition | 0.89 | 41 | 0.38 | Negative coefficient means associated with better finishing position after included controls. |
+| bestLapRank | 1.73 | 41 | 0.38 | Negative coefficient means associated with better finishing position after included controls. |
+| cautionShare | 0.61 | 41 | 0.38 | Negative coefficient means associated with better finishing position after included controls. |
 | pitStops | 0.14 | 41 | 0.38 | Negative coefficient means associated with better finishing position after included controls. |
-| ambientTempC | 0.43 | 41 | 0.38 | Negative coefficient means associated with better finishing position after included controls. |
-| windGustKph | 0.54 | 41 | 0.38 | Negative coefficient means associated with better finishing position after included controls. |
+| ambientTempC | 0.42 | 41 | 0.38 | Negative coefficient means associated with better finishing position after included controls. |
+| windGustKph | 0.53 | 41 | 0.38 | Negative coefficient means associated with better finishing position after included controls. |
 | track_road | 3.30 | 41 | 0.38 | Negative coefficient means associated with better finishing position after included controls. |
-| track_street | 2.88 | 41 | 0.38 | Negative coefficient means associated with better finishing position after included controls. |
+| track_street | 2.86 | 41 | 0.38 | Negative coefficient means associated with better finishing position after included controls. |
 
 ## Chart-Ready Output Inventory
 

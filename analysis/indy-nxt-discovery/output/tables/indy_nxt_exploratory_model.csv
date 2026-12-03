@@ -1,11 +1,11 @@
 feature,coefficient,sampleSize,rSquared,interpretation
-model,,41,0.37649620479922896,"Exploratory OLS; finishPosition lower is better; continuous fields are standardized; coefficients are directional, not causal."
-qualifyingPosition,0.7503386139482682,41,0.37649620479922896,Negative coefficient means associated with better finishing position after included controls.
-startPosition,0.9249051955305564,41,0.37649620479922896,Negative coefficient means associated with better finishing position after included controls.
-bestLapRank,1.7231805233138593,41,0.37649620479922896,Negative coefficient means associated with better finishing position after included controls.
-cautionShare,0.6049170695228279,41,0.37649620479922896,Negative coefficient means associated with better finishing position after included controls.
-pitStops,0.1361347021183338,41,0.37649620479922896,Negative coefficient means associated with better finishing position after included controls.
-ambientTempC,0.43000081495573056,41,0.37649620479922896,Negative coefficient means associated with better finishing position after included controls.
-windGustKph,0.5350046418075881,41,0.37649620479922896,Negative coefficient means associated with better finishing position after included controls.
-track_road,3.3004116393368275,41,0.37649620479922896,Negative coefficient means associated with better finishing position after included controls.
-track_street,2.8821265704925367,41,0.37649620479922896,Negative coefficient means associated with better finishing position after included controls.
+model,,41,0.37637559289013034,"Exploratory OLS; finishPosition lower is better; continuous fields are standardized; coefficients are directional, not causal."
+qualifyingPosition,0.7805816982291509,41,0.37637559289013034,Negative coefficient means associated with better finishing position after included controls.
+startPosition,0.8892203918111335,41,0.37637559289013034,Negative coefficient means associated with better finishing position after included controls.
+bestLapRank,1.725597320983728,41,0.37637559289013034,Negative coefficient means associated with better finishing position after included controls.
+cautionShare,0.6051823279235556,41,0.37637559289013034,Negative coefficient means associated with better finishing position after included controls.
+pitStops,0.1373858002626317,41,0.37637559289013034,Negative coefficient means associated with better finishing position after included controls.
+ambientTempC,0.4239057198021878,41,0.37637559289013034,Negative coefficient means associated with better finishing position after included controls.
+windGustKph,0.5319270063192921,41,0.37637559289013034,Negative coefficient means associated with better finishing position after included controls.
+track_road,3.296941427668558,41,0.37637559289013034,Negative coefficient means associated with better finishing position after included controls.
+track_street,2.8628729676610276,41,0.37637559289013034,Negative coefficient means associated with better finishing position after included controls.

@@ -18,7 +18,7 @@
     "media": 1130,
     "penalty": 94,
     "racecraft": 44,
-    "weather": 252
+    "weather": 280
   },
   "counts": {
     "derivedMetricRows": 453,
@@ -27,8 +27,8 @@
     "seriesCoverageRows": 11,
     "sessionRollupRows": 481,
     "sourceEvidenceRows": 1468,
-    "timelineRows": 1686,
-    "weatherRows": 252
+    "timelineRows": 1714,
+    "weatherRows": 280
   },
   "derivedMetricTypeCounts": {
     "career_award": 1,
@@ -46,7 +46,7 @@
     "partial": 2,
     "source_broken_preserved": 1
   },
-  "generatedAt": "2026-11-18T09:48:03Z",
+  "generatedAt": "2026-12-03T23:14:51Z",
   "ok": true,
   "publicPointPrediction": false,
   "sourceEvidenceTypeCounts": {
@@ -63,5 +63,5 @@
     "press_results": 2,
     "weather_api": 94
   },
-  "sourceHash": "e4ee9a9e0188f11a5d6cfdfe16e70320195b15156165a11f9943bef9fcfadcfc"
+  "sourceHash": "550e61140463305e3036dddfed638b21dc2f47cb226f60481b0ac90461a5a44a"
 }

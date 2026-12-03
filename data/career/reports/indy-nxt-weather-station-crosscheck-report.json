@@ -1,6 +1,6 @@
 {
   "schemaVersion": "brycecast-indy-nxt-weather-station-crosscheck.v1",
-  "generatedAt": "2026-07-11T20:41:01.379Z",
+  "generatedAt": "2026-12-03T23:09:59.497Z",
   "source": "noaa_ncei_ghcnh",
   "stationListUrl": "https://www.ncei.noaa.gov/oa/global-historical-climatology-network/hourly/doc/ghcnh-station-list.csv",
   "sourceDocs": [
@@ -86,7 +86,7 @@
         "observedAtLocal": "2024-04-28T10:00",
         "confidence": "modeled_medium",
         "ambientTempC": 21.4,
-        "dewPointC": 15.2,
+        "dewPointC": 15.3,
         "relativeHumidityPct": 68,
         "pressureHpa": 1022.5,
         "windDirectionDeg": 151,
@@ -98,7 +98,7 @@
       "comparison": {
         "deltas": {
           "temperatureC": -0.8,
-          "dewPointC": 0.2,
+          "dewPointC": 0.3,
           "relativeHumidityPct": 4,
           "pressureHpa": 0,
           "windSpeedKph": -4,
@@ -235,7 +235,7 @@
         "weatherId": "weather_indy_nxt_open_meteo_session_indy_nxt_2024_6319",
         "observedAtLocal": "2024-07-13T13:00",
         "confidence": "modeled_medium",
-        "ambientTempC": 30.1,
+        "ambientTempC": 30.2,
         "dewPointC": 23.3,
         "relativeHumidityPct": 67,
         "pressureHpa": 1015.7,
@@ -247,7 +247,7 @@
       },
       "comparison": {
         "deltas": {
-          "temperatureC": 0.1,
+          "temperatureC": 0.2,
           "dewPointC": -3.7,
           "relativeHumidityPct": -17,
           "pressureHpa": null,
@@ -317,8 +317,8 @@
         "windDirectionDeg": 226,
         "windSpeedKph": 14,
         "windGustKph": 28.4,
-        "precipitationMm": 0.1,
-        "wetDry": "wet"
+        "precipitationMm": 0,
+        "wetDry": "dry"
       },
       "comparison": {
         "deltas": {
@@ -328,7 +328,7 @@
           "pressureHpa": 0,
           "windSpeedKph": 1,
           "windGustKph": null,
-          "precipitationMm": 0.1
+          "precipitationMm": 0
         },
         "materialConflict": false,
         "breachReasons": []
@@ -385,23 +385,23 @@
         "weatherId": "weather_indy_nxt_open_meteo_session_indy_nxt_2025_6446",
         "observedAtLocal": "2025-03-02T10:00",
         "confidence": "modeled_medium",
-        "ambientTempC": 18.7,
-        "dewPointC": 15.8,
-        "relativeHumidityPct": 83,
-        "pressureHpa": 1017.2,
-        "windDirectionDeg": 339,
-        "windSpeedKph": 12.3,
-        "windGustKph": 26.3,
+        "ambientTempC": 19.6,
+        "dewPointC": 14.9,
+        "relativeHumidityPct": 75,
+        "pressureHpa": 1017.4,
+        "windDirectionDeg": 352,
+        "windSpeedKph": 11.6,
+        "windGustKph": 26.6,
         "precipitationMm": 0,
         "wetDry": "dry"
       },
       "comparison": {
         "deltas": {
-          "temperatureC": -1.9,
-          "dewPointC": 1.9,
-          "relativeHumidityPct": 17,
-          "pressureHpa": 0.6,
-          "windSpeedKph": -6.1,
+          "temperatureC": -1,
+          "dewPointC": 1,
+          "relativeHumidityPct": 9,
+          "pressureHpa": 0.8,
+          "windSpeedKph": -6.8,
           "windGustKph": null,
           "precipitationMm": 0
         },
