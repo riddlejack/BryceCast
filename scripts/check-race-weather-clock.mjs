@@ -14,7 +14,7 @@
 import { readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { clockFaults, localToUtcMs, zoneOffsetSeconds } from './lib/open-meteo-archive.mjs';
+import { clockFaults, localToUtcMs, rainFaults, windowStamps, zoneOffsetSeconds } from './lib/open-meteo-archive.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const readJson = async (path) => JSON.parse(await readFile(path, 'utf8'));
@@ -27,6 +27,7 @@ const rawDay = async (path) => {
 const faults = [];
 let checked = 0;
 let converted = 0;
+let rainWrong = 0;
 
 const record = await readJson(argAfter('--file') ?? join(root, 'analysis/career-weather/output/race-weather.json'));
 const KEPT = { tempC: 'temperature_2m', precipitationMm: 'precipitation', cloudPct: 'cloud_cover', windKph: 'wind_speed_10m', gustKph: 'wind_gusts_10m', windFromDeg: 'wind_direction_10m', weatherCode: 'weather_code' };
@@ -49,9 +50,14 @@ for (const race of record.races) {
   if (race.detail.utcOffsetSeconds !== trueOffset) found.push(`utcOffsetSeconds is ${race.detail.utcOffsetSeconds}, the track's offset is ${trueOffset}`);
   const rawOffsets = payloads.map((payload) => payload.response.utc_offset_seconds);
   if (JSON.stringify(race.detail.rawUtcOffsetSeconds) !== JSON.stringify(rawOffsets)) found.push(`rawUtcOffsetSeconds is ${JSON.stringify(race.detail.rawUtcOffsetSeconds)}, the raw days carry ${JSON.stringify(rawOffsets)}`);
+  // window.end is cut to the minute; a race that ran seconds past the hour keeps one label more.
+  const rainy = [0, 59e3].map((seconds) => new Set(windowStamps(startUtc, at(race.window.end) + seconds).precedingHour)).find((set) => set.has(at(hours.at(-1).time))) ?? new Set();
+  const rain = rainFaults({ precedingHours: hours.filter((hour) => rainy.has(at(hour.time))), rainMm: race.rainMm, sky: race.sky });
+  if (rain.length) rainWrong += 1;
+  found.push(...rain);
   if (found.length) faults.push({ id: race.sessionId, found });
 }
-console.log(`race record: ${checked} races, ${converted} on raw days labelled in another offset, ${faults.length} with a wrong hour`);
+console.log(`race record: ${checked} races, ${converted} on raw days labelled in another offset, ${faults.length} with a wrong hour, ${rainWrong} with rain or a rainy sky from outside the window`);
 
 if (process.argv.includes('--dataset')) {
   const dataset = await readJson(join(root, 'data/career/career.dataset.json'));

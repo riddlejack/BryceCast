@@ -38,7 +38,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { clockFaults, loadArchiveDay, loadHours, localToUtcMs, utcMsToLocal, zoneOffsetSeconds } from './lib/open-meteo-archive.mjs';
+import { clockFaults, loadArchiveDay, loadHours, localToUtcMs, rainFaults, skyFromRain, utcMsToLocal, windowStamps, zoneOffsetSeconds } from './lib/open-meteo-archive.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = dirname(__dirname);
@@ -73,12 +73,7 @@ const hourlyVariables = [
 ];
 
 const SOURCE_NAME = "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modeled, hourly)";
-// Light drizzle (51) is left out: ECMWF IFS paints it over most British race days at
-// 0.1 mm, and the official reports call most of those races dry.
-const RAIN_CODES = new Set([53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82]);
-const SKY_RAIN_MM = 0.3;
 const WET_MM = 0.5;
-const STORM_CODES = new Set([95, 96, 99]);
 const RACE_DAY_WINDOW = { start: '09:00', end: '18:00' };
 
 const readJson = async (path) => JSON.parse(await readFile(path, 'utf8'));
@@ -265,9 +260,11 @@ const main = async () => {
 
     // Hourly stamps: instantaneous values at every hour from the hour before the
     // start to the hour after the end; precipitation is the hour ENDING at the
-    // stamp, so the window's rain sums the stamps whose hour overlaps it.
-    const firstStamp = Math.floor(startMs / HOUR) * HOUR;
-    const lastStamp = Math.ceil(endMs / HOUR) * HOUR;
+    // stamp, so the window's rain (and any rain or storm code) is read at the
+    // stamps whose hour overlaps it (windowStamps).
+    const window = windowStamps(startMs, endMs);
+    const firstStamp = window.instant[0];
+    const lastStamp = window.instant.at(-1);
     const stamps = [];
     for (let t = firstStamp - 3 * HOUR; t <= lastStamp; t += HOUR) stamps.push(t);
     const { hours, days, unfinishedDays, missing } = await loadHours({
@@ -304,9 +301,9 @@ const main = async () => {
       return row;
     };
     const instant = [];
-    for (let t = firstStamp; t <= lastStamp; t += HOUR) if (at(t)) instant.push({ t, ...at(t) });
+    for (const t of window.instant) if (at(t)) instant.push({ t, ...at(t) });
     const rainStamps = [];
-    for (let t = firstStamp + HOUR; t <= lastStamp; t += HOUR) if (at(t)) rainStamps.push(at(t));
+    for (const t of window.precedingHour) if (at(t)) rainStamps.push({ t, ...at(t) });
     if (!instant.length) {
       report.skipped.push({ sessionId, reason: 'no_hourly_values_in_window', rawPaths });
       continue;
@@ -320,14 +317,9 @@ const main = async () => {
     const gustKph = gusts.length ? Math.max(...gusts) : null;
     const windFromDeg = circularMeanDeg(instant.map((row) => ({ deg: row.wind_direction_10m, weight: row.wind_speed_10m })));
     const tempC = mean(instant.map((row) => row.temperature_2m));
-    const codes = [...instant, ...rainStamps].map((row) => row.weather_code).filter((value) => value !== null);
-
-    let sky;
-    if (codes.some((code) => STORM_CODES.has(code))) sky = 'storm';
-    else if (rainMm >= SKY_RAIN_MM || codes.some((code) => RAIN_CODES.has(code))) sky = 'rain';
-    else if ((cloudPct ?? 0) >= 80) sky = 'overcast';
-    else if ((cloudPct ?? 0) >= 30) sky = 'partly';
-    else sky = 'clear';
+    // A rain or storm code speaks for the hour before its label, like the rain itself.
+    const cloudSky = (cloudPct ?? 0) >= 80 ? 'overcast' : (cloudPct ?? 0) >= 30 ? 'partly' : 'clear';
+    const sky = skyFromRain({ rainMm, codes: rainStamps.map((row) => row.weather_code) }) ?? cloudSky;
 
     // Wet or dry: the official series report wins; then an observed call; else the reanalysis rain.
     const reportRow = asArray(session.weatherObservationRefs)
@@ -411,6 +403,7 @@ const main = async () => {
       }
     }));
     const faults = clockFaults({ kept, payloads: days.map((day) => day.payload), timezone });
+    faults.push(...rainFaults({ precedingHours: rainStamps.map((row) => ({ precipitationMm: row.precipitation, weatherCode: row.weather_code })), rainMm: record.rainMm, sky }));
     if (faults.length) throw new Error(`${sessionId}: ${faults[0]}`);
     records.push(record);
     report.byBasis[basis] = (report.byBasis[basis] ?? 0) + 1;
@@ -453,8 +446,8 @@ const main = async () => {
     rules: {
       window: 'session_sheet: the official start (actualStart, else scheduledStart) to start + the race length (winner total time, else Bryce total time, else the sheet race format, else winner laps x best lap x 1.05, else 45 min). race_day: 09:00 to 18:00 local.',
       clock: 'Hours are placed in UTC: the window with the track’s true offset on the day, each raw day with the one UTC offset its response carries (that of the request date, which is not the race date’s in the other half of the year).',
-      aggregation: 'Instantaneous values (temperature, cloud, wind) average the hourly stamps from the hour at or before the start to the hour at or after the end; gust is the maximum; wind direction is the speed-weighted circular mean of the from-direction. Rain sums the hourly precipitation of the hours that overlap the window.',
-      sky: 'storm: a thunderstorm code (95-99) in the window; rain: 0.3 mm or more, or a moderate drizzle, rain or shower code (light drizzle, code 51, alone is not rain); overcast: mean cloud 80% or more; partly: 30% or more; clear: below 30%.',
+      aggregation: 'Instantaneous values (temperature, cloud, wind) average the hourly stamps from the hour at or before the start to the hour at or after the end; gust is the maximum; wind direction is the speed-weighted circular mean of the from-direction. Rain sums the hourly precipitation of the hours that overlap the window; each is stamped at its end, so the stamp at or before the start is not among them.',
+      sky: 'storm: a thunderstorm code (95-99) in an hour that overlaps the window; rain: 0.3 mm or more, or a moderate drizzle, rain or shower code in such an hour (a code speaks for the hour before its stamp; light drizzle, code 51, alone is not rain); overcast: mean cloud 80% or more; partly: 30% or more; clear: below 30%.',
       wetDry: 'series_report: the official series condition report on the race session decides (wet; dry; damp, drying or mixed read as mixed). reanalysis: 0.5 mm or more in the window is wet, else dry; the model never says mixed.',
       pending: 'The archive trails real time. A race whose day it has not finished publishing has no record here, is listed under coverage.pending, and is asked for again on the next run; an unfinished day is never read as clear or dry.',
       tiers: 'Reanalysis is modelled, never observed. An official series report decides wet or dry where one exists; then an observed call (nearest station reports and race reports, analysis/career-weather/data/observed_calls.json); else the reanalysis.'

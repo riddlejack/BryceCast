@@ -145,6 +145,51 @@ export const clockFaults = ({ kept, payloads, timezone }) => {
   return faults;
 };
 
+const HOUR = 3600 * 1000;
+/**
+ * The labels that speak for a window. Open-Meteo's table of hourly parameters gives each
+ * variable a valid time: temperature, cloud, wind and gust are "Instant"; precipitation is
+ * a "Preceding hour sum"; weather_code is "Instant for clouds and fog, preceding time step
+ * for precipitation" (https://open-meteo.com/en/docs/historical-weather-api). So instant
+ * values are read at every label from the one at or before the start to the one at or after
+ * the end, and rain, with any rain or storm code, only at the labels whose hour,
+ * (label - 1 h, label], overlaps the window.
+ */
+export const windowStamps = (startMs, endMs) => {
+  const first = Math.floor(startMs / HOUR) * HOUR;
+  const last = Math.ceil(endMs / HOUR) * HOUR;
+  const instant = [];
+  for (let t = first; t <= last; t += HOUR) instant.push(t);
+  return { instant, precedingHour: instant.slice(1) };
+};
+
+// Light drizzle (51) is left out: ECMWF IFS paints it over most British race days at
+// 0.1 mm, and the official reports call most of those races dry.
+const RAIN_CODES = new Set([53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82]);
+const STORM_CODES = new Set([95, 96, 99]);
+export const SKY_RAIN_MM = 0.3;
+/** 'storm', 'rain' or null (the cloud decides), from the hours the window's rain fell in. */
+export const skyFromRain = ({ rainMm, codes }) => {
+  if (codes.some((code) => STORM_CODES.has(code))) return 'storm';
+  return rainMm >= SKY_RAIN_MM || codes.some((code) => RAIN_CODES.has(code)) ? 'rain' : null;
+};
+
+/**
+ * Why a race's rain or rainy sky cannot be trusted; empty when it can. Both must come from
+ * the hours the window overlaps and no others.
+ *
+ * @param {Array<{precipitationMm: number|null, weatherCode: number|null}>} precedingHours those hours
+ */
+export const rainFaults = ({ precedingHours, rainMm, sky }) => {
+  const sum = precedingHours.reduce((total, hour) => total + (hour.precipitationMm ?? 0), 0);
+  const faults = [];
+  if (Math.abs(sum - rainMm) > 0.051) faults.push(`rain ${rainMm} mm is not the ${Math.round(sum * 10) / 10} mm of the hours the window overlaps`);
+  const fell = skyFromRain({ rainMm: sum, codes: precedingHours.map((hour) => hour.weatherCode) });
+  const says = sky === 'rain' || sky === 'storm' ? sky : null;
+  if (says !== fell) faults.push(fell ? `sky is ${sky}, the hours the window overlaps say ${fell}` : `sky is ${sky} but no hour of the window carries the rain or the rain code for it`);
+  return faults;
+};
+
 const readCached = async (paths) => {
   for (const path of paths) {
     try {

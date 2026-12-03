@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { archiveDayIsComplete, clockFaults, CORE_HOURLY_VARIABLES, loadArchiveDay, loadHours, localToUtcMs, utcMsToLocal, zoneOffsetSeconds } from './lib/open-meteo-archive.mjs';
+import { archiveDayIsComplete, clockFaults, CORE_HOURLY_VARIABLES, loadArchiveDay, loadHours, localToUtcMs, rainFaults, utcMsToLocal, windowStamps, zoneOffsetSeconds } from './lib/open-meteo-archive.mjs';
 
 const work = mkdtempSync(join(tmpdir(), 'open-meteo-archive-test-'));
 let passed = 0;
@@ -133,6 +133,23 @@ await check('an hour by the track’s midnight comes from the neighboring raw da
   const late = await read('2025-03-02T23:00', 'America/New_York', -4);
   assert.equal(late.value, late.expected);
   assert.deepEqual(late.asked, ['2025-03-02', '2025-03-03']);
+});
+await check('a window reads instant values at the labels around it, and rain only from the hours that end inside or after it', () => {
+  const at = (hhmm) => Date.parse(`2020-07-04T${hhmm}:00Z`);
+  const labels = (start, end) => Object.fromEntries(Object.entries(windowStamps(at(start), at(end))).map(([key, list]) => [key, list.map((t) => new Date(t).toISOString().slice(11, 16))]));
+  // The 16:00 label's rain and rain code are 15:00 to 16:00, before this race.
+  assert.deepEqual(labels('16:19', '16:33'), { instant: ['16:00', '17:00'], precedingHour: ['17:00'] });
+  assert.deepEqual(labels('15:34', '16:01'), { instant: ['15:00', '16:00', '17:00'], precedingHour: ['16:00', '17:00'] });
+  assert.deepEqual(labels('15:00', '16:00'), { instant: ['15:00', '16:00'], precedingHour: ['16:00'] });
+});
+await check('the rain check fails rain or a rain code taken from outside the window', () => {
+  const hours = [{ time: '16:00', precipitationMm: 0.6, weatherCode: 61 }, { time: '17:00', precipitationMm: 0.1, weatherCode: 51 }];
+  const inside = hours.slice(1);
+  assert.deepEqual(rainFaults({ precedingHours: inside, rainMm: 0.1, sky: 'overcast' }), []);
+  assert.match(rainFaults({ precedingHours: inside, rainMm: 0.7, sky: 'rain' })[0], /rain 0.7 mm is not the 0.1 mm/);
+  assert.match(rainFaults({ precedingHours: inside, rainMm: 0.1, sky: 'rain' })[0], /sky is rain but no hour of the window/);
+  assert.deepEqual(rainFaults({ precedingHours: hours, rainMm: 0.7, sky: 'rain' }), []);
+  assert.match(rainFaults({ precedingHours: hours, rainMm: 0.7, sky: 'overcast' })[0], /sky is overcast/);
 });
 await check('a day that is not published leaves its hours missing, never guessed', async () => {
   const utcMs = localToUtcMs('2020-07-04T14:00', 'Europe/London');

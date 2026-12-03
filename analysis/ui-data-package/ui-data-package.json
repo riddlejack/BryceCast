@@ -1,6 +1,6 @@
 {
   "schemaVersion": "brycecast.uiDataPackage.v1",
-  "generatedAt": "2026-12-03T20:46:24.034Z",
+  "generatedAt": "2026-12-03T20:56:09.019Z",
   "sourceHash": "e4ee9a9e0188f11a5d6cfdfe16e70320195b15156165a11f9943bef9fcfadcfc",
   "asOfDate": "2026-09-19",
   "baselineCommit": "edd1d1d",
@@ -267,15 +267,15 @@
     },
     "careerRaceWeatherOutput": {
       "path": "analysis/career-weather/output/race-weather.json",
-      "bytes": 435205,
-      "modifiedAt": "2026-12-03T20:46:22.775Z",
-      "sha256": "81bea69a295cf07c172d4330d5a48eaa85225bfd09b9bc1951fb410c72e66da0"
+      "bytes": 435391,
+      "modifiedAt": "2026-12-03T20:55:56.459Z",
+      "sha256": "6c6c7f1b103663826a29797ea0fa77976ba6a0e0634fb851a7fc6c3aafc14b3e"
     },
     "careerRaceWeatherBuilderScript": {
       "path": "scripts/build-career-race-weather.mjs",
-      "bytes": 24161,
-      "modifiedAt": "2026-12-03T20:45:27.911Z",
-      "sha256": "22f5fcf5bab7d49f8f4aecadd7ab892f56731ffd550520e3c4851f2096b9fcef"
+      "bytes": 24169,
+      "modifiedAt": "2026-12-03T20:55:55.833Z",
+      "sha256": "92e83221410ef156bd438b8872187150f69e676c4d9d04f1ed8d4aac4c5332fc"
     },
     "careerRaceWeatherObservedCalls": {
       "path": "analysis/career-weather/data/observed_calls.json",
@@ -42376,7 +42376,7 @@
             "end": "2020-10-25T16:00",
             "basis": "session_sheet"
           },
-          "sky": "rain",
+          "sky": "overcast",
           "wetDry": "mixed",
           "wetDrySource": "series_report",
           "rainMm": 0,
@@ -42550,7 +42550,7 @@
             "end": "2020-07-18T16:22",
             "basis": "session_sheet"
           },
-          "sky": "rain",
+          "sky": "overcast",
           "wetDry": "wet",
           "wetDrySource": "series_report",
           "rainMm": 0.1,
@@ -43664,7 +43664,7 @@
             "end": "2021-07-24T14:54",
             "basis": "session_sheet"
           },
-          "sky": "rain",
+          "sky": "overcast",
           "wetDry": "wet",
           "wetDrySource": "series_report",
           "rainMm": 0.2,
@@ -44274,7 +44274,7 @@
             "end": "2022-07-30T14:34",
             "basis": "session_sheet"
           },
-          "sky": "rain",
+          "sky": "overcast",
           "wetDry": "dry",
           "wetDrySource": "reanalysis",
           "rainMm": 0,
@@ -45747,7 +45747,7 @@
             "end": "2026-07-05T10:44",
             "basis": "session_sheet"
           },
-          "sky": "rain",
+          "sky": "overcast",
           "wetDry": "dry",
           "wetDrySource": "observed",
           "rainMm": 0.2,
@@ -46180,8 +46180,8 @@
         "rules": {
           "window": "session_sheet: the official start (actualStart, else scheduledStart) to start + the race length (winner total time, else Bryce total time, else the sheet race format, else winner laps x best lap x 1.05, else 45 min). race_day: 09:00 to 18:00 local.",
           "clock": "Hours are placed in UTC: the window with the track’s true offset on the day, each raw day with the one UTC offset its response carries (that of the request date, which is not the race date’s in the other half of the year).",
-          "aggregation": "Instantaneous values (temperature, cloud, wind) average the hourly stamps from the hour at or before the start to the hour at or after the end; gust is the maximum; wind direction is the speed-weighted circular mean of the from-direction. Rain sums the hourly precipitation of the hours that overlap the window.",
-          "sky": "storm: a thunderstorm code (95-99) in the window; rain: 0.3 mm or more, or a moderate drizzle, rain or shower code (light drizzle, code 51, alone is not rain); overcast: mean cloud 80% or more; partly: 30% or more; clear: below 30%.",
+          "aggregation": "Instantaneous values (temperature, cloud, wind) average the hourly stamps from the hour at or before the start to the hour at or after the end; gust is the maximum; wind direction is the speed-weighted circular mean of the from-direction. Rain sums the hourly precipitation of the hours that overlap the window; each is stamped at its end, so the stamp at or before the start is not among them.",
+          "sky": "storm: a thunderstorm code (95-99) in an hour that overlaps the window; rain: 0.3 mm or more, or a moderate drizzle, rain or shower code in such an hour (a code speaks for the hour before its stamp; light drizzle, code 51, alone is not rain); overcast: mean cloud 80% or more; partly: 30% or more; clear: below 30%.",
           "wetDry": "series_report: the official series condition report on the race session decides (wet; dry; damp, drying or mixed read as mixed). reanalysis: 0.5 mm or more in the window is wet, else dry; the model never says mixed.",
           "pending": "The archive trails real time. A race whose day it has not finished publishing has no record here, is listed under coverage.pending, and is asked for again on the next run; an unfinished day is never read as clear or dry.",
           "tiers": "Reanalysis is modelled, never observed. An official series report decides wet or dry where one exists; then an observed call (nearest station reports and race reports, analysis/career-weather/data/observed_calls.json); else the reanalysis."
@@ -46198,9 +46198,9 @@
           },
           "bySky": {
             "partly": 47,
-            "overcast": 57,
+            "overcast": 62,
             "clear": 52,
-            "rain": 19
+            "rain": 14
           },
           "pending": [],
           "skipped": []
@@ -46213,7 +46213,7 @@
           "officialDry": 38,
           "modelCalledDry": 33,
           "allDryBaselineAgree": 38,
-          "skyRainAgree": 37,
+          "skyRainAgree": 34,
           "note": "Wet-or-dry agreement of the reanalysis rule with the official series reports on the same races (wet, damp and drying count as not dry). allDryBaselineAgree is what calling every race dry would score. A modelled dry is weak evidence."
         },
         "sourceRefs": [
