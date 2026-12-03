@@ -2,7 +2,7 @@
 //
 // Extends the INDY NXT backfill (scripts/backfill-indy-nxt-weather.mjs) to the
 // whole career with the same source: the Open-Meteo Historical Weather API
-// (ERA5 / ERA5-Land reanalysis), hourly, at the track's coordinates. Hourly is
+// (Best match, ECMWF IFS), hourly, at the track's coordinates. Hourly is
 // the finest grain that archive serves.
 //
 // The window is the race itself: its start on the official sheet (actualStart,
@@ -67,8 +67,8 @@ const hourlyVariables = [
   'soil_temperature_0_to_7cm'
 ];
 
-const SOURCE_NAME = 'Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)';
-// Light drizzle (51) is left out: ERA5 paints it over most British race days at
+const SOURCE_NAME = "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)";
+// Light drizzle (51) is left out: ECMWF IFS paints it over most British race days at
 // 0.1 mm, and the official reports call most of those races dry.
 const RAIN_CODES = new Set([53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82]);
 const SKY_RAIN_MM = 0.3;

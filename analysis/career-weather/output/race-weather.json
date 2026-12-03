@@ -2,7 +2,7 @@
   "schemaVersion": "career-race-weather.v1",
   "generatedAt": "2026-11-30T23:54:50.679Z",
   "datasetUpdatedAt": "2026-11-18T07:35:39.711Z",
-  "source": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+  "source": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
   "grain": "hourly (the finest the Open-Meteo historical archive serves)",
   "rules": {
     "window": "session_sheet: the official start (actualStart, else scheduledStart) to start + the race length (winner total time, else Bryce total time, else the sheet race format, else winner laps x best lap x 1.05, else 45 min). race_day: 09:00 to 18:00 local.",
@@ -60,7 +60,7 @@
       "windFromDeg": 326,
       "tempC": 23.1,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=37.227&longitude=-8.6267&start_date=2023-04-29&end_date=2023-04-29&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLisbon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -128,7 +128,7 @@
       "windFromDeg": 339,
       "tempC": 22.6,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=37.227&longitude=-8.6267&start_date=2023-04-30&end_date=2023-04-30&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLisbon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -186,7 +186,7 @@
       "windFromDeg": 326,
       "tempC": 24,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=37.227&longitude=-8.6267&start_date=2023-04-30&end_date=2023-04-30&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLisbon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -244,7 +244,7 @@
       "windFromDeg": 77,
       "tempC": 19.4,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=50.4372&longitude=5.9714&start_date=2023-05-27&end_date=2023-05-27&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBrussels&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -312,7 +312,7 @@
       "windFromDeg": 59,
       "tempC": 18.9,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=50.4372&longitude=5.9714&start_date=2023-05-28&end_date=2023-05-28&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBrussels&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -370,7 +370,7 @@
       "windFromDeg": 32,
       "tempC": 20.6,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=50.4372&longitude=5.9714&start_date=2023-05-28&end_date=2023-05-28&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBrussels&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -438,7 +438,7 @@
       "windFromDeg": 320,
       "tempC": 22.9,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.583&longitude=19.2526&start_date=2023-06-17&end_date=2023-06-17&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBudapest&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -496,7 +496,7 @@
       "windFromDeg": 321,
       "tempC": 25,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.583&longitude=19.2526&start_date=2023-06-18&end_date=2023-06-18&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBudapest&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -554,7 +554,7 @@
       "windFromDeg": 312,
       "tempC": 25.4,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.583&longitude=19.2526&start_date=2023-06-18&end_date=2023-06-18&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBudapest&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -612,7 +612,7 @@
       "windFromDeg": 279,
       "tempC": 29.9,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=43.2506&longitude=5.7917&start_date=2023-07-22&end_date=2023-07-22&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FParis&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -680,7 +680,7 @@
       "windFromDeg": 225,
       "tempC": 29.8,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=43.2506&longitude=5.7917&start_date=2023-07-23&end_date=2023-07-23&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FParis&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -738,7 +738,7 @@
       "windFromDeg": 179,
       "tempC": 25.5,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=43.2506&longitude=5.7917&start_date=2023-07-23&end_date=2023-07-23&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FParis&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -806,7 +806,7 @@
       "windFromDeg": 116,
       "tempC": 26,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.2197&longitude=14.7647&start_date=2023-09-09&end_date=2023-09-09&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FVienna&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -864,7 +864,7 @@
       "windFromDeg": 21,
       "tempC": 25.1,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.2197&longitude=14.7647&start_date=2023-09-10&end_date=2023-09-10&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FVienna&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -932,7 +932,7 @@
       "windFromDeg": 110,
       "tempC": 26.1,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.2197&longitude=14.7647&start_date=2023-09-10&end_date=2023-09-10&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FVienna&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -990,7 +990,7 @@
       "windFromDeg": 318,
       "tempC": 20,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=45.6156&longitude=9.2811&start_date=2023-09-23&end_date=2023-09-23&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FRome&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -1058,7 +1058,7 @@
       "windFromDeg": 130,
       "tempC": 18.8,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=45.6156&longitude=9.2811&start_date=2023-09-24&end_date=2023-09-24&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FRome&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -1116,7 +1116,7 @@
       "windFromDeg": 213,
       "tempC": 20.1,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=45.6156&longitude=9.2811&start_date=2023-09-24&end_date=2023-09-24&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FRome&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -1174,7 +1174,7 @@
       "windFromDeg": 322,
       "tempC": 9.9,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2019-10-27&end_date=2019-10-27&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -1247,7 +1247,7 @@
       "windFromDeg": 304,
       "tempC": 9.7,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2019-10-27&end_date=2019-10-27&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -1310,7 +1310,7 @@
       "windFromDeg": 240,
       "tempC": 18.4,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.4897&longitude=-2.2125&start_date=2020-07-04&end_date=2020-07-04&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -1383,7 +1383,7 @@
       "windFromDeg": 254,
       "tempC": 17.7,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.4897&longitude=-2.2125&start_date=2020-07-04&end_date=2020-07-04&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -1446,7 +1446,7 @@
       "windFromDeg": 262,
       "tempC": 19.5,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.4897&longitude=-2.2125&start_date=2020-08-01&end_date=2020-08-01&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -1519,7 +1519,7 @@
       "windFromDeg": 263,
       "tempC": 18.4,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.4897&longitude=-2.2125&start_date=2020-08-01&end_date=2020-08-01&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -1582,7 +1582,7 @@
       "windFromDeg": 218,
       "tempC": 16,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.4897&longitude=-2.2125&start_date=2020-08-31&end_date=2020-08-31&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -1645,7 +1645,7 @@
       "windFromDeg": 259,
       "tempC": 16.1,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.4897&longitude=-2.2125&start_date=2020-08-31&end_date=2020-08-31&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -1708,7 +1708,7 @@
       "windFromDeg": 351,
       "tempC": 15.3,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2020-08-30&end_date=2020-08-30&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -1771,7 +1771,7 @@
       "windFromDeg": 57,
       "tempC": 21.6,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2020-09-20&end_date=2020-09-20&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -1834,7 +1834,7 @@
       "windFromDeg": 64,
       "tempC": 17.9,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2020-09-20&end_date=2020-09-20&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -1897,7 +1897,7 @@
       "windFromDeg": 244,
       "tempC": 17.9,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2020-09-12&end_date=2020-09-12&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -1960,7 +1960,7 @@
       "windFromDeg": 247,
       "tempC": 19.4,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2020-09-12&end_date=2020-09-12&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -2023,7 +2023,7 @@
       "windFromDeg": 235,
       "tempC": 18.6,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.3106&longitude=-0.0586&start_date=2020-08-22&end_date=2020-08-22&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -2086,7 +2086,7 @@
       "windFromDeg": 243,
       "tempC": 19.1,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.3106&longitude=-0.0586&start_date=2020-08-22&end_date=2020-08-22&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -2159,7 +2159,7 @@
       "windFromDeg": 208,
       "tempC": 9.8,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2020-10-25&end_date=2020-10-25&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -2232,7 +2232,7 @@
       "windFromDeg": 210,
       "tempC": 10.8,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2020-10-25&end_date=2020-10-25&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -2305,7 +2305,7 @@
       "windFromDeg": 340,
       "tempC": 12.2,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2020-09-27&end_date=2020-09-27&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -2378,7 +2378,7 @@
       "windFromDeg": 340,
       "tempC": 12.4,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2020-09-27&end_date=2020-09-27&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -2451,7 +2451,7 @@
       "windFromDeg": 326,
       "tempC": 11.4,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2020-09-26&end_date=2020-09-26&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -2514,7 +2514,7 @@
       "windFromDeg": 226,
       "tempC": 17.6,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.1776&longitude=-2.614&start_date=2020-07-18&end_date=2020-07-18&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -2577,7 +2577,7 @@
       "windFromDeg": 317,
       "tempC": 15.3,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.1776&longitude=-2.614&start_date=2020-07-18&end_date=2020-07-18&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -2640,7 +2640,7 @@
       "windFromDeg": 296,
       "tempC": 12.3,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0786&longitude=-1.0169&start_date=2020-10-10&end_date=2020-10-10&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -2703,7 +2703,7 @@
       "windFromDeg": 307,
       "tempC": 10,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0786&longitude=-1.0169&start_date=2020-10-10&end_date=2020-10-10&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -2766,7 +2766,7 @@
       "windFromDeg": 206,
       "tempC": 14.6,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0786&longitude=-1.0169&start_date=2020-11-01&end_date=2020-11-01&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -2829,7 +2829,7 @@
       "windFromDeg": 225,
       "tempC": 14.8,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0786&longitude=-1.0169&start_date=2020-11-01&end_date=2020-11-01&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -2892,7 +2892,7 @@
       "windFromDeg": 271,
       "tempC": 21.1,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-43.5311&longitude=172.4807&start_date=2024-02-10&end_date=2024-02-10&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Pacific%2FAuckland&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -2971,7 +2971,7 @@
       "windFromDeg": 211,
       "tempC": 13.4,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-43.5311&longitude=172.4807&start_date=2024-02-11&end_date=2024-02-11&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Pacific%2FAuckland&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -3039,7 +3039,7 @@
       "windFromDeg": 199,
       "tempC": 14.1,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-43.5311&longitude=172.4807&start_date=2024-02-11&end_date=2024-02-11&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Pacific%2FAuckland&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -3097,7 +3097,7 @@
       "windFromDeg": 307,
       "tempC": 22.1,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-45.0591&longitude=169.1703&start_date=2024-02-17&end_date=2024-02-17&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Pacific%2FAuckland&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -3155,7 +3155,7 @@
       "windFromDeg": 325,
       "tempC": 19.8,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-45.0591&longitude=169.1703&start_date=2024-02-18&end_date=2024-02-18&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Pacific%2FAuckland&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -3213,7 +3213,7 @@
       "windFromDeg": 314,
       "tempC": 24.7,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-45.0591&longitude=169.1703&start_date=2024-02-18&end_date=2024-02-18&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Pacific%2FAuckland&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -3281,7 +3281,7 @@
       "windFromDeg": 233,
       "tempC": 16.7,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=34.146667&longitude=-83.817778&start_date=2019-04-19&end_date=2019-04-19&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -3339,7 +3339,7 @@
       "windFromDeg": 240,
       "tempC": 10.3,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=34.146667&longitude=-83.817778&start_date=2019-04-20&end_date=2019-04-20&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -3397,7 +3397,7 @@
       "windFromDeg": 269,
       "tempC": 9.1,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=34.146667&longitude=-83.817778&start_date=2019-04-20&end_date=2019-04-20&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -3465,7 +3465,7 @@
       "windFromDeg": 14,
       "tempC": 12.2,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=42.33693&longitude=-76.92721&start_date=2019-05-11&end_date=2019-05-11&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -3533,7 +3533,7 @@
       "windFromDeg": 95,
       "tempC": 5.5,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=42.33693&longitude=-76.92721&start_date=2019-05-12&end_date=2019-05-12&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -3602,7 +3602,7 @@
       "windFromDeg": 96,
       "tempC": 5.2,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=42.33693&longitude=-76.92721&start_date=2019-05-12&end_date=2019-05-12&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -3671,7 +3671,7 @@
       "windFromDeg": 265,
       "tempC": 29.3,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.6893&longitude=-82.6355&start_date=2019-06-29&end_date=2019-06-29&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -3729,7 +3729,7 @@
       "windFromDeg": 350,
       "tempC": 25.4,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.6893&longitude=-82.6355&start_date=2019-06-30&end_date=2019-06-30&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -3787,7 +3787,7 @@
       "windFromDeg": 332,
       "tempC": 27.2,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.6893&longitude=-82.6355&start_date=2019-06-30&end_date=2019-06-30&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -3845,7 +3845,7 @@
       "windFromDeg": 334,
       "tempC": 29.1,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=36.5618&longitude=-79.2046&start_date=2019-07-27&end_date=2019-07-27&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -3903,7 +3903,7 @@
       "windFromDeg": 283,
       "tempC": 30.3,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=36.5618&longitude=-79.2046&start_date=2019-07-28&end_date=2019-07-28&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -3961,7 +3961,7 @@
       "windFromDeg": 272,
       "tempC": 30.4,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=36.5618&longitude=-79.2046&start_date=2019-07-28&end_date=2019-07-28&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -4019,7 +4019,7 @@
       "windFromDeg": 320,
       "tempC": 28,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.85&longitude=-80.3432&start_date=2019-08-03&end_date=2019-08-03&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -4077,7 +4077,7 @@
       "windFromDeg": 316,
       "tempC": 25.2,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.85&longitude=-80.3432&start_date=2019-08-04&end_date=2019-08-04&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -4145,7 +4145,7 @@
       "windFromDeg": 313,
       "tempC": 27.4,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.85&longitude=-80.3432&start_date=2019-08-04&end_date=2019-08-04&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -4203,7 +4203,7 @@
       "windFromDeg": 21,
       "tempC": 21.4,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=39.2344&longitude=-77.9753&start_date=2019-08-24&end_date=2019-08-24&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -4271,7 +4271,7 @@
       "windFromDeg": 16,
       "tempC": 24.4,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=39.2344&longitude=-77.9753&start_date=2019-08-24&end_date=2019-08-24&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -4339,7 +4339,7 @@
       "windFromDeg": 77,
       "tempC": 23.2,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=39.2344&longitude=-77.9753&start_date=2019-08-25&end_date=2019-08-25&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -4407,7 +4407,7 @@
       "windFromDeg": 356,
       "tempC": 25,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=39.35897&longitude=-75.061628&start_date=2019-09-15&end_date=2019-09-15&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -4465,7 +4465,7 @@
       "windFromDeg": 301,
       "tempC": 28.7,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=39.35897&longitude=-75.061628&start_date=2019-09-15&end_date=2019-09-15&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -4533,7 +4533,7 @@
       "windFromDeg": 291,
       "tempC": 28.4,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=39.35897&longitude=-75.061628&start_date=2019-09-15&end_date=2019-09-15&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -4591,7 +4591,7 @@
       "windFromDeg": 270,
       "tempC": 13.3,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2021-05-22&end_date=2021-05-22&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -4654,7 +4654,7 @@
       "windFromDeg": 208,
       "tempC": 11.5,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2021-05-23&end_date=2021-05-23&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -4717,7 +4717,7 @@
       "windFromDeg": 190,
       "tempC": 11.3,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2021-05-23&end_date=2021-05-23&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -4780,7 +4780,7 @@
       "windFromDeg": 61,
       "tempC": 18.9,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0733&longitude=-1.0147&start_date=2021-06-27&end_date=2021-06-27&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -4843,7 +4843,7 @@
       "windFromDeg": 48,
       "tempC": 16.3,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0733&longitude=-1.0147&start_date=2021-06-27&end_date=2021-06-27&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -4906,7 +4906,7 @@
       "windFromDeg": 46,
       "tempC": 18.4,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0733&longitude=-1.0147&start_date=2021-06-27&end_date=2021-06-27&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -4969,7 +4969,7 @@
       "windFromDeg": 150,
       "tempC": 19.6,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.8306&longitude=-1.3753&start_date=2021-07-10&end_date=2021-07-10&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -5032,7 +5032,7 @@
       "windFromDeg": 172,
       "tempC": 20,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.8306&longitude=-1.3753&start_date=2021-07-11&end_date=2021-07-11&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -5095,7 +5095,7 @@
       "windFromDeg": 180,
       "tempC": 19.4,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.8306&longitude=-1.3753&start_date=2021-07-11&end_date=2021-07-11&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -5168,7 +5168,7 @@
       "windFromDeg": 247,
       "tempC": 20.1,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=50.4372&longitude=5.9714&start_date=2021-07-24&end_date=2021-07-24&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBrussels&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -5231,7 +5231,7 @@
       "windFromDeg": 233,
       "tempC": 18.6,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=50.4372&longitude=5.9714&start_date=2021-07-24&end_date=2021-07-24&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBrussels&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -5304,7 +5304,7 @@
       "windFromDeg": 186,
       "tempC": 20.6,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=50.4372&longitude=5.9714&start_date=2021-07-25&end_date=2021-07-25&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBrussels&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -5367,7 +5367,7 @@
       "windFromDeg": 185,
       "tempC": 18.3,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.4631&longitude=0.9479&start_date=2021-08-07&end_date=2021-08-07&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -5440,7 +5440,7 @@
       "windFromDeg": 228,
       "tempC": 18.8,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.4631&longitude=0.9479&start_date=2021-08-08&end_date=2021-08-08&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -5503,7 +5503,7 @@
       "windFromDeg": 239,
       "tempC": 17.5,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.4631&longitude=0.9479&start_date=2021-08-08&end_date=2021-08-08&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -5566,7 +5566,7 @@
       "windFromDeg": 233,
       "tempC": 21,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0733&longitude=-1.0147&start_date=2021-08-14&end_date=2021-08-14&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -5639,7 +5639,7 @@
       "windFromDeg": 235,
       "tempC": 20.4,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0733&longitude=-1.0147&start_date=2021-08-15&end_date=2021-08-15&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -5702,7 +5702,7 @@
       "windFromDeg": 248,
       "tempC": 19.4,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0733&longitude=-1.0147&start_date=2021-08-15&end_date=2021-08-15&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -5775,7 +5775,7 @@
       "windFromDeg": 298,
       "tempC": 18.5,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.1776&longitude=-2.614&start_date=2021-09-11&end_date=2021-09-11&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -5838,7 +5838,7 @@
       "windFromDeg": 0,
       "tempC": 15.5,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.1776&longitude=-2.614&start_date=2021-09-12&end_date=2021-09-12&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -5901,7 +5901,7 @@
       "windFromDeg": 57,
       "tempC": 15.5,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.1776&longitude=-2.614&start_date=2021-09-12&end_date=2021-09-12&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -5974,7 +5974,7 @@
       "windFromDeg": 219,
       "tempC": 14.8,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.8306&longitude=-1.3753&start_date=2021-10-16&end_date=2021-10-16&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -6037,7 +6037,7 @@
       "windFromDeg": 212,
       "tempC": 14.1,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.8306&longitude=-1.3753&start_date=2021-10-17&end_date=2021-10-17&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -6100,7 +6100,7 @@
       "windFromDeg": 210,
       "tempC": 14.7,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.8306&longitude=-1.3753&start_date=2021-10-17&end_date=2021-10-17&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -6163,7 +6163,7 @@
       "windFromDeg": 7,
       "tempC": 16,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0733&longitude=-1.0147&start_date=2022-05-07&end_date=2022-05-07&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -6221,7 +6221,7 @@
       "windFromDeg": 93,
       "tempC": 14.4,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0733&longitude=-1.0147&start_date=2022-05-08&end_date=2022-05-08&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -6279,7 +6279,7 @@
       "windFromDeg": 99,
       "tempC": 17,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0733&longitude=-1.0147&start_date=2022-05-08&end_date=2022-05-08&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -6337,7 +6337,7 @@
       "windFromDeg": 350,
       "tempC": 15.6,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.8306&longitude=-1.3753&start_date=2022-05-28&end_date=2022-05-28&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -6395,7 +6395,7 @@
       "windFromDeg": 28,
       "tempC": 12.6,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.8306&longitude=-1.3753&start_date=2022-05-29&end_date=2022-05-29&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -6463,7 +6463,7 @@
       "windFromDeg": 187,
       "tempC": 19.4,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.4631&longitude=0.9479&start_date=2022-06-25&end_date=2022-06-25&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -6521,7 +6521,7 @@
       "windFromDeg": 200,
       "tempC": 19.5,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.4631&longitude=0.9479&start_date=2022-06-26&end_date=2022-06-26&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -6579,7 +6579,7 @@
       "windFromDeg": 233,
       "tempC": 21.1,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0733&longitude=-1.0147&start_date=2022-07-30&end_date=2022-07-30&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -6637,7 +6637,7 @@
       "windFromDeg": 321,
       "tempC": 23.9,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0733&longitude=-1.0147&start_date=2022-07-31&end_date=2022-07-31&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -6695,7 +6695,7 @@
       "windFromDeg": 351,
       "tempC": 18.9,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2022-09-10&end_date=2022-09-10&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -6763,7 +6763,7 @@
       "windFromDeg": 148,
       "tempC": 21.5,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2022-09-11&end_date=2022-09-11&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -6821,7 +6821,7 @@
       "windFromDeg": 165,
       "tempC": 21.6,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2022-09-11&end_date=2022-09-11&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -6879,7 +6879,7 @@
       "windFromDeg": 220,
       "tempC": 14.2,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.8306&longitude=-1.3753&start_date=2022-10-15&end_date=2022-10-15&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -6937,7 +6937,7 @@
       "windFromDeg": 237,
       "tempC": 12.4,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.8306&longitude=-1.3753&start_date=2022-10-16&end_date=2022-10-16&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -6995,7 +6995,7 @@
       "windFromDeg": 160,
       "tempC": 14.4,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.8306&longitude=-1.3753&start_date=2022-10-16&end_date=2022-10-16&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -7053,7 +7053,7 @@
       "windFromDeg": 7,
       "tempC": 12.4,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.8306&longitude=-1.3753&start_date=2022-05-29&end_date=2022-05-29&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -7111,7 +7111,7 @@
       "windFromDeg": 201,
       "tempC": 20.7,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.4631&longitude=0.9479&start_date=2022-06-26&end_date=2022-06-26&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -7179,7 +7179,7 @@
       "windFromDeg": 322,
       "tempC": 22.3,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=50.4372&longitude=5.9714&start_date=2022-07-23&end_date=2022-07-23&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBrussels&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -7247,7 +7247,7 @@
       "windFromDeg": 323,
       "tempC": 19.6,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=50.4372&longitude=5.9714&start_date=2022-07-23&end_date=2022-07-23&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBrussels&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -7315,7 +7315,7 @@
       "windFromDeg": 230,
       "tempC": 25.5,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=50.4372&longitude=5.9714&start_date=2022-07-24&end_date=2022-07-24&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBrussels&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -7373,7 +7373,7 @@
       "windFromDeg": 247,
       "tempC": 19.4,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0733&longitude=-1.0147&start_date=2022-07-31&end_date=2022-07-31&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -7431,7 +7431,7 @@
       "windFromDeg": 183,
       "tempC": 19.1,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.1776&longitude=-2.614&start_date=2022-04-16&end_date=2022-04-16&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -7499,7 +7499,7 @@
       "windFromDeg": 244,
       "tempC": 12.8,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.1776&longitude=-2.614&start_date=2022-04-18&end_date=2022-04-18&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -7557,7 +7557,7 @@
       "windFromDeg": 282,
       "tempC": 12,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.1776&longitude=-2.614&start_date=2022-04-18&end_date=2022-04-18&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -7615,7 +7615,7 @@
       "windFromDeg": 353,
       "tempC": 11.2,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.1852&longitude=-81.0705&start_date=2025-01-25&end_date=2025-01-25&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -7919,7 +7919,7 @@
       "windFromDeg": 152,
       "tempC": 21.8,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.5325&longitude=-86.6189&start_date=2024-04-28&end_date=2024-04-28&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FChicago&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -7977,7 +7977,7 @@
       "windFromDeg": 302,
       "tempC": 16.9,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=39.7936&longitude=-86.2353&start_date=2024-05-10&end_date=2024-05-10&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FIndiana%2FIndianapolis&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -8035,7 +8035,7 @@
       "windFromDeg": 300,
       "tempC": 21.6,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=43.7971&longitude=-87.989&start_date=2024-06-09&end_date=2024-06-09&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FChicago&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -8093,7 +8093,7 @@
       "windFromDeg": 292,
       "tempC": 22.7,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=36.5843&longitude=-121.7539&start_date=2024-06-22&end_date=2024-06-22&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FLos_Angeles&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -8161,7 +8161,7 @@
       "windFromDeg": 244,
       "tempC": 25.8,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.6893&longitude=-82.6355&start_date=2024-07-07&end_date=2024-07-07&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -8219,7 +8219,7 @@
       "windFromDeg": 193,
       "tempC": 30.5,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=41.6779&longitude=-93.0147&start_date=2024-07-13&end_date=2024-07-13&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FChicago&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -8277,7 +8277,7 @@
       "windFromDeg": 301,
       "tempC": 30.7,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=38.6507&longitude=-90.1355&start_date=2024-08-17&end_date=2024-08-17&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FChicago&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -8345,7 +8345,7 @@
       "windFromDeg": 6,
       "tempC": 19.1,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=45.5939&longitude=-122.6946&start_date=2024-08-25&end_date=2024-08-25&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FLos_Angeles&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -8403,7 +8403,7 @@
       "windFromDeg": 267,
       "tempC": 28.4,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=43.0206&longitude=-88.0105&start_date=2024-08-31&end_date=2024-08-31&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FChicago&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -8471,7 +8471,7 @@
       "windFromDeg": 120,
       "tempC": 27.3,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=36.0469&longitude=-86.4119&start_date=2024-09-15&end_date=2024-09-15&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FChicago&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -8539,7 +8539,7 @@
       "windFromDeg": 343,
       "tempC": 20.5,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=27.7676&longitude=-82.6321&start_date=2024-03-10&end_date=2024-03-10&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -8597,7 +8597,7 @@
       "windFromDeg": 302,
       "tempC": 18.8,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=39.7936&longitude=-86.2353&start_date=2024-05-11&end_date=2024-05-11&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FIndiana%2FIndianapolis&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -8655,7 +8655,7 @@
       "windFromDeg": 233,
       "tempC": 20,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=42.3299&longitude=-83.0409&start_date=2024-06-02&end_date=2024-06-02&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FDetroit&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -8744,7 +8744,7 @@
       "windFromDeg": 293,
       "tempC": 20.7,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=36.5843&longitude=-121.7539&start_date=2024-06-23&end_date=2024-06-23&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FLos_Angeles&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -8812,7 +8812,7 @@
       "windFromDeg": 277,
       "tempC": 17.5,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=36.5843&longitude=-121.7539&start_date=2025-07-26&end_date=2025-07-26&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FLos_Angeles&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -8880,7 +8880,7 @@
       "windFromDeg": 18,
       "tempC": 20.8,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=39.7936&longitude=-86.2353&start_date=2025-05-10&end_date=2025-05-10&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FIndiana%2FIndianapolis&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -8938,7 +8938,7 @@
       "windFromDeg": 31,
       "tempC": 16.6,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=39.7936&longitude=-86.2353&start_date=2025-05-09&end_date=2025-05-09&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FIndiana%2FIndianapolis&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -8996,7 +8996,7 @@
       "windFromDeg": 281,
       "tempC": 16.8,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.5325&longitude=-86.6189&start_date=2025-05-04&end_date=2025-05-04&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FChicago&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -9064,7 +9064,7 @@
       "windFromDeg": 345,
       "tempC": 19.1,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=27.7676&longitude=-82.6321&start_date=2025-03-02&end_date=2025-03-02&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -9122,7 +9122,7 @@
       "windFromDeg": 17,
       "tempC": 24.1,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=36.0469&longitude=-86.4119&start_date=2025-08-31&end_date=2025-08-31&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FChicago&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -9190,7 +9190,7 @@
       "windFromDeg": 293,
       "tempC": 19.6,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=43.0206&longitude=-88.0105&start_date=2025-08-24&end_date=2025-08-24&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FChicago&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -9258,7 +9258,7 @@
       "windFromDeg": 2,
       "tempC": 25.3,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=45.5939&longitude=-122.6946&start_date=2025-08-10&end_date=2025-08-10&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FLos_Angeles&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -9316,7 +9316,7 @@
       "windFromDeg": 275,
       "tempC": 17.4,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=36.5843&longitude=-121.7539&start_date=2025-07-27&end_date=2025-07-27&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FLos_Angeles&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -9384,7 +9384,7 @@
       "windFromDeg": 318,
       "tempC": 24.8,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=41.6779&longitude=-93.0147&start_date=2025-07-12&end_date=2025-07-12&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FChicago&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -9442,7 +9442,7 @@
       "windFromDeg": 201,
       "tempC": 28.1,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.6893&longitude=-82.6355&start_date=2025-07-06&end_date=2025-07-06&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -9510,7 +9510,7 @@
       "windFromDeg": 228,
       "tempC": 30.8,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=43.7971&longitude=-87.989&start_date=2025-06-22&end_date=2025-06-22&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FChicago&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -9568,7 +9568,7 @@
       "windFromDeg": 22,
       "tempC": 27,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=38.6507&longitude=-90.1355&start_date=2025-06-15&end_date=2025-06-15&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FChicago&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -9636,7 +9636,7 @@
       "windFromDeg": 303,
       "tempC": 15.9,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=42.3299&longitude=-83.0409&start_date=2025-06-01&end_date=2025-06-01&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FDetroit&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -9704,7 +9704,7 @@
       "windFromDeg": 89,
       "tempC": 19.4,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=42.3299&longitude=-83.0409&start_date=2026-05-31&end_date=2026-05-31&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FDetroit&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -9772,7 +9772,7 @@
       "windFromDeg": 35,
       "tempC": 15.2,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.5325&longitude=-86.6189&start_date=2026-03-28&end_date=2026-03-28&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FChicago&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -9830,7 +9830,7 @@
       "windFromDeg": 53,
       "tempC": 18.3,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=27.7676&longitude=-82.6321&start_date=2026-03-01&end_date=2026-03-01&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -9888,7 +9888,7 @@
       "windFromDeg": 127,
       "tempC": 15.4,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=33.5325&longitude=-86.6189&start_date=2026-03-29&end_date=2026-03-29&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FChicago&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -9946,7 +9946,7 @@
       "windFromDeg": 196,
       "tempC": 22,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=32.7473&longitude=-97.0945&start_date=2026-03-15&end_date=2026-03-15&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FChicago&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -10014,7 +10014,7 @@
       "windFromDeg": 125,
       "tempC": 21.8,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=43.7971&longitude=-87.989&start_date=2026-06-21&end_date=2026-06-21&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FChicago&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -10072,7 +10072,7 @@
       "windFromDeg": 239,
       "tempC": 29.1,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=36.0469&longitude=-86.4119&start_date=2026-07-19&end_date=2026-07-19&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FChicago&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -10130,7 +10130,7 @@
       "windFromDeg": 260,
       "tempC": 16.2,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=39.7936&longitude=-86.2353&start_date=2026-05-08&end_date=2026-05-08&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FIndiana%2FIndianapolis&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -10211,7 +10211,7 @@
       "windFromDeg": 216,
       "tempC": 25.9,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=43.0206&longitude=-88.0105&start_date=2026-08-30&end_date=2026-08-30&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FChicago&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -10269,7 +10269,7 @@
       "windFromDeg": 271,
       "tempC": 17.2,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=36.5843&longitude=-121.7539&start_date=2026-09-06&end_date=2026-09-06&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FLos_Angeles&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -10337,7 +10337,7 @@
       "windFromDeg": 276,
       "tempC": 19.5,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=36.5843&longitude=-121.7539&start_date=2026-09-05&end_date=2026-09-05&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FLos_Angeles&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -10405,7 +10405,7 @@
       "windFromDeg": 147,
       "tempC": 22.3,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.6893&longitude=-82.6355&start_date=2026-07-05&end_date=2026-07-05&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -10484,7 +10484,7 @@
       "windFromDeg": 260,
       "tempC": 26.2,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.6893&longitude=-82.6355&start_date=2026-07-04&end_date=2026-07-04&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -10542,7 +10542,7 @@
       "windFromDeg": 300,
       "tempC": 19.8,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=43.7971&longitude=-87.989&start_date=2026-06-20&end_date=2026-06-20&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FChicago&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -10610,7 +10610,7 @@
       "windFromDeg": 160,
       "tempC": 29.9,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=38.6507&longitude=-90.1355&start_date=2026-06-07&end_date=2026-06-07&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FChicago&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -10689,7 +10689,7 @@
       "windFromDeg": 357,
       "tempC": 21.1,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=45.5939&longitude=-122.6946&start_date=2026-08-09&end_date=2026-08-09&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FLos_Angeles&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -10747,7 +10747,7 @@
       "windFromDeg": 228,
       "tempC": 21.1,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=39.7936&longitude=-86.2353&start_date=2026-05-09&end_date=2026-05-09&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FIndiana%2FIndianapolis&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -10815,7 +10815,7 @@
       "windFromDeg": 343,
       "tempC": 27,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.6893&longitude=-82.6355&start_date=2019-06-30&end_date=2019-06-30&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -10883,7 +10883,7 @@
       "windFromDeg": 48,
       "tempC": 5.3,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=30.1328&longitude=-97.6411&start_date=2019-02-09&end_date=2019-02-09&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FChicago&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -10951,7 +10951,7 @@
       "windFromDeg": 352,
       "tempC": 11.2,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=30.1328&longitude=-97.6411&start_date=2019-02-10&end_date=2019-02-10&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FChicago&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -11019,7 +11019,7 @@
       "windFromDeg": 281,
       "tempC": 24.9,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=25.4519&longitude=-80.4086&start_date=2019-01-05&end_date=2019-01-05&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -11077,7 +11077,7 @@
       "windFromDeg": 64,
       "tempC": 23.5,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=25.4519&longitude=-80.4086&start_date=2019-01-06&end_date=2019-01-06&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -11135,7 +11135,7 @@
       "windFromDeg": 324,
       "tempC": 12.3,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=34.146667&longitude=-83.817778&start_date=2019-03-16&end_date=2019-03-16&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -11193,7 +11193,7 @@
       "windFromDeg": 266,
       "tempC": 14.4,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=34.146667&longitude=-83.817778&start_date=2019-03-17&end_date=2019-03-17&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -11251,7 +11251,7 @@
       "windFromDeg": 141,
       "tempC": 23.5,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=27.455&longitude=-81.35&start_date=2019-01-12&end_date=2019-01-12&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -11309,7 +11309,7 @@
       "windFromDeg": 224,
       "tempC": 26.4,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=27.455&longitude=-81.35&start_date=2019-01-13&end_date=2019-01-13&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },
@@ -11367,7 +11367,7 @@
       "windFromDeg": 313,
       "tempC": 24.5,
       "source": {
-        "name": "Open-Meteo Historical Weather API (ERA5 / ERA5-Land reanalysis, hourly)",
+        "name": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modelled, hourly)",
         "tier": "modelled",
         "url": "https://archive-api.open-meteo.com/v1/archive?latitude=39.8128&longitude=-86.3408&start_date=2024-05-25&end_date=2024-05-25&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FIndiana%2FIndianapolis&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
       },

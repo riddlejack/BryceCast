@@ -4,7 +4,7 @@
  *
  *   1. series_report   the series' own condition line on the official classification ("Wet", "Damp", "Drying")
  *   2. observed        weather stations near the track (NOAA GHCNh) and race reports, over the race window
- *   3. reanalysis      the Open-Meteo / ERA5 model's rain over the race window (wet at 0.5 mm or more)
+ *   3. reanalysis      the Open-Meteo / ECMWF IFS model's rain over the race window (wet at 0.5 mm or more)
  *
  * This file only reads that call and puts it in words, naming its tier, so no page treats an observed call as a
  * modelled one. A call from 1 or 2 also decides whether rain falls in a picture: an observed or reported dry race

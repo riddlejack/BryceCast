@@ -48,7 +48,7 @@ export interface UiUnclassifiedRace {
 
 /** Weather over one race, from its official start to start + its length (`window.basis`
  *  'session_sheet'), or 09:00-18:00 local on race day ('race_day'). The figures are
- *  Open-Meteo hourly reanalysis (ERA5), always `source.tier` 'modelled'. Wet or dry comes
+ *  ECMWF IFS hourly values via Open-Meteo (Best match), always `source.tier` 'modelled'. Wet or dry comes
  *  from the official series condition report where one exists (`wetDrySource`
  *  'series_report'), then an observed call ('observed'), else from the reanalysis rain (wet at 0.5 mm or more; it never says
  *  mixed). A modelled dry is weak evidence: see raceWeatherSummary.calibration. */
