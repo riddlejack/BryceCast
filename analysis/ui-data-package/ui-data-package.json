@@ -1,6 +1,6 @@
 {
   "schemaVersion": "brycecast.uiDataPackage.v1",
-  "generatedAt": "2026-12-05T21:36:20.105Z",
+  "generatedAt": "2026-12-05T21:44:58.953Z",
   "sourceHash": "550e61140463305e3036dddfed638b21dc2f47cb226f60481b0ac90461a5a44a",
   "asOfDate": "2026-09-19",
   "baselineCommit": "790e12d",
@@ -285,9 +285,9 @@
     },
     "weatherMinuteFormat": {
       "path": "docs/data/WEATHER_MINUTE_FORMAT.md",
-      "bytes": 23106,
-      "modifiedAt": "2026-12-05T21:20:27.426Z",
-      "sha256": "470bade41f9cd92dac8229983c68a11f44c026e7274c501e800e30c8fcc35323"
+      "bytes": 23934,
+      "modifiedAt": "2026-12-05T21:44:05.018Z",
+      "sha256": "86e1ed0074f017790d45c21e34d28fac7cdeedba3025f322c4d1a7e79cae4010"
     },
     "weatherMinuteBuilderScript": {
       "path": "scripts/build-weather-minute.mjs",

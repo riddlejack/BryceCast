@@ -150,6 +150,8 @@ Numbers are rounded: temperatures and wind to 0.1, humidity and direction to 1, 
 
 **Which radar scan a minute takes** (`radarScanForMinute()`): MRMS scans come at even minutes, seconds zero. A minute takes the scan nearest its middle, within 90 seconds, that has a value: an even minute `t` the scan at `t`, else the one at `t+2`; an odd minute the scan at `t+1`, else the one at `t−1`. A minute with neither (the archive lacks both scans, or the radars could not see the cells) keeps the airport or HRRR value as `precipSrc`; nothing is filled in between scans further apart.
 
+**How the site's replay reads it** (`rainRates()` and `minuteAt()` in `src/data/weatherMinute.ts`): never ahead of the rain. A radar minute shows the latest `ok` scan at or before the minute's end (the scan that closes it, else the one before), held until the next scan and for at most ten minutes, with no smoothing; the even-minute fallback to `t+2` above is not used there. Other minutes show the airport or HRRR amount over the quarter hour up to the minute, as a rate. The rain in the picture steps with the same rate, and the water on the track fills through each minute from what the minute before left. At IMS 2026 (6756) the first rain scan over the track is 20:22Z, so the replay is dry through 4:20 PM EDT and rains from 4:21 PM, with the first yellow (4:21:29 PM); `scripts/test-weather-minute.mjs` holds it there.
+
 ### `radar`
 
 The scans the minutes' radar rain came from. Written by `scripts/lib/weather-radar.mjs` (`withRadar()`) for every producer.

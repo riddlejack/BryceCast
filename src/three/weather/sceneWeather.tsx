@@ -413,9 +413,9 @@ export const replayClockShiftMs = (greenAt: string | null | undefined, file: Pic
 };
 
 /** The replay's weather at its clock (`clock` returns the replay's moment; `greenAt`, the replay's green flag, sets
- *  its offset from UTC): read about four times a second and eased minute to minute by the file, so the model's sky,
- *  rain and wind follow the race and never step. Null where the race has no minute weather or the clock is outside
- *  the file's span (the race's own weather stands). */
+ *  its offset from UTC): read about four times a second; the sky and wind ease minute to minute, and the rain steps
+ *  with the radar's scans, never ahead of the minute it fell in (minuteAt). Null where the race has no minute weather
+ *  or the clock is outside the file's span (the race's own weather stands). */
 export const useReplayMinuteWeather = (sessionId: string | null | undefined, clock: () => number | null, greenAt?: string | null): SceneWeather | null => {
   const { file } = useWeatherMinuteFile(sessionId);
   const base = useMemo(() => sceneWeatherFor(sessionId ?? null), [sessionId]);
@@ -429,8 +429,9 @@ export const useReplayMinuteWeather = (sessionId: string | null | undefined, clo
       const raw = clock();
       const atMs = raw === null ? null : raw + shift;
       const at = atMs === null ? null : minuteAt(file, atMs);
-      // a new reading every 5 s of race time: the light and the arrow move in small steps the eye reads as motion
-      const key = at ? String(Math.round(at.atMs / 5000)) : 'none';
+      // a new reading every 5 s of race time: the light and the arrow move in small steps the eye reads as motion. The
+      // steps start on the minute, so a minute's rain shows from its first second.
+      const key = at ? String(Math.floor(at.atMs / 5000)) : 'none';
       if (key === shown) return;
       shown = key;
       setNow(at ? minuteSceneWeather(base, at) : null);

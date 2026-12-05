@@ -1,9 +1,11 @@
 // The minute weather rules (scripts/lib/weather-minute.mjs) on small made-up sessions: the wet or dry order, the
 // dry-start rule, the sky by source, the radar rain (which scan a minute takes, a missing scan never filled in, the
-// wet or dry call unmoved, the radar call), and the checks catching a broken file.
+// wet or dry call unmoved, the radar call), the checks catching a broken file, and the replay's readout
+// (src/data/weatherMinute.ts) never showing rain before a scan has it, on the made-up shower and on IMS 2026 (6756).
 //
 //   node scripts/test-weather-minute.mjs
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import {
   RADAR_SRC,
   WEATHER_MINUTE_SCHEMA,
@@ -188,5 +190,27 @@ assert.ok(breakRadar((f) => (f.radar.scans[3].t = isoMinute(at(-53)))).some((x) 
 assert.ok(breakRadar((f) => (f.minutes[90] = { ...f.minutes[90], precipSrc: RADAR_SRC, radarMmH: 0, radarMaxMmH: 0, precipMm: 0, precipFallbackMm: 0, precipFallbackSrc: 'airport_1min' })).some((x) => /does not match its scan/.test(x)), 'radar rain where no scan was');
 assert.ok(breakRadar((f) => delete f.radar).some((x) => /without a radar block/.test(x)), 'radar rain with no scans behind it');
 assert.ok(breakIt((f) => (f.minutes[70].radarMmH = 1)).some((x) => /radar fields without radar rain/.test(x)), 'radar fields on an airport minute');
+
+// ---- the replay's readout: the latest scan at or before each minute's end, held, never one from later
+const { minuteAt, rainRates } = await import('../src/data/weatherMinute.ts');
+const rates = rainRates(wet);
+assert.equal(rates[60 + 8], 0, 'minute 8 ends at 9: the scan at 10 is not read early');
+assert.equal(rates[60 + 9], 6, 'minute 9 ends with the scan at 10, its rain');
+assert.equal(rates[60 + 32], 0, 'minute 32: scans 30 and 32 missing, so scan 28 holds; the one at 34 is not read early');
+const dryUntil = (f, fromMs, toMs, what) => {
+  for (let ms = fromMs; ms < toMs; ms += 1000) {
+    const a = minuteAt(f, ms);
+    assert.ok(a.rainMmH === 0 && a.rainIntensity === 0 && a.wetness === 0 && a.waterMm === 0, `${what}: dry at ${new Date(ms).toISOString()}`);
+  }
+};
+dryUntil(wet, at(0), at(9), 'the made-up shower');
+assert.equal(minuteAt(wet, at(9)).rainMmH, 6, 'the rain shows from the first second of the minute its scan closes');
+// IMS 2026 (6756): radar has no rain over the track before the 20:22Z scan, the minute 4:21 PM EDT, when the first
+// yellow came out (20:21:29Z). The readout is exactly dry through 4:20 PM and rains from 4:21 PM.
+const ims = JSON.parse(readFileSync(new URL('../public/data/weather-minute/session_indy_nxt_2026_6756.json', import.meta.url), 'utf8'));
+dryUntil(ims, Date.parse('2026-05-08T20:08:00Z'), Date.parse('2026-05-08T20:21:00Z'), '6756');
+const imsRain = minuteAt(ims, Date.parse('2026-05-08T20:21:00Z'));
+assert.deepEqual([imsRain.rainMmH, imsRain.precipSrc], [1.43, RADAR_SRC], '6756: the rain starts at 4:21 PM, the 20:22Z scan');
+assert.ok(imsRain.rainIntensity > 0, '6756: rain falls in the picture from 4:21 PM');
 
 console.log('weather minute rules: ok');
