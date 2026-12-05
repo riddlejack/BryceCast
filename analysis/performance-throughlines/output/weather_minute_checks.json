@@ -1,0 +1,2038 @@
+{
+ "schema": "brycecast-weather-minute-checks.v1",
+ "modelParameters": {
+  "albedo": 0.1,
+  "emissivity": 0.93,
+  "k": 1.3,
+  "rho": 2300.0,
+  "c": 900.0,
+  "depth": 1.0,
+  "dz": 0.01,
+  "dt": 60.0,
+  "wind_ref_height": 2.0,
+  "spinup_days": 2
+ },
+ "staleRunMinutes": 30,
+ "daytimeHoursLocal": [
+  7,
+  19
+ ],
+ "defaultDurationMin": {
+  "practice": 50,
+  "qualifying": 25,
+  "race": 60
+ },
+ "rawFiles": {
+  "iemAsos1min": 70,
+  "iemMetar": 69,
+  "openMeteoMinutely15": 36
+ },
+ "venueElevationM_openMeteoDem": {
+  "track_barber_motorsports_park": 196.0,
+  "track_indianapolis_motor_speedway_road_course": 223.0,
+  "track_iowa_speedway": 285.0,
+  "track_mid_ohio_sports_car_course": 412.0,
+  "track_nashville_superspeedway": 167.0,
+  "track_portland_international_raceway": 4.0,
+  "track_road_america": 324.0,
+  "track_streets_of_arlington": 176.0,
+  "track_streets_of_detroit": 186.0,
+  "track_streets_of_st_petersburg": 3.0,
+  "track_the_milwaukee_mile": 215.0,
+  "track_weathertech_raceway_laguna_seca": 229.0,
+  "track_world_wide_technology_raceway": 123.0
+ },
+ "stations": {
+  "track_barber_motorsports_park": [
+   {
+    "station": "BHM",
+    "name": "BIRMINGHAM MUNI",
+    "elevationM": 192.0,
+    "lat": 33.5655,
+    "lon": -86.7449,
+    "network": "AL_ASOS",
+    "distanceKm": 12.2,
+    "elevDiffM": -4.0
+   },
+   {
+    "station": "EET",
+    "name": "Alabaster",
+    "elevationM": 172.0,
+    "lat": 33.1784,
+    "lon": -86.7818,
+    "network": "AL_ASOS",
+    "distanceKm": 42.2,
+    "elevDiffM": -24.0
+   }
+  ],
+  "track_indianapolis_motor_speedway_road_course": [
+   {
+    "station": "EYE",
+    "name": "INDIANAPOLIS",
+    "elevationM": 248.0,
+    "lat": 39.825,
+    "lon": -86.2958,
+    "network": "IN_ASOS",
+    "distanceKm": 6.2,
+    "elevDiffM": 25.0
+   },
+   {
+    "station": "IND",
+    "name": "INDIANAPOLIS",
+    "elevationM": 241.0,
+    "lat": 39.7084,
+    "lon": -86.3048,
+    "network": "IN_ASOS",
+    "distanceKm": 11.2,
+    "elevDiffM": 18.0
+   }
+  ],
+  "track_iowa_speedway": [
+   {
+    "station": "MIW",
+    "name": "MARSHALLTOWN",
+    "elevationM": 297.0,
+    "lat": 42.1106,
+    "lon": -92.9163,
+    "network": "IA_ASOS",
+    "distanceKm": 48.8,
+    "elevDiffM": 12.0
+   },
+   {
+    "station": "DSM",
+    "name": "Des Moines",
+    "elevationM": 294.0,
+    "lat": 41.534,
+    "lon": -93.6531,
+    "network": "IA_ASOS",
+    "distanceKm": 55.4,
+    "elevDiffM": 9.0
+   }
+  ],
+  "track_mid_ohio_sports_car_course": [
+   {
+    "station": "MFD",
+    "name": "MANSFIELD",
+    "elevationM": 395.0,
+    "lat": 40.82,
+    "lon": -82.52,
+    "network": "OH_ASOS",
+    "distanceKm": 17.5,
+    "elevDiffM": -17.0
+   },
+   {
+    "station": "MNN",
+    "name": "MARION",
+    "elevationM": 301.0,
+    "lat": 40.6162,
+    "lon": -83.0635,
+    "network": "OH_ASOS",
+    "distanceKm": 37.0,
+    "elevDiffM": -111.0
+   }
+  ],
+  "track_nashville_superspeedway": [
+   {
+    "station": "BNA",
+    "name": "NASHVILLE METRO",
+    "elevationM": 180.0,
+    "lat": 36.1189,
+    "lon": -86.6892,
+    "network": "TN_ASOS",
+    "distanceKm": 26.2,
+    "elevDiffM": 13.0
+   }
+  ],
+  "track_portland_international_raceway": [
+   {
+    "station": "VUO",
+    "name": "PEARSON AIRPARK  VANCOUVER",
+    "elevationM": 8.0,
+    "lat": 45.6204,
+    "lon": -122.6565,
+    "network": "WA_ASOS",
+    "distanceKm": 4.2,
+    "elevDiffM": 4.0
+   },
+   {
+    "station": "PDX",
+    "name": "PORTLAND INTL ARPT",
+    "elevationM": 12.0,
+    "lat": 45.5908,
+    "lon": -122.6003,
+    "network": "OR_ASOS",
+    "distanceKm": 7.3,
+    "elevDiffM": 8.0
+   }
+  ],
+  "track_road_america": [
+   {
+    "station": "SBM",
+    "name": "SHEBOYGAN",
+    "elevationM": 232.0,
+    "lat": 43.7698,
+    "lon": -87.8517,
+    "network": "WI_ASOS",
+    "distanceKm": 11.4,
+    "elevDiffM": -92.0
+   },
+   {
+    "station": "FLD",
+    "name": "FOND DU LAC",
+    "elevationM": 240.0,
+    "lat": 43.7712,
+    "lon": -88.4884,
+    "network": "WI_ASOS",
+    "distanceKm": 40.2,
+    "elevDiffM": -84.0
+   }
+  ],
+  "track_streets_of_arlington": [
+   {
+    "station": "GKY",
+    "name": "ARLINGTON (WAS F54)",
+    "elevationM": 192.0,
+    "lat": 32.6639,
+    "lon": -97.0943,
+    "network": "TX_ASOS",
+    "distanceKm": 9.3,
+    "elevDiffM": 16.0
+   },
+   {
+    "station": "DFW",
+    "name": "DALLAS/FT WORTH",
+    "elevationM": 182.0,
+    "lat": 32.8968,
+    "lon": -97.038,
+    "network": "TX_ASOS",
+    "distanceKm": 17.4,
+    "elevDiffM": 6.0
+   }
+  ],
+  "track_streets_of_detroit": [
+   {
+    "station": "DET",
+    "name": "DETROIT/CITY AIR",
+    "elevationM": 190.0,
+    "lat": 42.4092,
+    "lon": -83.0099,
+    "network": "MI_ASOS",
+    "distanceKm": 9.2,
+    "elevDiffM": 4.0
+   },
+   {
+    "station": "DTW",
+    "name": "DETROIT/WAYNE",
+    "elevationM": 195.0,
+    "lat": 42.23,
+    "lon": -83.33,
+    "network": "MI_ASOS",
+    "distanceKm": 26.3,
+    "elevDiffM": 9.0
+   }
+  ],
+  "track_streets_of_st_petersburg": [
+   {
+    "station": "SPG",
+    "name": "St Petersburg",
+    "elevationM": 1.0,
+    "lat": 27.7651,
+    "lon": -82.627,
+    "network": "FL_ASOS",
+    "distanceKm": 0.6,
+    "elevDiffM": -2.0
+   },
+   {
+    "station": "PIE",
+    "name": "SAINT PETERSBURG",
+    "elevationM": 3.0,
+    "lat": 27.91,
+    "lon": -82.6874,
+    "network": "FL_ASOS",
+    "distanceKm": 16.7,
+    "elevDiffM": 0.0
+   }
+  ],
+  "track_the_milwaukee_mile": [
+   {
+    "station": "MKE",
+    "name": "MILWAUKEE",
+    "elevationM": 204.0,
+    "lat": 42.9472,
+    "lon": -87.8967,
+    "network": "WI_ASOS",
+    "distanceKm": 12.3,
+    "elevDiffM": -11.0
+   },
+   {
+    "station": "RAC",
+    "name": "RACINE",
+    "elevationM": 203.0,
+    "lat": 42.7611,
+    "lon": -87.8136,
+    "network": "WI_ASOS",
+    "distanceKm": 33.0,
+    "elevDiffM": -12.0
+   }
+  ],
+  "track_weathertech_raceway_laguna_seca": [
+   {
+    "station": "MRY",
+    "name": "Monterey Peninsula",
+    "elevationM": 45.859528,
+    "lat": 36.5904,
+    "lon": -121.8488,
+    "network": "CA_ASOS",
+    "distanceKm": 8.5,
+    "elevDiffM": -183.1
+   },
+   {
+    "station": "SNS",
+    "name": "Salinas",
+    "elevationM": 16.144438,
+    "lat": 36.6635,
+    "lon": -121.6093,
+    "network": "CA_ASOS",
+    "distanceKm": 15.6,
+    "elevDiffM": -212.9
+   }
+  ],
+  "track_world_wide_technology_raceway": [
+   {
+    "station": "CPS",
+    "name": "CAHOKIA/ST LOUIS",
+    "elevationM": 126.0,
+    "lat": 38.5707,
+    "lon": -90.1562,
+    "network": "IL_ASOS",
+    "distanceKm": 9.1,
+    "elevDiffM": 3.0
+   },
+   {
+    "station": "STL",
+    "name": "ST. LOUIS",
+    "elevationM": 171.0,
+    "lat": 38.7524,
+    "lon": -90.3734,
+    "network": "MO_ASOS",
+    "distanceKm": 23.5,
+    "elevDiffM": 48.0
+   }
+  ]
+ },
+ "coverageByVenue": {
+  "track_barber_motorsports_park": {
+   "sessions": 21,
+   "sessionMinutes": 934,
+   "asosAnyPct": 100.0,
+   "asos1minPct": 100.0,
+   "asosPrimary1minPct": 100.0,
+   "asosPrimaryAnyPct": 100.0,
+   "asosPrimaryWindPct": 100.0,
+   "tracksideAirPct": 51.6,
+   "trackTempMeasuredPct": 51.6,
+   "hrrrPct": 100.0
+  },
+  "track_indianapolis_motor_speedway_road_course": {
+   "sessions": 27,
+   "sessionMinutes": 1113,
+   "asosAnyPct": 100.0,
+   "asos1minPct": 70.4,
+   "asosPrimary1minPct": 70.4,
+   "asosPrimaryAnyPct": 100.0,
+   "asosPrimaryWindPct": 100.0,
+   "tracksideAirPct": 60.1,
+   "trackTempMeasuredPct": 60.1,
+   "hrrrPct": 100.0
+  },
+  "track_iowa_speedway": {
+   "sessions": 6,
+   "sessionMinutes": 931,
+   "asosAnyPct": 100.0,
+   "asos1minPct": 18.5,
+   "asosPrimary1minPct": 18.5,
+   "asosPrimaryAnyPct": 100.0,
+   "asosPrimaryWindPct": 100.0,
+   "tracksideAirPct": 58.5,
+   "trackTempMeasuredPct": 39.2,
+   "hrrrPct": 100.0
+  },
+  "track_mid_ohio_sports_car_course": {
+   "sessions": 21,
+   "sessionMinutes": 790,
+   "asosAnyPct": 100.0,
+   "asos1minPct": 56.2,
+   "asosPrimary1minPct": 56.2,
+   "asosPrimaryAnyPct": 100.0,
+   "asosPrimaryWindPct": 100.0,
+   "tracksideAirPct": 63.0,
+   "trackTempMeasuredPct": 63.0,
+   "hrrrPct": 100.0
+  },
+  "track_nashville_superspeedway": {
+   "sessions": 10,
+   "sessionMinutes": 500,
+   "asosAnyPct": 100.0,
+   "asos1minPct": 49.8,
+   "asosPrimary1minPct": 49.8,
+   "asosPrimaryAnyPct": 100.0,
+   "asosPrimaryWindPct": 100.0,
+   "tracksideAirPct": 63.2,
+   "trackTempMeasuredPct": 63.2,
+   "hrrrPct": 100.0
+  },
+  "track_portland_international_raceway": {
+   "sessions": 18,
+   "sessionMinutes": 640,
+   "asosAnyPct": 100.0,
+   "asos1minPct": 100.0,
+   "asosPrimary1minPct": 100.0,
+   "asosPrimaryAnyPct": 100.0,
+   "asosPrimaryWindPct": 100.0,
+   "tracksideAirPct": 69.2,
+   "trackTempMeasuredPct": 69.2,
+   "hrrrPct": 100.0
+  },
+  "track_road_america": {
+   "sessions": 21,
+   "sessionMinutes": 768,
+   "asosAnyPct": 100.0,
+   "asos1minPct": 100.0,
+   "asosPrimary1minPct": 100.0,
+   "asosPrimaryAnyPct": 100.0,
+   "asosPrimaryWindPct": 100.0,
+   "tracksideAirPct": 63.9,
+   "trackTempMeasuredPct": 63.9,
+   "hrrrPct": 100.0
+  },
+  "track_streets_of_arlington": {
+   "sessions": 6,
+   "sessionMinutes": 312,
+   "asosAnyPct": 100.0,
+   "asos1minPct": 100.0,
+   "asosPrimary1minPct": 100.0,
+   "asosPrimaryAnyPct": 100.0,
+   "asosPrimaryWindPct": 100.0,
+   "tracksideAirPct": 0.0,
+   "trackTempMeasuredPct": 0.0,
+   "hrrrPct": 100.0
+  },
+  "track_streets_of_detroit": {
+   "sessions": 18,
+   "sessionMinutes": 695,
+   "asosAnyPct": 100.0,
+   "asos1minPct": 35.0,
+   "asosPrimary1minPct": 35.0,
+   "asosPrimaryAnyPct": 100.0,
+   "asosPrimaryWindPct": 100.0,
+   "tracksideAirPct": 71.4,
+   "trackTempMeasuredPct": 71.4,
+   "hrrrPct": 100.0
+  },
+  "track_streets_of_st_petersburg": {
+   "sessions": 17,
+   "sessionMinutes": 832,
+   "asosAnyPct": 100.0,
+   "asos1minPct": 100.0,
+   "asosPrimary1minPct": 100.0,
+   "asosPrimaryAnyPct": 100.0,
+   "asosPrimaryWindPct": 100.0,
+   "tracksideAirPct": 59.4,
+   "trackTempMeasuredPct": 59.4,
+   "hrrrPct": 100.0
+  },
+  "track_the_milwaukee_mile": {
+   "sessions": 9,
+   "sessionMinutes": 459,
+   "asosAnyPct": 100.0,
+   "asos1minPct": 63.2,
+   "asosPrimary1minPct": 63.2,
+   "asosPrimaryAnyPct": 100.0,
+   "asosPrimaryWindPct": 100.0,
+   "tracksideAirPct": 56.2,
+   "trackTempMeasuredPct": 56.2,
+   "hrrrPct": 100.0
+  },
+  "track_weathertech_raceway_laguna_seca": {
+   "sessions": 30,
+   "sessionMinutes": 927,
+   "asosAnyPct": 100.0,
+   "asos1minPct": 73.0,
+   "asosPrimary1minPct": 73.0,
+   "asosPrimaryAnyPct": 100.0,
+   "asosPrimaryWindPct": 100.0,
+   "tracksideAirPct": 70.0,
+   "trackTempMeasuredPct": 70.0,
+   "hrrrPct": 100.0
+  },
+  "track_world_wide_technology_raceway": {
+   "sessions": 9,
+   "sessionMinutes": 452,
+   "asosAnyPct": 100.0,
+   "asos1minPct": 55.1,
+   "asosPrimary1minPct": 55.1,
+   "asosPrimaryAnyPct": 100.0,
+   "asosPrimaryWindPct": 100.0,
+   "tracksideAirPct": 63.3,
+   "trackTempMeasuredPct": 63.3,
+   "hrrrPct": 100.0
+  }
+ },
+ "coverageByYear": {
+  "2024": {
+   "sessions": 68,
+   "asosAnyPct": 100.0,
+   "trackTempMeasuredPct": 98.2,
+   "sessionsWithAnyMeasuredTrackTemp": 68
+  },
+  "2025": {
+   "sessions": 66,
+   "asosAnyPct": 100.0,
+   "trackTempMeasuredPct": 81.0,
+   "sessionsWithAnyMeasuredTrackTemp": 66
+  },
+  "2026": {
+   "sessions": 79,
+   "asosAnyPct": 100.0,
+   "trackTempMeasuredPct": 0.0,
+   "sessionsWithAnyMeasuredTrackTemp": 0
+  }
+ },
+ "windowSources": {
+  "dataset_start": 125,
+  "racetools_capture_span": 40,
+  "union_of_group_windows": 33,
+  "timing71_capture_span_qualifying_block": 12,
+  "racetools_capture_span_overrides_dataset_start": 2,
+  "date_only_daytime": 1
+ },
+ "windowEndSources": {
+  "racetools_capture_end": 70,
+  "dataset_scheduled_end": 52,
+  "racetools_capture_span": 40,
+  "union_of_group_windows": 33,
+  "timing71_capture_span_qualifying_block": 12,
+  "default_duration": 2,
+  "racetools_capture_span_overrides_dataset_start": 2,
+  "date_only_daytime": 1,
+  "timing71_capture_end": 1
+ },
+ "racetoolsCaptureStartMinusScheduledStartMin": {
+  "n": 72,
+  "median": -5.0,
+  "p05": -10.0,
+  "p95": 6.3500000000000085,
+  "min": -70.0,
+  "max": 27.0
+ },
+ "datasetStartOverriddenByCapture": [
+  {
+   "sessionId": "session_indy_nxt_2025_6667",
+   "startLocal": "2025-06-14 15:15:00",
+   "windowStartLocal": "2025-06-14 14:10:00",
+   "windowEndLocal": "2025-06-14 15:02:00"
+  },
+  {
+   "sessionId": "session_indy_nxt_2025_6599",
+   "startLocal": "2025-06-14 19:00:00",
+   "windowStartLocal": "2025-06-14 17:50:00",
+   "windowEndLocal": "2025-06-14 18:48:00"
+  }
+ ],
+ "crossCheckExistingOpenMeteoHourly": {
+  "asosAtJoinedHour": {
+   "airTempC": {
+    "n": 135,
+    "bias": -0.5,
+    "mae": 1.3,
+    "rmse": 1.75,
+    "r": 0.946,
+    "p95AbsErr": 3.54
+   },
+   "dewPointC": {
+    "n": 135,
+    "bias": 0.06,
+    "mae": 1.22,
+    "rmse": 1.67,
+    "r": 0.96,
+    "p95AbsErr": 3.29
+   },
+   "rhPct": {
+    "n": 135,
+    "bias": 2.41,
+    "mae": 8.22,
+    "rmse": 10.87,
+    "r": 0.801,
+    "p95AbsErr": 22.62
+   },
+   "windKph": {
+    "n": 135,
+    "bias": -2.67,
+    "mae": 3.71,
+    "rmse": 5.01,
+    "r": 0.708,
+    "p95AbsErr": 10.07
+   },
+   "gustKph": {
+    "n": 115,
+    "bias": 9.34,
+    "mae": 9.77,
+    "rmse": 11.38,
+    "r": 0.746,
+    "p95AbsErr": 20.35
+   },
+   "pressureMslHpa": {
+    "n": 135,
+    "bias": 0.56,
+    "mae": 0.85,
+    "rmse": 1.1,
+    "r": 0.981,
+    "p95AbsErr": 2.09
+   },
+   "windDirDeg": {
+    "n": 134,
+    "bias": 6.06,
+    "mae": 24.93,
+    "rmse": 39.28,
+    "p95AbsErr": 96.42
+   }
+  },
+  "tracksideAtJoinedHour": {
+   "airTempC": {
+    "n": 60,
+    "bias": -1.41,
+    "mae": 1.64,
+    "rmse": 2.16,
+    "r": 0.953,
+    "p95AbsErr": 4.28
+   },
+   "rhPct": {
+    "n": 60,
+    "bias": 0.74,
+    "mae": 7.14,
+    "rmse": 9.39,
+    "r": 0.789,
+    "p95AbsErr": 19.05
+   }
+  },
+  "asosAtSessionStart": {
+   "airTempC": {
+    "n": 135,
+    "bias": -0.43,
+    "mae": 1.29,
+    "rmse": 1.7,
+    "r": 0.947,
+    "p95AbsErr": 3.41
+   },
+   "dewPointC": {
+    "n": 135,
+    "bias": -0.03,
+    "mae": 1.2,
+    "rmse": 1.67,
+    "r": 0.961,
+    "p95AbsErr": 3.38
+   },
+   "rhPct": {
+    "n": 135,
+    "bias": 1.94,
+    "mae": 8.05,
+    "rmse": 10.76,
+    "r": 0.801,
+    "p95AbsErr": 22.32
+   },
+   "windKph": {
+    "n": 135,
+    "bias": -2.22,
+    "mae": 3.68,
+    "rmse": 4.6,
+    "r": 0.732,
+    "p95AbsErr": 9.39
+   },
+   "gustKph": {
+    "n": 115,
+    "bias": 9.76,
+    "mae": 10.05,
+    "rmse": 11.65,
+    "r": 0.758,
+    "p95AbsErr": 19.01
+   },
+   "pressureMslHpa": {
+    "n": 135,
+    "bias": 0.51,
+    "mae": 0.85,
+    "rmse": 1.08,
+    "r": 0.981,
+    "p95AbsErr": 1.98
+   },
+   "windDirDeg": {
+    "n": 134,
+    "bias": 7.4,
+    "mae": 23.19,
+    "rmse": 34.48,
+    "p95AbsErr": 71.59
+   }
+  },
+  "tracksideAtSessionStart": {
+   "airTempC": {
+    "n": 66,
+    "bias": -1.3,
+    "mae": 1.6,
+    "rmse": 2.27,
+    "r": 0.941,
+    "p95AbsErr": 4.31
+   },
+   "rhPct": {
+    "n": 66,
+    "bias": 0.1,
+    "mae": 7.52,
+    "rmse": 10.16,
+    "r": 0.758,
+    "p95AbsErr": 21.85
+   }
+  },
+  "note": "pred = existing Open-Meteo hourly value; obs = measured value. bias = Open-Meteo minus measured.",
+  "openMeteoSoilTemp0to7VsMeasuredTrackTempAtStart": {
+   "n": 66,
+   "bias": -16.41,
+   "mae": 16.41,
+   "rmse": 17.84,
+   "r": 0.674,
+   "p95AbsErr": 27.65
+  },
+  "byVenueAirTempAtStart": {
+   "track_barber_motorsports_park": {
+    "n": 9,
+    "bias": -0.94,
+    "mae": 1.12,
+    "rmse": 1.44,
+    "r": 0.979,
+    "p95AbsErr": 2.68
+   },
+   "track_indianapolis_motor_speedway_road_course": {
+    "n": 9,
+    "bias": -1.42,
+    "mae": 1.57,
+    "rmse": 1.77,
+    "r": 0.957,
+    "p95AbsErr": 2.8
+   },
+   "track_iowa_speedway": {
+    "n": 5,
+    "bias": 0.18,
+    "mae": 0.2,
+    "rmse": 0.28,
+    "r": 0.997,
+    "p95AbsErr": 0.48
+   },
+   "track_mid_ohio_sports_car_course": {
+    "n": 15,
+    "bias": -1.73,
+    "mae": 1.92,
+    "rmse": 2.42,
+    "r": 0.796,
+    "p95AbsErr": 4.76
+   },
+   "track_nashville_superspeedway": {
+    "n": 10,
+    "bias": -1.6,
+    "mae": 1.77,
+    "rmse": 2.18,
+    "r": 0.924,
+    "p95AbsErr": 3.78
+   },
+   "track_portland_international_raceway": {
+    "n": 12,
+    "bias": -0.08,
+    "mae": 0.84,
+    "rmse": 0.93,
+    "r": 0.968,
+    "p95AbsErr": 1.5
+   },
+   "track_road_america": {
+    "n": 15,
+    "bias": -0.22,
+    "mae": 0.59,
+    "rmse": 0.72,
+    "r": 0.987,
+    "p95AbsErr": 1.27
+   },
+   "track_streets_of_arlington": {
+    "n": 3,
+    "bias": -0.18,
+    "mae": 0.57,
+    "rmse": 0.58,
+    "r": 0.985,
+    "p95AbsErr": 0.65
+   },
+   "track_streets_of_detroit": {
+    "n": 12,
+    "bias": 0.19,
+    "mae": 1.12,
+    "rmse": 1.44,
+    "r": 0.946,
+    "p95AbsErr": 2.81
+   },
+   "track_streets_of_st_petersburg": {
+    "n": 9,
+    "bias": -0.97,
+    "mae": 1.47,
+    "rmse": 1.57,
+    "r": 0.973,
+    "p95AbsErr": 2.25
+   },
+   "track_the_milwaukee_mile": {
+    "n": 9,
+    "bias": 0.25,
+    "mae": 0.66,
+    "rmse": 0.8,
+    "r": 0.972,
+    "p95AbsErr": 1.46
+   },
+   "track_weathertech_raceway_laguna_seca": {
+    "n": 18,
+    "bias": 1.43,
+    "mae": 1.99,
+    "rmse": 2.36,
+    "r": 0.567,
+    "p95AbsErr": 3.95
+   },
+   "track_world_wide_technology_raceway": {
+    "n": 9,
+    "bias": -1.4,
+    "mae": 1.4,
+    "rmse": 2.03,
+    "r": 0.799,
+    "p95AbsErr": 3.98
+   }
+  }
+ },
+ "crossCheckMinuteLevel": {
+  "track_barber_motorsports_park": {
+   "airTempC_asosMinusTrackside": {
+    "n": 482,
+    "bias": 0.07,
+    "mae": 0.48,
+    "rmse": 0.62,
+    "r": 0.99,
+    "p95AbsErr": 1.11
+   },
+   "airTempC_hrrrMinusTrackside": {
+    "n": 482,
+    "bias": -0.62,
+    "mae": 0.64,
+    "rmse": 0.81,
+    "r": 0.992,
+    "p95AbsErr": 1.46
+   },
+   "airTempC_hrrrMinusAsos": {
+    "n": 934,
+    "bias": -0.51,
+    "mae": 0.67,
+    "rmse": 0.95,
+    "r": 0.994,
+    "p95AbsErr": 1.96
+   },
+   "rhPct_asosMinusTrackside": {
+    "n": 482,
+    "bias": -6.52,
+    "mae": 6.52,
+    "rmse": 7.03,
+    "r": 0.989,
+    "p95AbsErr": 10.78
+   },
+   "pressureHpa_asosAtVenueMinusTrackside": {
+    "n": 482,
+    "bias": -0.66,
+    "mae": 0.66,
+    "rmse": 0.76,
+    "r": 0.997,
+    "p95AbsErr": 1.6
+   }
+  },
+  "track_indianapolis_motor_speedway_road_course": {
+   "airTempC_asosMinusTrackside": {
+    "n": 669,
+    "bias": 0.1,
+    "mae": 0.58,
+    "rmse": 0.72,
+    "r": 0.945,
+    "p95AbsErr": 1.11
+   },
+   "airTempC_hrrrMinusTrackside": {
+    "n": 669,
+    "bias": -0.16,
+    "mae": 0.48,
+    "rmse": 0.59,
+    "r": 0.966,
+    "p95AbsErr": 1.11
+   },
+   "airTempC_hrrrMinusAsos": {
+    "n": 1113,
+    "bias": -0.11,
+    "mae": 0.57,
+    "rmse": 0.72,
+    "r": 0.957,
+    "p95AbsErr": 1.41
+   },
+   "rhPct_asosMinusTrackside": {
+    "n": 669,
+    "bias": -2.69,
+    "mae": 2.76,
+    "rmse": 3.24,
+    "r": 0.982,
+    "p95AbsErr": 5.56
+   },
+   "pressureHpa_asosAtVenueMinusTrackside": {
+    "n": 669,
+    "bias": -1.5,
+    "mae": 1.5,
+    "rmse": 1.52,
+    "r": 0.999,
+    "p95AbsErr": 1.98
+   }
+  },
+  "track_iowa_speedway": {
+   "airTempC_asosMinusTrackside": {
+    "n": 545,
+    "bias": -2.26,
+    "mae": 2.28,
+    "rmse": 3.08,
+    "r": 0.839,
+    "p95AbsErr": 7.22
+   },
+   "airTempC_hrrrMinusTrackside": {
+    "n": 545,
+    "bias": -0.23,
+    "mae": 0.74,
+    "rmse": 1.19,
+    "r": 0.943,
+    "p95AbsErr": 2.34
+   },
+   "airTempC_hrrrMinusAsos": {
+    "n": 931,
+    "bias": 1.6,
+    "mae": 1.67,
+    "rmse": 2.42,
+    "r": 0.833,
+    "p95AbsErr": 5.28
+   },
+   "rhPct_asosMinusTrackside": {
+    "n": 545,
+    "bias": 3.2,
+    "mae": 4.64,
+    "rmse": 6.48,
+    "r": 0.917,
+    "p95AbsErr": 10.06
+   },
+   "pressureHpa_asosAtVenueMinusTrackside": {
+    "n": 545,
+    "bias": -2.03,
+    "mae": 2.3,
+    "rmse": 2.49,
+    "r": 0.939,
+    "p95AbsErr": 3.11
+   }
+  },
+  "track_mid_ohio_sports_car_course": {
+   "airTempC_asosMinusTrackside": {
+    "n": 498,
+    "bias": -0.73,
+    "mae": 1.11,
+    "rmse": 1.28,
+    "r": 0.955,
+    "p95AbsErr": 2.22
+   },
+   "airTempC_hrrrMinusTrackside": {
+    "n": 498,
+    "bias": -0.55,
+    "mae": 0.82,
+    "rmse": 1.06,
+    "r": 0.956,
+    "p95AbsErr": 2.19
+   },
+   "airTempC_hrrrMinusAsos": {
+    "n": 790,
+    "bias": 0.02,
+    "mae": 0.69,
+    "rmse": 0.9,
+    "r": 0.956,
+    "p95AbsErr": 1.89
+   },
+   "rhPct_asosMinusTrackside": {
+    "n": 498,
+    "bias": -3.53,
+    "mae": 4.38,
+    "rmse": 5.52,
+    "r": 0.852,
+    "p95AbsErr": 11.1
+   },
+   "pressureHpa_asosAtVenueMinusTrackside": {
+    "n": 498,
+    "bias": -1.66,
+    "mae": 1.66,
+    "rmse": 1.67,
+    "r": 0.998,
+    "p95AbsErr": 1.93
+   }
+  },
+  "track_nashville_superspeedway": {
+   "airTempC_asosMinusTrackside": {
+    "n": 316,
+    "bias": -2.57,
+    "mae": 2.59,
+    "rmse": 3.1,
+    "r": 0.791,
+    "p95AbsErr": 5.47
+   },
+   "airTempC_hrrrMinusTrackside": {
+    "n": 316,
+    "bias": -3.23,
+    "mae": 3.48,
+    "rmse": 4.11,
+    "r": 0.546,
+    "p95AbsErr": 7.17
+   },
+   "airTempC_hrrrMinusAsos": {
+    "n": 500,
+    "bias": -1.03,
+    "mae": 1.57,
+    "rmse": 1.72,
+    "r": 0.936,
+    "p95AbsErr": 2.52
+   },
+   "rhPct_asosMinusTrackside": {
+    "n": 316,
+    "bias": 1.93,
+    "mae": 5.07,
+    "rmse": 7.8,
+    "r": 0.904,
+    "p95AbsErr": 19.9
+   },
+   "pressureHpa_asosAtVenueMinusTrackside": {
+    "n": 316,
+    "bias": 1.65,
+    "mae": 1.72,
+    "rmse": 2.45,
+    "r": 0.343,
+    "p95AbsErr": 4.26
+   }
+  },
+  "track_portland_international_raceway": {
+   "airTempC_asosMinusTrackside": {
+    "n": 443,
+    "bias": -0.05,
+    "mae": 0.28,
+    "rmse": 0.45,
+    "r": 0.995,
+    "p95AbsErr": 1.11
+   },
+   "airTempC_hrrrMinusTrackside": {
+    "n": 443,
+    "bias": -0.92,
+    "mae": 0.93,
+    "rmse": 1.04,
+    "r": 0.995,
+    "p95AbsErr": 1.58
+   },
+   "airTempC_hrrrMinusAsos": {
+    "n": 640,
+    "bias": -0.66,
+    "mae": 0.81,
+    "rmse": 0.96,
+    "r": 0.986,
+    "p95AbsErr": 1.72
+   },
+   "rhPct_asosMinusTrackside": {
+    "n": 443,
+    "bias": -8.92,
+    "mae": 8.92,
+    "rmse": 9.33,
+    "r": 0.976,
+    "p95AbsErr": 14.09
+   },
+   "pressureHpa_asosAtVenueMinusTrackside": {
+    "n": 443,
+    "bias": -2.07,
+    "mae": 2.07,
+    "rmse": 5.24,
+    "r": 0.616,
+    "p95AbsErr": 2.76
+   }
+  },
+  "track_road_america": {
+   "airTempC_asosMinusTrackside": {
+    "n": 491,
+    "bias": -0.37,
+    "mae": 0.54,
+    "rmse": 0.8,
+    "r": 0.996,
+    "p95AbsErr": 1.67
+   },
+   "airTempC_hrrrMinusTrackside": {
+    "n": 491,
+    "bias": -0.31,
+    "mae": 0.5,
+    "rmse": 0.73,
+    "r": 0.995,
+    "p95AbsErr": 1.85
+   },
+   "airTempC_hrrrMinusAsos": {
+    "n": 768,
+    "bias": -0.06,
+    "mae": 0.62,
+    "rmse": 0.77,
+    "r": 0.99,
+    "p95AbsErr": 1.49
+   },
+   "rhPct_asosMinusTrackside": {
+    "n": 491,
+    "bias": 1.0,
+    "mae": 4.27,
+    "rmse": 5.29,
+    "r": 0.922,
+    "p95AbsErr": 10.29
+   },
+   "pressureHpa_asosAtVenueMinusTrackside": {
+    "n": 491,
+    "bias": -0.62,
+    "mae": 0.64,
+    "rmse": 0.85,
+    "r": 0.964,
+    "p95AbsErr": 1.79
+   }
+  },
+  "track_streets_of_arlington": {
+   "airTempC_asosMinusTrackside": {
+    "n": 0
+   },
+   "airTempC_hrrrMinusTrackside": {
+    "n": 0
+   },
+   "airTempC_hrrrMinusAsos": {
+    "n": 312,
+    "bias": -0.13,
+    "mae": 0.46,
+    "rmse": 0.55,
+    "r": 0.991,
+    "p95AbsErr": 0.99
+   },
+   "rhPct_asosMinusTrackside": {
+    "n": 0
+   },
+   "pressureHpa_asosAtVenueMinusTrackside": {
+    "n": 0
+   }
+  },
+  "track_streets_of_detroit": {
+   "airTempC_asosMinusTrackside": {
+    "n": 496,
+    "bias": -0.13,
+    "mae": 0.49,
+    "rmse": 0.68,
+    "r": 0.993,
+    "p95AbsErr": 1.13
+   },
+   "airTempC_hrrrMinusTrackside": {
+    "n": 496,
+    "bias": -0.29,
+    "mae": 0.65,
+    "rmse": 0.76,
+    "r": 0.991,
+    "p95AbsErr": 1.32
+   },
+   "airTempC_hrrrMinusAsos": {
+    "n": 695,
+    "bias": 0.03,
+    "mae": 0.57,
+    "rmse": 0.73,
+    "r": 0.989,
+    "p95AbsErr": 1.5
+   },
+   "rhPct_asosMinusTrackside": {
+    "n": 496,
+    "bias": -3.79,
+    "mae": 5.0,
+    "rmse": 5.52,
+    "r": 0.977,
+    "p95AbsErr": 7.75
+   },
+   "pressureHpa_asosAtVenueMinusTrackside": {
+    "n": 496,
+    "bias": -2.72,
+    "mae": 2.72,
+    "rmse": 2.76,
+    "r": 0.998,
+    "p95AbsErr": 3.33
+   }
+  },
+  "track_streets_of_st_petersburg": {
+   "airTempC_asosMinusTrackside": {
+    "n": 494,
+    "bias": -1.01,
+    "mae": 1.03,
+    "rmse": 1.27,
+    "r": 0.966,
+    "p95AbsErr": 2.22
+   },
+   "airTempC_hrrrMinusTrackside": {
+    "n": 494,
+    "bias": -1.21,
+    "mae": 1.28,
+    "rmse": 1.53,
+    "r": 0.962,
+    "p95AbsErr": 2.77
+   },
+   "airTempC_hrrrMinusAsos": {
+    "n": 832,
+    "bias": -0.35,
+    "mae": 0.72,
+    "rmse": 0.91,
+    "r": 0.968,
+    "p95AbsErr": 1.84
+   },
+   "rhPct_asosMinusTrackside": {
+    "n": 494,
+    "bias": 3.36,
+    "mae": 4.09,
+    "rmse": 4.97,
+    "r": 0.969,
+    "p95AbsErr": 9.0
+   },
+   "pressureHpa_asosAtVenueMinusTrackside": {
+    "n": 494,
+    "bias": -3.53,
+    "mae": 3.53,
+    "rmse": 3.57,
+    "r": 0.989,
+    "p95AbsErr": 4.36
+   }
+  },
+  "track_the_milwaukee_mile": {
+   "airTempC_asosMinusTrackside": {
+    "n": 258,
+    "bias": -2.75,
+    "mae": 2.75,
+    "rmse": 3.69,
+    "r": 0.645,
+    "p95AbsErr": 7.22
+   },
+   "airTempC_hrrrMinusTrackside": {
+    "n": 258,
+    "bias": -3.07,
+    "mae": 3.07,
+    "rmse": 3.8,
+    "r": 0.706,
+    "p95AbsErr": 6.94
+   },
+   "airTempC_hrrrMinusAsos": {
+    "n": 459,
+    "bias": -0.17,
+    "mae": 0.53,
+    "rmse": 0.67,
+    "r": 0.976,
+    "p95AbsErr": 1.27
+   },
+   "rhPct_asosMinusTrackside": {
+    "n": 258,
+    "bias": 2.97,
+    "mae": 6.48,
+    "rmse": 9.13,
+    "r": 0.785,
+    "p95AbsErr": 20.72
+   },
+   "pressureHpa_asosAtVenueMinusTrackside": {
+    "n": 258,
+    "bias": 0.97,
+    "mae": 1.67,
+    "rmse": 2.03,
+    "r": 0.964,
+    "p95AbsErr": 2.92
+   }
+  },
+  "track_weathertech_raceway_laguna_seca": {
+   "airTempC_asosMinusTrackside": {
+    "n": 649,
+    "bias": -2.57,
+    "mae": 3.12,
+    "rmse": 4.05,
+    "r": 0.326,
+    "p95AbsErr": 6.67
+   },
+   "airTempC_hrrrMinusTrackside": {
+    "n": 649,
+    "bias": -0.36,
+    "mae": 1.07,
+    "rmse": 1.6,
+    "r": 0.846,
+    "p95AbsErr": 3.9
+   },
+   "airTempC_hrrrMinusAsos": {
+    "n": 927,
+    "bias": 1.66,
+    "mae": 1.94,
+    "rmse": 3.07,
+    "r": 0.393,
+    "p95AbsErr": 7.05
+   },
+   "rhPct_asosMinusTrackside": {
+    "n": 649,
+    "bias": 3.46,
+    "mae": 10.02,
+    "rmse": 12.09,
+    "r": 0.312,
+    "p95AbsErr": 20.93
+   },
+   "pressureHpa_asosAtVenueMinusTrackside": {
+    "n": 649,
+    "bias": -1.93,
+    "mae": 1.96,
+    "rmse": 2.23,
+    "r": 0.978,
+    "p95AbsErr": 3.39
+   }
+  },
+  "track_world_wide_technology_raceway": {
+   "airTempC_asosMinusTrackside": {
+    "n": 286,
+    "bias": -1.02,
+    "mae": 1.12,
+    "rmse": 1.31,
+    "r": 0.962,
+    "p95AbsErr": 2.22
+   },
+   "airTempC_hrrrMinusTrackside": {
+    "n": 286,
+    "bias": -1.08,
+    "mae": 1.09,
+    "rmse": 1.18,
+    "r": 0.987,
+    "p95AbsErr": 1.71
+   },
+   "airTempC_hrrrMinusAsos": {
+    "n": 452,
+    "bias": 0.09,
+    "mae": 0.59,
+    "rmse": 0.67,
+    "r": 0.961,
+    "p95AbsErr": 1.37
+   },
+   "rhPct_asosMinusTrackside": {
+    "n": 286,
+    "bias": 1.69,
+    "mae": 2.87,
+    "rmse": 3.57,
+    "r": 0.966,
+    "p95AbsErr": 6.9
+   },
+   "pressureHpa_asosAtVenueMinusTrackside": {
+    "n": 286,
+    "bias": -1.44,
+    "mae": 1.44,
+    "rmse": 1.58,
+    "r": 0.91,
+    "p95AbsErr": 2.2
+   }
+  },
+  "ALL": {
+   "airTempC_asosMinusTrackside": {
+    "n": 5627,
+    "bias": -1.02,
+    "mae": 1.32,
+    "rmse": 2.13,
+    "r": 0.937,
+    "p95AbsErr": 6.11
+   },
+   "airTempC_hrrrMinusTrackside": {
+    "n": 5627,
+    "bias": -0.79,
+    "mae": 1.06,
+    "rmse": 1.64,
+    "r": 0.962,
+    "p95AbsErr": 4.02
+   },
+   "airTempC_hrrrMinusAsos": {
+    "n": 9353,
+    "bias": 0.12,
+    "mae": 0.92,
+    "rmse": 1.47,
+    "r": 0.964,
+    "p95AbsErr": 2.49
+   },
+   "dewPointC_hrrrMinusAsos": {
+    "n": 9353,
+    "bias": 0.98,
+    "mae": 1.56,
+    "rmse": 2.09,
+    "r": 0.962,
+    "p95AbsErr": 4.49
+   },
+   "windKph_hrrrMinusAsos": {
+    "n": 9353,
+    "bias": -0.81,
+    "mae": 3.74,
+    "rmse": 4.8,
+    "r": 0.746,
+    "p95AbsErr": 9.28
+   },
+   "rhPct_asosMinusTrackside": {
+    "n": 5627,
+    "bias": -0.8,
+    "mae": 5.48,
+    "rmse": 7.15,
+    "r": 0.924,
+    "p95AbsErr": 15.35
+   }
+  }
+ },
+ "tracksideWind": {
+  "minutes": 5627,
+  "venuesWithVaryingWindChannel": 12,
+  "meanRaw": 4.74,
+  "meanAsosMph": 9.4,
+  "meanAsosKt": 8.17,
+  "corrRawVsAsos": 0.468,
+  "dirDiffDeg": {
+   "n": 3983,
+   "bias": 10.08,
+   "mae": 53.04,
+   "rmse": 68.21,
+   "p95AbsErr": 148.0
+  }
+ },
+ "trackTempModelValidation": {
+  "note": "pred = model, obs = median of live trackside sensors; bias = model minus measured; in-session venue-minutes",
+  "outputDepthSelection": {
+   "0cm": {
+    "2024": {
+     "n": 2062,
+     "bias": 1.87,
+     "mae": 3.36,
+     "rmse": 4.17,
+     "r": 0.908,
+     "p95AbsErr": 8.06
+    },
+    "2025": {
+     "n": 1931,
+     "bias": 1.8,
+     "mae": 3.79,
+     "rmse": 4.63,
+     "r": 0.877,
+     "p95AbsErr": 8.81
+    }
+   },
+   "1cm": {
+    "2024": {
+     "n": 2062,
+     "bias": 0.43,
+     "mae": 2.74,
+     "rmse": 3.77,
+     "r": 0.908,
+     "p95AbsErr": 8.57
+    },
+    "2025": {
+     "n": 1931,
+     "bias": 0.28,
+     "mae": 2.81,
+     "rmse": 3.82,
+     "r": 0.898,
+     "p95AbsErr": 8.45
+    }
+   },
+   "2cm": {
+    "2024": {
+     "n": 2062,
+     "bias": -0.94,
+     "mae": 2.78,
+     "rmse": 4.0,
+     "r": 0.901,
+     "p95AbsErr": 10.68
+    },
+    "2025": {
+     "n": 1931,
+     "bias": -1.15,
+     "mae": 2.78,
+     "rmse": 3.75,
+     "r": 0.909,
+     "p95AbsErr": 9.23
+    }
+   },
+   "3cm": {
+    "2024": {
+     "n": 2062,
+     "bias": -2.24,
+     "mae": 3.37,
+     "rmse": 4.69,
+     "r": 0.89,
+     "p95AbsErr": 11.89
+    },
+    "2025": {
+     "n": 1931,
+     "bias": -2.5,
+     "mae": 3.26,
+     "rmse": 4.29,
+     "r": 0.911,
+     "p95AbsErr": 10.04
+    }
+   }
+  },
+  "selectionRule": "depth with the lowest 2024 RMSE (1 cm); 2025 is the held-out check",
+  "allMinutes": {
+   "n": 4457,
+   "bias": 0.42,
+   "mae": 2.81,
+   "rmse": 3.83,
+   "r": 0.907,
+   "p95AbsErr": 8.49
+  },
+  "dryMinutes": {
+   "n": 3993,
+   "bias": 0.36,
+   "mae": 2.77,
+   "rmse": 3.79,
+   "r": 0.901,
+   "p95AbsErr": 8.5
+  },
+  "wetFlaggedMinutes": {
+   "n": 464,
+   "bias": 0.93,
+   "mae": 3.15,
+   "rmse": 4.08,
+   "r": 0.859,
+   "p95AbsErr": 8.28
+  },
+  "surfaceSkin_dryMinutes": {
+   "n": 3993,
+   "bias": 1.83,
+   "mae": 3.57,
+   "rmse": 4.4,
+   "r": 0.891,
+   "p95AbsErr": 8.58
+  },
+  "byYear": {
+   "2024": {
+    "n": 2062,
+    "bias": 0.43,
+    "mae": 2.74,
+    "rmse": 3.77,
+    "r": 0.908,
+    "p95AbsErr": 8.57
+   },
+   "2025": {
+    "n": 1931,
+    "bias": 0.28,
+    "mae": 2.81,
+    "rmse": 3.82,
+    "r": 0.898,
+    "p95AbsErr": 8.45
+   }
+  },
+  "byVenue": {
+   "track_barber_motorsports_park": {
+    "n": 358,
+    "bias": -0.12,
+    "mae": 2.56,
+    "rmse": 3.59,
+    "r": 0.916,
+    "p95AbsErr": 8.69
+   },
+   "track_indianapolis_motor_speedway_road_course": {
+    "n": 409,
+    "bias": -0.08,
+    "mae": 1.82,
+    "rmse": 2.48,
+    "r": 0.931,
+    "p95AbsErr": 5.31
+   },
+   "track_iowa_speedway": {
+    "n": 138,
+    "bias": 1.34,
+    "mae": 1.84,
+    "rmse": 2.05,
+    "r": 0.726,
+    "p95AbsErr": 3.25
+   },
+   "track_mid_ohio_sports_car_course": {
+    "n": 415,
+    "bias": 3.42,
+    "mae": 3.43,
+    "rmse": 4.14,
+    "r": 0.964,
+    "p95AbsErr": 8.17
+   },
+   "track_nashville_superspeedway": {
+    "n": 241,
+    "bias": 2.96,
+    "mae": 3.06,
+    "rmse": 3.44,
+    "r": 0.972,
+    "p95AbsErr": 5.13
+   },
+   "track_portland_international_raceway": {
+    "n": 364,
+    "bias": 2.13,
+    "mae": 2.98,
+    "rmse": 4.58,
+    "r": 0.889,
+    "p95AbsErr": 11.85
+   },
+   "track_road_america": {
+    "n": 327,
+    "bias": 0.91,
+    "mae": 1.16,
+    "rmse": 1.53,
+    "r": 0.981,
+    "p95AbsErr": 3.05
+   },
+   "track_streets_of_detroit": {
+    "n": 381,
+    "bias": 2.41,
+    "mae": 3.16,
+    "rmse": 3.54,
+    "r": 0.962,
+    "p95AbsErr": 5.27
+   },
+   "track_streets_of_st_petersburg": {
+    "n": 445,
+    "bias": 0.05,
+    "mae": 1.53,
+    "rmse": 2.22,
+    "r": 0.969,
+    "p95AbsErr": 4.43
+   },
+   "track_the_milwaukee_mile": {
+    "n": 258,
+    "bias": 0.1,
+    "mae": 0.85,
+    "rmse": 1.04,
+    "r": 0.992,
+    "p95AbsErr": 1.89
+   },
+   "track_weathertech_raceway_laguna_seca": {
+    "n": 423,
+    "bias": -6.83,
+    "mae": 6.95,
+    "rmse": 7.35,
+    "r": 0.944,
+    "p95AbsErr": 10.25
+   },
+   "track_world_wide_technology_raceway": {
+    "n": 234,
+    "bias": 0.12,
+    "mae": 2.06,
+    "rmse": 2.32,
+    "r": 0.923,
+    "p95AbsErr": 4.23
+   }
+  },
+  "byVenueYearBias": {
+   "track_barber_motorsports_park|2024": 1.02,
+   "track_barber_motorsports_park|2025": -1.69,
+   "track_indianapolis_motor_speedway_road_course|2024": -1.62,
+   "track_indianapolis_motor_speedway_road_course|2025": 1.53,
+   "track_iowa_speedway|2024": 1.34,
+   "track_mid_ohio_sports_car_course|2024": 3.28,
+   "track_mid_ohio_sports_car_course|2025": 3.5,
+   "track_nashville_superspeedway|2024": 3.0,
+   "track_nashville_superspeedway|2025": 2.92,
+   "track_portland_international_raceway|2024": 4.68,
+   "track_portland_international_raceway|2025": -0.45,
+   "track_road_america|2024": 0.58,
+   "track_road_america|2025": 1.15,
+   "track_streets_of_detroit|2024": 3.48,
+   "track_streets_of_detroit|2025": 1.21,
+   "track_streets_of_st_petersburg|2024": -1.27,
+   "track_streets_of_st_petersburg|2025": 1.53,
+   "track_the_milwaukee_mile|2024": 0.83,
+   "track_the_milwaukee_mile|2025": -0.67,
+   "track_weathertech_raceway_laguna_seca|2024": -7.37,
+   "track_weathertech_raceway_laguna_seca|2025": -6.31,
+   "track_world_wide_technology_raceway|2024": 0.13,
+   "track_world_wide_technology_raceway|2025": 0.1
+  },
+  "bySessionType": {
+   "practice": {
+    "n": 1676,
+    "bias": 0.57,
+    "mae": 2.72,
+    "rmse": 3.79,
+    "r": 0.923,
+    "p95AbsErr": 8.52
+   },
+   "qualifying": {
+    "n": 887,
+    "bias": 0.85,
+    "mae": 2.59,
+    "rmse": 3.55,
+    "r": 0.863,
+    "p95AbsErr": 4.71
+   },
+   "race": {
+    "n": 1430,
+    "bias": -0.2,
+    "mae": 2.95,
+    "rmse": 3.94,
+    "r": 0.888,
+    "p95AbsErr": 8.52
+   }
+  },
+  "byLocalHour": {
+   "8": {
+    "n": 212,
+    "bias": 0.54,
+    "mae": 1.52,
+    "rmse": 1.99,
+    "r": 0.899,
+    "p95AbsErr": 4.09
+   },
+   "9": {
+    "n": 301,
+    "bias": 1.66,
+    "mae": 2.92,
+    "rmse": 3.13,
+    "r": 0.821,
+    "p95AbsErr": 4.35
+   },
+   "10": {
+    "n": 610,
+    "bias": 1.08,
+    "mae": 1.5,
+    "rmse": 2.07,
+    "r": 0.949,
+    "p95AbsErr": 4.75
+   },
+   "11": {
+    "n": 523,
+    "bias": 1.93,
+    "mae": 2.75,
+    "rmse": 3.33,
+    "r": 0.923,
+    "p95AbsErr": 5.66
+   },
+   "12": {
+    "n": 242,
+    "bias": 0.32,
+    "mae": 2.86,
+    "rmse": 3.77,
+    "r": 0.801,
+    "p95AbsErr": 6.94
+   },
+   "13": {
+    "n": 747,
+    "bias": -1.31,
+    "mae": 3.75,
+    "rmse": 4.62,
+    "r": 0.636,
+    "p95AbsErr": 8.67
+   },
+   "14": {
+    "n": 620,
+    "bias": 0.21,
+    "mae": 1.59,
+    "rmse": 2.56,
+    "r": 0.903,
+    "p95AbsErr": 5.91
+   },
+   "15": {
+    "n": 305,
+    "bias": -0.75,
+    "mae": 4.22,
+    "rmse": 5.31,
+    "r": 0.622,
+    "p95AbsErr": 10.15
+   },
+   "16": {
+    "n": 157,
+    "bias": 2.55,
+    "mae": 8.03,
+    "rmse": 8.78,
+    "r": 0.615,
+    "p95AbsErr": 12.0
+   },
+   "17": {
+    "n": 94,
+    "bias": -0.09,
+    "mae": 1.67,
+    "rmse": 1.71,
+    "r": 0.695,
+    "p95AbsErr": 2.37
+   },
+   "18": {
+    "n": 121,
+    "bias": -2.09,
+    "mae": 2.49,
+    "rmse": 2.62,
+    "r": 0.982,
+    "p95AbsErr": 3.66
+   },
+   "19": {
+    "n": 61,
+    "bias": -0.05,
+    "mae": 0.53,
+    "rmse": 0.69,
+    "r": 0.931,
+    "p95AbsErr": 1.61
+   }
+  },
+  "byHrrrRadiation": {
+   "<150": {
+    "n": 47,
+    "bias": 1.22,
+    "mae": 1.73,
+    "rmse": 2.22,
+    "r": 0.966,
+    "p95AbsErr": 4.18
+   },
+   "150-400": {
+    "n": 604,
+    "bias": 0.41,
+    "mae": 2.47,
+    "rmse": 3.18,
+    "r": 0.914,
+    "p95AbsErr": 4.81
+   },
+   "400-700": {
+    "n": 1264,
+    "bias": 0.15,
+    "mae": 3.04,
+    "rmse": 4.22,
+    "r": 0.835,
+    "p95AbsErr": 10.14
+   },
+   ">700": {
+    "n": 2078,
+    "bias": 0.45,
+    "mae": 2.72,
+    "rmse": 3.71,
+    "r": 0.83,
+    "p95AbsErr": 8.04
+   }
+  },
+  "sessionMeans": {
+   "n": 94,
+   "bias": 0.42,
+   "mae": 2.79,
+   "rmse": 3.91,
+   "r": 0.888,
+   "p95AbsErr": 8.43
+  },
+  "sessionWithinRange": {
+   "n": 94,
+   "bias": -0.27,
+   "mae": 1.24,
+   "rmse": 1.8,
+   "r": 0.484,
+   "p95AbsErr": 3.27
+  },
+  "measuredSensorSpreadC": {
+   "median": 3.6,
+   "p90": 8.6
+  },
+  "baselinesFit2024Test2025": {
+   "airPlusConstant": {
+    "offsetC": 15.93,
+    "n": 1931,
+    "bias": -0.11,
+    "mae": 5.34,
+    "rmse": 6.61,
+    "r": 0.623,
+    "p95AbsErr": 12.42
+   },
+   "linearAirAndRadiation": {
+    "coef": [
+     5.8736,
+     0.7315,
+     0.0247
+    ],
+    "n": 1931,
+    "bias": 0.4,
+    "mae": 4.9,
+    "rmse": 5.97,
+    "r": 0.723,
+    "p95AbsErr": 11.05
+   },
+   "model": {
+    "n": 1931,
+    "bias": 0.28,
+    "mae": 2.81,
+    "rmse": 3.82,
+    "r": 0.898,
+    "p95AbsErr": 8.45
+   }
+  },
+  "venueOffsetTransfer": {
+   "fit2024Test2025": {
+    "withVenueOffset": {
+     "n": 1931,
+     "bias": -0.17,
+     "mae": 2.75,
+     "rmse": 3.56,
+     "r": 0.914,
+     "p95AbsErr": 7.19
+    },
+    "without": {
+     "n": 1931,
+     "bias": 0.28,
+     "mae": 2.81,
+     "rmse": 3.82,
+     "r": 0.898,
+     "p95AbsErr": 8.45
+    },
+    "sessionMeansWithVenueOffset": {
+     "n": 41,
+     "bias": -0.23,
+     "mae": 2.78,
+     "rmse": 3.55,
+     "r": 0.918,
+     "p95AbsErr": 6.88
+    },
+    "sessionMeansWithout": {
+     "n": 41,
+     "bias": 0.09,
+     "mae": 2.54,
+     "rmse": 3.6,
+     "r": 0.909,
+     "p95AbsErr": 8.29
+    }
+   },
+   "fit2025Test2024": {
+    "withVenueOffset": {
+     "n": 2062,
+     "bias": 0.35,
+     "mae": 2.41,
+     "rmse": 3.07,
+     "r": 0.939,
+     "p95AbsErr": 5.33
+    },
+    "without": {
+     "n": 2062,
+     "bias": 0.43,
+     "mae": 2.74,
+     "rmse": 3.77,
+     "r": 0.908,
+     "p95AbsErr": 8.57
+    },
+    "sessionMeansWithVenueOffset": {
+     "n": 53,
+     "bias": 0.59,
+     "mae": 2.63,
+     "rmse": 3.47,
+     "r": 0.913,
+     "p95AbsErr": 5.34
+    },
+    "sessionMeansWithout": {
+     "n": 53,
+     "bias": 0.68,
+     "mae": 2.99,
+     "rmse": 4.13,
+     "r": 0.875,
+     "p95AbsErr": 9.3
+    }
+   }
+  }
+ },
+ "racetoolsDecodeConsistency": {
+  "dewPointReportedVsMagnusFromAirAndRh": {
+   "n": 4635,
+   "bias": 0.12,
+   "mae": 0.22,
+   "rmse": 0.28,
+   "r": 0.999,
+   "p95AbsErr": 0.53
+  },
+  "note": "reported dew point is whole degrees F; RH whole percent; air whole degrees F"
+ },
+ "trackMinusAirRuleOfThumb": {
+  "measured_fullSun_GHIgt700": {
+   "n": 2084,
+   "median": 18.8,
+   "p10": 11.9,
+   "p90": 27.9
+  },
+  "measured_partSun_GHI150to700": {
+   "n": 2114,
+   "median": 10.4,
+   "p10": 2.9,
+   "p90": 19.7
+  },
+  "measured_overcast_GHIlt150": {
+   "n": 259,
+   "median": 4.6,
+   "p10": 2.7,
+   "p90": 6.2
+  },
+  "model_fullSun_GHIgt700": {
+   "n": 3118,
+   "median": 19.9,
+   "p10": 14.8,
+   "p90": 25.8
+  },
+  "model_overcast_GHIlt150": {
+   "n": 637,
+   "median": 8.4,
+   "p10": 5.1,
+   "p90": 12.9
+  },
+  "model2026_fullSun_GHIgt700": {
+   "n": 927,
+   "median": 20.8,
+   "p10": 14.9,
+   "p90": 23.3
+  },
+  "note": "GHI is HRRR shortwave radiation; measured uses the trackside air sensor, model uses the airport air temperature."
+ },
+ "tracksideMinusAirportAirByRadiation": {
+  "(-1, 150]": {
+   "n": 386,
+   "median": 1.1,
+   "p10": 0.0,
+   "p90": 3.9
+  },
+  "(150, 400]": {
+   "n": 802,
+   "median": 1.0,
+   "p10": -0.2,
+   "p90": 4.4
+  },
+  "(400, 700]": {
+   "n": 1363,
+   "median": 0.6,
+   "p10": -0.6,
+   "p90": 2.8
+  },
+  "(700, 2000]": {
+   "n": 2084,
+   "median": 0.6,
+   "p10": -0.6,
+   "p90": 2.8
+  }
+ },
+ "trackTempModelVenueOffsetC": {
+  "track_barber_motorsports_park": -0.12,
+  "track_indianapolis_motor_speedway_road_course": -0.08,
+  "track_iowa_speedway": 1.34,
+  "track_mid_ohio_sports_car_course": 3.42,
+  "track_nashville_superspeedway": 2.96,
+  "track_portland_international_raceway": 2.13,
+  "track_road_america": 0.91,
+  "track_streets_of_detroit": 2.41,
+  "track_streets_of_st_petersburg": 0.05,
+  "track_the_milwaukee_mile": 0.1,
+  "track_weathertech_raceway_laguna_seca": -6.83,
+  "track_world_wide_technology_raceway": 0.12
+ },
+ "modelForcingAirportRepresentative": {
+  "track_barber_motorsports_park": true,
+  "track_indianapolis_motor_speedway_road_course": true,
+  "track_iowa_speedway": false,
+  "track_mid_ohio_sports_car_course": true,
+  "track_nashville_superspeedway": false,
+  "track_portland_international_raceway": true,
+  "track_road_america": true,
+  "track_streets_of_arlington": true,
+  "track_streets_of_detroit": true,
+  "track_streets_of_st_petersburg": true,
+  "track_the_milwaukee_mile": true,
+  "track_weathertech_raceway_laguna_seca": false,
+  "track_world_wide_technology_raceway": true
+ }
+}

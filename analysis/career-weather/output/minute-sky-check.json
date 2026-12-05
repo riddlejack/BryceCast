@@ -1,0 +1,203 @@
+{
+  "schema": "brycecast.minute-sky-check.v2",
+  "decision": "The replay's sky follows the airport's reported cloud cover wherever a report with a sky is within five minutes (nearest airport first); HRRR's 15-minute clear-sky index only where none is, and HRRR's hourly cloud where the sun stands under 10 degrees. Each minute names its source (skySrc).",
+  "coverage": {
+    "raceMinutes": 1998,
+    "airport": 1902,
+    "airportSecondary": 90,
+    "hrrr15min": 6,
+    "hrrrHourly": 0,
+    "none": 0,
+    "airportPct": 99.7
+  },
+  "question": "Where both exist, does HRRR's clear-sky index call the same sky as the airport's report? A bad disagreement on sunny against overcast race windows would mean the stand-in misleads where it is used.",
+  "method": "Race minutes in session with the sun 10 degrees or more above the horizon and an airport sky report within five minutes. Airport: the most covered layer, at its okta midpoint (CLR 0 %, FEW 19, SCT 44, BKN 75, OVC and VV 100), in the hourly rule's categories (clear under 30 %, overcast from 80 %), so FEW reads clear and BKN partly cloudy. HRRR: k = 15-minute GHI / Haurwitz clear-sky GHI; clear at k >= 0.9, partly cloudy from 0.5, else overcast. ASOS ceilometers see cloud only up to 12,000 ft, so high cloud the radiation feels can read CLR at the airport.",
+  "minutes": 1992,
+  "minuteConfusion": {
+    "CLR": {
+      "clear": 1037,
+      "partly": 107,
+      "overcast": 5
+    },
+    "FEW": {
+      "clear": 183,
+      "partly": 88,
+      "overcast": 5
+    },
+    "SCT": {
+      "clear": 104,
+      "partly": 33,
+      "overcast": 10
+    },
+    "BKN": {
+      "clear": 73,
+      "partly": 154,
+      "overcast": 15
+    },
+    "OVC": {
+      "clear": 4,
+      "partly": 53,
+      "overcast": 121
+    },
+    "VV": {
+      "clear": 0,
+      "partly": 0,
+      "overcast": 0
+    }
+  },
+  "minuteAgreePct": {
+    "sameCategory": 76.7,
+    "compatible": 81.9
+  },
+  "minuteOpposite": {
+    "airportClearHrrrOvercast": 10,
+    "airportOvercastHrrrClear": 4
+  },
+  "races": {
+    "n": 45,
+    "agree": 36,
+    "adjacent": 9,
+    "opposite": 0
+  },
+  "racesOpposite": [],
+  "racesDisagree": [
+    {
+      "sessionId": "session_indy_nxt_2024_6315",
+      "minutes": 49,
+      "airport": "overcast",
+      "hrrrIndex": "partly",
+      "airportCover": {
+        "BKN": 20,
+        "OVC": 25,
+        "SCT": 4
+      },
+      "kMedian": 0.73,
+      "minuteAgreePct": 46.9
+    },
+    {
+      "sessionId": "session_indy_nxt_2024_6316",
+      "minutes": 49,
+      "airport": "partly",
+      "hrrrIndex": "clear",
+      "airportCover": {
+        "FEW": 15,
+        "SCT": 34
+      },
+      "kMedian": 0.97,
+      "minuteAgreePct": 30.6
+    },
+    {
+      "sessionId": "session_indy_nxt_2024_6325",
+      "minutes": 46,
+      "airport": "partly",
+      "hrrrIndex": "clear",
+      "airportCover": {
+        "SCT": 31,
+        "BKN": 15
+      },
+      "kMedian": 1.03,
+      "minuteAgreePct": 0
+    },
+    {
+      "sessionId": "session_indy_nxt_2025_6450",
+      "minutes": 55,
+      "airport": "overcast",
+      "hrrrIndex": "partly",
+      "airportCover": {
+        "BKN": 25,
+        "OVC": 30
+      },
+      "kMedian": 0.7,
+      "minuteAgreePct": 56.4
+    },
+    {
+      "sessionId": "session_indy_nxt_2025_6451",
+      "minutes": 29,
+      "airport": "clear",
+      "hrrrIndex": "partly",
+      "airportCover": {
+        "CLR": 19,
+        "FEW": 10
+      },
+      "kMedian": 0.74,
+      "minuteAgreePct": 0
+    },
+    {
+      "sessionId": "session_indy_nxt_2026_6755",
+      "minutes": 35,
+      "airport": "partly",
+      "hrrrIndex": "clear",
+      "airportCover": {
+        "SCT": 13,
+        "BKN": 22
+      },
+      "kMedian": 0.95,
+      "minuteAgreePct": 0
+    },
+    {
+      "sessionId": "session_indy_nxt_2026_6760",
+      "minutes": 37,
+      "airport": "partly",
+      "hrrrIndex": "overcast",
+      "airportCover": {
+        "CLR": 5,
+        "FEW": 5,
+        "SCT": 10,
+        "BKN": 15,
+        "OVC": 2
+      },
+      "kMedian": 0.34,
+      "minuteAgreePct": 5.4
+    },
+    {
+      "sessionId": "session_indy_nxt_2026_6761",
+      "minutes": 48,
+      "airport": "clear",
+      "hrrrIndex": "partly",
+      "airportCover": {
+        "FEW": 38,
+        "CLR": 10
+      },
+      "kMedian": 0.72,
+      "minuteAgreePct": 8.3
+    },
+    {
+      "sessionId": "session_indy_nxt_2026_6763",
+      "minutes": 44,
+      "airport": "clear",
+      "hrrrIndex": "partly",
+      "airportCover": {
+        "CLR": 37,
+        "FEW": 7
+      },
+      "kMedian": 0.69,
+      "minuteAgreePct": 0
+    }
+  ],
+  "standInAgreementPct": {
+    "clearSkyIndexHrrr15min": 81.9,
+    "hrrrHourlyCloud": 75.5,
+    "ecmwfHourlyCloud": 71,
+    "kastenCzeplakCloudFromIndex": 59.7
+  },
+  "standInNote": "compatible agreement (CLR clear; FEW clear or partly; SCT partly; BKN partly or overcast; OVC overcast) of each stand-in with the airport, on the same minutes: why the clear-sky index, not hourly cloud, fills the minutes no report covers.",
+  "byYearPct": {
+    "2024": {
+      "minutes": 617,
+      "clearSkyIndex": 78.9,
+      "hrrrHourlyCloud": 77.5
+    },
+    "2025": {
+      "minutes": 620,
+      "clearSkyIndex": 85.8,
+      "hrrrHourlyCloud": 88.2
+    },
+    "2026": {
+      "minutes": 755,
+      "clearSkyIndex": 81.1,
+      "hrrrHourlyCloud": 63.4
+    }
+  },
+  "thresholds": "The 0.9 and 0.5 cut points are round values; fitted on 2024 alone the best pair is 0.89 and 0.70, which agrees 79.8 % on 2025-2026 held out, so the rule is not tuned to these minutes.",
+  "negativeResult": "Cloud cover from the index by inverting Kasten & Czeplak (1980), then the hourly thresholds, agrees far less (kastenCzeplakCloudFromIndex): the inversion is steep near k = 1, so a clear sky with k = 0.98 reads 34 % cloud. Not used."
+}

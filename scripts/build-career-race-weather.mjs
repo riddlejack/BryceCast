@@ -38,7 +38,8 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { clockFaults, loadArchiveDay, loadHours, localToUtcMs, rainFaults, skyFromRain, utcMsToLocal, windowStamps, zoneOffsetSeconds } from './lib/open-meteo-archive.mjs';
+import { clockFaults, loadArchiveDay, loadHours, rainFaults, skyFromRain, utcMsToLocal, windowStamps, zoneOffsetSeconds } from './lib/open-meteo-archive.mjs';
+import { BRYCE, raceWindow } from './lib/race-window.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = dirname(__dirname);
@@ -51,7 +52,6 @@ const outputPath = join(root, 'analysis/career-weather/output/race-weather.json'
 const observedCallsPath = join(root, 'analysis/career-weather/data/observed_calls.json');
 const reportPath = join(root, 'data/career/reports/career-race-weather-report.json');
 const refresh = process.argv.includes('--refresh');
-const BRYCE = 'driver_bryce_aron';
 const REQUEST_GAP_MS = 400;
 
 // Same variables as the INDY NXT backfill, so the INDY NXT cache serves as is.
@@ -74,7 +74,6 @@ const hourlyVariables = [
 
 const SOURCE_NAME = "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modeled, hourly)";
 const WET_MM = 0.5;
-const RACE_DAY_WINDOW = { start: '09:00', end: '18:00' };
 
 const readJson = async (path) => JSON.parse(await readFile(path, 'utf8'));
 const writeJson = async (path, value) => {
@@ -86,24 +85,6 @@ const slug = (value) => String(value).toLowerCase().replace(/[^a-z0-9]+/g, '_').
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const round = (value, digits = 1) => (value === null || value === undefined || !Number.isFinite(value) ? null : Number(value.toFixed(digits)));
 const HOUR = 3600 * 1000;
-
-// "29:18.827", "1:08:11.4", "00:36:15.1240", "52'27.534", "21:12.996" -> seconds.
-const parseDuration = (value) => {
-  const text = String(value ?? '').trim().split(/\s+/)[0].replace(/'/g, ':');
-  if (!/^[0-9:.]+$/.test(text)) return null;
-  const parts = text.split(':').map(Number);
-  if (parts.some((part) => !Number.isFinite(part))) return null;
-  if (!text.includes('.') && parts.length === 3 && String(text.split(':')[2]).length === 3) {
-    return parts[0] * 60 + parts[1] + parts[2] / 1000; // GB3 2022 MM:SS:mmm
-  }
-  const seconds = parts.reduce((total, part) => total * 60 + part, 0);
-  return seconds > 0 ? seconds : null;
-};
-// "35:00 or 14 Laps", "20:00 Time", "25:00 Time" -> minutes; "18 Laps" -> null.
-const formatMinutes = (raceFormat) => {
-  const m = String(raceFormat ?? '').match(/(\d{1,3}):(\d{2})/);
-  return m ? Number(m[1]) + Number(m[2]) / 60 : null;
-};
 
 const buildUrl = ({ latitude, longitude, startDate, endDate, timezone }) => {
   const url = new URL('https://archive-api.open-meteo.com/v1/archive');
@@ -217,46 +198,15 @@ const main = async () => {
       report.skipped.push({ sessionId, reason: 'missing_track_coordinates' });
       continue;
     }
-    const timezone = session.timezone ?? track.timezone;
-    // Every instant below is UTC ms; the track's wall clock only at the edges.
-    const toMs = (local) => localToUtcMs(local, timezone);
-    const fromMs = (ms) => utcMsToLocal(ms, timezone);
     const results = resultsBySession.get(sessionId) ?? [];
-    const bryce = results.find((row) => row.driverId === BRYCE) ?? null;
-    const winner = results.find((row) => Number(row.finishPosition) === 1) ?? null;
-
-    // The window.
-    const startText = session.actualStart ?? session.scheduledStart ?? null;
-    let basis;
-    let startMs;
-    let endMs;
-    let durationSource;
-    if (typeof startText === 'string' && startText.includes('T') && Number.isFinite(toMs(startText))) {
-      basis = 'session_sheet';
-      startMs = toMs(startText);
-      const winnerSeconds = parseDuration(winner?.totalTime);
-      const bryceSeconds = parseDuration(bryce?.totalTime);
-      const formatMin = formatMinutes(session.raw?.raceFormat);
-      const bestLap = parseDuration(winner?.bestLapTime);
-      const laps = Number(winner?.lapsCompleted);
-      let seconds = null;
-      if (winnerSeconds && winnerSeconds >= 120) [seconds, durationSource] = [winnerSeconds, 'winner_total_time'];
-      else if (bryceSeconds && bryceSeconds >= 120) [seconds, durationSource] = [bryceSeconds, 'bryce_total_time'];
-      else if (formatMin) [seconds, durationSource] = [formatMin * 60, 'sheet_race_format'];
-      else if (bestLap && Number.isFinite(laps) && laps > 0) [seconds, durationSource] = [bestLap * laps * 1.05, 'winner_laps_times_best_lap'];
-      else [seconds, durationSource] = [45 * 60, 'assumed_45_minutes'];
-      endMs = startMs + seconds * 1000;
-    } else {
-      basis = 'race_day';
-      const day = String(startText ?? event?.eventEndDate ?? event?.eventStartDate ?? '').slice(0, 10);
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) {
-        report.skipped.push({ sessionId, reason: 'no_race_date' });
-        continue;
-      }
-      startMs = toMs(`${day}T${RACE_DAY_WINDOW.start}`);
-      endMs = toMs(`${day}T${RACE_DAY_WINDOW.end}`);
-      durationSource = 'stated_race_day_window_0900_1800';
+    const raceWin = raceWindow({ session, event, track, results });
+    if (raceWin.skip) {
+      report.skipped.push({ sessionId, reason: raceWin.skip });
+      continue;
     }
+    // Every instant below is UTC ms; the track's wall clock only at the edges.
+    const { timezone, basis, startMs, endMs, durationSource } = raceWin;
+    const fromMs = (ms) => utcMsToLocal(ms, timezone);
 
     // Hourly stamps: instantaneous values at every hour from the hour before the
     // start to the hour after the end; precipitation is the hour ENDING at the
