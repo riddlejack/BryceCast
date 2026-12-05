@@ -1,0 +1,507 @@
+{
+  "schema": "brycecast.weather-venues.v1",
+  "description": "Venue coordinates, the two nearest ASOS airports and the track-temperature model offset for every INDY NXT venue the live weather recorder can record. Adding a venue is a data change: one entry here, no code.",
+  "sources": {
+    "coordinates": "Track metadata (coordinateSourceUrl per venue).",
+    "stations": "IEM ASOS1MIN network list (https://mesonet.agron.iastate.edu/geojson/network/ASOS1MIN.geojson): the nearest station, plus the second nearest when it is within 60 km. The same choice analysis/performance-throughlines/scripts/08_weather_minute.py makes; values copied from its weather_minute_checks.json (stations).",
+    "elevationM": "Open-Meteo 90 m DEM at the track coordinate (weather_minute_checks.json, venueElevationM_openMeteoDem).",
+    "trackTempModelVenueOffsetC": "Mean (model minus measured) track temperature over dry in-session minutes, 2024-25 trackside sensors (weather_minute_checks.json, trackTempModelVenueOffsetC). null: no measured data at the venue, no adjustment."
+  },
+  "rules": {
+    "secondStationMaxKm": 60,
+    "representativeKm": 20,
+    "representativeDzM": 100
+  },
+  "venues": [
+    {
+      "trackId": "track_streets_of_st_petersburg",
+      "name": "Streets of St. Petersburg",
+      "aliases": [
+        "st. petersburg",
+        "st petersburg"
+      ],
+      "latitude": 27.7676,
+      "longitude": -82.6321,
+      "timezone": "America/New_York",
+      "elevationM": 3,
+      "coordinateSourceUrl": "https://www.gpstpete.com/",
+      "stations": [
+        {
+          "id": "SPG",
+          "icao": "KSPG",
+          "name": "St Petersburg",
+          "network": "FL_ASOS",
+          "latitude": 27.7651,
+          "longitude": -82.627,
+          "elevationM": 1,
+          "distanceKm": 0.6,
+          "elevDiffM": -2
+        },
+        {
+          "id": "PIE",
+          "icao": "KPIE",
+          "name": "SAINT PETERSBURG",
+          "network": "FL_ASOS",
+          "latitude": 27.91,
+          "longitude": -82.6874,
+          "elevationM": 3,
+          "distanceKm": 16.7,
+          "elevDiffM": 0
+        }
+      ],
+      "airportRepresentative": true,
+      "trackTempModelVenueOffsetC": 0.05
+    },
+    {
+      "trackId": "track_streets_of_arlington",
+      "name": "Streets of Arlington",
+      "aliases": [
+        "arlington"
+      ],
+      "latitude": 32.7473,
+      "longitude": -97.0945,
+      "timezone": "America/Chicago",
+      "elevationM": 176,
+      "coordinateSourceUrl": "https://www.gparlington.com/",
+      "stations": [
+        {
+          "id": "GKY",
+          "icao": "KGKY",
+          "name": "ARLINGTON (WAS F54)",
+          "network": "TX_ASOS",
+          "latitude": 32.6639,
+          "longitude": -97.0943,
+          "elevationM": 192,
+          "distanceKm": 9.3,
+          "elevDiffM": 16
+        },
+        {
+          "id": "DFW",
+          "icao": "KDFW",
+          "name": "DALLAS/FT WORTH",
+          "network": "TX_ASOS",
+          "latitude": 32.8968,
+          "longitude": -97.038,
+          "elevationM": 182,
+          "distanceKm": 17.4,
+          "elevDiffM": 6
+        }
+      ],
+      "airportRepresentative": true,
+      "trackTempModelVenueOffsetC": null
+    },
+    {
+      "trackId": "track_barber_motorsports_park",
+      "name": "Barber Motorsports Park",
+      "aliases": [
+        "barber",
+        "alabama"
+      ],
+      "latitude": 33.5325,
+      "longitude": -86.6189,
+      "timezone": "America/Chicago",
+      "elevationM": 196,
+      "coordinateSourceUrl": "https://justtrackit.net/tracks/barber-motorsports/guide",
+      "stations": [
+        {
+          "id": "BHM",
+          "icao": "KBHM",
+          "name": "BIRMINGHAM MUNI",
+          "network": "AL_ASOS",
+          "latitude": 33.5655,
+          "longitude": -86.7449,
+          "elevationM": 192,
+          "distanceKm": 12.2,
+          "elevDiffM": -4
+        },
+        {
+          "id": "EET",
+          "icao": "KEET",
+          "name": "Alabaster",
+          "network": "AL_ASOS",
+          "latitude": 33.1784,
+          "longitude": -86.7818,
+          "elevationM": 172,
+          "distanceKm": 42.2,
+          "elevDiffM": -24
+        }
+      ],
+      "airportRepresentative": true,
+      "trackTempModelVenueOffsetC": -0.12
+    },
+    {
+      "trackId": "track_indianapolis_motor_speedway_road_course",
+      "name": "Indianapolis Motor Speedway Road Course",
+      "aliases": [
+        "indianapolis"
+      ],
+      "latitude": 39.7936,
+      "longitude": -86.2353,
+      "timezone": "America/Indiana/Indianapolis",
+      "elevationM": 223,
+      "coordinateSourceUrl": "https://www.indianapolismotorspeedway.com/",
+      "stations": [
+        {
+          "id": "EYE",
+          "icao": "KEYE",
+          "name": "INDIANAPOLIS",
+          "network": "IN_ASOS",
+          "latitude": 39.825,
+          "longitude": -86.2958,
+          "elevationM": 248,
+          "distanceKm": 6.2,
+          "elevDiffM": 25
+        },
+        {
+          "id": "IND",
+          "icao": "KIND",
+          "name": "INDIANAPOLIS",
+          "network": "IN_ASOS",
+          "latitude": 39.7084,
+          "longitude": -86.3048,
+          "elevationM": 241,
+          "distanceKm": 11.2,
+          "elevDiffM": 18
+        }
+      ],
+      "airportRepresentative": true,
+      "trackTempModelVenueOffsetC": -0.08
+    },
+    {
+      "trackId": "track_streets_of_detroit",
+      "name": "Streets of Detroit",
+      "aliases": [
+        "detroit"
+      ],
+      "latitude": 42.3299,
+      "longitude": -83.0409,
+      "timezone": "America/Detroit",
+      "elevationM": 186,
+      "coordinateSourceUrl": "https://www.detroitgp.com/event-info/fast-facts",
+      "stations": [
+        {
+          "id": "DET",
+          "icao": "KDET",
+          "name": "DETROIT/CITY AIR",
+          "network": "MI_ASOS",
+          "latitude": 42.4092,
+          "longitude": -83.0099,
+          "elevationM": 190,
+          "distanceKm": 9.2,
+          "elevDiffM": 4
+        },
+        {
+          "id": "DTW",
+          "icao": "KDTW",
+          "name": "DETROIT/WAYNE",
+          "network": "MI_ASOS",
+          "latitude": 42.23,
+          "longitude": -83.33,
+          "elevationM": 195,
+          "distanceKm": 26.3,
+          "elevDiffM": 9
+        }
+      ],
+      "airportRepresentative": true,
+      "trackTempModelVenueOffsetC": 2.41
+    },
+    {
+      "trackId": "track_world_wide_technology_raceway",
+      "name": "World Wide Technology Raceway",
+      "aliases": [
+        "world wide technology",
+        "gateway",
+        "wwt"
+      ],
+      "latitude": 38.6507,
+      "longitude": -90.1355,
+      "timezone": "America/Chicago",
+      "elevationM": 123,
+      "coordinateSourceUrl": "https://wwtraceway.com/",
+      "stations": [
+        {
+          "id": "CPS",
+          "icao": "KCPS",
+          "name": "CAHOKIA/ST LOUIS",
+          "network": "IL_ASOS",
+          "latitude": 38.5707,
+          "longitude": -90.1562,
+          "elevationM": 126,
+          "distanceKm": 9.1,
+          "elevDiffM": 3
+        },
+        {
+          "id": "STL",
+          "icao": "KSTL",
+          "name": "ST. LOUIS",
+          "network": "MO_ASOS",
+          "latitude": 38.7524,
+          "longitude": -90.3734,
+          "elevationM": 171,
+          "distanceKm": 23.5,
+          "elevDiffM": 48
+        }
+      ],
+      "airportRepresentative": true,
+      "trackTempModelVenueOffsetC": 0.12
+    },
+    {
+      "trackId": "track_road_america",
+      "name": "Road America",
+      "aliases": [
+        "road america"
+      ],
+      "latitude": 43.7971,
+      "longitude": -87.989,
+      "timezone": "America/Chicago",
+      "elevationM": 324,
+      "coordinateSourceUrl": "https://www.roadamerica.com/faq",
+      "stations": [
+        {
+          "id": "SBM",
+          "icao": "KSBM",
+          "name": "SHEBOYGAN",
+          "network": "WI_ASOS",
+          "latitude": 43.7698,
+          "longitude": -87.8517,
+          "elevationM": 232,
+          "distanceKm": 11.4,
+          "elevDiffM": -92
+        },
+        {
+          "id": "FLD",
+          "icao": "KFLD",
+          "name": "FOND DU LAC",
+          "network": "WI_ASOS",
+          "latitude": 43.7712,
+          "longitude": -88.4884,
+          "elevationM": 240,
+          "distanceKm": 40.2,
+          "elevDiffM": -84
+        }
+      ],
+      "airportRepresentative": true,
+      "trackTempModelVenueOffsetC": 0.91
+    },
+    {
+      "trackId": "track_mid_ohio_sports_car_course",
+      "name": "Mid-Ohio Sports Car Course",
+      "aliases": [
+        "mid-ohio",
+        "mid ohio"
+      ],
+      "latitude": 40.6893,
+      "longitude": -82.6355,
+      "timezone": "America/New_York",
+      "elevationM": 412,
+      "coordinateSourceUrl": "https://midohio.com/info-m",
+      "stations": [
+        {
+          "id": "MFD",
+          "icao": "KMFD",
+          "name": "MANSFIELD",
+          "network": "OH_ASOS",
+          "latitude": 40.82,
+          "longitude": -82.52,
+          "elevationM": 395,
+          "distanceKm": 17.5,
+          "elevDiffM": -17
+        },
+        {
+          "id": "MNN",
+          "icao": "KMNN",
+          "name": "MARION",
+          "network": "OH_ASOS",
+          "latitude": 40.6162,
+          "longitude": -83.0635,
+          "elevationM": 301,
+          "distanceKm": 37,
+          "elevDiffM": -111
+        }
+      ],
+      "airportRepresentative": true,
+      "trackTempModelVenueOffsetC": 3.42
+    },
+    {
+      "trackId": "track_portland_international_raceway",
+      "name": "Portland International Raceway",
+      "aliases": [
+        "portland"
+      ],
+      "latitude": 45.5939,
+      "longitude": -122.6946,
+      "timezone": "America/Los_Angeles",
+      "elevationM": 4,
+      "coordinateSourceUrl": "https://portlandraceway.com/",
+      "stations": [
+        {
+          "id": "VUO",
+          "icao": "KVUO",
+          "name": "PEARSON AIRPARK  VANCOUVER",
+          "network": "WA_ASOS",
+          "latitude": 45.6204,
+          "longitude": -122.6565,
+          "elevationM": 8,
+          "distanceKm": 4.2,
+          "elevDiffM": 4
+        },
+        {
+          "id": "PDX",
+          "icao": "KPDX",
+          "name": "PORTLAND INTL ARPT",
+          "network": "OR_ASOS",
+          "latitude": 45.5908,
+          "longitude": -122.6003,
+          "elevationM": 12,
+          "distanceKm": 7.3,
+          "elevDiffM": 8
+        }
+      ],
+      "airportRepresentative": true,
+      "trackTempModelVenueOffsetC": 2.13
+    },
+    {
+      "trackId": "track_the_milwaukee_mile",
+      "name": "The Milwaukee Mile",
+      "aliases": [
+        "milwaukee"
+      ],
+      "latitude": 43.0206,
+      "longitude": -88.0105,
+      "timezone": "America/Chicago",
+      "elevationM": 215,
+      "coordinateSourceUrl": "https://wistatefair.com/wsfp/milwaukee-mile/",
+      "stations": [
+        {
+          "id": "MKE",
+          "icao": "KMKE",
+          "name": "MILWAUKEE",
+          "network": "WI_ASOS",
+          "latitude": 42.9472,
+          "longitude": -87.8967,
+          "elevationM": 204,
+          "distanceKm": 12.3,
+          "elevDiffM": -11
+        },
+        {
+          "id": "RAC",
+          "icao": "KRAC",
+          "name": "RACINE",
+          "network": "WI_ASOS",
+          "latitude": 42.7611,
+          "longitude": -87.8136,
+          "elevationM": 203,
+          "distanceKm": 33,
+          "elevDiffM": -12
+        }
+      ],
+      "airportRepresentative": true,
+      "trackTempModelVenueOffsetC": 0.1
+    },
+    {
+      "trackId": "track_weathertech_raceway_laguna_seca",
+      "name": "WeatherTech Raceway Laguna Seca",
+      "aliases": [
+        "laguna",
+        "monterey"
+      ],
+      "latitude": 36.5843,
+      "longitude": -121.7539,
+      "timezone": "America/Los_Angeles",
+      "elevationM": 229,
+      "coordinateSourceUrl": "https://www.weathertechraceway.com/",
+      "stations": [
+        {
+          "id": "MRY",
+          "icao": "KMRY",
+          "name": "Monterey Peninsula",
+          "network": "CA_ASOS",
+          "latitude": 36.5904,
+          "longitude": -121.8488,
+          "elevationM": 45.859528,
+          "distanceKm": 8.5,
+          "elevDiffM": -183.1
+        },
+        {
+          "id": "SNS",
+          "icao": "KSNS",
+          "name": "Salinas",
+          "network": "CA_ASOS",
+          "latitude": 36.6635,
+          "longitude": -121.6093,
+          "elevationM": 16.144438,
+          "distanceKm": 15.6,
+          "elevDiffM": -212.9
+        }
+      ],
+      "airportRepresentative": false,
+      "trackTempModelVenueOffsetC": -6.83
+    },
+    {
+      "trackId": "track_nashville_superspeedway",
+      "name": "Nashville Superspeedway",
+      "aliases": [
+        "nashville superspeedway",
+        "music city"
+      ],
+      "latitude": 36.0469,
+      "longitude": -86.4119,
+      "timezone": "America/Chicago",
+      "elevationM": 167,
+      "coordinateSourceUrl": "https://www.nashvillesuperspeedway.com/media/track-facts/track-facts.html",
+      "stations": [
+        {
+          "id": "BNA",
+          "icao": "KBNA",
+          "name": "NASHVILLE METRO",
+          "network": "TN_ASOS",
+          "latitude": 36.1189,
+          "longitude": -86.6892,
+          "elevationM": 180,
+          "distanceKm": 26.2,
+          "elevDiffM": 13
+        }
+      ],
+      "airportRepresentative": false,
+      "trackTempModelVenueOffsetC": 2.96
+    },
+    {
+      "trackId": "track_iowa_speedway",
+      "name": "Iowa Speedway",
+      "aliases": [
+        "iowa"
+      ],
+      "latitude": 41.6779,
+      "longitude": -93.0147,
+      "timezone": "America/Chicago",
+      "elevationM": 285,
+      "coordinateSourceUrl": "https://www.iowaspeedway.com/",
+      "stations": [
+        {
+          "id": "MIW",
+          "icao": "KMIW",
+          "name": "MARSHALLTOWN",
+          "network": "IA_ASOS",
+          "latitude": 42.1106,
+          "longitude": -92.9163,
+          "elevationM": 297,
+          "distanceKm": 48.8,
+          "elevDiffM": 12
+        },
+        {
+          "id": "DSM",
+          "icao": "KDSM",
+          "name": "Des Moines",
+          "network": "IA_ASOS",
+          "latitude": 41.534,
+          "longitude": -93.6531,
+          "elevationM": 294,
+          "distanceKm": 55.4,
+          "elevDiffM": 9
+        }
+      ],
+      "airportRepresentative": false,
+      "trackTempModelVenueOffsetC": 1.34
+    }
+  ]
+}

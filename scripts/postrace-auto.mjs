@@ -54,6 +54,7 @@ import {
   openSync,
   readFileSync,
   readSync,
+  readdirSync,
   renameSync,
   rmSync,
   statSync,
@@ -63,6 +64,7 @@ import { spawnSync } from 'node:child_process';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { homedir } from 'node:os';
+import { createHash } from 'node:crypto';
 
 import {
   GATE_STEPS,
@@ -89,6 +91,8 @@ import {
   trackAssetSlug,
   venueCurationFlag
 } from './lib/postrace-auto-core.mjs';
+import { openWeatherArchive, weatherMinutePaths } from './lib/weather-archive.mjs';
+import { dueFinalizations, finalPaths as weatherFinalPaths, readLedger as readWeatherLedger } from './lib/weather-minute-final.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -283,6 +287,46 @@ const scheduleBacklog = (now) => {
   return out;
 };
 
+/**
+ * Recorded session weather owing a final-file attempt: the live weather
+ * recorder's archive (read-only; BRYCECAST_WEATHER_MINUTE_DIR points the
+ * automation clone at the production checkout's) against the ledger the
+ * post-race job keeps. Each attempt is cheap and its ladder runs to day 60
+ * after a session, long after the session's own artifacts are complete.
+ */
+const weatherMinuteDue = (now) => {
+  const archivePath = weatherMinutePaths(repoRoot).sqlitePath;
+  if (!existsSync(archivePath)) return [];
+  try {
+    const archive = openWeatherArchive(archivePath, { readOnly: true });
+    try {
+      const ledger = readWeatherLedger(weatherFinalPaths(repoRoot).ledgerPath);
+      return dueFinalizations({ sessions: archive.listSessions(), ledger, nowMs: now }).map(({ sessionId, attempt, dueAt }) => ({ sessionId, attempt, dueAt }));
+    } finally {
+      archive.close();
+    }
+  } catch (error) {
+    logEvent({ type: 'weather_minute_probe_failed', error: String(error?.message ?? error) });
+    return [];
+  }
+};
+
+/** What the minute files say, without the bookkeeping that changes on every
+ *  attempt (generation time, revision, retrieval times): a re-fetch that found
+ *  nothing new publishes nothing. */
+const weatherOutputSignature = () => {
+  const dir = join(weatherFinalPaths(repoRoot).sessionsDir);
+  if (!existsSync(dir)) return null;
+  const hash = createHash('sha256');
+  for (const name of readdirSync(dir).filter((entry) => entry.endsWith('.json')).sort()) {
+    const file = readJson(join(dir, name), null);
+    if (!file) continue;
+    const { generatedAt, revision, ...summary } = file.summary ?? {};
+    hash.update(JSON.stringify([name, file.window, file.wetDry, summary, file.minutes]));
+  }
+  return hash.digest('hex');
+};
+
 const sessionTypeFromName = (name) => {
   const text = String(name ?? '').toLowerCase();
   if (text.includes('qualif')) return 'qualifying';
@@ -428,13 +472,18 @@ const main = async () => {
   }
 
   const due = dueSessions(state, now);
+  // Minute weather can be due when no session is: the one-minute airport
+  // archive lands weeks after a race. It opens the gate on its own, and then
+  // only its own step runs, not the whole roll.
+  const weatherDue = weatherMinuteDue(now);
+  const weatherOnly = due.length === 0 && weatherDue.length > 0;
   const gate = evaluateGate({
     now,
     runnerStatus,
     runnerStatusPresent: Boolean(runnerStatus),
     deployLockHeld: existsSync(paths.deployLockPath),
     pipelineLock: readJson(paths.lockPath, null),
-    due,
+    due: weatherOnly ? weatherDue.map((entry) => ({ sessionId: entry.sessionId, state: 'weather_minute', missing: ['weather_minute'], nextAttemptAt: entry.dueAt })) : due,
     allowMissingRunnerStatus: process.env.BRYCECAST_POSTRACE_AUTO_ALLOW_NO_RUNNER === '1',
     force
   });
@@ -450,6 +499,7 @@ const main = async () => {
     runnerUpdatedAt: runnerStatus?.updatedAt ?? null,
     discovered: discovered.length,
     due: due.map((entry) => ({ sessionId: entry.sessionId, state: entry.state, missing: entry.missing, nextAttemptAt: entry.nextAttemptAt })),
+    weatherMinuteDue: weatherDue,
     gate: { proceed: gate.proceed, reason: gate.reason, detail: gate.detail, checks: gate.checks }
   };
 
@@ -457,13 +507,17 @@ const main = async () => {
   say(`  repo: ${repoRoot}`);
   say(`  runner status: ${paths.runnerStatusPath} → ${runnerStatus?.phase ?? '(absent)'} @ ${runnerStatus?.updatedAt ?? '—'}`);
   for (const check of gate.checks) say(`  [${check.ok ? 'ok' : 'STOP'}] ${check.name}: ${check.detail}`);
-  say(`  sessions discovered: ${discovered.length}; due: ${due.length}`);
+  say(`  sessions discovered: ${discovered.length}; due: ${due.length}; minute weather due: ${weatherDue.length}`);
   for (const entry of due) say(`    • ${entry.sessionId} ${entry.state} missing=[${(entry.missing ?? []).join(',')}] next=${entry.nextAttemptAt ?? 'now'}`);
 
   if (dryRun) {
     say(`  decision: ${gate.proceed ? 'WOULD RUN' : `would exit 0 — ${gate.reason}`}`);
     if (gate.proceed) {
-      say(`  would run: postrace:roll → ${GATE_STEPS.map((step) => step.npmScript).join(' → ')}`);
+      say(
+        weatherOnly
+          ? `  would run: weather:minute:postrace → (if the minute files changed) ${GATE_STEPS.map((step) => step.npmScript).join(' → ')}`
+          : `  would run: postrace:roll → ${GATE_STEPS.map((step) => step.npmScript).join(' → ')}`
+      );
       // Build the plan the REAL run would build, not a reduced one. A dry run
       // that omitted the private-overlay push and the production updater made
       // `--publish=github` look like a plain `git push` — which is the opposite
@@ -640,15 +694,25 @@ const main = async () => {
     // whatever `today()` happened to be when launchd fired.
     const asOfDate = option('as-of', new Date(now).toISOString().slice(0, 10));
     run.asOfDate = asOfDate;
-    const roll = runNpm('postrace:roll', {
-      BRYCECAST_ANALYTICS_AS_OF_DATE: asOfDate,
-      // We already hold the shared pipeline lock; tell the child not to fight us
-      // for it.
-      BRYCECAST_POSTRACE_LOCK_OWNED: '1'
-    });
-    run.steps.push({ id: 'postrace-roll', ...roll });
-    say(`  postrace:roll ${roll.ok ? 'ok' : `FAILED (exit ${roll.exitCode})`} in ${Math.round(roll.durationMs / 1000)}s`);
-    if (!roll.ok) return finish(run, state, dueIds, false, 'postrace:roll failed', { discovered });
+    const weatherBefore = weatherOutputSignature();
+    if (weatherOnly) {
+      const step = runNpm('weather:minute:postrace', {});
+      run.steps.push({ id: 'weather-minute', ...step });
+      say(`  weather:minute:postrace ${step.ok ? 'ok' : `FAILED (exit ${step.exitCode})`} in ${Math.round(step.durationMs / 1000)}s`);
+      if (!step.ok) return finish(run, state, dueIds, false, 'weather:minute:postrace failed', { discovered });
+    } else {
+      const roll = runNpm('postrace:roll', {
+        BRYCECAST_ANALYTICS_AS_OF_DATE: asOfDate,
+        // We already hold the shared pipeline lock; tell the child not to fight us
+        // for it.
+        BRYCECAST_POSTRACE_LOCK_OWNED: '1'
+      });
+      run.steps.push({ id: 'postrace-roll', ...roll });
+      say(`  postrace:roll ${roll.ok ? 'ok' : `FAILED (exit ${roll.exitCode})`} in ${Math.round(roll.durationMs / 1000)}s`);
+      if (!roll.ok) return finish(run, state, dueIds, false, 'postrace:roll failed', { discovered });
+    }
+    const weatherChanged = weatherOutputSignature() !== weatherBefore;
+    run.weatherMinuteChanged = weatherChanged;
 
     // Did anything actually change? This question comes BEFORE the gate set on
     // purpose. The roll's own package step already rebuilt and validated the
@@ -663,8 +727,11 @@ const main = async () => {
     const diff = diffPackageContent(published ? published.package : packageBefore, packageAfter);
     const need =
       publishMode === 'github'
-        ? publishNeed({ contentChanged: diff.changed, headAheadOfPublished: published.headAhead, productionPending: state.productionPending ?? null })
-        : { needed: diff.changed, reasons: diff.changed ? ['package content changed'] : [] };
+        ? publishNeed({ contentChanged: diff.changed || weatherChanged, headAheadOfPublished: published.headAhead, productionPending: state.productionPending ?? null })
+        : {
+            needed: diff.changed || weatherChanged,
+            reasons: [diff.changed ? 'package content changed' : null, weatherChanged ? 'minute weather changed' : null].filter(Boolean)
+          };
     run.publishNeed = need;
     run.contentDiff = {
       changed: diff.changed,
@@ -675,6 +742,7 @@ const main = async () => {
       ignoredKeys: diff.ignoredKeys
     };
     say(`  package content: ${diff.changed ? `CHANGED (${diff.changedPaths.length}${diff.truncated ? '+' : ''} paths)` : 'unchanged (timestamp/hash churn ignored)'}`);
+    if (weatherChanged) say('  minute weather: CHANGED');
     if (need.needed && !diff.changed) say(`  still to publish: ${need.reasons.join('; ')}`);
 
     if (!need.needed) {

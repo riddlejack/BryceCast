@@ -13,6 +13,8 @@ import { archiveSignatureOf } from './lib/archive-signature.mjs';
 import { createReplayOverlay } from './lib/replay-overlay.mjs';
 import { createLakeReplayFeeds } from './lib/replay-lake-feeds.mjs';
 import { createReplayRouter } from './lib/replay-router.mjs';
+import { weatherMinutePaths } from './lib/weather-archive.mjs';
+import { ageNowPayload, SESSION_ID_PATTERN } from './lib/weather-now.mjs';
 import { createArchivedBryceSampleReader } from './lib/archived-bryce-sample.mjs';
 import {
   buildUpcomingIndyNxtWeatherReport,
@@ -30,6 +32,7 @@ const publicDataDir = join(root, 'public/data');
 const sqlitePath = resolve(process.env.BRYCECAST_SQLITE_PATH ?? join(dataDir, 'brycecast.sqlite'));
 const runnerStatusPath = resolve(process.env.BRYCECAST_RUNNER_STATUS_PATH ?? join(dirname(sqlitePath), 'live-runner-status.json'));
 const latestSnapshotPath = join(publicDataDir, 'live-snapshot.json');
+const weatherMinuteFiles = weatherMinutePaths(root);
 const onboardCatalogPath = join(publicDataDir, 'onboard-catalog.json');
 const historyPath = join(publicDataDir, 'history-bryce.json');
 const povProofPath = join(dataDir, 'pov-proof.json');
@@ -3238,6 +3241,35 @@ const handler = async (req, res) => {
           audioProof: await fileStatus(audioProofPath)
         }
       });
+      return;
+    }
+
+    // Session weather, minute by minute (scripts/weather-recorder.mjs writes it).
+    if (pathname === '/api/weather/now') {
+      sendJson(res, 200, ageNowPayload(await readJsonFile(weatherMinuteFiles.nowPath, null)), { 'cache-control': 'no-store' });
+      return;
+    }
+
+    if (pathname === '/api/weather/minute') {
+      const sessionId = url.searchParams.get('sessionId') ?? '';
+      if (!SESSION_ID_PATTERN.test(sessionId)) {
+        sendError(res, 400, 'A sessionId like session_indy_nxt_2027_6983 is required.');
+        return;
+      }
+      // The final file once the post-race job has written it, else what the
+      // recorder closed, else the session so far.
+      for (const candidate of [
+        join(root, 'analysis/weather-minute/output/sessions', `${sessionId}.json`),
+        join(weatherMinuteFiles.recordedDir, `${sessionId}.json`),
+        join(weatherMinuteFiles.liveDir, `${sessionId}.json`)
+      ]) {
+        const payload = await readJsonFile(candidate, null);
+        if (payload) {
+          sendJson(res, 200, payload, { 'cache-control': 'no-store' });
+          return;
+        }
+      }
+      sendError(res, 404, 'No minute weather recorded for this session.');
       return;
     }
 

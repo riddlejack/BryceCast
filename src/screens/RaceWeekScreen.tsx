@@ -9,6 +9,7 @@ import { asNumber, asString, formatClock, formatDate, formatGain, formatNumber, 
 import { restartBaselineSentence, restartThinVenueNote } from '../data/restartBaseline';
 import { FactDelta } from '../app/weatherGlyphs';
 import { currentWindPill, observedAgoLabel, useEventWeather, type EventWeather } from '../app/useEventWeather';
+import { SessionWeatherCard, useSessionWeatherNow } from '../app/sessionWeather';
 import { Link, useRouter } from '../app/router';
 import { useTapPreview } from '../app/tapPreview';
 import { useApiJson } from '../app/useApiJson';
@@ -1157,6 +1158,13 @@ const AnalogRaces = ({ event, debriefIds }: { event: UpcomingPrepEvent; debriefI
   );
 };
 
+/* ---------- session weather: what the recorder reads while a session runs ---------- */
+
+const RaceWeekSessionWeather = () => {
+  const { data } = useSessionWeatherNow();
+  return <SessionWeatherCard data={data} />;
+};
+
 /* ---------- weather window: current-now + the race-hour strip ----------
  *  The near-track weather hook, its report reader, and the wind-pill builder
  *  now live in app/useEventWeather.ts so the Home race-day hero reads from the
@@ -1810,6 +1818,8 @@ export const RaceWeekScreen = () => {
         {eventPrep ? <FridaySignal prep={eventPrep} trackTypeName={trackTypeName} debriefIds={debriefIds} /> : null}
         <PointsPicture snapshot={standings} />
       </div>
+
+      <RaceWeekSessionWeather />
 
       <div className="grid grid--2">
         <FollowTheWeekend />

@@ -649,6 +649,18 @@ export const createLiveRunner = (options = {}) => {
             source: state.nextSession.source
           }
         : null,
+      // The schedule as the runner last read it. The session-weather recorder
+      // plans from this instead of polling INDYCAR's schedule feeds a second time.
+      upcomingSessions: state.scheduleSessions.slice(0, 40).map((session) => ({
+        eventId: session.eventId,
+        eventSessionId: session.eventSessionId,
+        eventName: session.eventName,
+        sessionName: session.sessionName,
+        sessionType: session.sessionType,
+        startsAt: session.startsAt,
+        endsAt: session.endsAt,
+        source: session.source
+      })),
       rowCounts: { ...state.rowCounts },
       endpointFailureCounts: { ...state.endpointFailureCounts },
       lastSuccessfulWriteAt: state.lastSuccessfulWriteAt,

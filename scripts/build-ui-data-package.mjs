@@ -3547,7 +3547,11 @@ const buildPackage = () => {
   const upcomingContextPackRefs = upcomingPackPairs.map(({ packRef }) => packRef);
 
   const canonicalDataset = readJson(sources.canonicalDataset);
-  fs.writeFileSync(path.join(repoRoot, 'public/data/indy-nxt-calendar.json'), `${JSON.stringify(buildIndyNxtCalendar(canonicalDataset), null, 2)}\n`);
+  // Announced-but-not-yet-imported events (a new season's schedule) ride along; the dataset wins.
+  const announcedEvents = fs.existsSync(path.join(repoRoot, 'data/schedules/indy-nxt-announced.json'))
+    ? readJson('data/schedules/indy-nxt-announced.json')
+    : null;
+  fs.writeFileSync(path.join(repoRoot, 'public/data/indy-nxt-calendar.json'), `${JSON.stringify(buildIndyNxtCalendar(canonicalDataset, { announced: announcedEvents }), null, 2)}\n`);
 
   /* Each event's RACE date: the earliest race session's scheduledStart, kept as
      the schedule's own LOCAL date string (America/Chicago etc.) — no timezone

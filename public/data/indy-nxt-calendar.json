@@ -1036,6 +1036,292 @@
         "source_indynxt_events_session_6834",
         "source_indynxt_events_session_6833"
       ]
+    },
+    {
+      "id": "event_indy_nxt_2027_5577",
+      "eventId": "event_indy_nxt_2027_5577",
+      "eventName": "Streets of St. Petersburg",
+      "seasonYear": 2027,
+      "eventStartDate": "2027-03-07",
+      "eventEndDate": "2027-03-07",
+      "track": {
+        "id": "track_streets_of_st_petersburg",
+        "name": "Streets of St. Petersburg"
+      },
+      "timezone": "America/New_York",
+      "status": "announced",
+      "sourceRefs": [
+        "source_indycar_2027_indy_nxt_schedule_announcement",
+        "source_indycar_race_control_trackactivity_nxt",
+        "source_indycar_race_control_schedulefeed_nxt"
+      ]
+    },
+    {
+      "id": "event_indy_nxt_2027_5569",
+      "eventId": "event_indy_nxt_2027_5569",
+      "eventName": "Streets of Arlington",
+      "seasonYear": 2027,
+      "eventStartDate": "2027-03-21",
+      "eventEndDate": "2027-03-21",
+      "track": {
+        "id": "track_streets_of_arlington",
+        "name": "Streets of Arlington"
+      },
+      "timezone": "America/Chicago",
+      "status": "announced",
+      "sourceRefs": [
+        "source_indycar_2027_indy_nxt_schedule_announcement",
+        "source_indycar_race_control_trackactivity_nxt",
+        "source_indycar_race_control_schedulefeed_nxt"
+      ]
+    },
+    {
+      "id": "event_indy_nxt_2027_5574",
+      "eventId": "event_indy_nxt_2027_5574",
+      "eventName": "Barber Motorsports Park Race 1",
+      "seasonYear": 2027,
+      "eventStartDate": "2027-04-03",
+      "eventEndDate": "2027-04-03",
+      "track": {
+        "id": "track_barber_motorsports_park",
+        "name": "Barber Motorsports Park"
+      },
+      "timezone": "America/Chicago",
+      "status": "announced",
+      "sourceRefs": [
+        "source_indycar_2027_indy_nxt_schedule_announcement",
+        "source_indycar_race_control_trackactivity_nxt",
+        "source_indycar_race_control_schedulefeed_nxt"
+      ]
+    },
+    {
+      "id": "event_indy_nxt_2027_5571",
+      "eventId": "event_indy_nxt_2027_5571",
+      "eventName": "Barber Motorsports Park Race 2",
+      "seasonYear": 2027,
+      "eventStartDate": "2027-04-04",
+      "eventEndDate": "2027-04-04",
+      "track": {
+        "id": "track_barber_motorsports_park",
+        "name": "Barber Motorsports Park"
+      },
+      "timezone": "America/Chicago",
+      "status": "announced",
+      "sourceRefs": [
+        "source_indycar_2027_indy_nxt_schedule_announcement",
+        "source_indycar_race_control_trackactivity_nxt",
+        "source_indycar_race_control_schedulefeed_nxt"
+      ]
+    },
+    {
+      "id": "event_indy_nxt_2027_5578",
+      "eventId": "event_indy_nxt_2027_5578",
+      "eventName": "Indianapolis Motor Speedway Road Course",
+      "seasonYear": 2027,
+      "eventStartDate": "2027-05-15",
+      "eventEndDate": "2027-05-15",
+      "track": {
+        "id": "track_indianapolis_motor_speedway_road_course",
+        "name": "Indianapolis Motor Speedway Road Course"
+      },
+      "timezone": "America/Indiana/Indianapolis",
+      "status": "announced",
+      "sourceRefs": [
+        "source_indycar_2027_indy_nxt_schedule_announcement",
+        "source_indycar_race_control_trackactivity_nxt",
+        "source_indycar_race_control_schedulefeed_nxt"
+      ]
+    },
+    {
+      "id": "event_indy_nxt_2027_5575",
+      "eventId": "event_indy_nxt_2027_5575",
+      "eventName": "Streets of Detroit",
+      "seasonYear": 2027,
+      "eventStartDate": "2027-06-06",
+      "eventEndDate": "2027-06-06",
+      "track": {
+        "id": "track_streets_of_detroit",
+        "name": "Streets of Detroit"
+      },
+      "timezone": "America/Detroit",
+      "status": "announced",
+      "sourceRefs": [
+        "source_indycar_2027_indy_nxt_schedule_announcement",
+        "source_indycar_race_control_trackactivity_nxt",
+        "source_indycar_race_control_schedulefeed_nxt"
+      ]
+    },
+    {
+      "id": "event_indy_nxt_2027_5576",
+      "eventId": "event_indy_nxt_2027_5576",
+      "eventName": "World Wide Technology Raceway",
+      "seasonYear": 2027,
+      "eventStartDate": "2027-06-13",
+      "eventEndDate": "2027-06-13",
+      "track": {
+        "id": "track_world_wide_technology_raceway",
+        "name": "World Wide Technology Raceway"
+      },
+      "timezone": "America/Chicago",
+      "status": "announced",
+      "sourceRefs": [
+        "source_indycar_2027_indy_nxt_schedule_announcement",
+        "source_indycar_race_control_trackactivity_nxt",
+        "source_indycar_race_control_schedulefeed_nxt"
+      ]
+    },
+    {
+      "id": "event_indy_nxt_2027_5570",
+      "eventId": "event_indy_nxt_2027_5570",
+      "eventName": "Road America Race 1",
+      "seasonYear": 2027,
+      "eventStartDate": "2027-06-26",
+      "eventEndDate": "2027-06-26",
+      "track": {
+        "id": "track_road_america",
+        "name": "Road America"
+      },
+      "timezone": "America/Chicago",
+      "status": "announced",
+      "sourceRefs": [
+        "source_indycar_2027_indy_nxt_schedule_announcement",
+        "source_indycar_race_control_trackactivity_nxt",
+        "source_indycar_race_control_schedulefeed_nxt"
+      ]
+    },
+    {
+      "id": "event_indy_nxt_2027_5572",
+      "eventId": "event_indy_nxt_2027_5572",
+      "eventName": "Road America Race 2",
+      "seasonYear": 2027,
+      "eventStartDate": "2027-06-27",
+      "eventEndDate": "2027-06-27",
+      "track": {
+        "id": "track_road_america",
+        "name": "Road America"
+      },
+      "timezone": "America/Chicago",
+      "status": "announced",
+      "sourceRefs": [
+        "source_indycar_2027_indy_nxt_schedule_announcement",
+        "source_indycar_race_control_trackactivity_nxt",
+        "source_indycar_race_control_schedulefeed_nxt"
+      ]
+    },
+    {
+      "id": "event_indy_nxt_2027_5573",
+      "eventId": "event_indy_nxt_2027_5573",
+      "eventName": "Mid-Ohio Sports Car Course Race 1",
+      "seasonYear": 2027,
+      "eventStartDate": "2027-07-03",
+      "eventEndDate": "2027-07-03",
+      "track": {
+        "id": "track_mid_ohio_sports_car_course",
+        "name": "Mid-Ohio Sports Car Course"
+      },
+      "timezone": "America/New_York",
+      "status": "announced",
+      "sourceRefs": [
+        "source_indycar_2027_indy_nxt_schedule_announcement",
+        "source_indycar_race_control_trackactivity_nxt",
+        "source_indycar_race_control_schedulefeed_nxt"
+      ]
+    },
+    {
+      "id": "event_indy_nxt_2027_5579",
+      "eventId": "event_indy_nxt_2027_5579",
+      "eventName": "Mid-Ohio Sports Car Course Race 2",
+      "seasonYear": 2027,
+      "eventStartDate": "2027-07-04",
+      "eventEndDate": "2027-07-04",
+      "track": {
+        "id": "track_mid_ohio_sports_car_course",
+        "name": "Mid-Ohio Sports Car Course"
+      },
+      "timezone": "America/New_York",
+      "status": "announced",
+      "sourceRefs": [
+        "source_indycar_2027_indy_nxt_schedule_announcement",
+        "source_indycar_race_control_trackactivity_nxt",
+        "source_indycar_race_control_schedulefeed_nxt"
+      ]
+    },
+    {
+      "id": "event_indy_nxt_2027_5581",
+      "eventId": "event_indy_nxt_2027_5581",
+      "eventName": "Portland International Raceway",
+      "seasonYear": 2027,
+      "eventStartDate": "2027-07-31",
+      "eventEndDate": "2027-07-31",
+      "track": {
+        "id": "track_portland_international_raceway",
+        "name": "Portland International Raceway"
+      },
+      "timezone": "America/Los_Angeles",
+      "status": "announced",
+      "sourceRefs": [
+        "source_indycar_2027_indy_nxt_schedule_announcement",
+        "source_indycar_race_control_trackactivity_nxt",
+        "source_indycar_race_control_schedulefeed_nxt"
+      ]
+    },
+    {
+      "id": "event_indy_nxt_2027_5580",
+      "eventId": "event_indy_nxt_2027_5580",
+      "eventName": "Milwaukee Mile",
+      "seasonYear": 2027,
+      "eventStartDate": "2027-08-28",
+      "eventEndDate": "2027-08-28",
+      "track": {
+        "id": "track_the_milwaukee_mile",
+        "name": "The Milwaukee Mile"
+      },
+      "timezone": "America/Chicago",
+      "status": "announced",
+      "sourceRefs": [
+        "source_indycar_2027_indy_nxt_schedule_announcement",
+        "source_indycar_race_control_trackactivity_nxt",
+        "source_indycar_race_control_schedulefeed_nxt"
+      ]
+    },
+    {
+      "id": "event_indy_nxt_2027_5582",
+      "eventId": "event_indy_nxt_2027_5582",
+      "eventName": "WeatherTech Raceway Laguna Seca Race 1",
+      "seasonYear": 2027,
+      "eventStartDate": "2027-09-04",
+      "eventEndDate": "2027-09-04",
+      "track": {
+        "id": "track_weathertech_raceway_laguna_seca",
+        "name": "WeatherTech Raceway Laguna Seca"
+      },
+      "timezone": "America/Los_Angeles",
+      "status": "announced",
+      "sourceRefs": [
+        "source_indycar_2027_indy_nxt_schedule_announcement",
+        "source_indycar_race_control_trackactivity_nxt",
+        "source_indycar_race_control_schedulefeed_nxt"
+      ]
+    },
+    {
+      "id": "event_indy_nxt_2027_5568",
+      "eventId": "event_indy_nxt_2027_5568",
+      "eventName": "WeatherTech Raceway Laguna Seca Race 2",
+      "seasonYear": 2027,
+      "eventStartDate": "2027-09-05",
+      "eventEndDate": "2027-09-05",
+      "track": {
+        "id": "track_weathertech_raceway_laguna_seca",
+        "name": "WeatherTech Raceway Laguna Seca"
+      },
+      "timezone": "America/Los_Angeles",
+      "status": "announced",
+      "sourceRefs": [
+        "source_indycar_2027_indy_nxt_schedule_announcement",
+        "source_indycar_race_control_trackactivity_nxt",
+        "source_indycar_race_control_schedulefeed_nxt"
+      ]
     }
-  ]
+  ],
+  "announcedSource": "data/schedules/indy-nxt-announced.json"
 }

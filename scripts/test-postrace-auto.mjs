@@ -482,7 +482,12 @@ check('generated data paths are publishable', () => {
     // Both of these are written by the roll and were caught only by running it:
     // the audited Timing71 list and the generated coverage matrix.
     'analysis/historical-high-frequency-data-audit/timing71-2026-coverage.json',
-    'docs/CAREER_ANALYTICS_COVERAGE_MATRIX.md'
+    'docs/CAREER_ANALYTICS_COVERAGE_MATRIX.md',
+    // Minute-by-minute session weather: the final files, their ledger, and the
+    // raw airport and HRRR re-fetches behind them.
+    'analysis/weather-minute/output/sessions/session_indy_nxt_2027_6983.json',
+    'analysis/weather-minute/output/ledger.json',
+    'data/career/raw/weather/iem-asos1min/SPG/SPG_20270305T0500_20270308T0500.csv'
   ]) {
     assert.equal(isPublishablePath(path), true, `${path} must be publishable`);
   }

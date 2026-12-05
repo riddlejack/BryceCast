@@ -1,0 +1,88 @@
+#!/usr/bin/env node
+/**
+ * weather:minute:postrace — final minute files for recorded sessions
+ * (scripts/lib/weather-minute-final.mjs).
+ *
+ * Reads the recorder's archive READ-ONLY (data/live/weather-minute/, or
+ * BRYCECAST_WEATHER_MINUTE_DIR on the automation clone, pointing at the
+ * production checkout's directory) and, for each recorded session whose next
+ * attempt is due, writes
+ *
+ *   analysis/weather-minute/output/sessions/<sessionId>.json   (the contract file)
+ *   analysis/weather-minute/output/ledger.json                 (attempts, next due)
+ *   data/career/raw/weather/<source>/...                       (raw, with manifest)
+ *
+ * It is a step of postrace:roll and runs on its own from postrace-auto when only
+ * a re-fetch is due. With nothing due it exits 0 without touching a file.
+ *
+ *   --dry-run          list what is due, fetch nothing
+ *   --session <id>     only this session
+ *   --now <iso>        pretend it is this time (testing)
+ *   --json             print the result as JSON
+ */
+
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { defaultRoot } from './lib/race-poller-core.mjs';
+import { openWeatherArchive, weatherMinutePaths } from './lib/weather-archive.mjs';
+import { createRawStore, dueFinalizations, finalPaths, finalizeSession, nextFinalizationAt, readLedger, writeFinal } from './lib/weather-minute-final.mjs';
+import { venueFor } from './lib/weather-recorder.mjs';
+
+const argValue = (name, fallback = null) => {
+  const inline = process.argv.find((arg) => arg.startsWith(`--${name}=`));
+  if (inline) return inline.slice(name.length + 3);
+  const index = process.argv.indexOf(`--${name}`);
+  return index >= 0 ? process.argv[index + 1] ?? fallback : fallback;
+};
+const hasFlag = (name) => process.argv.includes(`--${name}`);
+
+const root = process.env.BRYCECAST_ROOT || defaultRoot;
+const dryRun = hasFlag('dry-run');
+const asJson = hasFlag('json');
+const only = argValue('session');
+const nowMs = argValue('now') ? Date.parse(argValue('now')) : Date.now();
+const say = (line) => (asJson ? null : console.log(line));
+
+const archivePath = weatherMinutePaths(root).sqlitePath;
+const paths = finalPaths(root);
+if (!existsSync(archivePath)) {
+  say(`weather:minute:postrace — no recorder archive at ${archivePath}; nothing to do.`);
+  if (asJson) console.log(JSON.stringify({ ok: true, archive: null, due: [] }));
+  process.exit(0);
+}
+
+const venues = JSON.parse(readFileSync(join(root, 'data/weather/indy-nxt-weather-venues.json'), 'utf8')).venues;
+const archive = openWeatherArchive(archivePath, { readOnly: true });
+const ledger = readLedger(paths.ledgerPath);
+const sessions = archive.listSessions().filter((row) => !only || row.session_id === only);
+const due = dueFinalizations({ sessions, ledger, nowMs });
+say(`weather:minute:postrace — ${new Date(nowMs).toISOString()}${dryRun ? ' (dry run)' : ''}`);
+say(`  archive: ${archivePath} (${sessions.length} session(s))`);
+say(`  due: ${due.length ? due.map((entry) => `${entry.sessionId} attempt ${entry.attempt}`).join(', ') : 'none'}`);
+
+const results = [];
+if (!dryRun) {
+  const saveRaw = createRawStore({ root, rawWeatherDir: paths.rawWeatherDir });
+  for (const entry of due) {
+    const venue = venueFor(venues, { trackId: entry.plan.trackId });
+    if (!venue) {
+      results.push({ sessionId: entry.sessionId, ok: false, error: `no venue for ${entry.plan.trackId}` });
+      continue;
+    }
+    try {
+      const out = await finalizeSession({ plan: entry.plan, venue, archive, attempt: entry.attempt, nowMs, saveRaw });
+      writeFinal({ paths, sessionId: entry.sessionId, file: out.file, record: out.record, state: out.state, nextAttemptAt: out.nextAttemptAt, plan: entry.plan });
+      results.push({ sessionId: entry.sessionId, ok: true, ...out.record, nextAttemptAt: out.nextAttemptAt });
+      say(`  ${entry.sessionId}: ${out.state}; one-minute ${out.record.primaryOneMinPct}% (nearest station); next ${out.nextAttemptAt ?? 'none'}`);
+    } catch (error) {
+      results.push({ sessionId: entry.sessionId, ok: false, error: String(error?.message ?? error) });
+      say(`  ${entry.sessionId}: FAILED — ${error?.message ?? error}`);
+    }
+  }
+}
+const next = nextFinalizationAt({ sessions, ledger: readLedger(paths.ledgerPath) });
+say(`  next attempt due: ${next ?? 'none'}`);
+archive.close();
+if (asJson) console.log(JSON.stringify({ ok: results.every((result) => result.ok), due: due.map(({ plan, ...rest }) => rest), results, next }, null, 2));
+process.exitCode = results.every((result) => result.ok) ? 0 : 1;

@@ -17,6 +17,7 @@ import {
 import { asNumber, asString, formatDate, formatGap, formatNumber } from '../app/format';
 import { Link, useRouter } from '../app/router';
 import { useNextSession } from '../app/useNextSession';
+import { SessionWeatherCard, useSessionWeatherNow } from '../app/sessionWeather';
 import { getNextEvent, raceDayOf } from '../data/upcoming';
 import type { LiveReadiness, ReplaySourceGap } from '../app/useReadiness';
 import type { ReplaySession } from '../app/useReplaySession';
@@ -2019,7 +2020,14 @@ export const LiveScreen = ({
         <WaitingState payload={payload} />
       )}
       {replayActive && replay ? <ReplayClassificationNote payload={payload} canonicalSessionId={replay.session?.canonicalSessionId ?? null} /> : null}
+      {replayActive ? null : <LiveSessionWeather />}
       {replayActive ? null : <WatchAlong payload={payload} />}
     </div>
   );
+};
+
+/** Session weather recorded minute by minute; nothing when no session is recording. */
+const LiveSessionWeather = () => {
+  const { data } = useSessionWeatherNow();
+  return <SessionWeatherCard data={data} />;
 };

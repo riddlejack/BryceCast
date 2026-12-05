@@ -24,6 +24,10 @@ export const PIPELINE_STEPS = [
   // Cache first: it asks the archive only for days it has no finished copy of. A race
   // whose day the archive has not published yet is listed as pending, not filled in.
   { id: 'career-race-weather', npmScript: 'career:race-weather', label: 'Rebuild weather for every career race' },
+  // Minute-by-minute weather for sessions the live recorder captured (2027 on):
+  // the final file at once, then the one-minute airport upgrade on its ladder.
+  // A no-op until the recorder has recorded something.
+  { id: 'weather-minute', npmScript: 'weather:minute:postrace', label: 'Finalize recorded minute-by-minute session weather' },
   { id: 'career-validate', npmScript: 'career:validate', label: 'Validate career data' },
   { id: 'career-summary', npmScript: 'career:summary', label: 'Summarize career ingestion' },
   { id: 'career-coverage', npmScript: 'career:coverage', label: 'Audit career coverage' },

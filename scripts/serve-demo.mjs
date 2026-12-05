@@ -345,6 +345,13 @@ const routeApi = (request, response, pathname) => {
       dataAsOf
     }],
     ['/api/weather/live', unavailableWeather],
+    ['/api/weather/now', {
+      schema: 'brycecast.weather-now.v1',
+      active: false,
+      available: false,
+      reason: unavailableReason,
+      dataAsOf
+    }],
     ['/api/replay/available', {
       schemaVersion: 'live-replay-available.v1',
       enabled: false,
