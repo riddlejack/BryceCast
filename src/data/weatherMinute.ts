@@ -121,11 +121,29 @@ const rainOf = (rateMmH: number | null, code: string | undefined): number => {
   return r;
 };
 
+/** How fast the track dries, in minutes: the water film keeps exp(-1/TRACK_DRY_MIN) of itself each minute. */
+export const TRACK_DRY_MIN = 15;
+/** Asphalt looks fully wet under a film of about a tenth of a millimetre (it darkens as the pores fill). */
+const WET_FILM_MM = 0.08;
+/** The rain reaching the track in a minute (mm): the gauge's rate over the quarter hour round the minute, and where the
+ *  gauge reads nothing (light rain below its 0.25 mm tip) the airport's reported rain at its usual rate: light 0.5 mm an
+ *  hour, moderate 2.5, heavy 8; drizzle 0.2. */
+export const rainMmPerMinute = (rateMmH: number | null, code: string | undefined | null): number => {
+  const gauge = finite(rateMmH) && rateMmH > 0 ? rateMmH : 0;
+  let reported = 0;
+  if (code && /(RA|SN|UP|PL|GR|GS)/.test(code)) reported = /\+/.test(code) ? 8 : /-/.test(code) ? 0.5 : 2.5;
+  else if (code && /DZ/.test(code)) reported = 0.2;
+  return Math.max(gauge, reported) / 60;
+};
+/** 0 dry .. 1 fully wet, from the water film (mm). */
+export const wetnessOfFilm = (mm: number): number => (mm > 0 ? 1 - Math.exp(-mm / WET_FILM_MM) : 0);
+
 interface Series {
   ms: number[];
   cloud: Array<number | null>;
   rain: number[];
   wet: number[];
+  water: number[];
   u: Array<number | null>;
   v: Array<number | null>;
   speed: Array<number | null>;
@@ -182,14 +200,18 @@ const series = (file: WeatherMinuteFile): Series => {
     }
     return g;
   });
-  // the track wets as rain falls and dries after (a half-life of about 25 minutes); never on a race called dry
+  // The water on the track: each minute's rain added, and a share drained or dried away (a time constant of
+  // TRACK_DRY_MIN minutes), so the film holds what fell over about the last quarter of an hour. Never on a race called dry.
+  const water: number[] = [];
   const wet: number[] = [];
-  let w = 0;
+  let film = 0;
+  const keep = Math.exp(-1 / TRACK_DRY_MIN);
   for (let i = 0; i < n; i += 1) {
-    w = file.wetDry.call === 'dry' ? 0 : clamp(w * 0.973 + rawRain[i] * 0.12, 0, 1);
-    wet.push(w);
+    film = file.wetDry.call === 'dry' ? 0 : film * keep + rainMmPerMinute(rate[i], m[i].rainCode);
+    water.push(film);
+    wet.push(wetnessOfFilm(film));
   }
-  const out = { ms: m.map((row) => Date.parse(row.t)), cloud, rain, wet, u, v, speed, gust };
+  const out = { ms: m.map((row) => Date.parse(row.t)), cloud, rain, wet, water, u, v, speed, gust };
   seriesOf.set(file, out);
   return out;
 };
@@ -216,7 +238,10 @@ export interface MinuteAt {
   skySrc: string | null;
   skyCover: string | null;
   rainIntensity: number;
+  /** 0 dry .. 1 fully wet: the track as the last quarter hour's rain left it. */
   wetness: number;
+  /** The water standing on the track (mm), from which the wetness and any standing water (heavy rain) are drawn. */
+  waterMm: number;
   /** The airports behind this moment's values, where they fell to the second one. */
   airStation: string | null;
   windStation: string | null;
@@ -272,6 +297,7 @@ export const minuteAt = (file: WeatherMinuteFile, atMs: number): MinuteAt | null
     skyCover: row.skyCover ?? null,
     rainIntensity: lerp(s.rain[i], s.rain[j]) ?? 0,
     wetness: lerp(s.wet[i], s.wet[j]) ?? 0,
+    waterMm: lerp(s.water[i], s.water[j]) ?? 0,
     airStation: row.airStation ?? null,
     windStation: row.windStation ?? null,
     skyStation: row.skyStation ?? null

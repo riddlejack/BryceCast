@@ -30,7 +30,8 @@ import { createCity, trackRibbon } from './rig/shots/brycecast-film/world/city.j
 import { createWeather } from './weather/weatherScene.js';
 
 const FOV = 25;
-const PALE = '#F1EDE6';          // a section with no comparison in this scope, and stretches no section covers
+const PALE = '#F1EDE6';
+const WET_LANE = '#A9A69F';        // the pale lane fully wet: wet asphalt's grey (weather/weatherScene.js laneWet)          // a section with no comparison in this scope, and stretches no section covers
 const DIM_TO = '#EFEBE4';        // the other sections while one is pointed at
 const INK = KIT.ink;
 const PIT_ROAD = '#DCD6CC';      // the pit lane: a quiet road, a little darker than the land, never the heat's ink
@@ -260,10 +261,16 @@ export async function createTrackScene({ canvas, data, coarse = false, onHover =
   }
   function recolour() {
     const focus = hoverKey !== undefined && hoverKey !== null ? hoverKey : active;
-    base.material.color.copy(hex(PALE)); if (wx) base.material.color.multiply(wx.bandComp);
+    // a wet track darkens the lane toward wet asphalt, but only where no section is shaded: beside a heat key the pale
+    // lane is the key's "not compared" swatch, and grey there would read as a time
+    const laneWet = wx && !sections.some((s) => s.color) ? wx.laneWet : 0;
+    base.material.color.copy(hex(PALE));
+    if (laneWet > 0) base.material.color.lerp(hex(WET_LANE), laneWet);
+    if (wx) base.material.color.multiply(wx.bandComp);
     for (const s of sections) {
       const g = sectionMeshes.get(s.key); if (!g) continue;
       const c = hex(s.color || PALE);
+      if (!s.color && laneWet > 0) c.lerp(hex(WET_LANE), laneWet);   // a pale section is the lane: wet with it
       if (focus && focus !== s.key) c.lerp(hex(DIM_TO), 0.62);
       if (wx) c.multiply(wx.bandComp);   // the weather's light lands on the model, never on the heat's colours
       g.userData.mat.color.copy(c);

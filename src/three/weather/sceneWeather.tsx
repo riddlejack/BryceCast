@@ -54,6 +54,8 @@ export interface SceneWeather {
   live?: boolean;
   cloud?: number | null;
   wetness?: number;
+  /** The water on the track (mm): standing water (the sheen's puddles) only from heavy or long rain. */
+  waterMm?: number;
   at?: MinuteAt | null;
   /** The race hour as a moment, for the sun's position: the source's local hour in the venue's time zone, as UTC
    *  milliseconds. Null where the source gives no hour or no zone is known (the model keeps the kit's own sun). */
@@ -393,6 +395,7 @@ export const minuteSceneWeather = (base: SceneWeather, at: MinuteAt): SceneWeath
     live: true,
     cloud: at.cloud,
     wetness: at.wetness,
+    waterMm: at.waterMm,
     at
   };
 };

@@ -81,6 +81,8 @@ import { RaceBar, lapAxisFor, lapStepTarget, useReplayNow, type LapAxis } from '
 import { aroundWindowOf, fieldCarsOf, fieldModeOf } from './liveField';
 import { lapTimeSeconds } from './liveSectionLight';
 import { bryceMovesOf, latestMoveWords, passFrameOf, raceControlTally, type BryceMoves } from '../data/overtakeModel';
+import { TrackWeatherProvider, useReplayMinuteWeather } from '../three/weather/sceneWeather';
+import { ReplayWeatherReadout } from './replayWeather';
 import './live.css';
 
 type Row = Record<string, unknown>;
@@ -1047,6 +1049,10 @@ const LiveDesk = ({
 }) => {
   const { identity, isRace, fieldMode, trail, bryceLabel, race, axis, now, awaitingRace, shownPhase, fieldCars, settling, place, readout, seek, virtualNow } =
     useReplayStage({ payload, phase, history, sessionKind, replay });
+  // a replay's weather at its clock (INDY NXT, minute by minute): the readout under the race bar, and the sky, rain,
+  // wet track and wind on the 3D track; live sessions draw none
+  const weatherSession = replay && isRace ? identity.sessionId ?? null : null;
+  const minuteWeather = useReplayMinuteWeather(weatherSession, virtualNow, replay?.greenFlagAt ?? null);
   const [hoverCar, setHoverCar] = useState<string | null>(null);
   const { route } = useRouter();
   // `?passes=quiet` (review): the line under his place and the tally only; no
@@ -1082,6 +1088,7 @@ const LiveDesk = ({
         <>
           <ReplayBar replay={replay} payload={payload} onExit={onExit} lead={readout} />
           {axis ? <RaceBar replay={replay} axis={axis} timeline={replay.timeline} virtualNow={virtualNow} now={now} place={isRace ? place : undefined} moves={isRace && !passesQuiet ? moves : null} onSeek={seek} /> : null}
+          {minuteWeather ? <ReplayWeatherReadout weather={minuteWeather} /> : null}
         </>
       ) : payload ? (
         <div className="live-desk__bar live-desk__bar--live">
@@ -1099,20 +1106,22 @@ const LiveDesk = ({
         ) : (
           <RunningOrder payload={payload} sessionKind={sessionKind} highlightId={hoverCar} onHoverCar={setHoverCar} />
         )}
-        <TrackPanel
-          identity={identity}
-          replay={replay}
-          race={race}
-          mode={!isRace ? 'session' : shownPhase === 'race' || shownPhase === 'ended' ? 'race' : 'prestart'}
-          field={fieldMode}
-          fieldCars={fieldCars}
-          trail={trail}
-          bryceLabel={bryceLabel}
-          highlightId={hoverCar}
-          onHoverCar={setHoverCar}
-          moves={passesQuiet ? undefined : moves?.moves}
-          frameMs={frameMs}
-        />
+        <TrackWeatherProvider sessionId={weatherSession} weather={weatherSession ? minuteWeather ?? undefined : null}>
+          <TrackPanel
+            identity={identity}
+            replay={replay}
+            race={race}
+            mode={!isRace ? 'session' : shownPhase === 'race' || shownPhase === 'ended' ? 'race' : 'prestart'}
+            field={fieldMode}
+            fieldCars={fieldCars}
+            trail={trail}
+            bryceLabel={bryceLabel}
+            highlightId={hoverCar}
+            onHoverCar={setHoverCar}
+            moves={passesQuiet ? undefined : moves?.moves}
+            frameMs={frameMs}
+          />
+        </TrackWeatherProvider>
         {phase === 'cueing' || !payload ? (
           <DeskPlaceholder area="bryce" words="His position, gaps and lap appear with it." />
         ) : awaitingRace ? (

@@ -386,10 +386,6 @@
 .tracks-page .tracks-replay .track3d__caption { margin-top: 6px; font-size: 12px; }
 .tracks-page .tracks-replay__out { margin: 0; font-size: 13.5px; }
 /* INDY NXT: the weather at the replay's clock, one quiet line and its sources under it */
-.tracks-page .tracks-replay__weather { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.tracks-page .tracks-replay__weather-now { margin: 0; display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 14px; color: var(--ink-primary); }
-.tracks-page .tracks-replay__weather-clock { color: var(--ink-muted); }
-.tracks-page .tracks-replay__weather-src { margin: 0; font-size: 12px; line-height: 1.4; color: var(--ink-muted); }
 /* Phones: the stage takes the model's own shape (track3d.css), never a floor
  * that left empty paper above and below it (round 9). */
 @media (max-width: 700px) {

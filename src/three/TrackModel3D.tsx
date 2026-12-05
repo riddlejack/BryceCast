@@ -190,14 +190,19 @@ export const TrackModel3D = ({
   /* The race hour's weather on the model: its light, wet asphalt, the trees
    * in the wind, and the wind's marker in the world. */
   // a replay's minute weather (weather.live) moves in place from one moment to the next; anything else is set afresh
+  // with car markers over the model (a replay), the wind arrow and its words keep clear of the track they run on
   const shownWeather = useRef<SceneWeather | null>(null);
+  const shownMarked = useRef(false);
+  const marked = Boolean(overlay);
   useEffect(() => {
     if (status !== 'ready') return;
     const before = shownWeather.current;
-    if (weather?.live && before?.live && before.sessionId === weather.sessionId) sceneRef.current?.updateWeather(weather, { take, reduced, sun: sunTake() });
-    else sceneRef.current?.setWeather(weather, { take, reduced, sun: sunTake() });
+    const opts = { take, reduced, sun: sunTake(), clearTrack: marked };
+    if (weather?.live && before?.live && before.sessionId === weather.sessionId && shownMarked.current === marked) sceneRef.current?.updateWeather(weather, opts);
+    else sceneRef.current?.setWeather(weather, opts);
     shownWeather.current = weather;
-  }, [weather, take, reduced, status]);
+    shownMarked.current = marked;
+  }, [weather, take, reduced, status, marked]);
   const markerSig = JSON.stringify(markers ?? []);
   useEffect(() => {
     if (status !== 'ready') return;

@@ -9,8 +9,8 @@
 //            shadows and a greyer land (overcast), darker again under rain. The paper desk and the section heat bands
 //            are compensated so they keep their exact colours: the weather lands on the model, never on the page's
 //            paper or on the data.
-//   wet      the asphalt darker, with a soft sheen that moves as the camera turns (a reflection, so it never reads as
-//            a stretch of the heat), in faint patches where water would stand.
+//   wet      the asphalt and the lane drawn over it darker (wx.laneWet), with a soft sheen that moves as the camera turns
+//            (a reflection, so it never reads as a stretch of the heat), in faint patches where water stands.
 //   wind     the trees lean and sway downwind, gust fronts rolling across the woods at a pace set by the wind; and one
 //            of two markers in the world (switch wx): an ink arrow printed on the paper beside the model ('arrow', the
 //            default), or a windsock by the start/finish line ('sock'). Both point the way the air moves, on the
@@ -110,10 +110,10 @@ export function createWeather(ctx) {
 
   // ---------- the wet sheen: an additive layer over the whole lap, a soft reflection of the sky ----------
   const sheenMat = new THREE.ShaderMaterial({
-    uniforms: { uSun: { value: SUN_DIR.clone() }, uAmt: { value: 0 }, uSky: { value: new THREE.Color('#D9DEE4') }, uSharp: { value: 10 } },
+    uniforms: { uSun: { value: SUN_DIR.clone() }, uAmt: { value: 0 }, uPud: { value: 0 }, uSky: { value: new THREE.Color('#D9DEE4') }, uSharp: { value: 10 } },
     vertexShader: `varying vec3 vW; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
     fragmentShader: `
-      uniform vec3 uSun, uSky; uniform float uAmt, uSharp; varying vec3 vW;
+      uniform vec3 uSun, uSky; uniform float uAmt, uPud, uSharp; varying vec3 vW;
       float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float n(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
         return mix(mix(h(i), h(i + vec2(1.0, 0.0)), f.x), mix(h(i + vec2(0.0, 1.0)), h(i + vec2(1.0, 1.0)), f.x), f.y); }
@@ -123,7 +123,8 @@ export function createWeather(ctx) {
         float spec = pow(max(dot(R, uSun), 0.0), uSharp);
         float fres = pow(1.0 - clamp(V.y, 0.0, 1.0), 1.5);
         float pud = smoothstep(0.5, 0.85, n(vW.xz * 0.045) * 0.65 + n(vW.xz * 0.17) * 0.35);
-        float a = uAmt * (0.6 * spec + 0.45 * fres + 0.32 * pud * (0.5 + spec));
+        // puddles only where water stands (uPud); a damp track keeps the even, faint reflection
+        float a = uAmt * (0.6 * spec + 0.45 * fres + 0.32 * pud * uPud * (0.5 + spec));
         gl_FragColor = vec4(uSky * a, 1.0);
       }`,
     // screen blending: the sheen lifts the dark asphalt and the dark heat steps, and all but leaves the pale ones be,
@@ -225,7 +226,7 @@ export function createWeather(ctx) {
     return { group: g, pivot, sock, H };
   }
 
-  let weather = null, take = 'arrow', reduced = false, flow = 0, disposed = false;
+  let weather = null, take = 'arrow', reduced = false, flow = 0, disposed = false, clearTrack = false;
   const downWorld = new THREE.Vector2(1, 0);
   let hasDir = false;
   let lastPlace = [];   // the placement's tries, for headless checks
@@ -244,6 +245,14 @@ export function createWeather(ctx) {
     const inPoly = (x, y, P) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [xi, yi] = P[i], [xj, yj] = P[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c; } return c; };
     const mpp = (2 * home.D * Math.tan((25 * Math.PI) / 360)) / Hh;
     const phone = W < 560;
+    // with car markers over the model (opts.clearTrack: a replay), the track on screen: the markers sit on it (about
+    // 11 px round, a "+1" beside), and Bryce's plate stands up to about 55 px above his car, so the arrow and its words
+    // keep that clear of the track below them and a marker's size and a little air beside and above them. Where no
+    // spot that clear fits the words (a phone's tight stage), the arrow stands alone; the replay's readout names the wind.
+    const trackPts = [];
+    if (clearTrack) for (let i = 0; i < 240; i++) trackPts.push(proj(model.at(i / 240, 0, model.bandDy ?? 0)));
+    const rise = phone ? 60 : 52;
+    const nearTrack = (x0, y0, x1, y1) => { let k = 0; for (const [px, py] of trackPts) if (px > x0 - 22 && px < x1 + 22 && py > y0 - 18 && py < y1 + rise) k++; return k; };
     // how the downwind direction lies on screen in this view: the arrow's height on screen per pixel of its length,
     // so the words sit just under its lowest point whichever way it points
     const c0 = proj([ctx.centre[0], 0.3, ctx.centre[2]]), c1 = proj([ctx.centre[0] + downWorld.x * 100, 0.3, ctx.centre[2] + downWorld.y * 100]);
@@ -286,7 +295,7 @@ export function createWeather(ctx) {
           if (x1 > W - 12 || x0 < 12 || y0 < top || y1 > Hh - 10) continue;
           // the buttons sit in the bottom right corner
           if (x1 > W - (phone ? 150 : 230) && y1 > Hh - 64) continue;
-          let clash = ring;
+          let clash = ring + 3 * nearTrack(x0, y0, x1, y1);
           // words on a plate may lie over the model's edge; it still costs a little, so the plate covers as little as it can
           let over = 0;
           if (t.text) for (let k = -4; k <= 4; k++) for (const dy of [-0.7, 0, 0.7]) for (const P of polys) if (inPoly(cx + (k * tw) / 8, cy + dy * capPx, P)) over++;
@@ -425,11 +434,20 @@ export function createWeather(ctx) {
     return after.some((v, i) => Math.abs(v - before[i]) > 1e-3);
   }
 
-  // wet asphalt: a call's wet track, or a replay's wetness (w.wetness, 0..1) as the rain wets it and it dries
+  // wet asphalt: a call's wet track, or a replay's wetness (w.wetness, 0..1, from the water the last quarter hour's rain
+  // left on it) as the rain wets it and it dries. The lane drawn over the track (trackScene's pale lane) darkens toward
+  // wet asphalt by laneWet where no heat key shades the track (a replay), so a wet track reads darker than a dry one at a
+  // glance; beside a heat key the lane stays its pale swatch and only the asphalt and the sheen show the wet. The sheen
+  // over it stays faint unless
+  // water stands (heavy or long rain: from about half a millimetre of film), so light rain stays light.
+  let laneWet = 0;
   function applyWet(w) {
     const live = typeof w?.wetness === 'number' && Number.isFinite(w.wetness);
     const wet = live ? w.wetness > 0.02 : Boolean(w?.wet);
     const wetK = !wet ? 0 : live ? clamp(w.wetness, 0, 1) : w.sky === 'storm' || w.sky === 'rain' ? clamp(0.55 + (w.rainIntensity ?? 0.4) * 0.45, 0.55, 1) : 0.45;
+    // standing water: a replay's from its film; a race's wet call keeps the sheen and patches it always had
+    const standing = !wet ? 0 : live ? clamp(((w.waterMm ?? 0) - 0.4) / 1.2, 0, 1) : 1;
+    laneWet = wetK;
     for (const a of asphalt) a.m.color.copy(a.base).multiplyScalar(1 - 0.3 * wetK);
     if (wet) {
       ensureSheen(); sheen.visible = true;
@@ -437,7 +455,7 @@ export function createWeather(ctx) {
       // lies on the far stretches at first and slides along the track as the camera turns
       const h = getHome(), az = (h.azim * Math.PI) / 180, el = (Math.min(h.elev + 6, 80) * Math.PI) / 180;
       sheenMat.uniforms.uSun.value.set(-Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el)).normalize();
-      sheenMat.uniforms.uAmt.value = 0.3 + 0.2 * wetK; sheenMat.uniforms.uSharp.value = 5;
+      sheenMat.uniforms.uAmt.value = live ? wetK * (0.16 + 0.34 * standing) : 0.3 + 0.2 * wetK; sheenMat.uniforms.uPud.value = standing; sheenMat.uniforms.uSharp.value = 5;
     }
     else if (sheen) sheen.visible = false;
   }
@@ -481,7 +499,7 @@ export function createWeather(ctx) {
   }
 
   function set(w, opts = {}) {
-    weather = w; take = opts.take ?? 'arrow'; reduced = Boolean(opts.reduced);
+    weather = w; take = opts.take ?? 'arrow'; reduced = Boolean(opts.reduced); clearTrack = Boolean(opts.clearTrack);
     const sunMode = opts.sun ?? 'race';
     if (w && !fontReady() && !fontWait) {
       fontWait = document.fonts.load(FACE).catch(() => null).then(() => { if (!disposed && weather === w && markerKind === 'arrow') set(w, opts); });
@@ -498,7 +516,7 @@ export function createWeather(ctx) {
   // in place; the arrow turns where it lies, and its words are printed again only when the wind's figure changes
   // (at most every few seconds); the shadows are drawn again only when the sun has moved
   function update(w, opts = {}) {
-    if (!weather || !w || weather.sessionId !== w.sessionId || (opts.take ?? 'arrow') !== take || Boolean(opts.reduced) !== reduced) { set(w, opts); return; }
+    if (!weather || !w || weather.sessionId !== w.sessionId || (opts.take ?? 'arrow') !== take || Boolean(opts.reduced) !== reduced || Boolean(opts.clearTrack) !== clearTrack) { set(w, opts); return; }
     weather = w;
     const moved = applyLight(w, opts.sun ?? 'race');
     applyWet(w);
@@ -557,7 +575,9 @@ export function createWeather(ctx) {
     dispose() {
       disposed = true; clearMarker(); arrowMat.dispose(); plateMat.dispose(); sheenMat.dispose(); if (sheen) sheen.geometry.dispose();
     },
-    info: () => ({ place: lastPlace, sun: sunNow, sky: weather?.sky ?? null, wet: Boolean(weather?.wet), marker: markerKind, down: hasDir ? [downWorld.x, downWorld.y] : null,
+    // 0 dry .. 1 fully wet: how far the track's lane darkens toward wet asphalt (trackScene recolour)
+    get laneWet() { return laneWet; },
+    info: () => ({ laneWet, place: lastPlace, sun: sunNow, sky: weather?.sky ?? null, wet: Boolean(weather?.wet), marker: markerKind, down: hasDir ? [downWorld.x, downWorld.y] : null,
       markerAt: markerParts ? markerParts.group.position.toArray() : null, crowns: crowns.length, asphalt: asphalt.length }),
   };
 }
