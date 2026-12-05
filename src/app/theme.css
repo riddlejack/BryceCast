@@ -932,6 +932,12 @@ select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   margin-top: 10px;
 }
 
+/* The session weather card (Live, Race Week) spans the page: its four reads sit
+ * in one row where they fit, two on a phone, and each source-and-age note runs
+ * its column's width rather than wrapping "12 min ago" onto a second line. */
+.weather-stats--session { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.weather-stats--session .stat__note { max-width: none; }
+
 /* ---------- segmented control (view switches, Apple-style) ---------- */
 
 /* A quiet filled track; the chosen option is paper with a hairline edge. */

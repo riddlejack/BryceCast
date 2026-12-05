@@ -540,6 +540,45 @@ await test('recorder: a session recorded on a fake clock, then finalised down th
   archive.close();
 });
 
+await test('recorder: killed mid-race and restarted six minutes later, it resumes from its archive and closes the same file', async () => {
+  const uninterrupted = JSON.parse(readFileSync(join(weatherMinutePaths(join(tmp, 'rec'), {}).recordedDir, 'session_indy_nxt_2027_6983.json'), 'utf8'));
+  const caseRoot = join(tmp, 'rec-restart');
+  const paths = weatherMinutePaths(caseRoot, {});
+  const clock = { now: Date.parse('2027-03-07T14:00:05Z') };
+  const net = syntheticNetwork(clock);
+  const session = { eventId: '5577', eventSessionId: '6983', eventName: 'Streets of St. Petersburg', sessionName: 'Race', name: 'Race' };
+  const options = {
+    root: caseRoot,
+    paths,
+    venues,
+    nowMs: () => clock.now,
+    fetchText: net.fetchText,
+    readRunnerStatus: async () => ({ phase: 'IDLE', upcomingSessions: [{ ...session, startsAt: '2027-03-07T15:05:00.000Z', endsAt: '2027-03-07T16:00:00.000Z' }] }),
+    readRunnerEvents: async () => (clock.now >= Date.parse('2027-03-07T16:02:00Z') ? [{ at: '2027-03-07T16:02:00.000Z', type: 'session_boundary', action: 'cooldown_started', session }] : []),
+    loadCalendar: async () => calendar,
+    loadAnnounced: async () => announced
+  };
+  let recorder = createWeatherRecorder(options);
+  while (clock.now < Date.parse('2027-03-07T15:20:00Z')) {
+    await recorder.tick();
+    clock.now += 60_000;
+  }
+  recorder.close(); // launchd's KeepAlive, or a release, restarts it
+  clock.now += 6 * 60_000;
+  recorder = createWeatherRecorder(options);
+  for (let i = 0; i < 400 && recorder.archive.getSession('session_indy_nxt_2027_6983')?.state !== 'recorded'; i += 1) {
+    await recorder.tick();
+    clock.now += 60_000;
+  }
+  assert.equal(recorder.archive.getSession('session_indy_nxt_2027_6983').state, 'recorded');
+  const resumed = JSON.parse(readFileSync(join(paths.recordedDir, 'session_indy_nxt_2027_6983.json'), 'utf8'));
+  assert.deepEqual(validateWeatherMinuteFile(resumed), []);
+  assert.equal(recorder.archive.minutesFor('session_indy_nxt_2027_6983').length, 240, 'no minute lost to the outage');
+  assert.equal(JSON.stringify(resumed.minutes), JSON.stringify(uninterrupted.minutes), 'the same minutes as a recorder that never stopped');
+  assert.deepEqual(resumed.window, uninterrupted.window);
+  recorder.close();
+});
+
 await test('the readout ages on every request and marks a stopped recorder stale', () => {
   const payload = {
     schema: 'brycecast.weather-now.v1',

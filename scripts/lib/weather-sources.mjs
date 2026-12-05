@@ -18,7 +18,7 @@
  *                   made; the post-race job uses it for the final file.
  */
 
-export const USER_AGENT = 'BryceCast session weather (non-commercial fan site; github.com/riddlejack/brycecast)';
+export const USER_AGENT = 'BryceCast session weather (non-commercial fan site)';
 
 import { OPEN_METEO_HOURLY, OPEN_METEO_M15, OPEN_METEO_MODEL } from './weather-minute-core.mjs';
 

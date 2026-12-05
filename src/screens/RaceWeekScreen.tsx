@@ -1622,8 +1622,12 @@ export const RaceWeekScreen = () => {
   const venueSections = useVenueSectionData(weekend?.primary.trackName ?? null);
 
   if (!weekend) {
+    // A session can record before the package lists its weekend (the first
+    // round of a season): its weather still shows here.
     return (
-      <OffSeasonRaceWeek />
+      <OffSeasonRaceWeek>
+        <RaceWeekSessionWeather />
+      </OffSeasonRaceWeek>
     );
   }
 

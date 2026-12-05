@@ -8,3 +8,4 @@ These documents describe the operational service and its history. This publicati
 - [BryceCast Live Runner Runbook](LIVE_RUNNER_RUNBOOK.md)
 - [postrace:roll — the guarded post-race roll-forward (Brief T)](POSTRACE_ROLL.md)
 - [BryceCast data refresh and release](RELEASE_AND_DATA_REFRESH.md)
+- [Session weather, recorded live (2027 on; built, not enabled)](SESSION_WEATHER.md)

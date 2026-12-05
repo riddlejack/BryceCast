@@ -68,9 +68,10 @@ const toMph = (kph: number) => Math.round(kph / 1.609344);
 export const ageText = (ageS: number | null | undefined): string | null => {
   if (ageS === null || ageS === undefined) return null;
   const minutes = Math.round(ageS / 60);
-  if (minutes < 1) return 'just now';
-  if (minutes < 60) return `${minutes} min ago`;
-  return `${Math.round(minutes / 60)}h ago`;
+  // no-break spaces: an age wraps as one piece, never "12 / min ago"
+  if (minutes < 1) return 'just\u00a0now';
+  if (minutes < 60) return `${minutes}\u00a0min\u00a0ago`;
+  return `${Math.round(minutes / 60)}h\u00a0ago`;
 };
 
 /** "BNA airport · 12 min ago", "trackside sensors · just now", "surface model". */
@@ -141,7 +142,7 @@ export const SessionWeatherCard = ({ data }: { data: WeatherNow | null }) => {
           <span style={{ color: 'var(--status-warn)', fontWeight: 400 }}>· recorder last wrote {ageText(data.recorderAgeS) ?? 'a while ago'}</span>
         ) : null}
       </div>
-      <div className="weather-stats">
+      <div className="weather-stats weather-stats--session">
         <Stat
           label={modeledTrack ? 'Track (modeled)' : 'Track'}
           value={<span className="tnum">{track ? `${toF(track.value)}°F` : '—'}</span>}

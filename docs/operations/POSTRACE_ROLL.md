@@ -34,18 +34,19 @@ and the script sets it only after preflight passes.
 4. `career:backfill:indy-nxt-session-windows:refresh`
 5. `career:backfill:indy-nxt-weather:refresh`
 6. `career:race-weather`  ← weather for every career race, cache first
-7. `career:validate`
-8. `career:summary`
-9. `career:coverage`
-10. `postrace:lake-sync`  ← acquire + validate timing archives and replay feeds
-11. `analytics:timing-coverage`
-12. `analytics:timing-coverage:validate`
-13. `ingest:history`  ← standings, before the package
-14. `analytics:career-life-stats`  ← mileage, figures, travel legs
-15. `analytics:career-life-stats:validate`
-16. `analytics:career-atlas`
-17. `analytics:career-atlas:validate`
-18. `analytics:ui-data-package:refresh-validate`  ← `BRYCECAST_ALLOW_EVENT_ROLL=1`
+7. `weather:minute:postrace`  ← recorded session weather (2027 on): final file, then the one-minute upgrade
+8. `career:validate`
+9. `career:summary`
+10. `career:coverage`
+11. `postrace:lake-sync`  ← acquire + validate timing archives and replay feeds
+12. `analytics:timing-coverage`
+13. `analytics:timing-coverage:validate`
+14. `ingest:history`  ← standings, before the package
+15. `analytics:career-life-stats`  ← mileage, figures, travel legs
+16. `analytics:career-life-stats:validate`
+17. `analytics:career-atlas`
+18. `analytics:career-atlas:validate`
+19. `analytics:ui-data-package:refresh-validate`  ← `BRYCECAST_ALLOW_EVENT_ROLL=1`
 
 `PIPELINE_STEPS` in `scripts/lib/postrace-roll-core.mjs` is the authority; this
 list mirrors it.

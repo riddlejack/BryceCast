@@ -555,7 +555,9 @@ const WeekendCard = ({ date, venue, eventName, trackName }: { date: string; venu
   );
 };
 
-export const OffSeasonRaceWeek = () => {
+/** `children`: what is happening now, shown under the hero (the session weather
+ *  card while a session records; it renders nothing otherwise). */
+export const OffSeasonRaceWeek = ({ children }: { children?: ReactNode }) => {
   const review = getSeasonReview();
   const outlook = nextSeasonOutlook;
   const opener = outlook.indycarWeekends[0] ?? null;
@@ -563,6 +565,7 @@ export const OffSeasonRaceWeek = () => {
     return (
       <div className="page stack">
         <ScreenHead kicker="Race week" title="Off-season" />
+        {children}
         <Card>
           <Unavailable>The next event appears here as soon as the calendar is published.</Unavailable>
         </Card>
@@ -602,6 +605,8 @@ export const OffSeasonRaceWeek = () => {
           </div>
         </div>
       </HeroPanel>
+
+      {children}
 
       <section aria-label={`${outlook.seasonYear} dates`}>
         <div className="row row--between" style={{ alignItems: 'baseline', gap: 12 }}>
