@@ -43,7 +43,14 @@ const venueKeyByName = (() => {
   }
   return byName;
 })();
-const canonicalVenueName = (name: string): string => venueKeyByName.get(venueName(name)) ?? name;
+/* An address may also name the venue by its track id (`track_indianapolis_motor_speedway_road_course`), as the
+ * replay and race links do; without this the id matched no venue and the page fell back to the latest one, playing
+ * the requested replay on the wrong track. */
+const venueNameById = new Map((uiDataPackage.screens.venueDossier?.venues ?? []).map((venue) => [venue.venueId, venue.trackName]));
+const canonicalVenueName = (name: string): string => {
+  const named = venueNameById.get(name) ?? name;
+  return venueKeyByName.get(venueName(named)) ?? named;
+};
 
 const selectStyle = {
   width: '100%',
