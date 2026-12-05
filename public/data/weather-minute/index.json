@@ -1,0 +1,3642 @@
+{
+ "schema": "brycecast.weather-minute-index.v1",
+ "format": "docs/data/WEATHER_MINUTE_FORMAT.md",
+ "files": 213,
+ "bytes": 11144755,
+ "gzipBytes": 820148,
+ "sessions": {
+  "session_indy_nxt_2024_6314": {
+   "file": "session_indy_nxt_2024_6314.json",
+   "trackId": "track_barber_motorsports_park",
+   "sessionType": "race",
+   "window": {
+    "start": "2024-04-28T15:05Z",
+    "end": "2024-04-28T15:51Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2024-04-28T15:05Z",
+     "end": "2024-04-28T15:59Z",
+     "basis": "capture"
+    }
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 53289,
+   "gzipBytes": 4402,
+   "sha256": "809da2062bdddb649582a8072f6175cb07704cdeddb5f11c0b4f5e46c8df59c7"
+  },
+  "session_indy_nxt_2024_6315": {
+   "file": "session_indy_nxt_2024_6315.json",
+   "trackId": "track_indianapolis_motor_speedway_road_course",
+   "sessionType": "race",
+   "window": {
+    "start": "2024-05-10T22:10Z",
+    "end": "2024-05-10T22:59Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2024-05-10T22:10Z",
+     "end": "2024-05-10T23:08Z",
+     "basis": "capture"
+    }
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 54271,
+   "gzipBytes": 4351,
+   "sha256": "237d6df94cbf660ceab46965a30674581677cef4edfe61560b324f5f446c0917"
+  },
+  "session_indy_nxt_2024_6316": {
+   "file": "session_indy_nxt_2024_6316.json",
+   "trackId": "track_road_america",
+   "sessionType": "race",
+   "window": {
+    "start": "2024-06-09T17:05Z",
+    "end": "2024-06-09T17:54Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2024-06-09T17:05Z",
+     "end": "2024-06-09T18:01Z",
+     "basis": "capture"
+    }
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 54200,
+   "gzipBytes": 4201,
+   "sha256": "9b9fee55edabf6a9f15a0b6cbe6e0edb04062fa336b20c1703272935ca924f84"
+  },
+  "session_indy_nxt_2024_6317": {
+   "file": "session_indy_nxt_2024_6317.json",
+   "trackId": "track_weathertech_raceway_laguna_seca",
+   "sessionType": "race",
+   "window": {
+    "start": "2024-06-22T19:25Z",
+    "end": "2024-06-22T20:11Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2024-06-22T19:25Z",
+     "end": "2024-06-22T20:20Z",
+     "basis": "capture"
+    }
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 52074,
+   "gzipBytes": 3777,
+   "sha256": "8ba3ea648cb80de1fb345e91d76198212dd43211a44f5cbdb4afab9651f71987"
+  },
+  "session_indy_nxt_2024_6318": {
+   "file": "session_indy_nxt_2024_6318.json",
+   "trackId": "track_mid_ohio_sports_car_course",
+   "sessionType": "race",
+   "window": {
+    "start": "2024-07-07T15:15Z",
+    "end": "2024-07-07T16:00Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2024-07-07T15:15Z",
+     "end": "2024-07-07T16:09Z",
+     "basis": "capture"
+    }
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 52751,
+   "gzipBytes": 4525,
+   "sha256": "d763fae8ddee1f83dcd3646b51895310961361659b794502c3dc83fd42c71bd0"
+  },
+  "session_indy_nxt_2024_6319": {
+   "file": "session_indy_nxt_2024_6319.json",
+   "trackId": "track_iowa_speedway",
+   "sessionType": "race",
+   "window": {
+    "start": "2024-07-13T18:05Z",
+    "end": "2024-07-13T18:33Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2024-07-13T18:05Z",
+     "end": "2024-07-13T18:40Z",
+     "basis": "capture"
+    }
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 47007,
+   "gzipBytes": 3731,
+   "sha256": "b3940a7672b7cd98999e2341aff532395b6bdee2f07e5f7e5ce22542945b0d69"
+  },
+  "session_indy_nxt_2024_6320": {
+   "file": "session_indy_nxt_2024_6320.json",
+   "trackId": "track_world_wide_technology_raceway",
+   "sessionType": "race",
+   "window": {
+    "start": "2024-08-17T19:55Z",
+    "end": "2024-08-17T20:39Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2024-08-17T19:55Z",
+     "end": "2024-08-17T20:47Z",
+     "basis": "capture"
+    }
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 55454,
+   "gzipBytes": 3849,
+   "sha256": "9e54fc484e545f983066de7620837964eaf18ca52f115882a9c4ac3326815244"
+  },
+  "session_indy_nxt_2024_6321": {
+   "file": "session_indy_nxt_2024_6321.json",
+   "trackId": "track_portland_international_raceway",
+   "sessionType": "race",
+   "window": {
+    "start": "2024-08-25T17:10Z",
+    "end": "2024-08-25T17:49Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2024-08-25T17:10Z",
+     "end": "2024-08-25T17:58Z",
+     "basis": "capture"
+    }
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 50868,
+   "gzipBytes": 4155,
+   "sha256": "6ecddfe692c550f4e6412ee9da9119a32ad41eb45c761e172b2b34cdf05e5efd"
+  },
+  "session_indy_nxt_2024_6322": {
+   "file": "session_indy_nxt_2024_6322.json",
+   "trackId": "track_the_milwaukee_mile",
+   "sessionType": "race",
+   "window": {
+    "start": "2024-08-31T19:50Z",
+    "end": "2024-08-31T20:32Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2024-08-31T19:50Z",
+     "end": "2024-08-31T20:39Z",
+     "basis": "capture"
+    }
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 50867,
+   "gzipBytes": 3603,
+   "sha256": "ebf00c260252619682c00ce7faca1a935bd20cb1cb0dd6d261ef1070dd9777b9"
+  },
+  "session_indy_nxt_2024_6323": {
+   "file": "session_indy_nxt_2024_6323.json",
+   "trackId": "track_nashville_superspeedway",
+   "sessionType": "race",
+   "window": {
+    "start": "2024-09-15T15:50Z",
+    "end": "2024-09-15T16:22Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2024-09-15T15:50Z",
+     "end": "2024-09-15T16:30Z",
+     "basis": "capture"
+    }
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 48415,
+   "gzipBytes": 3956,
+   "sha256": "8466d2f5f3124f0f1a63782bbc4094b744222356c221511ed157b593badb0259"
+  },
+  "session_indy_nxt_2024_6324": {
+   "file": "session_indy_nxt_2024_6324.json",
+   "trackId": "track_streets_of_st_petersburg",
+   "sessionType": "race",
+   "window": {
+    "start": "2024-03-10T14:00Z",
+    "end": "2024-03-10T14:53Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2024-03-10T14:00Z",
+     "end": "2024-03-10T15:02Z",
+     "basis": "capture"
+    }
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 55683,
+   "gzipBytes": 4538,
+   "sha256": "55791823e436785a094e4c40c5783d2242c558f65ae3aa7bebce11e7bb40e0ad"
+  },
+  "session_indy_nxt_2024_6325": {
+   "file": "session_indy_nxt_2024_6325.json",
+   "trackId": "track_indianapolis_motor_speedway_road_course",
+   "sessionType": "race",
+   "window": {
+    "start": "2024-05-11T17:00Z",
+    "end": "2024-05-11T17:46Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2024-05-11T17:00Z",
+     "end": "2024-05-11T17:55Z",
+     "basis": "capture"
+    }
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 53346,
+   "gzipBytes": 4163,
+   "sha256": "270250d298dddd57622f2f8e15d82f1db99c57d7fe2cd1d93356aa5582d6c29e"
+  },
+  "session_indy_nxt_2024_6326": {
+   "file": "session_indy_nxt_2024_6326.json",
+   "trackId": "track_streets_of_detroit",
+   "sessionType": "race",
+   "window": {
+    "start": "2024-06-02T14:20Z",
+    "end": "2024-06-02T15:17Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2024-06-02T14:20Z",
+     "end": "2024-06-02T15:25Z",
+     "basis": "capture"
+    }
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 57545,
+   "gzipBytes": 4073,
+   "sha256": "c3afd658a652c441121abf4c79ba5526074e62db72a0e5809dc5c23ecd2e92ca"
+  },
+  "session_indy_nxt_2024_6327": {
+   "file": "session_indy_nxt_2024_6327.json",
+   "trackId": "track_weathertech_raceway_laguna_seca",
+   "sessionType": "race",
+   "window": {
+    "start": "2024-06-23T19:55Z",
+    "end": "2024-06-23T20:40Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2024-06-23T19:55Z",
+     "end": "2024-06-23T20:49Z",
+     "basis": "capture"
+    }
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 52679,
+   "gzipBytes": 3748,
+   "sha256": "21d6a1a149cb01376fe4a2e40136559aff3fcb1ca8ffc6588ca215a4ef61f915"
+  },
+  "session_indy_nxt_2024_6328": {
+   "file": "session_indy_nxt_2024_6328.json",
+   "trackId": "track_streets_of_st_petersburg",
+   "sessionType": "practice",
+   "window": {
+    "start": "2024-03-08T18:35Z",
+    "end": "2024-03-08T19:42Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 61404,
+   "gzipBytes": 4202,
+   "sha256": "1b81f1409bf3d461561330ebe2f5ddb7a7972f1a4fd18799718e1d188388da96"
+  },
+  "session_indy_nxt_2024_6329": {
+   "file": "session_indy_nxt_2024_6329.json",
+   "trackId": "track_streets_of_st_petersburg",
+   "sessionType": "practice",
+   "window": {
+    "start": "2024-03-09T13:25Z",
+    "end": "2024-03-09T14:38Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 63220,
+   "gzipBytes": 4611,
+   "sha256": "060cedeb6bf1213c30ee9b38e0195a08d55ef228643d8770934661b1684bed50"
+  },
+  "session_indy_nxt_2024_6330": {
+   "file": "session_indy_nxt_2024_6330.json",
+   "trackId": "track_streets_of_st_petersburg",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-03-09T18:07Z",
+    "end": "2024-03-09T18:30Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 44945,
+   "gzipBytes": 3537,
+   "sha256": "658d0baf947ac3269ec588752c00348f9da516ee7ca8cf9c16b691524676d488"
+  },
+  "session_indy_nxt_2024_6346": {
+   "file": "session_indy_nxt_2024_6346.json",
+   "trackId": "track_streets_of_st_petersburg",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-03-09T18:32Z",
+    "end": "2024-03-09T18:58Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 45842,
+   "gzipBytes": 3827,
+   "sha256": "64f8d4a0296c1549bdc2f970c0ae74bb735f9d5d542d39b41d127f8605372515"
+  },
+  "session_indy_nxt_2024_6354": {
+   "file": "session_indy_nxt_2024_6354.json",
+   "trackId": "track_barber_motorsports_park",
+   "sessionType": "practice",
+   "window": {
+    "start": "2024-04-26T18:30Z",
+    "end": "2024-04-26T19:18Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 53518,
+   "gzipBytes": 4447,
+   "sha256": "9bdadff9be13c7b8886420f9b855b41cece55031ee6caef26ab25bd40c7789b1"
+  },
+  "session_indy_nxt_2024_6355": {
+   "file": "session_indy_nxt_2024_6355.json",
+   "trackId": "track_barber_motorsports_park",
+   "sessionType": "practice",
+   "window": {
+    "start": "2024-04-27T15:05Z",
+    "end": "2024-04-27T16:09Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 59754,
+   "gzipBytes": 4764,
+   "sha256": "40e57240524b2b04c72dae08e1fc3983246fc691fe98785562bae33c8e45af59"
+  },
+  "session_indy_nxt_2024_6356": {
+   "file": "session_indy_nxt_2024_6356.json",
+   "trackId": "track_barber_motorsports_park",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-04-27T18:25Z",
+    "end": "2024-04-27T18:50Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 45693,
+   "gzipBytes": 3800,
+   "sha256": "7243d6d6111bdaa6206602624ccfe1786aa6bead93f7bdf965a518ddd894f9f8"
+  },
+  "session_indy_nxt_2024_6357": {
+   "file": "session_indy_nxt_2024_6357.json",
+   "trackId": "track_barber_motorsports_park",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-04-27T18:52Z",
+    "end": "2024-04-27T19:08Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 42471,
+   "gzipBytes": 3822,
+   "sha256": "8705abf0266a48f50383239bb5d10b36bf778f89e1f19a4637f44b0be045bf00"
+  },
+  "session_indy_nxt_2024_6365": {
+   "file": "session_indy_nxt_2024_6365.json",
+   "trackId": "track_indianapolis_motor_speedway_road_course",
+   "sessionType": "practice",
+   "window": {
+    "start": "2024-05-10T15:05Z",
+    "end": "2024-05-10T15:57Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 55393,
+   "gzipBytes": 4162,
+   "sha256": "49f1df43fd6c0a642213998335519f9293c36e85164a52a9fdf7df78f215fdbc"
+  },
+  "session_indy_nxt_2024_6366": {
+   "file": "session_indy_nxt_2024_6366.json",
+   "trackId": "track_indianapolis_motor_speedway_road_course",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-05-10T18:22Z",
+    "end": "2024-05-10T18:50Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 46481,
+   "gzipBytes": 4259,
+   "sha256": "38aea992c9133935f00a6d17cf41820b13fbe9891c89e37bdc13b08a853ad102"
+  },
+  "session_indy_nxt_2024_6367": {
+   "file": "session_indy_nxt_2024_6367.json",
+   "trackId": "track_indianapolis_motor_speedway_road_course",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-05-10T18:51Z",
+    "end": "2024-05-10T19:06Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 41927,
+   "gzipBytes": 3838,
+   "sha256": "bf32049abf18e7a585fe0ec97377c6c205ddf1647a21407362b9fad37c87a68e"
+  },
+  "session_indy_nxt_2024_6389": {
+   "file": "session_indy_nxt_2024_6389.json",
+   "trackId": "track_indianapolis_motor_speedway_road_course",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-05-10T18:22Z",
+    "end": "2024-05-10T18:50Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 46481,
+   "gzipBytes": 4259,
+   "sha256": "8ffdf08d5ca1fb3e0df13ecf12c2cc86c20f1b56ec6385210103e34bea11a5d6"
+  },
+  "session_indy_nxt_2024_6390": {
+   "file": "session_indy_nxt_2024_6390.json",
+   "trackId": "track_indianapolis_motor_speedway_road_course",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-05-10T18:51Z",
+    "end": "2024-05-10T19:06Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 41927,
+   "gzipBytes": 3837,
+   "sha256": "a185640883b2f579110fbbf6bc61ae7ea5e74dc50812e43c040d3d2ebdbdd9ac"
+  },
+  "session_indy_nxt_2024_6391": {
+   "file": "session_indy_nxt_2024_6391.json",
+   "trackId": "track_streets_of_detroit",
+   "sessionType": "practice",
+   "window": {
+    "start": "2024-05-31T17:50Z",
+    "end": "2024-05-31T18:38Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 53861,
+   "gzipBytes": 3932,
+   "sha256": "e7fb19a51b4713729c8c1dc117c45137069b0a234226c028dc16bd3edc7041c2"
+  },
+  "session_indy_nxt_2024_6392": {
+   "file": "session_indy_nxt_2024_6392.json",
+   "trackId": "track_streets_of_detroit",
+   "sessionType": "practice",
+   "window": {
+    "start": "2024-06-01T12:00Z",
+    "end": "2024-06-01T12:47Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 53390,
+   "gzipBytes": 3742,
+   "sha256": "5d5a7f50e0059ad08bb115e1c5ad98e56cafdc85ce8bb934f1e5cbf08791e3e3"
+  },
+  "session_indy_nxt_2024_6393": {
+   "file": "session_indy_nxt_2024_6393.json",
+   "trackId": "track_streets_of_detroit",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-06-01T15:10Z",
+    "end": "2024-06-01T15:34Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 45282,
+   "gzipBytes": 3645,
+   "sha256": "f177cda22dcce1f3056afa64116fec793a8efe89cfe45f677d59f79b7d820d99"
+  },
+  "session_indy_nxt_2024_6394": {
+   "file": "session_indy_nxt_2024_6394.json",
+   "trackId": "track_streets_of_detroit",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-06-01T15:35Z",
+    "end": "2024-06-01T15:52Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 42528,
+   "gzipBytes": 3661,
+   "sha256": "05fa46ad73f42eba7475e1a308723839be5b17ba4ab0dc88aa1dff949499ed86"
+  },
+  "session_indy_nxt_2024_6402": {
+   "file": "session_indy_nxt_2024_6402.json",
+   "trackId": "track_road_america",
+   "sessionType": "practice",
+   "window": {
+    "start": "2024-06-07T18:50Z",
+    "end": "2024-06-07T19:41Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 54919,
+   "gzipBytes": 4019,
+   "sha256": "08e668296f398b512c0bd2e43687c53d6cb53d7187f661257bff325712774da1"
+  },
+  "session_indy_nxt_2024_6403": {
+   "file": "session_indy_nxt_2024_6403.json",
+   "trackId": "track_road_america",
+   "sessionType": "practice",
+   "window": {
+    "start": "2024-06-08T14:00Z",
+    "end": "2024-06-08T14:48Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "wet",
+   "bytes": 54760,
+   "gzipBytes": 3961,
+   "sha256": "35142eb73fc54e48445cb5d64314277293d282b82a35ae911c2a43dc17d650ce"
+  },
+  "session_indy_nxt_2024_6404": {
+   "file": "session_indy_nxt_2024_6404.json",
+   "trackId": "track_road_america",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-06-08T20:55Z",
+    "end": "2024-06-08T21:27Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 48115,
+   "gzipBytes": 4201,
+   "sha256": "699b6e7afb63638a26094db81b1060588cc7baa9bcc13faeda7e85074a82cc01"
+  },
+  "session_indy_nxt_2024_6405": {
+   "file": "session_indy_nxt_2024_6405.json",
+   "trackId": "track_road_america",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-06-08T21:29Z",
+    "end": "2024-06-08T21:46Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 42396,
+   "gzipBytes": 3719,
+   "sha256": "3184dcf3781a28aecc519d4513c307363d28337906d9e1c29c96ef1dfa49eab7"
+  },
+  "session_indy_nxt_2024_6413": {
+   "file": "session_indy_nxt_2024_6413.json",
+   "trackId": "track_weathertech_raceway_laguna_seca",
+   "sessionType": "practice",
+   "window": {
+    "start": "2024-06-21T20:10Z",
+    "end": "2024-06-21T20:37Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 46460,
+   "gzipBytes": 3646,
+   "sha256": "de1e00c0322e399c304da271eadfc0a3383ee4bc9d1d5346ac750734fe07ed41"
+  },
+  "session_indy_nxt_2024_6414": {
+   "file": "session_indy_nxt_2024_6414.json",
+   "trackId": "track_weathertech_raceway_laguna_seca",
+   "sessionType": "practice",
+   "window": {
+    "start": "2024-06-21T22:40Z",
+    "end": "2024-06-21T23:07Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 46208,
+   "gzipBytes": 3538,
+   "sha256": "7b433f053a5c591a34d7c00138bd9df94cb918f19d5d07c8bcaf14227b28513d"
+  },
+  "session_indy_nxt_2024_6415": {
+   "file": "session_indy_nxt_2024_6415.json",
+   "trackId": "track_weathertech_raceway_laguna_seca",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-06-22T15:50Z",
+    "end": "2024-06-22T16:15Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 44740,
+   "gzipBytes": 3796,
+   "sha256": "8c2db14f0e10f1a52ce5e6ca5c2f2c7d2b8bed620b14669fc5beff55432bec37"
+  },
+  "session_indy_nxt_2024_6416": {
+   "file": "session_indy_nxt_2024_6416.json",
+   "trackId": "track_weathertech_raceway_laguna_seca",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-06-22T16:17Z",
+    "end": "2024-06-22T16:33Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 41465,
+   "gzipBytes": 3701,
+   "sha256": "6e7f2b87ebb1be7b916cfcc46c5a0f5d5e23029eb757a319130871ed9d078f21"
+  },
+  "session_indy_nxt_2024_6417": {
+   "file": "session_indy_nxt_2024_6417.json",
+   "trackId": "track_weathertech_raceway_laguna_seca",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-06-22T15:50Z",
+    "end": "2024-06-22T16:15Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 44740,
+   "gzipBytes": 3796,
+   "sha256": "821b255cdf88f95659cc27d1284de9171339755aba0e508bc0c10f3e7c3ebef2"
+  },
+  "session_indy_nxt_2024_6418": {
+   "file": "session_indy_nxt_2024_6418.json",
+   "trackId": "track_weathertech_raceway_laguna_seca",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-06-22T16:17Z",
+    "end": "2024-06-22T16:33Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 41465,
+   "gzipBytes": 3701,
+   "sha256": "4af744d1cc9102f63c7a60e78bb467b325b1c083ce0f46549bde5d608bcd4e70"
+  },
+  "session_indy_nxt_2024_6426": {
+   "file": "session_indy_nxt_2024_6426.json",
+   "trackId": "track_mid_ohio_sports_car_course",
+   "sessionType": "practice",
+   "window": {
+    "start": "2024-07-05T18:05Z",
+    "end": "2024-07-05T18:51Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 53446,
+   "gzipBytes": 4200,
+   "sha256": "08847b27b83255f8f5fcbc04ed19c0adcf2e0cfff783fd67bd8d77f84121aaa2"
+  },
+  "session_indy_nxt_2024_6427": {
+   "file": "session_indy_nxt_2024_6427.json",
+   "trackId": "track_mid_ohio_sports_car_course",
+   "sessionType": "practice",
+   "window": {
+    "start": "2024-07-06T13:40Z",
+    "end": "2024-07-06T14:27Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 52713,
+   "gzipBytes": 4180,
+   "sha256": "29d9ae447cc94dbe5b7ada09d6d3f0612e3d840dd37b48aa00fc237c671f2cb3"
+  },
+  "session_indy_nxt_2024_6428": {
+   "file": "session_indy_nxt_2024_6428.json",
+   "trackId": "track_mid_ohio_sports_car_course",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-07-06T17:55Z",
+    "end": "2024-07-06T18:19Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 44416,
+   "gzipBytes": 3841,
+   "sha256": "24efc18d2312b50185fbced1a4886442e8d7ae9070520c186c2a043cae0edcf8"
+  },
+  "session_indy_nxt_2024_6429": {
+   "file": "session_indy_nxt_2024_6429.json",
+   "trackId": "track_mid_ohio_sports_car_course",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-07-06T18:21Z",
+    "end": "2024-07-06T18:37Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 41531,
+   "gzipBytes": 3697,
+   "sha256": "ae127e51a04121884d29aec10368c75528f8835465060b9ae2d10562363d9bd7"
+  },
+  "session_indy_nxt_2024_6437": {
+   "file": "session_indy_nxt_2024_6437.json",
+   "trackId": "track_iowa_speedway",
+   "sessionType": "practice",
+   "window": {
+    "start": "2024-07-12T18:00Z",
+    "end": "2024-07-12T19:15Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 63956,
+   "gzipBytes": 4465,
+   "sha256": "cded557543a25a4b5a54940eb89ce4df578ec75062e04ea14ab277bbeee5afc3"
+  },
+  "session_indy_nxt_2024_6438": {
+   "file": "session_indy_nxt_2024_6438.json",
+   "trackId": "track_iowa_speedway",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-07-12T22:30Z",
+    "end": "2024-07-12T22:59Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 47116,
+   "gzipBytes": 3744,
+   "sha256": "e4dd7b63f026b6fee02c1d8b68d63f4a62234da0527e94e74ac150da40e9e70b"
+  },
+  "session_indy_nxt_2024_6480": {
+   "file": "session_indy_nxt_2024_6480.json",
+   "trackId": "track_world_wide_technology_raceway",
+   "sessionType": "practice",
+   "window": {
+    "start": "2024-08-16T19:15Z",
+    "end": "2024-08-16T20:01Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 54116,
+   "gzipBytes": 4337,
+   "sha256": "f903049c7cfd5c29e081e6e334ed5c8f5b7b4ba06e1c9fd1a8309869038b2115"
+  },
+  "session_indy_nxt_2024_6481": {
+   "file": "session_indy_nxt_2024_6481.json",
+   "trackId": "track_world_wide_technology_raceway",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-08-16T22:45Z",
+    "end": "2024-08-16T23:23Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 49831,
+   "gzipBytes": 3793,
+   "sha256": "bf509a4d4ecb7b562c1414a816d78385c43701e6c93d511cb3e16f0313e6d182"
+  },
+  "session_indy_nxt_2024_6488": {
+   "file": "session_indy_nxt_2024_6488.json",
+   "trackId": "track_nashville_superspeedway",
+   "sessionType": "practice",
+   "window": {
+    "start": "2024-09-14T14:00Z",
+    "end": "2024-09-14T14:30Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 47538,
+   "gzipBytes": 3494,
+   "sha256": "a97d96b3199c832db849037cb0327aaac84d308c2dba5247f7934effe2b975c8"
+  },
+  "session_indy_nxt_2024_6489": {
+   "file": "session_indy_nxt_2024_6489.json",
+   "trackId": "track_nashville_superspeedway",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-09-14T19:45Z",
+    "end": "2024-09-14T21:18Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "mixed",
+   "bytes": 70834,
+   "gzipBytes": 5138,
+   "sha256": "b024d49609de435463b101bdb683334bbf46b6129394646c75c51816a6e043f9"
+  },
+  "session_indy_nxt_2024_6490": {
+   "file": "session_indy_nxt_2024_6490.json",
+   "trackId": "track_nashville_superspeedway",
+   "sessionType": "practice",
+   "window": {
+    "start": "2024-09-14T17:00Z",
+    "end": "2024-09-14T17:31Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 47558,
+   "gzipBytes": 3915,
+   "sha256": "3985f6a3f3960d84dc3c5e4703972ab0035caf72f279b83ef8abeac55e403da9"
+  },
+  "session_indy_nxt_2024_6494": {
+   "file": "session_indy_nxt_2024_6494.json",
+   "trackId": "track_portland_international_raceway",
+   "sessionType": "practice",
+   "window": {
+    "start": "2024-08-23T20:45Z",
+    "end": "2024-08-23T21:32Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 52542,
+   "gzipBytes": 4235,
+   "sha256": "6b8f271565477bf354103aac4890e0fad9f0a8389e621ca1253fed429ee270dc"
+  },
+  "session_indy_nxt_2024_6495": {
+   "file": "session_indy_nxt_2024_6495.json",
+   "trackId": "track_portland_international_raceway",
+   "sessionType": "practice",
+   "window": {
+    "start": "2024-08-24T18:20Z",
+    "end": "2024-08-24T19:07Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 53563,
+   "gzipBytes": 4507,
+   "sha256": "40082e0e7b8f9a5d4f227fa2c99dc0226b7ca733c44b199232ebb529ace01962"
+  },
+  "session_indy_nxt_2024_6496": {
+   "file": "session_indy_nxt_2024_6496.json",
+   "trackId": "track_portland_international_raceway",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-08-24T23:10Z",
+    "end": "2024-08-24T23:34Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 45216,
+   "gzipBytes": 3375,
+   "sha256": "d264a7b6b4ae653422089b14bcf343a9d0cdb87d4cd8383ae735170b385b822e"
+  },
+  "session_indy_nxt_2024_6505": {
+   "file": "session_indy_nxt_2024_6505.json",
+   "trackId": "track_the_milwaukee_mile",
+   "sessionType": "practice",
+   "window": {
+    "start": "2024-08-30T18:30Z",
+    "end": "2024-08-30T19:16Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 53410,
+   "gzipBytes": 3961,
+   "sha256": "125f44ee199f0a97a44bdafa32cb2753cd2c25f5df25bfb4a25c453d5df35f16"
+  },
+  "session_indy_nxt_2024_6506": {
+   "file": "session_indy_nxt_2024_6506.json",
+   "trackId": "track_the_milwaukee_mile",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-08-31T17:00Z",
+    "end": "2024-08-31T17:37Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 48972,
+   "gzipBytes": 3726,
+   "sha256": "a58e99f0505afa2ebd60b0f4062d1a3817d8b6657764b729b051cf9074f61bb9"
+  },
+  "session_indy_nxt_2024_6513": {
+   "file": "session_indy_nxt_2024_6513.json",
+   "trackId": "track_portland_international_raceway",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-08-24T23:36Z",
+    "end": "2024-08-24T23:52Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 42151,
+   "gzipBytes": 3421,
+   "sha256": "59f478eb5f2538ca31e26b2fffa83c6777b3de7437ed25190f83c527fbc6a345"
+  },
+  "session_indy_nxt_2024_6536": {
+   "file": "session_indy_nxt_2024_6536.json",
+   "trackId": "track_streets_of_st_petersburg",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-03-09T18:07Z",
+    "end": "2024-03-09T18:58Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 55137,
+   "gzipBytes": 4155,
+   "sha256": "ec29fca54ee4948129014e68999ab127c0a831539b011aead112b384026b1f24"
+  },
+  "session_indy_nxt_2024_6537": {
+   "file": "session_indy_nxt_2024_6537.json",
+   "trackId": "track_barber_motorsports_park",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-04-27T18:25Z",
+    "end": "2024-04-27T19:08Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 52488,
+   "gzipBytes": 4277,
+   "sha256": "b565de2dabe482b0c73dc487728736dcded3ac7caeb4b783106f265ed8587a26"
+  },
+  "session_indy_nxt_2024_6538": {
+   "file": "session_indy_nxt_2024_6538.json",
+   "trackId": "track_indianapolis_motor_speedway_road_course",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-05-10T18:22Z",
+    "end": "2024-05-10T19:06Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 52431,
+   "gzipBytes": 4492,
+   "sha256": "34e39c2144b712ef92b506e18bf9a91399f338c30ad58bc60e727748eda7d545"
+  },
+  "session_indy_nxt_2024_6539": {
+   "file": "session_indy_nxt_2024_6539.json",
+   "trackId": "track_indianapolis_motor_speedway_road_course",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-05-10T18:22Z",
+    "end": "2024-05-10T19:06Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 52431,
+   "gzipBytes": 4492,
+   "sha256": "8ddd8211d24041bdb5c3062e75e44b41a00ea35bb8f880b0ffb3409e07716bc6"
+  },
+  "session_indy_nxt_2024_6540": {
+   "file": "session_indy_nxt_2024_6540.json",
+   "trackId": "track_streets_of_detroit",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-06-01T15:10Z",
+    "end": "2024-06-01T15:52Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 51798,
+   "gzipBytes": 4026,
+   "sha256": "fd933585436e826d13c6f020f138cb74979aeb36177137b89c6596feeb9af147"
+  },
+  "session_indy_nxt_2024_6541": {
+   "file": "session_indy_nxt_2024_6541.json",
+   "trackId": "track_road_america",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-06-08T20:55Z",
+    "end": "2024-06-08T21:46Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 55199,
+   "gzipBytes": 4488,
+   "sha256": "7e01cc16ad536f624231a9d3a03631c4fbb8e8a2534bfeea9d3a773e06281b5d"
+  },
+  "session_indy_nxt_2024_6542": {
+   "file": "session_indy_nxt_2024_6542.json",
+   "trackId": "track_weathertech_raceway_laguna_seca",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-06-22T15:50Z",
+    "end": "2024-06-22T16:33Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 51248,
+   "gzipBytes": 4220,
+   "sha256": "0c7b8c88ca85aca794584fd2d691b108ed7879874683172d816da4c2dfa410a0"
+  },
+  "session_indy_nxt_2024_6543": {
+   "file": "session_indy_nxt_2024_6543.json",
+   "trackId": "track_weathertech_raceway_laguna_seca",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-06-22T15:50Z",
+    "end": "2024-06-22T16:33Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 51248,
+   "gzipBytes": 4220,
+   "sha256": "b2d78de405a5e2f7e08042045b1c981111fa045237c6f003ece37268d4174c1c"
+  },
+  "session_indy_nxt_2024_6544": {
+   "file": "session_indy_nxt_2024_6544.json",
+   "trackId": "track_mid_ohio_sports_car_course",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-07-06T17:55Z",
+    "end": "2024-07-06T18:37Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 50962,
+   "gzipBytes": 4257,
+   "sha256": "88f68e99d0620b215f042fc165b3543394382f4582d467fefd1a3e2c40b1031c"
+  },
+  "session_indy_nxt_2024_6545": {
+   "file": "session_indy_nxt_2024_6545.json",
+   "trackId": "track_portland_international_raceway",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2024-08-24T23:10Z",
+    "end": "2024-08-24T23:52Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 51827,
+   "gzipBytes": 3761,
+   "sha256": "a9cdf2301cf0e4f640d72d3f36ea45493185dc8ece144c94cabc1d9bde099a08"
+  },
+  "session_indy_nxt_2025_6442": {
+   "file": "session_indy_nxt_2025_6442.json",
+   "trackId": "track_weathertech_raceway_laguna_seca",
+   "sessionType": "race",
+   "window": {
+    "start": "2025-07-26T20:30Z",
+    "end": "2025-07-26T21:17Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2025-07-26T20:30Z",
+     "end": "2025-07-26T21:23Z",
+     "basis": "capture"
+    }
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 54811,
+   "gzipBytes": 3466,
+   "sha256": "a5f29c65c0b31a636cd3a961d90bb3b267dac714f29ccdda2ffa291953d4f8d5"
+  },
+  "session_indy_nxt_2025_6443": {
+   "file": "session_indy_nxt_2025_6443.json",
+   "trackId": "track_indianapolis_motor_speedway_road_course",
+   "sessionType": "race",
+   "window": {
+    "start": "2025-05-10T17:00Z",
+    "end": "2025-05-10T17:47Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2025-05-10T17:00Z",
+     "end": "2025-05-10T17:53Z",
+     "basis": "capture"
+    }
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 56467,
+   "gzipBytes": 3615,
+   "sha256": "aab9c630e5176b2921c4bbfc210d4fd948fbe5b747f0d34de6ba4bb68735a540"
+  },
+  "session_indy_nxt_2025_6444": {
+   "file": "session_indy_nxt_2025_6444.json",
+   "trackId": "track_indianapolis_motor_speedway_road_course",
+   "sessionType": "race",
+   "window": {
+    "start": "2025-05-09T23:00Z",
+    "end": "2025-05-09T23:48Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2025-05-09T23:00Z",
+     "end": "2025-05-09T23:53Z",
+     "basis": "capture"
+    }
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 54943,
+   "gzipBytes": 3831,
+   "sha256": "e934c465f59c0ebb4f670ff8608140d4a6560b62c4e01dfa9ff81c2f60515367"
+  },
+  "session_indy_nxt_2025_6445": {
+   "file": "session_indy_nxt_2025_6445.json",
+   "trackId": "track_barber_motorsports_park",
+   "sessionType": "race",
+   "window": {
+    "start": "2025-05-04T15:30Z",
+    "end": "2025-05-04T16:17Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2025-05-04T15:30Z",
+     "end": "2025-05-04T16:22Z",
+     "basis": "capture"
+    }
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 52902,
+   "gzipBytes": 4576,
+   "sha256": "c380f1ae69cc6f09c9697d44b9c8896dea6d5b463aed6903db0f7355751eaba3"
+  },
+  "session_indy_nxt_2025_6446": {
+   "file": "session_indy_nxt_2025_6446.json",
+   "trackId": "track_streets_of_st_petersburg",
+   "sessionType": "race",
+   "window": {
+    "start": "2025-03-02T15:00Z",
+    "end": "2025-03-02T15:57Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2025-03-02T15:00Z",
+     "end": "2025-03-02T16:06Z",
+     "basis": "capture"
+    }
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 57478,
+   "gzipBytes": 4589,
+   "sha256": "3b5526942b9264a01c9e2a200e62a321b5d8664999ba38e0d7e4a66ca2f41703"
+  },
+  "session_indy_nxt_2025_6447": {
+   "file": "session_indy_nxt_2025_6447.json",
+   "trackId": "track_nashville_superspeedway",
+   "sessionType": "race",
+   "window": {
+    "start": "2025-08-31T15:30Z",
+    "end": "2025-08-31T16:06Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2025-08-31T15:30Z",
+     "end": "2025-08-31T16:09Z",
+     "basis": "capture"
+    }
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 51847,
+   "gzipBytes": 3909,
+   "sha256": "f0dc3cfe31afcbe63331c9af886aa165af61211302886f58b7ad15396778f37e"
+  },
+  "session_indy_nxt_2025_6448": {
+   "file": "session_indy_nxt_2025_6448.json",
+   "trackId": "track_the_milwaukee_mile",
+   "sessionType": "race",
+   "window": {
+    "start": "2025-08-24T15:30Z",
+    "end": "2025-08-24T16:12Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2025-08-24T15:30Z",
+     "end": "2025-08-24T16:15Z",
+     "basis": "capture"
+    }
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 52555,
+   "gzipBytes": 4069,
+   "sha256": "2e6bb7343046f95db1a861e122c2641382713a71ef91fc42513feec82d02377b"
+  },
+  "session_indy_nxt_2025_6449": {
+   "file": "session_indy_nxt_2025_6449.json",
+   "trackId": "track_portland_international_raceway",
+   "sessionType": "race",
+   "window": {
+    "start": "2025-08-10T17:00Z",
+    "end": "2025-08-10T17:40Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2025-08-10T17:00Z",
+     "end": "2025-08-10T17:45Z",
+     "basis": "capture"
+    }
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 51181,
+   "gzipBytes": 3935,
+   "sha256": "df3940aadadb70e989361dc9c23b1a324dbae80ded976d1972ecfbce71d00d3a"
+  },
+  "session_indy_nxt_2025_6450": {
+   "file": "session_indy_nxt_2025_6450.json",
+   "trackId": "track_weathertech_raceway_laguna_seca",
+   "sessionType": "race",
+   "window": {
+    "start": "2025-07-27T22:30Z",
+    "end": "2025-07-27T23:25Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2025-07-27T22:30Z",
+     "end": "2025-07-27T23:31Z",
+     "basis": "capture"
+    }
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 59184,
+   "gzipBytes": 3955,
+   "sha256": "bfa013828b9f4e5343b60759bbb418c0c1effe3fc32ffa3a0258b22c104dce17"
+  },
+  "session_indy_nxt_2025_6451": {
+   "file": "session_indy_nxt_2025_6451.json",
+   "trackId": "track_iowa_speedway",
+   "sessionType": "race",
+   "window": {
+    "start": "2025-07-12T16:00Z",
+    "end": "2025-07-12T16:29Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2025-07-12T16:00Z",
+     "end": "2025-07-12T16:33Z",
+     "basis": "capture"
+    }
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 47534,
+   "gzipBytes": 4029,
+   "sha256": "7362943b29ed580e11b7dbad627d54d58f325bda153c235e1291da57bc4578d5"
+  },
+  "session_indy_nxt_2025_6452": {
+   "file": "session_indy_nxt_2025_6452.json",
+   "trackId": "track_mid_ohio_sports_car_course",
+   "sessionType": "race",
+   "window": {
+    "start": "2025-07-06T14:30Z",
+    "end": "2025-07-06T15:13Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2025-07-06T14:30Z",
+     "end": "2025-07-06T15:55Z",
+     "basis": "capture"
+    }
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 52810,
+   "gzipBytes": 4184,
+   "sha256": "8bd13d72c31535379c76f77c7440b0b9cd291f062edb0dffa5cf5f28425bdd05"
+  },
+  "session_indy_nxt_2025_6453": {
+   "file": "session_indy_nxt_2025_6453.json",
+   "trackId": "track_road_america",
+   "sessionType": "race",
+   "window": {
+    "start": "2025-06-22T15:00Z",
+    "end": "2025-06-22T15:39Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2025-06-22T15:00Z",
+     "end": "2025-06-22T15:44Z",
+     "basis": "capture"
+    }
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 53169,
+   "gzipBytes": 4035,
+   "sha256": "f39d4c7353622f5cafe493694ab24617a39313f8956e60626ada0243817f8a62"
+  },
+  "session_indy_nxt_2025_6454": {
+   "file": "session_indy_nxt_2025_6454.json",
+   "trackId": "track_world_wide_technology_raceway",
+   "sessionType": "race",
+   "window": {
+    "start": "2025-06-15T20:30Z",
+    "end": "2025-06-15T21:06Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2025-06-15T20:30Z",
+     "end": "2025-06-15T21:11Z",
+     "basis": "capture"
+    }
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 52329,
+   "gzipBytes": 3744,
+   "sha256": "e361aeb76753d3d28d140c8be1fa7aaa60ceb8c065456d23211458ce09d3b3b7"
+  },
+  "session_indy_nxt_2025_6455": {
+   "file": "session_indy_nxt_2025_6455.json",
+   "trackId": "track_streets_of_detroit",
+   "sessionType": "race",
+   "window": {
+    "start": "2025-06-01T14:30Z",
+    "end": "2025-06-01T15:26Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2025-06-01T14:30Z",
+     "end": "2025-06-01T15:39Z",
+     "basis": "capture"
+    }
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 59338,
+   "gzipBytes": 4089,
+   "sha256": "6dc310d8e7094bfa4df4effef86926b0c613ff7fa7acc7d9fea860768fdf49d3"
+  },
+  "session_indy_nxt_2025_6515": {
+   "file": "session_indy_nxt_2025_6515.json",
+   "trackId": "track_streets_of_st_petersburg",
+   "sessionType": "practice",
+   "window": {
+    "start": "2025-02-28T19:00Z",
+    "end": "2025-02-28T19:45Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 52684,
+   "gzipBytes": 3705,
+   "sha256": "1f34b2edabe5fa39022cf2446644e99f51d4d4f8dcf4aece64f0f1a4c8240f6a"
+  },
+  "session_indy_nxt_2025_6516": {
+   "file": "session_indy_nxt_2025_6516.json",
+   "trackId": "track_streets_of_st_petersburg",
+   "sessionType": "practice",
+   "window": {
+    "start": "2025-03-01T14:00Z",
+    "end": "2025-03-01T15:10Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 61653,
+   "gzipBytes": 4424,
+   "sha256": "10b15f35c3f4fbb37ef120c45cf3e2c7ec3820cb22e715bc29eacebbb172aa23"
+  },
+  "session_indy_nxt_2025_6517": {
+   "file": "session_indy_nxt_2025_6517.json",
+   "trackId": "track_streets_of_st_petersburg",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-03-01T18:22Z",
+    "end": "2025-03-01T18:45Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 44976,
+   "gzipBytes": 3325,
+   "sha256": "0616e712ca78476b5b943d4283d2a25527bbf7fc89e724308d9d0395122aaffa"
+  },
+  "session_indy_nxt_2025_6518": {
+   "file": "session_indy_nxt_2025_6518.json",
+   "trackId": "track_streets_of_st_petersburg",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-03-01T18:47Z",
+    "end": "2025-03-01T19:01Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 41622,
+   "gzipBytes": 3319,
+   "sha256": "95bc45343dd9566662ced72653da2cab2f1987fce00b51c6d011715c4b2c5d6f"
+  },
+  "session_indy_nxt_2025_6588": {
+   "file": "session_indy_nxt_2025_6588.json",
+   "trackId": "track_the_milwaukee_mile",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-08-23T19:30Z",
+    "end": "2025-08-23T20:17Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 53414,
+   "gzipBytes": 4339,
+   "sha256": "c6bca602935a1aba468468dfa05cdffc2857aec2717d95825eb0302e6000c89a"
+  },
+  "session_indy_nxt_2025_6589": {
+   "file": "session_indy_nxt_2025_6589.json",
+   "trackId": "track_weathertech_raceway_laguna_seca",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-07-26T17:44Z",
+    "end": "2025-07-26T18:19Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 51200,
+   "gzipBytes": 4125,
+   "sha256": "1060b6cfb37fea5be0246e2f4065999e991282b077f9da0ef4dcee5714496aca"
+  },
+  "session_indy_nxt_2025_6590": {
+   "file": "session_indy_nxt_2025_6590.json",
+   "trackId": "track_indianapolis_motor_speedway_road_course",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-05-09T18:20Z",
+    "end": "2025-05-09T19:04Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 54478,
+   "gzipBytes": 3607,
+   "sha256": "ccdb17d0253b4585f0aa97c18dc584fc9759dde482a724e87a09c98839731f61"
+  },
+  "session_indy_nxt_2025_6591": {
+   "file": "session_indy_nxt_2025_6591.json",
+   "trackId": "track_indianapolis_motor_speedway_road_course",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-05-09T18:20Z",
+    "end": "2025-05-09T19:04Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 54478,
+   "gzipBytes": 3607,
+   "sha256": "2cc097f30b6579885d107c5a6f15b554c49379073b04d563d013b286e0bbe1b7"
+  },
+  "session_indy_nxt_2025_6592": {
+   "file": "session_indy_nxt_2025_6592.json",
+   "trackId": "track_barber_motorsports_park",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-05-03T17:20Z",
+    "end": "2025-05-03T18:04Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 53170,
+   "gzipBytes": 4120,
+   "sha256": "fe9bcdc9c174aa0b3921bf317198c2901317191bd8b3f07482ef39cc905c097a"
+  },
+  "session_indy_nxt_2025_6593": {
+   "file": "session_indy_nxt_2025_6593.json",
+   "trackId": "track_nashville_superspeedway",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-08-30T16:30Z",
+    "end": "2025-08-30T17:18Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 56098,
+   "gzipBytes": 4024,
+   "sha256": "c64e3c0317ae34e2fa2f61ddc3d73089dd5f35015bade09cc1ad0312c2aa7f52"
+  },
+  "session_indy_nxt_2025_6594": {
+   "file": "session_indy_nxt_2025_6594.json",
+   "trackId": "track_portland_international_raceway",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-08-10T00:20Z",
+    "end": "2025-08-10T01:00Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 51824,
+   "gzipBytes": 3927,
+   "sha256": "ac481739f57a4d3d42f026ea8d348e6f8cad1f8cd19fc98286383e10a602803f"
+  },
+  "session_indy_nxt_2025_6595": {
+   "file": "session_indy_nxt_2025_6595.json",
+   "trackId": "track_weathertech_raceway_laguna_seca",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-07-26T17:44Z",
+    "end": "2025-07-26T18:19Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 51200,
+   "gzipBytes": 4125,
+   "sha256": "a6cc15bbe2d8a0ecc354be7ab8fe57495c75f9125048b570bc28ac35e95294d3"
+  },
+  "session_indy_nxt_2025_6596": {
+   "file": "session_indy_nxt_2025_6596.json",
+   "trackId": "track_iowa_speedway",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-07-11T12:00Z",
+    "end": "2025-07-12T00:00Z",
+    "basis": "daytime",
+    "detail": "date_only_daytime / date_only_daytime"
+   },
+   "trackside": true,
+   "wetDry": "wet",
+   "bytes": 290291,
+   "gzipBytes": 13301,
+   "sha256": "b1c5cf05465a0b02a6920d1e8f1e1279de075cea17c56d33fe6040a6d5650e56"
+  },
+  "session_indy_nxt_2025_6597": {
+   "file": "session_indy_nxt_2025_6597.json",
+   "trackId": "track_mid_ohio_sports_car_course",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-07-05T17:21Z",
+    "end": "2025-07-05T18:01Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 50212,
+   "gzipBytes": 4017,
+   "sha256": "d0105edb278d2132a98582900ef1ea2af1e8cd4faa1b693446ec22792417fcd6"
+  },
+  "session_indy_nxt_2025_6598": {
+   "file": "session_indy_nxt_2025_6598.json",
+   "trackId": "track_road_america",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-06-21T17:20Z",
+    "end": "2025-06-21T18:09Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 56319,
+   "gzipBytes": 3868,
+   "sha256": "c989b05106deb0ad756f4457d68d90d60c811582a40cf4687a7e14fe31f7149e"
+  },
+  "session_indy_nxt_2025_6599": {
+   "file": "session_indy_nxt_2025_6599.json",
+   "trackId": "track_world_wide_technology_raceway",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-06-14T22:50Z",
+    "end": "2025-06-14T23:48Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span_overrides_dataset_start / racetools_capture_span_overrides_dataset_start"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 61316,
+   "gzipBytes": 4357,
+   "sha256": "bbe810550a7732bf89a79af49dc8d6a34575a59d0df64c1439757c7ae44162e2"
+  },
+  "session_indy_nxt_2025_6600": {
+   "file": "session_indy_nxt_2025_6600.json",
+   "trackId": "track_streets_of_detroit",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-05-31T15:22Z",
+    "end": "2025-05-31T16:05Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 53660,
+   "gzipBytes": 4009,
+   "sha256": "b8755cbca667ab2ce4fc318de4558b7176ddba3f5847b8838ce08e7b6dffa1a9"
+  },
+  "session_indy_nxt_2025_6611": {
+   "file": "session_indy_nxt_2025_6611.json",
+   "trackId": "track_barber_motorsports_park",
+   "sessionType": "practice",
+   "window": {
+    "start": "2025-05-02T18:30Z",
+    "end": "2025-05-02T19:16Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 53451,
+   "gzipBytes": 4502,
+   "sha256": "eef78b8214573a70f4ab984677d894d794d9024d9dcc5fd7dc672412db7c5a24"
+  },
+  "session_indy_nxt_2025_6612": {
+   "file": "session_indy_nxt_2025_6612.json",
+   "trackId": "track_barber_motorsports_park",
+   "sessionType": "practice",
+   "window": {
+    "start": "2025-05-03T14:00Z",
+    "end": "2025-05-03T14:57Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 57588,
+   "gzipBytes": 4043,
+   "sha256": "b6903ea6bdc671f67dcc1ffba10654b5a3f6bdf587d08948680963df62196270"
+  },
+  "session_indy_nxt_2025_6613": {
+   "file": "session_indy_nxt_2025_6613.json",
+   "trackId": "track_barber_motorsports_park",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-05-03T17:20Z",
+    "end": "2025-05-03T17:46Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 46547,
+   "gzipBytes": 3741,
+   "sha256": "c62c169144e71cfc8a494d223b0f6a00af1f7731e765ef3de7d9895ed418efa9"
+  },
+  "session_indy_nxt_2025_6614": {
+   "file": "session_indy_nxt_2025_6614.json",
+   "trackId": "track_barber_motorsports_park",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-05-03T17:49Z",
+    "end": "2025-05-03T18:04Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 42275,
+   "gzipBytes": 3460,
+   "sha256": "6798eb845d0ae6f47d69ad177f40bf69c59aa88df1208089962c03c194feaf51"
+  },
+  "session_indy_nxt_2025_6627": {
+   "file": "session_indy_nxt_2025_6627.json",
+   "trackId": "track_indianapolis_motor_speedway_road_course",
+   "sessionType": "practice",
+   "window": {
+    "start": "2025-05-09T15:00Z",
+    "end": "2025-05-09T15:50Z",
+    "basis": "default_duration",
+    "detail": "dataset_start / default_duration"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 56799,
+   "gzipBytes": 4079,
+   "sha256": "c45da57be02ad6d9e4c8d484310f8cd13815a48b2c12ae98fa20125906f31e1d"
+  },
+  "session_indy_nxt_2025_6628": {
+   "file": "session_indy_nxt_2025_6628.json",
+   "trackId": "track_indianapolis_motor_speedway_road_course",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-05-09T18:20Z",
+    "end": "2025-05-09T18:45Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 47239,
+   "gzipBytes": 3313,
+   "sha256": "3c83c19dd24ccd6dc325ee871a9f68752973c987d5c21dc0f0b2e1b6feae748f"
+  },
+  "session_indy_nxt_2025_6629": {
+   "file": "session_indy_nxt_2025_6629.json",
+   "trackId": "track_indianapolis_motor_speedway_road_course",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-05-09T18:46Z",
+    "end": "2025-05-09T19:04Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 44390,
+   "gzipBytes": 3225,
+   "sha256": "2743ca10cb314b406254ebb7dd63ece44d0e2d7f97f73ebed74cb966a612d78e"
+  },
+  "session_indy_nxt_2025_6630": {
+   "file": "session_indy_nxt_2025_6630.json",
+   "trackId": "track_indianapolis_motor_speedway_road_course",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-05-09T18:20Z",
+    "end": "2025-05-09T18:45Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 47239,
+   "gzipBytes": 3313,
+   "sha256": "e77731df53cd19c6f9e71cc8af497f805da691842e46b7f50204011a47dca415"
+  },
+  "session_indy_nxt_2025_6631": {
+   "file": "session_indy_nxt_2025_6631.json",
+   "trackId": "track_indianapolis_motor_speedway_road_course",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-05-09T18:46Z",
+    "end": "2025-05-09T19:04Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 44390,
+   "gzipBytes": 3224,
+   "sha256": "544ca08c5d780ecc04632f747beb7ab0a5f9c247e908051f6087f97a47e734fb"
+  },
+  "session_indy_nxt_2025_6639": {
+   "file": "session_indy_nxt_2025_6639.json",
+   "trackId": "track_streets_of_detroit",
+   "sessionType": "practice",
+   "window": {
+    "start": "2025-05-30T18:00Z",
+    "end": "2025-05-30T18:50Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 56716,
+   "gzipBytes": 3973,
+   "sha256": "5083305a375be62a9ade095a22d77d34fa5a580531f95ffdd35bf62c6a02daab"
+  },
+  "session_indy_nxt_2025_6640": {
+   "file": "session_indy_nxt_2025_6640.json",
+   "trackId": "track_streets_of_detroit",
+   "sessionType": "practice",
+   "window": {
+    "start": "2025-05-31T12:00Z",
+    "end": "2025-05-31T12:51Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 56202,
+   "gzipBytes": 3667,
+   "sha256": "a7acdabe8afa6ad45508e30a13b543b38d6312e2ec9aa387d809438c32284fc1"
+  },
+  "session_indy_nxt_2025_6641": {
+   "file": "session_indy_nxt_2025_6641.json",
+   "trackId": "track_streets_of_detroit",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-05-31T15:22Z",
+    "end": "2025-05-31T15:44Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 45792,
+   "gzipBytes": 3584,
+   "sha256": "e82723222eb40def41c32d80112ddb1b4d570ed16fa8925fa270b132a263a0f3"
+  },
+  "session_indy_nxt_2025_6642": {
+   "file": "session_indy_nxt_2025_6642.json",
+   "trackId": "track_streets_of_detroit",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-05-31T15:46Z",
+    "end": "2025-05-31T16:05Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 44590,
+   "gzipBytes": 3576,
+   "sha256": "8894dd72558be090decd42dc33e6fe7c9f9587ba200cf2e47b322dee1780668e"
+  },
+  "session_indy_nxt_2025_6667": {
+   "file": "session_indy_nxt_2025_6667.json",
+   "trackId": "track_world_wide_technology_raceway",
+   "sessionType": "practice",
+   "window": {
+    "start": "2025-06-14T19:10Z",
+    "end": "2025-06-14T20:02Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span_overrides_dataset_start / racetools_capture_span_overrides_dataset_start"
+   },
+   "trackside": true,
+   "wetDry": "wet",
+   "bytes": 59013,
+   "gzipBytes": 4575,
+   "sha256": "61ff292f23763153be36f9767327a9c79003e372bd515f2765d6c99e199b901c"
+  },
+  "session_indy_nxt_2025_6675": {
+   "file": "session_indy_nxt_2025_6675.json",
+   "trackId": "track_road_america",
+   "sessionType": "practice",
+   "window": {
+    "start": "2025-06-20T19:30Z",
+    "end": "2025-06-20T20:18Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 53216,
+   "gzipBytes": 3977,
+   "sha256": "624b104ddf6d1a2c523e5ce6ea83aff74e25c70b9d7c983d4a55d9c601a23dfb"
+  },
+  "session_indy_nxt_2025_6676": {
+   "file": "session_indy_nxt_2025_6676.json",
+   "trackId": "track_road_america",
+   "sessionType": "practice",
+   "window": {
+    "start": "2025-06-21T14:00Z",
+    "end": "2025-06-21T14:49Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 54069,
+   "gzipBytes": 4426,
+   "sha256": "b35521f3eab9022b17a6c2a49a90680a677da152eb1bcd7b43c8cae0eadde4c4"
+  },
+  "session_indy_nxt_2025_6677": {
+   "file": "session_indy_nxt_2025_6677.json",
+   "trackId": "track_road_america",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-06-21T17:20Z",
+    "end": "2025-06-21T17:46Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 47546,
+   "gzipBytes": 3481,
+   "sha256": "b59ed22beb9e7e1a394182aaddc997f4855d0841191df10d9ca156061b465522"
+  },
+  "session_indy_nxt_2025_6678": {
+   "file": "session_indy_nxt_2025_6678.json",
+   "trackId": "track_road_america",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-06-21T17:48Z",
+    "end": "2025-06-21T18:09Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 45609,
+   "gzipBytes": 3322,
+   "sha256": "495cdc92cc406ac6e5d31fe2ee948d1fbb0884ea988871865034f949988fc126"
+  },
+  "session_indy_nxt_2025_6679": {
+   "file": "session_indy_nxt_2025_6679.json",
+   "trackId": "track_mid_ohio_sports_car_course",
+   "sessionType": "practice",
+   "window": {
+    "start": "2025-07-04T19:00Z",
+    "end": "2025-07-04T20:29Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 72330,
+   "gzipBytes": 4884,
+   "sha256": "62e2e72d4d34b7d56bc26af6694846a94f8abe7b444b0b40ca4f3051c4e0bb80"
+  },
+  "session_indy_nxt_2025_6680": {
+   "file": "session_indy_nxt_2025_6680.json",
+   "trackId": "track_mid_ohio_sports_car_course",
+   "sessionType": "practice",
+   "window": {
+    "start": "2025-07-05T12:30Z",
+    "end": "2025-07-05T13:21Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 53772,
+   "gzipBytes": 3834,
+   "sha256": "9ca2c4c7b6f131329165f14ceb9cb1b6037fbbc9c33936d7a440194133b000cf"
+  },
+  "session_indy_nxt_2025_6681": {
+   "file": "session_indy_nxt_2025_6681.json",
+   "trackId": "track_mid_ohio_sports_car_course",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-07-05T17:21Z",
+    "end": "2025-07-05T17:44Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 44046,
+   "gzipBytes": 3656,
+   "sha256": "5533536b25bb97788d8d7c43f30ccc367f96a34a1ee63145d1ee43338a6f5ea2"
+  },
+  "session_indy_nxt_2025_6682": {
+   "file": "session_indy_nxt_2025_6682.json",
+   "trackId": "track_mid_ohio_sports_car_course",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-07-05T17:45Z",
+    "end": "2025-07-05T18:01Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 41480,
+   "gzipBytes": 3582,
+   "sha256": "c65fe902aa0095f591d06d16509766a1f2b7c5a4dfee7de2ce6f5e2de08bb8db"
+  },
+  "session_indy_nxt_2025_6690": {
+   "file": "session_indy_nxt_2025_6690.json",
+   "trackId": "track_iowa_speedway",
+   "sessionType": "practice",
+   "window": {
+    "start": "2025-07-11T18:30Z",
+    "end": "2025-07-11T19:09Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "wet",
+   "bytes": 54496,
+   "gzipBytes": 4035,
+   "sha256": "e67cc1da562ff8b12f55fd001757b72006203ba8fbdcb40f43db8aab5d77c847"
+  },
+  "session_indy_nxt_2025_6707": {
+   "file": "session_indy_nxt_2025_6707.json",
+   "trackId": "track_weathertech_raceway_laguna_seca",
+   "sessionType": "practice",
+   "window": {
+    "start": "2025-07-25T20:00Z",
+    "end": "2025-07-25T20:30Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 46544,
+   "gzipBytes": 3780,
+   "sha256": "f745c9712c60b246cc85b641f505d41f9f23afda988934bd8e0fa8b2600627dc"
+  },
+  "session_indy_nxt_2025_6708": {
+   "file": "session_indy_nxt_2025_6708.json",
+   "trackId": "track_weathertech_raceway_laguna_seca",
+   "sessionType": "practice",
+   "window": {
+    "start": "2025-07-25T22:30Z",
+    "end": "2025-07-25T23:08Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 50025,
+   "gzipBytes": 3728,
+   "sha256": "2c72e2080ec646ef8c57a88abd35a52ee901898b5641cda9acc74ac07b6ea3d2"
+  },
+  "session_indy_nxt_2025_6709": {
+   "file": "session_indy_nxt_2025_6709.json",
+   "trackId": "track_weathertech_raceway_laguna_seca",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-07-26T17:44Z",
+    "end": "2025-07-26T18:01Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 44290,
+   "gzipBytes": 3681,
+   "sha256": "00c9b15246bd30d0096ba66f9219b1278ef36dcb05aea36f9589ae008163c483"
+  },
+  "session_indy_nxt_2025_6710": {
+   "file": "session_indy_nxt_2025_6710.json",
+   "trackId": "track_weathertech_raceway_laguna_seca",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-07-26T18:03Z",
+    "end": "2025-07-26T18:19Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 43889,
+   "gzipBytes": 3811,
+   "sha256": "3d4a4b12d79881a7e1bfcce805b37481bd4521166b11f775248958d7811698c8"
+  },
+  "session_indy_nxt_2025_6711": {
+   "file": "session_indy_nxt_2025_6711.json",
+   "trackId": "track_weathertech_raceway_laguna_seca",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-07-26T17:44Z",
+    "end": "2025-07-26T18:01Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 44290,
+   "gzipBytes": 3679,
+   "sha256": "26631c44f0d2c9f4b37cffcfb685fd5e3cad8d81d5aef72c4588772142797ffd"
+  },
+  "session_indy_nxt_2025_6712": {
+   "file": "session_indy_nxt_2025_6712.json",
+   "trackId": "track_weathertech_raceway_laguna_seca",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-07-26T18:03Z",
+    "end": "2025-07-26T18:19Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 43889,
+   "gzipBytes": 3811,
+   "sha256": "709ce0ea6d499d3eff907bbd655bd8d7d625c26d0876fda27ad0ad967394be66"
+  },
+  "session_indy_nxt_2025_6713": {
+   "file": "session_indy_nxt_2025_6713.json",
+   "trackId": "track_portland_international_raceway",
+   "sessionType": "practice",
+   "window": {
+    "start": "2025-08-08T20:00Z",
+    "end": "2025-08-08T20:51Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 54904,
+   "gzipBytes": 4097,
+   "sha256": "4a278b160b16a2cf36af5c084fb7de057df43654b85f3d7c0c62db41067a9bca"
+  },
+  "session_indy_nxt_2025_6714": {
+   "file": "session_indy_nxt_2025_6714.json",
+   "trackId": "track_portland_international_raceway",
+   "sessionType": "practice",
+   "window": {
+    "start": "2025-08-09T20:30Z",
+    "end": "2025-08-09T21:15Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 51992,
+   "gzipBytes": 3933,
+   "sha256": "8a94b89bef0c10d03ecb60174f4d59b72f8deeb18153384c6da5bbb7737fdea8"
+  },
+  "session_indy_nxt_2025_6715": {
+   "file": "session_indy_nxt_2025_6715.json",
+   "trackId": "track_portland_international_raceway",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-08-10T00:20Z",
+    "end": "2025-08-10T00:44Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 45740,
+   "gzipBytes": 3635,
+   "sha256": "4781e34c317f275e4c74ea25cc28e1569dfd9e47eae5f944df7e687f67effeb1"
+  },
+  "session_indy_nxt_2025_6716": {
+   "file": "session_indy_nxt_2025_6716.json",
+   "trackId": "track_portland_international_raceway",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2025-08-10T00:45Z",
+    "end": "2025-08-10T01:00Z",
+    "basis": "capture",
+    "detail": "racetools_capture_span / racetools_capture_span"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 42814,
+   "gzipBytes": 3461,
+   "sha256": "a2f1e5eeea85d1ad4d222db9b25770e9565968fae7ac5ad7b22737d68b59c2d2"
+  },
+  "session_indy_nxt_2025_6727": {
+   "file": "session_indy_nxt_2025_6727.json",
+   "trackId": "track_the_milwaukee_mile",
+   "sessionType": "practice",
+   "window": {
+    "start": "2025-08-23T13:00Z",
+    "end": "2025-08-23T14:06Z",
+    "basis": "capture",
+    "detail": "dataset_start / timing71_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 60693,
+   "gzipBytes": 4236,
+   "sha256": "4cabc7c00265dfa4f908e1a903b32d56b8eba6c82e5b1515a839ce598c6e98c7"
+  },
+  "session_indy_nxt_2025_6731": {
+   "file": "session_indy_nxt_2025_6731.json",
+   "trackId": "track_nashville_superspeedway",
+   "sessionType": "practice",
+   "window": {
+    "start": "2025-08-30T13:00Z",
+    "end": "2025-08-30T13:54Z",
+    "basis": "capture",
+    "detail": "dataset_start / racetools_capture_end"
+   },
+   "trackside": true,
+   "wetDry": "dry",
+   "bytes": 58923,
+   "gzipBytes": 4071,
+   "sha256": "a50cfa597645a7f55d01469e500b4d345167b89ef1d517dd33f60508b1e47e9b"
+  },
+  "session_indy_nxt_2026_6749": {
+   "file": "session_indy_nxt_2026_6749.json",
+   "trackId": "track_streets_of_detroit",
+   "sessionType": "race",
+   "window": {
+    "start": "2026-05-31T14:36Z",
+    "end": "2026-05-31T15:32Z",
+    "basis": "race_record",
+    "detail": "official start (actualStart) + winner_total_time",
+    "analysis": {
+     "start": "2026-05-31T14:36Z",
+     "end": "2026-05-31T15:30Z",
+     "basis": "schedule"
+    }
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 58630,
+   "gzipBytes": 3550,
+   "sha256": "f05720e265c7a637bb20a22cc45798da63c485bce303c2335d1aa48cb9ad4796"
+  },
+  "session_indy_nxt_2026_6750": {
+   "file": "session_indy_nxt_2026_6750.json",
+   "trackId": "track_barber_motorsports_park",
+   "sessionType": "race",
+   "window": {
+    "start": "2026-03-28T17:00Z",
+    "end": "2026-03-28T17:48Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2026-03-28T17:00Z",
+     "end": "2026-03-28T18:00Z",
+     "basis": "default_duration"
+    }
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 56353,
+   "gzipBytes": 3903,
+   "sha256": "65d979a1904debaea855ec7732991a55660c35000c28862e0a113a7e105e22f8"
+  },
+  "session_indy_nxt_2026_6751": {
+   "file": "session_indy_nxt_2026_6751.json",
+   "trackId": "track_streets_of_st_petersburg",
+   "sessionType": "race",
+   "window": {
+    "start": "2026-03-01T15:00Z",
+    "end": "2026-03-01T15:56Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2026-03-01T15:00Z",
+     "end": "2026-03-01T16:00Z",
+     "basis": "schedule"
+    }
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 57568,
+   "gzipBytes": 3910,
+   "sha256": "39945eee4e919c7a0466de86339deca3c123c625a9533b3f29f93fe4dbb1c79a"
+  },
+  "session_indy_nxt_2026_6752": {
+   "file": "session_indy_nxt_2026_6752.json",
+   "trackId": "track_barber_motorsports_park",
+   "sessionType": "race",
+   "window": {
+    "start": "2026-03-29T15:00Z",
+    "end": "2026-03-29T15:37Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2026-03-29T15:00Z",
+     "end": "2026-03-29T16:00Z",
+     "basis": "schedule"
+    }
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 50344,
+   "gzipBytes": 3807,
+   "sha256": "53fc22d0e641b2abdc158199597733a6c8595beb6a79d6e3a0a59d9dd76f425d"
+  },
+  "session_indy_nxt_2026_6753": {
+   "file": "session_indy_nxt_2026_6753.json",
+   "trackId": "track_streets_of_arlington",
+   "sessionType": "race",
+   "window": {
+    "start": "2026-03-15T14:30Z",
+    "end": "2026-03-15T15:02Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2026-03-15T14:30Z",
+     "end": "2026-03-15T15:30Z",
+     "basis": "schedule"
+    }
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 48251,
+   "gzipBytes": 3580,
+   "sha256": "b89f5ef1d466a35ce877df02e06623606963323c100a56df51a1011721d26d85"
+  },
+  "session_indy_nxt_2026_6754": {
+   "file": "session_indy_nxt_2026_6754.json",
+   "trackId": "track_road_america",
+   "sessionType": "race",
+   "window": {
+    "start": "2026-06-21T16:06Z",
+    "end": "2026-06-21T16:45Z",
+    "basis": "race_record",
+    "detail": "official start (actualStart) + winner_total_time",
+    "analysis": {
+     "start": "2026-06-21T16:06Z",
+     "end": "2026-06-21T17:00Z",
+     "basis": "schedule"
+    }
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 50662,
+   "gzipBytes": 3466,
+   "sha256": "952e82b05c81f0151ef606f010481e40db0316e6e75a79c96e6b9d15e278599e"
+  },
+  "session_indy_nxt_2026_6755": {
+   "file": "session_indy_nxt_2026_6755.json",
+   "trackId": "track_nashville_superspeedway",
+   "sessionType": "race",
+   "window": {
+    "start": "2026-07-19T17:05Z",
+    "end": "2026-07-19T17:40Z",
+    "basis": "race_record",
+    "detail": "official start (actualStart) + winner_total_time",
+    "analysis": {
+     "start": "2026-07-19T17:05Z",
+     "end": "2026-07-19T18:00Z",
+     "basis": "schedule"
+    }
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 49869,
+   "gzipBytes": 3742,
+   "sha256": "7e60dbc9bd4164e93430fee5bde44350850c6ea22c28fc2358a03de15ba18470"
+  },
+  "session_indy_nxt_2026_6756": {
+   "file": "session_indy_nxt_2026_6756.json",
+   "trackId": "track_indianapolis_motor_speedway_road_course",
+   "sessionType": "race",
+   "window": {
+    "start": "2026-05-08T20:00Z",
+    "end": "2026-05-08T20:56Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2026-05-08T20:00Z",
+     "end": "2026-05-08T21:00Z",
+     "basis": "schedule"
+    }
+   },
+   "trackside": false,
+   "wetDry": "mixed",
+   "bytes": 58977,
+   "gzipBytes": 4282,
+   "sha256": "3102e183673f157d21c31631e65d91daa3e7966df880e9c053eca734c34cd1f4"
+  },
+  "session_indy_nxt_2026_6757": {
+   "file": "session_indy_nxt_2026_6757.json",
+   "trackId": "track_the_milwaukee_mile",
+   "sessionType": "race",
+   "window": {
+    "start": "2026-08-30T15:06Z",
+    "end": "2026-08-30T15:52Z",
+    "basis": "race_record",
+    "detail": "official start (actualStart) + winner_total_time",
+    "analysis": {
+     "start": "2026-08-30T15:06Z",
+     "end": "2026-08-30T16:00Z",
+     "basis": "schedule"
+    }
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 56704,
+   "gzipBytes": 3816,
+   "sha256": "0b9cbda40e35a3194166ec6a3766e58c859f3a03968b62840c6164d7ac027c01"
+  },
+  "session_indy_nxt_2026_6758": {
+   "file": "session_indy_nxt_2026_6758.json",
+   "trackId": "track_weathertech_raceway_laguna_seca",
+   "sessionType": "race",
+   "window": {
+    "start": "2026-09-06T16:30Z",
+    "end": "2026-09-06T17:12Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2026-09-06T16:30Z",
+     "end": "2026-09-06T17:30Z",
+     "basis": "schedule"
+    }
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 51951,
+   "gzipBytes": 3647,
+   "sha256": "48c42917a16a5786eff98f33ea6da3b5bb2af9cd3648f6f50522a0cb7d8f0bd2"
+  },
+  "session_indy_nxt_2026_6759": {
+   "file": "session_indy_nxt_2026_6759.json",
+   "trackId": "track_weathertech_raceway_laguna_seca",
+   "sessionType": "race",
+   "window": {
+    "start": "2026-09-05T22:30Z",
+    "end": "2026-09-05T23:22Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2026-09-05T22:30Z",
+     "end": "2026-09-05T23:30Z",
+     "basis": "schedule"
+    }
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 55758,
+   "gzipBytes": 3704,
+   "sha256": "c2f5bef3d72c44b368f4c3a46f7d27e4084a9c8fc26d9a6d8582d26e09c14cee"
+  },
+  "session_indy_nxt_2026_6760": {
+   "file": "session_indy_nxt_2026_6760.json",
+   "trackId": "track_mid_ohio_sports_car_course",
+   "sessionType": "race",
+   "window": {
+    "start": "2026-07-05T14:08Z",
+    "end": "2026-07-05T14:45Z",
+    "basis": "race_record",
+    "detail": "official start (actualStart) + winner_total_time",
+    "analysis": {
+     "start": "2026-07-05T14:08Z",
+     "end": "2026-07-05T15:00Z",
+     "basis": "schedule"
+    }
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 54061,
+   "gzipBytes": 3925,
+   "sha256": "a1f1935fdbffd920b41d03701cefdad98583c77ca9bc087dd6171f4d4a6f9655"
+  },
+  "session_indy_nxt_2026_6761": {
+   "file": "session_indy_nxt_2026_6761.json",
+   "trackId": "track_mid_ohio_sports_car_course",
+   "sessionType": "race",
+   "window": {
+    "start": "2026-07-04T17:08Z",
+    "end": "2026-07-04T17:56Z",
+    "basis": "race_record",
+    "detail": "official start (actualStart) + winner_total_time",
+    "analysis": {
+     "start": "2026-07-04T17:08Z",
+     "end": "2026-07-04T18:00Z",
+     "basis": "schedule"
+    }
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 57037,
+   "gzipBytes": 3586,
+   "sha256": "ea284706ee2eda3d060a224b084f40ca539da0aecd1d78c44e7f37299b8e4121"
+  },
+  "session_indy_nxt_2026_6762": {
+   "file": "session_indy_nxt_2026_6762.json",
+   "trackId": "track_road_america",
+   "sessionType": "race",
+   "window": {
+    "start": "2026-06-20T16:36Z",
+    "end": "2026-06-20T17:25Z",
+    "basis": "race_record",
+    "detail": "official start (actualStart) + winner_total_time",
+    "analysis": {
+     "start": "2026-06-20T16:36Z",
+     "end": "2026-06-20T17:30Z",
+     "basis": "schedule"
+    }
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 54724,
+   "gzipBytes": 3721,
+   "sha256": "1a0b8145ee3cb9af02fb491650d7e9a5a804886f4db8316f40d27fb846ad0901"
+  },
+  "session_indy_nxt_2026_6763": {
+   "file": "session_indy_nxt_2026_6763.json",
+   "trackId": "track_world_wide_technology_raceway",
+   "sessionType": "race",
+   "window": {
+    "start": "2026-06-07T21:35Z",
+    "end": "2026-06-07T22:19Z",
+    "basis": "race_record",
+    "detail": "official start (actualStart) + winner_total_time",
+    "analysis": {
+     "start": "2026-06-07T21:35Z",
+     "end": "2026-06-07T22:30Z",
+     "basis": "schedule"
+    }
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 53594,
+   "gzipBytes": 3840,
+   "sha256": "e547ae40cff5d844ca393bd06cca296901a63729782929414a3f1d46b8723d61"
+  },
+  "session_indy_nxt_2026_6764": {
+   "file": "session_indy_nxt_2026_6764.json",
+   "trackId": "track_portland_international_raceway",
+   "sessionType": "race",
+   "window": {
+    "start": "2026-08-09T18:08Z",
+    "end": "2026-08-09T18:47Z",
+    "basis": "race_record",
+    "detail": "official start (actualStart) + winner_total_time",
+    "analysis": {
+     "start": "2026-08-09T18:08Z",
+     "end": "2026-08-09T19:00Z",
+     "basis": "schedule"
+    }
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 51206,
+   "gzipBytes": 3715,
+   "sha256": "23afa26dec16fcb6c2ec201c3e0dde15382074fdd37cee0b8230b0abaf62b855"
+  },
+  "session_indy_nxt_2026_6765": {
+   "file": "session_indy_nxt_2026_6765.json",
+   "trackId": "track_indianapolis_motor_speedway_road_course",
+   "sessionType": "race",
+   "window": {
+    "start": "2026-05-09T18:30Z",
+    "end": "2026-05-09T19:09Z",
+    "basis": "race_record",
+    "detail": "official start (scheduledStart) + winner_total_time",
+    "analysis": {
+     "start": "2026-05-09T18:30Z",
+     "end": "2026-05-09T19:30Z",
+     "basis": "schedule"
+    }
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 51171,
+   "gzipBytes": 3502,
+   "sha256": "fdede0921730960db0fb4953d8ec3fbcb37c46594b2051c3798943495dfa332f"
+  },
+  "session_indy_nxt_2026_6766": {
+   "file": "session_indy_nxt_2026_6766.json",
+   "trackId": "track_streets_of_st_petersburg",
+   "sessionType": "practice",
+   "window": {
+    "start": "2026-02-27T17:30Z",
+    "end": "2026-02-27T18:30Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 58533,
+   "gzipBytes": 3716,
+   "sha256": "2351f617f19199ab613632f82077938c28df03f3fe8c16a1d7ab625e98b2594d"
+  },
+  "session_indy_nxt_2026_6767": {
+   "file": "session_indy_nxt_2026_6767.json",
+   "trackId": "track_streets_of_st_petersburg",
+   "sessionType": "practice",
+   "window": {
+    "start": "2026-02-28T13:30Z",
+    "end": "2026-02-28T14:30Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 58537,
+   "gzipBytes": 3825,
+   "sha256": "94cc1c111204d47d7b648bd1d0a20bb624d16a6d3d70b8fcd461dc30e287e284"
+  },
+  "session_indy_nxt_2026_6768": {
+   "file": "session_indy_nxt_2026_6768.json",
+   "trackId": "track_streets_of_st_petersburg",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-02-28T20:42Z",
+    "end": "2026-02-28T21:26Z",
+    "basis": "capture",
+    "detail": "timing71_capture_span_qualifying_block / timing71_capture_span_qualifying_block"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 52699,
+   "gzipBytes": 3564,
+   "sha256": "52fb979b07065315b580cae09d72d059ff5d2800d16054d1b7577063407306ae"
+  },
+  "session_indy_nxt_2026_6769": {
+   "file": "session_indy_nxt_2026_6769.json",
+   "trackId": "track_streets_of_st_petersburg",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-02-28T20:42Z",
+    "end": "2026-02-28T21:26Z",
+    "basis": "capture",
+    "detail": "timing71_capture_span_qualifying_block / timing71_capture_span_qualifying_block"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 52699,
+   "gzipBytes": 3565,
+   "sha256": "be8c05960aa7c748d7098df8b0c2cf45924c849b6e64d4b50a7aef371afb37dd"
+  },
+  "session_indy_nxt_2026_6770": {
+   "file": "session_indy_nxt_2026_6770.json",
+   "trackId": "track_streets_of_st_petersburg",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-02-28T20:42Z",
+    "end": "2026-02-28T21:26Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 52670,
+   "gzipBytes": 3552,
+   "sha256": "492d3c1038b52f76b9de2ed8ca82d61c67f80290ae10e2f26d4fe7dacfb4ce2a"
+  },
+  "session_indy_nxt_2026_6783": {
+   "file": "session_indy_nxt_2026_6783.json",
+   "trackId": "track_streets_of_arlington",
+   "sessionType": "practice",
+   "window": {
+    "start": "2026-03-13T19:00Z",
+    "end": "2026-03-13T20:00Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 58230,
+   "gzipBytes": 3579,
+   "sha256": "17ff56b7cce3486b3e201a9d4b740ee524963ee25fc223bae1d65248de7723b6"
+  },
+  "session_indy_nxt_2026_6784": {
+   "file": "session_indy_nxt_2026_6784.json",
+   "trackId": "track_streets_of_arlington",
+   "sessionType": "practice",
+   "window": {
+    "start": "2026-03-14T15:00Z",
+    "end": "2026-03-14T16:00Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 58589,
+   "gzipBytes": 3987,
+   "sha256": "e15b9179bb8d1ba8e5515c5032239546b598cdd2b0fdcf165bb92a46df9d9c3b"
+  },
+  "session_indy_nxt_2026_6785": {
+   "file": "session_indy_nxt_2026_6785.json",
+   "trackId": "track_streets_of_arlington",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-03-14T20:27Z",
+    "end": "2026-03-14T21:11Z",
+    "basis": "capture",
+    "detail": "timing71_capture_span_qualifying_block / timing71_capture_span_qualifying_block"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 52514,
+   "gzipBytes": 3513,
+   "sha256": "7671dc3b2c7f61f66da0e41581b6a8b774a927f7ad7e4b5b19574f2a235eb0a3"
+  },
+  "session_indy_nxt_2026_6786": {
+   "file": "session_indy_nxt_2026_6786.json",
+   "trackId": "track_streets_of_arlington",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-03-14T20:27Z",
+    "end": "2026-03-14T21:11Z",
+    "basis": "capture",
+    "detail": "timing71_capture_span_qualifying_block / timing71_capture_span_qualifying_block"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 52514,
+   "gzipBytes": 3514,
+   "sha256": "90923644e8bb5b06a5318d3c6a05ccfa28134e55d45b8c2dc2880db6a61aebe9"
+  },
+  "session_indy_nxt_2026_6787": {
+   "file": "session_indy_nxt_2026_6787.json",
+   "trackId": "track_streets_of_arlington",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-03-14T20:27Z",
+    "end": "2026-03-14T21:11Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 52485,
+   "gzipBytes": 3502,
+   "sha256": "04f539c097a2e7db79d01f16630646dbdf52023a727f347bcf15d4dbcc12553e"
+  },
+  "session_indy_nxt_2026_6804": {
+   "file": "session_indy_nxt_2026_6804.json",
+   "trackId": "track_barber_motorsports_park",
+   "sessionType": "practice",
+   "window": {
+    "start": "2026-03-27T18:30Z",
+    "end": "2026-03-27T19:30Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 59040,
+   "gzipBytes": 4242,
+   "sha256": "78b41274f7cf77ae18a556d178d9eff36576b5d522a76af4439af46f26928c70"
+  },
+  "session_indy_nxt_2026_6805": {
+   "file": "session_indy_nxt_2026_6805.json",
+   "trackId": "track_barber_motorsports_park",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-03-28T13:57Z",
+    "end": "2026-03-28T14:41Z",
+    "basis": "capture",
+    "detail": "timing71_capture_span_qualifying_block / timing71_capture_span_qualifying_block"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 52709,
+   "gzipBytes": 3853,
+   "sha256": "dbd719b90404dd87e0f29c2f0fbf119db7190c9a52b1f07e7a9b32f3c8df2e89"
+  },
+  "session_indy_nxt_2026_6806": {
+   "file": "session_indy_nxt_2026_6806.json",
+   "trackId": "track_barber_motorsports_park",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-03-28T13:57Z",
+    "end": "2026-03-28T14:41Z",
+    "basis": "capture",
+    "detail": "timing71_capture_span_qualifying_block / timing71_capture_span_qualifying_block"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 52709,
+   "gzipBytes": 3854,
+   "sha256": "ba3b11044e94f65f3449094e1bbaa6ff835d39d577c97e26b5c04aef6706546d"
+  },
+  "session_indy_nxt_2026_6807": {
+   "file": "session_indy_nxt_2026_6807.json",
+   "trackId": "track_barber_motorsports_park",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-03-28T13:57Z",
+    "end": "2026-03-28T14:41Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 52682,
+   "gzipBytes": 3846,
+   "sha256": "6b3e7e177521387211d19b8a42f020a78076ae426b1f5cffa29bbd714d1d8a2a"
+  },
+  "session_indy_nxt_2026_6808": {
+   "file": "session_indy_nxt_2026_6808.json",
+   "trackId": "track_barber_motorsports_park",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-03-28T13:57Z",
+    "end": "2026-03-28T14:41Z",
+    "basis": "capture",
+    "detail": "timing71_capture_span_qualifying_block / timing71_capture_span_qualifying_block"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 52709,
+   "gzipBytes": 3853,
+   "sha256": "f8f25fa6f1a4822e791b608a23536bcc7a32c5b51661be85dbdf83701bda9590"
+  },
+  "session_indy_nxt_2026_6809": {
+   "file": "session_indy_nxt_2026_6809.json",
+   "trackId": "track_barber_motorsports_park",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-03-28T13:57Z",
+    "end": "2026-03-28T14:41Z",
+    "basis": "capture",
+    "detail": "timing71_capture_span_qualifying_block / timing71_capture_span_qualifying_block"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 52709,
+   "gzipBytes": 3854,
+   "sha256": "2c04404fd6d5af009fdc23c8fc6808789ca92385b9db4bd9ff6229eb6d055242"
+  },
+  "session_indy_nxt_2026_6810": {
+   "file": "session_indy_nxt_2026_6810.json",
+   "trackId": "track_barber_motorsports_park",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-03-28T13:57Z",
+    "end": "2026-03-28T14:41Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 52682,
+   "gzipBytes": 3846,
+   "sha256": "ff0f13d145c3c9c910c0b3006cfca649435069eaae9e08891dfd86c5303d56e5"
+  },
+  "session_indy_nxt_2026_6828": {
+   "file": "session_indy_nxt_2026_6828.json",
+   "trackId": "track_indianapolis_motor_speedway_road_course",
+   "sessionType": "practice",
+   "window": {
+    "start": "2026-05-08T12:00Z",
+    "end": "2026-05-08T13:00Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 58279,
+   "gzipBytes": 3903,
+   "sha256": "31c0d16217dc665626e66d4bcd4b680f11590c1a967428ccfc492ae828a908fa"
+  },
+  "session_indy_nxt_2026_6829": {
+   "file": "session_indy_nxt_2026_6829.json",
+   "trackId": "track_indianapolis_motor_speedway_road_course",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-05-08T15:57Z",
+    "end": "2026-05-08T16:41Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 52954,
+   "gzipBytes": 3695,
+   "sha256": "e795dc3e79c23244846a5ec2f9fcb67263aac3f79c6b6d499e91c072e4264274"
+  },
+  "session_indy_nxt_2026_6830": {
+   "file": "session_indy_nxt_2026_6830.json",
+   "trackId": "track_indianapolis_motor_speedway_road_course",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-05-08T15:57Z",
+    "end": "2026-05-08T16:41Z",
+    "basis": "capture",
+    "detail": "timing71_capture_span_qualifying_block / timing71_capture_span_qualifying_block"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 52981,
+   "gzipBytes": 3702,
+   "sha256": "e3d27d334dd35daf4833459c94bfba9ecec0fb5ac364d16c9d5573a0ef3929f4"
+  },
+  "session_indy_nxt_2026_6831": {
+   "file": "session_indy_nxt_2026_6831.json",
+   "trackId": "track_indianapolis_motor_speedway_road_course",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-05-08T15:57Z",
+    "end": "2026-05-08T16:41Z",
+    "basis": "capture",
+    "detail": "timing71_capture_span_qualifying_block / timing71_capture_span_qualifying_block"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 52981,
+   "gzipBytes": 3700,
+   "sha256": "e72a9b4069ad64880309212399db2f187022d391a7a751338f8c868352b7dce7"
+  },
+  "session_indy_nxt_2026_6832": {
+   "file": "session_indy_nxt_2026_6832.json",
+   "trackId": "track_indianapolis_motor_speedway_road_course",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-05-08T15:57Z",
+    "end": "2026-05-08T16:41Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 52954,
+   "gzipBytes": 3695,
+   "sha256": "992dca3abf33104a01defedd66519150cd0272df972c68c5c40c821d5c7a882b"
+  },
+  "session_indy_nxt_2026_6833": {
+   "file": "session_indy_nxt_2026_6833.json",
+   "trackId": "track_indianapolis_motor_speedway_road_course",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-05-08T15:57Z",
+    "end": "2026-05-08T16:41Z",
+    "basis": "capture",
+    "detail": "timing71_capture_span_qualifying_block / timing71_capture_span_qualifying_block"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 52981,
+   "gzipBytes": 3701,
+   "sha256": "f4213a251b8c6c89a6605a2657130769bf5d460e1b5ffcd86d78e4e2337fa9e5"
+  },
+  "session_indy_nxt_2026_6834": {
+   "file": "session_indy_nxt_2026_6834.json",
+   "trackId": "track_indianapolis_motor_speedway_road_course",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-05-08T15:57Z",
+    "end": "2026-05-08T16:41Z",
+    "basis": "capture",
+    "detail": "timing71_capture_span_qualifying_block / timing71_capture_span_qualifying_block"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 52981,
+   "gzipBytes": 3702,
+   "sha256": "a704b6358de7258e3855a50c16d7b2fdc922e2a1bdbc2390a2ab462b09561768"
+  },
+  "session_indy_nxt_2026_6850": {
+   "file": "session_indy_nxt_2026_6850.json",
+   "trackId": "track_streets_of_detroit",
+   "sessionType": "practice",
+   "window": {
+    "start": "2026-05-29T18:00Z",
+    "end": "2026-05-29T18:45Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 56253,
+   "gzipBytes": 3256,
+   "sha256": "dba3becc2447c05043f1a025aa9164aa2aece1d1d1527b1a12791a144c51ca0f"
+  },
+  "session_indy_nxt_2026_6851": {
+   "file": "session_indy_nxt_2026_6851.json",
+   "trackId": "track_streets_of_detroit",
+   "sessionType": "practice",
+   "window": {
+    "start": "2026-05-30T12:00Z",
+    "end": "2026-05-30T12:45Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 54824,
+   "gzipBytes": 3332,
+   "sha256": "01090072f88bc0c2501c3cd2c4ff65b5c4b9564e33650deccc38fb9d5b76444a"
+  },
+  "session_indy_nxt_2026_6852": {
+   "file": "session_indy_nxt_2026_6852.json",
+   "trackId": "track_streets_of_detroit",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-05-30T16:00Z",
+    "end": "2026-05-30T16:12Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 43119,
+   "gzipBytes": 2951,
+   "sha256": "e5631ebf887ad4647febf8c884407559b41a98bb0d2e70c51d16564192c3c75b"
+  },
+  "session_indy_nxt_2026_6853": {
+   "file": "session_indy_nxt_2026_6853.json",
+   "trackId": "track_streets_of_detroit",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-05-30T16:18Z",
+    "end": "2026-05-30T16:30Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 43158,
+   "gzipBytes": 2939,
+   "sha256": "13b4cfcf119b19e73ea1f0d1636c33c5332d3187390b5eab535317b94c91e0c5"
+  },
+  "session_indy_nxt_2026_6854": {
+   "file": "session_indy_nxt_2026_6854.json",
+   "trackId": "track_streets_of_detroit",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-05-30T16:00Z",
+    "end": "2026-05-30T16:30Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 50234,
+   "gzipBytes": 3224,
+   "sha256": "6c095e1699bffc5b568726e4658d456dc0b939b78ff12020bccad9e2f7e1f59c"
+  },
+  "session_indy_nxt_2026_6863": {
+   "file": "session_indy_nxt_2026_6863.json",
+   "trackId": "track_world_wide_technology_raceway",
+   "sessionType": "practice",
+   "window": {
+    "start": "2026-06-06T19:05Z",
+    "end": "2026-06-06T20:00Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 57199,
+   "gzipBytes": 3787,
+   "sha256": "0aee5f4773f3e5535a22ecf8610b9d5c01e72a56be9e9c69c975089e49777158"
+  },
+  "session_indy_nxt_2026_6864": {
+   "file": "session_indy_nxt_2026_6864.json",
+   "trackId": "track_world_wide_technology_raceway",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-06-06T22:05Z",
+    "end": "2026-06-06T23:00Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 56969,
+   "gzipBytes": 3776,
+   "sha256": "4177b3d4afdfd2e019efe5f08f89d24ce61abccf7a480efdf86eafebc2443513"
+  },
+  "session_indy_nxt_2026_6869": {
+   "file": "session_indy_nxt_2026_6869.json",
+   "trackId": "track_road_america",
+   "sessionType": "practice",
+   "window": {
+    "start": "2026-06-19T19:00Z",
+    "end": "2026-06-19T20:00Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 58495,
+   "gzipBytes": 3637,
+   "sha256": "81f4441ec8dc151d8fb8d84d7cfb0dc43119268ded1532f361995691cbe4683c"
+  },
+  "session_indy_nxt_2026_6870": {
+   "file": "session_indy_nxt_2026_6870.json",
+   "trackId": "track_road_america",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-06-20T14:00Z",
+    "end": "2026-06-20T14:12Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 40984,
+   "gzipBytes": 3102,
+   "sha256": "d38aa3a360ee22dc2b51368399e6c859bba8d51340b7a340481a796b5fbc5781"
+  },
+  "session_indy_nxt_2026_6871": {
+   "file": "session_indy_nxt_2026_6871.json",
+   "trackId": "track_road_america",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-06-20T14:18Z",
+    "end": "2026-06-20T14:30Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 40975,
+   "gzipBytes": 3147,
+   "sha256": "d546acb47db8928c7a2d26efb87d1fe0044eb95650f25337fc9a2835f2991759"
+  },
+  "session_indy_nxt_2026_6872": {
+   "file": "session_indy_nxt_2026_6872.json",
+   "trackId": "track_road_america",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-06-20T14:00Z",
+    "end": "2026-06-20T14:30Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 47675,
+   "gzipBytes": 3428,
+   "sha256": "f4b454c8f6752d83dc5ce10820b1200f2db303218a4943aae7eed60a6aa4dab1"
+  },
+  "session_indy_nxt_2026_6873": {
+   "file": "session_indy_nxt_2026_6873.json",
+   "trackId": "track_road_america",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-06-20T14:00Z",
+    "end": "2026-06-20T14:12Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 40984,
+   "gzipBytes": 3102,
+   "sha256": "7b0cefac1ead9c9c2101f71940cc540c3f2e8f01084d5de81f76c0d9557fc540"
+  },
+  "session_indy_nxt_2026_6874": {
+   "file": "session_indy_nxt_2026_6874.json",
+   "trackId": "track_road_america",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-06-20T14:18Z",
+    "end": "2026-06-20T14:30Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 40975,
+   "gzipBytes": 3148,
+   "sha256": "c36d3e02c4b959b7fd33aa14a24b5097335ed783db67c39d5bb8d4cb4901f5a9"
+  },
+  "session_indy_nxt_2026_6875": {
+   "file": "session_indy_nxt_2026_6875.json",
+   "trackId": "track_road_america",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-06-20T14:00Z",
+    "end": "2026-06-20T14:30Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 47675,
+   "gzipBytes": 3428,
+   "sha256": "80554ae60ed3ced49787c4e329453c6dcfdb031016c878bc2e727910c243ca9b"
+  },
+  "session_indy_nxt_2026_6891": {
+   "file": "session_indy_nxt_2026_6891.json",
+   "trackId": "track_mid_ohio_sports_car_course",
+   "sessionType": "practice",
+   "window": {
+    "start": "2026-07-03T18:00Z",
+    "end": "2026-07-03T18:45Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 55725,
+   "gzipBytes": 3264,
+   "sha256": "7269c7b6e72387836a74a7e5fe24d9d1873cbcb6d92d97f5d0d67d7b19a48840"
+  },
+  "session_indy_nxt_2026_6892": {
+   "file": "session_indy_nxt_2026_6892.json",
+   "trackId": "track_mid_ohio_sports_car_course",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-07-04T13:00Z",
+    "end": "2026-07-04T13:12Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 42852,
+   "gzipBytes": 3009,
+   "sha256": "dab431d04ff0cd99248d28822ad1e52d8f8d27433f83e392f337c156e5675dda"
+  },
+  "session_indy_nxt_2026_6893": {
+   "file": "session_indy_nxt_2026_6893.json",
+   "trackId": "track_mid_ohio_sports_car_course",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-07-04T13:18Z",
+    "end": "2026-07-04T13:30Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 42903,
+   "gzipBytes": 3038,
+   "sha256": "f3db33308e47afcbf23d60c6913fc2f9d05730a3c017158c98bd710b259c743f"
+  },
+  "session_indy_nxt_2026_6894": {
+   "file": "session_indy_nxt_2026_6894.json",
+   "trackId": "track_mid_ohio_sports_car_course",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-07-04T13:00Z",
+    "end": "2026-07-04T13:30Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 49916,
+   "gzipBytes": 3316,
+   "sha256": "0a5a1eb550e53fd1be3e504c481c5a81fb8bdb7ac23e2025a1cd3b9a919cdde7"
+  },
+  "session_indy_nxt_2026_6895": {
+   "file": "session_indy_nxt_2026_6895.json",
+   "trackId": "track_mid_ohio_sports_car_course",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-07-04T13:00Z",
+    "end": "2026-07-04T13:12Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 42852,
+   "gzipBytes": 3009,
+   "sha256": "7e7f57f8dcce38e1f66d8b82f4ed5b92c0ddc00b91f16d4ed94221f094ed2138"
+  },
+  "session_indy_nxt_2026_6896": {
+   "file": "session_indy_nxt_2026_6896.json",
+   "trackId": "track_mid_ohio_sports_car_course",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-07-04T13:18Z",
+    "end": "2026-07-04T13:30Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 42903,
+   "gzipBytes": 3038,
+   "sha256": "8420689a98861c1b0bd5d5bccc7e1831ec035084d9fc1904b5ec54fc593d272d"
+  },
+  "session_indy_nxt_2026_6897": {
+   "file": "session_indy_nxt_2026_6897.json",
+   "trackId": "track_mid_ohio_sports_car_course",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-07-04T13:00Z",
+    "end": "2026-07-04T13:30Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 49916,
+   "gzipBytes": 3317,
+   "sha256": "d727f1c01bbc6d943295f0c8f41b34651e155d213081a892e250af888f0eb5df"
+  },
+  "session_indy_nxt_2026_6898": {
+   "file": "session_indy_nxt_2026_6898.json",
+   "trackId": "track_portland_international_raceway",
+   "sessionType": "practice",
+   "window": {
+    "start": "2026-08-07T20:30Z",
+    "end": "2026-08-07T21:15Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 53035,
+   "gzipBytes": 3647,
+   "sha256": "f53ee41228bdf3df4a895f52fb29ddae9c0d91cea2dee60c040e964ee46dc275"
+  },
+  "session_indy_nxt_2026_6899": {
+   "file": "session_indy_nxt_2026_6899.json",
+   "trackId": "track_portland_international_raceway",
+   "sessionType": "practice",
+   "window": {
+    "start": "2026-08-08T16:00Z",
+    "end": "2026-08-08T16:45Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 53329,
+   "gzipBytes": 3785,
+   "sha256": "7fb43e2cbae437d38c6aa7110f772dfe73a4e32cff04a6f7febab0f2000de23d"
+  },
+  "session_indy_nxt_2026_6900": {
+   "file": "session_indy_nxt_2026_6900.json",
+   "trackId": "track_portland_international_raceway",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-08-08T19:00Z",
+    "end": "2026-08-08T19:12Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 40931,
+   "gzipBytes": 3191,
+   "sha256": "aa8494c122439d44266073d9e5df585ba3fd67fed6a601d589b61ad97a08fb22"
+  },
+  "session_indy_nxt_2026_6901": {
+   "file": "session_indy_nxt_2026_6901.json",
+   "trackId": "track_portland_international_raceway",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-08-08T19:18Z",
+    "end": "2026-08-08T19:30Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 40863,
+   "gzipBytes": 3207,
+   "sha256": "bd440c6532a4efcd8d89973695e244e3dbe4742e1b6f6eea3ad74b09a1902ca9"
+  },
+  "session_indy_nxt_2026_6902": {
+   "file": "session_indy_nxt_2026_6902.json",
+   "trackId": "track_portland_international_raceway",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-08-08T19:00Z",
+    "end": "2026-08-08T19:30Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 47545,
+   "gzipBytes": 3494,
+   "sha256": "1bd479ed72d0994b86c3c689a61bffea582f9ffcd64370acd1d867fc7855652d"
+  },
+  "session_indy_nxt_2026_6923": {
+   "file": "session_indy_nxt_2026_6923.json",
+   "trackId": "track_nashville_superspeedway",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-07-18T20:35Z",
+    "end": "2026-07-18T21:30Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 59767,
+   "gzipBytes": 3813,
+   "sha256": "e31eb942ae1c3dcebbad7650ff799c47dbcfe74e25fb90a8595cb886b68d9ba2"
+  },
+  "session_indy_nxt_2026_6924": {
+   "file": "session_indy_nxt_2026_6924.json",
+   "trackId": "track_nashville_superspeedway",
+   "sessionType": "practice",
+   "window": {
+    "start": "2026-07-18T15:35Z",
+    "end": "2026-07-18T16:30Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 59831,
+   "gzipBytes": 3751,
+   "sha256": "82c96ef065a00da78724750ec370b018426395bc4c5e8dc7f59ba0027c7f2257"
+  },
+  "session_indy_nxt_2026_6934": {
+   "file": "session_indy_nxt_2026_6934.json",
+   "trackId": "track_the_milwaukee_mile",
+   "sessionType": "practice",
+   "window": {
+    "start": "2026-08-29T13:00Z",
+    "end": "2026-08-29T14:00Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 60798,
+   "gzipBytes": 3741,
+   "sha256": "c1ab092a0a5ea88180b2fde5853f4ba407897121ae970e92b1e968c3a12a2129"
+  },
+  "session_indy_nxt_2026_6935": {
+   "file": "session_indy_nxt_2026_6935.json",
+   "trackId": "track_the_milwaukee_mile",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-08-29T16:35Z",
+    "end": "2026-08-29T17:30Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 60715,
+   "gzipBytes": 3833,
+   "sha256": "fd349d9318783de59cc90586602cefb727e5ce6679dbd8f40ace01d5731ef346"
+  },
+  "session_indy_nxt_2026_6947": {
+   "file": "session_indy_nxt_2026_6947.json",
+   "trackId": "track_weathertech_raceway_laguna_seca",
+   "sessionType": "practice",
+   "window": {
+    "start": "2026-09-04T20:00Z",
+    "end": "2026-09-04T20:25Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 45714,
+   "gzipBytes": 3157,
+   "sha256": "90033560459bbbc34d61df305798f6a642a010feef5af6d1ef46114692c5af19"
+  },
+  "session_indy_nxt_2026_6948": {
+   "file": "session_indy_nxt_2026_6948.json",
+   "trackId": "track_weathertech_raceway_laguna_seca",
+   "sessionType": "practice",
+   "window": {
+    "start": "2026-09-04T22:35Z",
+    "end": "2026-09-04T23:00Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 45625,
+   "gzipBytes": 3245,
+   "sha256": "6c49f3a129221d0f8ed7a838a0f6e18887c3faab8b9a534a28a29c78e15038c9"
+  },
+  "session_indy_nxt_2026_6949": {
+   "file": "session_indy_nxt_2026_6949.json",
+   "trackId": "track_weathertech_raceway_laguna_seca",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-09-05T19:00Z",
+    "end": "2026-09-05T19:12Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 40907,
+   "gzipBytes": 3251,
+   "sha256": "a118bb74dcde5ff21171bd21c7b77e56b46ab811b11668b6603a5f923bd133ba"
+  },
+  "session_indy_nxt_2026_6950": {
+   "file": "session_indy_nxt_2026_6950.json",
+   "trackId": "track_weathertech_raceway_laguna_seca",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-09-05T19:18Z",
+    "end": "2026-09-05T19:30Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 40928,
+   "gzipBytes": 3237,
+   "sha256": "210a75189d9ded71629a21b9e16a21f6d41d007c2b813091fe84e930e398c8d8"
+  },
+  "session_indy_nxt_2026_6951": {
+   "file": "session_indy_nxt_2026_6951.json",
+   "trackId": "track_weathertech_raceway_laguna_seca",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-09-05T19:00Z",
+    "end": "2026-09-05T19:30Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 47611,
+   "gzipBytes": 3533,
+   "sha256": "123a857e835fb06c923484fe389d0fca9bf332487486fd76353e201352b26f88"
+  },
+  "session_indy_nxt_2026_6952": {
+   "file": "session_indy_nxt_2026_6952.json",
+   "trackId": "track_weathertech_raceway_laguna_seca",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-09-05T19:00Z",
+    "end": "2026-09-05T19:12Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 40907,
+   "gzipBytes": 3251,
+   "sha256": "54fbb9288320dcc35233ecb61a8216f7ce0456148ea73486b0238cf184a92762"
+  },
+  "session_indy_nxt_2026_6953": {
+   "file": "session_indy_nxt_2026_6953.json",
+   "trackId": "track_weathertech_raceway_laguna_seca",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-09-05T19:18Z",
+    "end": "2026-09-05T19:30Z",
+    "basis": "schedule",
+    "detail": "dataset_start / dataset_scheduled_end"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 40928,
+   "gzipBytes": 3238,
+   "sha256": "e9290808940979c1e03e4f5e4c1cd20feba700058317856d2133e3a45f055d75"
+  },
+  "session_indy_nxt_2026_6954": {
+   "file": "session_indy_nxt_2026_6954.json",
+   "trackId": "track_weathertech_raceway_laguna_seca",
+   "sessionType": "qualifying",
+   "window": {
+    "start": "2026-09-05T19:00Z",
+    "end": "2026-09-05T19:30Z",
+    "basis": "group_union",
+    "detail": "union_of_group_windows / union_of_group_windows"
+   },
+   "trackside": false,
+   "wetDry": "dry",
+   "bytes": 47611,
+   "gzipBytes": 3535,
+   "sha256": "06cdd96de3057faafa9b700d250c5bca01f678fd17211cf348a58ee9e41c7bd3"
+  }
+ }
+}
