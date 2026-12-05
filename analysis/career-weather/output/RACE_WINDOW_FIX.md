@@ -8,7 +8,7 @@ The race window (green flag to checkered flag) now comes from each race's replay
 
 **Before and after.** Before: commit af21923 (radar on, old windows). After: this branch. Both from the same minute table (`08_weather_minute.py`, sha256 d0acc01f…), the same radar extracts and the same rules; only the window moved. Figures are the minute files' in-session summaries, which the race record (`race-weather.json`) and race pages show.
 
-**Headline:** 45 races. Window start moved -2 to 13 min, end -1 to 43 min. Wet or dry call changed: 0. Radar call changed: 0. Mean air temperature changed in 29 races, mean wind in 36, mean track temperature in 41, rain total in 1. Races with a call change, air moved 0.5 °C or more, or wind 1 km/h or more: 10.
+**Headline:** 45 races. Window start moved -2 to 13 min, end -1 to 43 min. Wet or dry call changed: 0. Radar call changed: 0. Mean air temperature changed in 29 races, mean wind in 36, mean track temperature in 41, rain total in 1. Races with a call change, air moved 0.5 °C or more, or wind 1 km/h or more: 10. The race record's sky category changed in 1 (session_indy_nxt_2025_6454, World Wide Technology Raceway 2025: partly cloudy → clear); its wet/dry source changed in none.
 
 | Race | Window before → after (local) | Start, end moved (min) | Call | Radar call | Air °C | Wind km/h | Track °C | Rain mm |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |

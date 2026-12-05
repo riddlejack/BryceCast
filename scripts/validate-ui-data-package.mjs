@@ -796,7 +796,8 @@ if (badUnclassifiedDates.length) fail(`careerLab.unclassifiedRaces raceDate must
   const skies = new Set(['clear', 'partly', 'overcast', 'rain', 'storm']);
   const wetDries = new Set(['wet', 'dry', 'mixed', null]);
   const wetDrySources = new Set(['series_report', 'observed', 'reanalysis', 'measured', 'hrrr', null]);
-  const minuteSources = new Set(['trackside', 'airport_1min', 'airport_metar', 'hrrr_15min', 'hrrr_hourly', 'model_venue_adj', 'model_physics']);
+  // radar_mrms: NOAA MRMS radar rain over the circuit's footprint (precipSrc only; docs/data/WEATHER_MINUTE_FORMAT.md)
+  const minuteSources = new Set(['trackside', 'airport_1min', 'airport_metar', 'radar_mrms', 'hrrr_15min', 'hrrr_hourly', 'model_venue_adj', 'model_physics']);
   const isWindowTime = (value) => /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(String(value ?? ''));
   for (const [sessionId, row] of Object.entries(raceWeather)) {
     if (row.sessionId !== sessionId) fail(`careerLab.raceWeather key ${sessionId} carries sessionId ${row.sessionId}.`);
