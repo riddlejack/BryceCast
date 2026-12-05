@@ -54,6 +54,17 @@ export interface WeatherNow {
     rain: {
       reported: (Omit<NowReading, 'value'> & { raining: boolean | null; wx: string | null }) | null;
       modeled: { mmPerHour: number; src: string; ageS: number | null; stale: boolean } | null;
+      /** NOAA MRMS radar over the circuit: the newest two-minute scan's mean rate over the track's cells. */
+      radar?: {
+        mmPerHour: number | null;
+        maxMmPerHour: number | null;
+        status: string;
+        src: string;
+        tier: string;
+        observedAt: string;
+        ageS: number | null;
+        stale: boolean;
+      } | null;
     } | null;
   };
   stations?: { id: string; name: string; distanceKm: number }[];
@@ -81,6 +92,7 @@ export const sourceText = (reading: Pick<NowReading, 'src' | 'tier' | 'ageS' | '
   if (reading.tier === 'modeled_physics') return 'surface model';
   if (reading.tier === 'modeled_nwp') return age ? `HRRR model · ${age}` : 'HRRR model';
   if (reading.tier === 'measured_trackside') return age ? `trackside · ${age}` : 'trackside';
+  if (reading.tier === 'measured_radar') return age ? `radar over the track · ${age}` : 'radar over the track';
   const station = reading.station ?? reading.src.replace(/^asos_/, '').replace(/_(metar|1min)$/, '');
   return age ? `${station} airport · ${age}` : `${station} airport`;
 };
@@ -100,7 +112,17 @@ export const SessionWeatherCard = ({ data }: { data: WeatherNow | null }) => {
   const modeledTrack = track?.tier === 'modeled_physics';
   const recorderStale = Boolean(data.recorderStale);
   const reported = rain?.reported ?? null;
-  const rainValue = reported?.raining ? 'rain' : reported ? 'none' : '—';
+  // radar over the circuit when a recent scan has a value; else the airport's present weather
+  const radar = rain?.radar && !rain.radar.stale && rain.radar.mmPerHour != null ? rain.radar : null;
+  const rainValue = radar
+    ? (radar.mmPerHour ?? 0) >= 0.1
+      ? `${(radar.mmPerHour ?? 0).toFixed(1)} mm/h`
+      : 'none'
+    : reported?.raining
+      ? 'rain'
+      : reported
+        ? 'none'
+        : '—';
   const header = (
     <>
       <Gauge size={15} aria-hidden />
@@ -117,6 +139,10 @@ export const SessionWeatherCard = ({ data }: { data: WeatherNow | null }) => {
           note: 'Air, dew point, wind and present weather. A report reaches us about 11 minutes after it is taken; the age beside each value says how old it is.'
         },
         {
+          label: 'NOAA MRMS radar over the circuit (via AWS Open Data)',
+          note: 'Rain rate over the track every two minutes, the mean of the 1 km radar cells the circuit passes through. A scan reaches us about three minutes after it is taken. An estimate from radar, not a gauge.'
+        },
+        {
           label: 'NOAA HRRR model at the track, 15-minute output (Open-Meteo, CC BY 4.0)',
           note: 'Sun, cloud and rain rate, and the minutes between airport reports.'
         },
@@ -128,7 +154,7 @@ export const SessionWeatherCard = ({ data }: { data: WeatherNow | null }) => {
         },
         ...(data.minuteUrl ? [{ label: 'Every minute recorded so far', path: data.minuteUrl }] : [])
       ]}
-      caveats={['Airport and model values, not official INDY NXT weather.']}
+      caveats={['Airport, radar and model values, not official INDY NXT weather.']}
     />
   );
   return (
@@ -181,7 +207,20 @@ export const SessionWeatherCard = ({ data }: { data: WeatherNow | null }) => {
           label="Rain"
           value={<span style={{ fontSize: 17 }}>{rainValue}</span>}
           note={
-            reported ? (
+            radar ? (
+              <Note
+                text={[
+                  radar.maxMmPerHour != null && radar.maxMmPerHour >= 0.1 && radar.maxMmPerHour > (radar.mmPerHour ?? 0) + 0.05
+                    ? `up to ${radar.maxMmPerHour.toFixed(1)}`
+                    : null,
+                  sourceText(radar),
+                  reported?.wx ? `${reported.wx} at the airport` : null
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
+                stale={false}
+              />
+            ) : reported ? (
               <Note
                 text={[
                   reported.wx ? reported.wx : null,

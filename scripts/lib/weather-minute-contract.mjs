@@ -31,6 +31,7 @@ import {
   wetDryFromMinutes
 } from './weather-minute.mjs';
 import { raceWindow } from './race-window.mjs';
+import { withRadar } from './weather-radar.mjs';
 import { isoMinute, msOfMinute } from './weather-minute-core.mjs';
 
 /** The file runs from an hour before the window to half an hour after it. */
@@ -240,7 +241,7 @@ export const contractMinutes = ({ rows, venue, airports = [], window }) => {
  * format's optional producer field): the file's state (live, recorded,
  * awaiting the one-minute data, final), its revision and the raw inputs.
  */
-export const buildContractFile = ({ plan, venue, rows, airports, raceRecord = null, generatedBy = {} }) => {
+export const buildContractFile = ({ plan, venue, rows, airports, raceRecord = null, generatedBy = {}, radar = null }) => {
   const window = fileWindow(plan, raceRecord);
   const { minutes, used2nd, modelMm } = contractMinutes({ rows, venue, airports, window });
   const fileWindowField = {
@@ -283,6 +284,16 @@ export const buildContractFile = ({ plan, venue, rows, airports, raceRecord = nu
     generatedBy: { script: 'scripts/weather-recorder.mjs', builder: 'scripts/lib/weather-minute-contract.mjs', ...generatedBy },
     minutes
   };
+  // Radar rain over the circuit (`radar`: { footprint, scans }, scans as in the format's `radar.scans`), exactly as
+  // the 2024-2026 files take it; only scans the minutes can draw on are kept, and the wet or dry call cannot move.
+  const scans = (radar?.scans ?? []).filter((scan) => {
+    const ms = Date.parse(scan.t);
+    return minutes.length && ms >= Date.parse(minutes[0].t) - 60_000 && ms <= Date.parse(minutes.at(-1).t) + 120_000;
+  });
+  if (radar?.footprint && scans.length) {
+    const out = withRadar({ file, footprint: radar.footprint, scans, inputs: null, summarize: summarizeWeatherMinutes, wetDryOf: wetDryFromMinutes, sourcesTable: WEATHER_MINUTE_SOURCES });
+    return { file: out, faults: validateWeatherMinuteFile(out) };
+  }
   return { file, faults: validateWeatherMinuteFile(file) };
 };
 

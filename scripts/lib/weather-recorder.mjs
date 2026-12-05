@@ -13,6 +13,12 @@
  *   airports   the venue's two nearest ASOS stations' latest METARs (IEM,
  *              every 3 minutes), interpolated exactly as 08 did
  *   HRRR       the 15-minute model at the track (Open-Meteo, every 15 minutes)
+ *   radar      NOAA MRMS PrecipRate over the circuit's footprint
+ *              (data/weather/mrms-track-footprints.json): every new two-minute
+ *              scan from the public archive bucket, about 2 min 40 s after its
+ *              time, read in memory (no GRIB kept); the cells' values are
+ *              archived as JSON. Minutes a scan covers take its rain
+ *              (radar_mrms), the airport or HRRR value kept beside it
  *
  * Each minute it rebuilds the venue frame from everything fetched so far, runs
  * 08's priority rules and the surface model, and upserts the minute rows
@@ -35,6 +41,9 @@ import { openWeatherArchive, weatherMinutePaths } from './weather-archive.mjs';
 import * as contract from './weather-minute-contract.mjs';
 import * as core from './weather-minute-core.mjs';
 import * as sources from './weather-sources.mjs';
+import { MRMS_BUCKET } from './mrms.mjs';
+import { RADAR_SCAN_MIN } from './weather-minute.mjs';
+import { defaultFetchBytes, fetchScans, footprintFor, radarEndpoint, readFootprints, recordedScanEntries, scanOfEntry, scansOfEntries } from './weather-radar.mjs';
 
 export const RECORDER_DEFAULTS = Object.freeze({
   tickMs: 60_000,
@@ -47,6 +56,14 @@ export const RECORDER_DEFAULTS = Object.freeze({
   staleMetarMin: 30,
   staleHrrrMin: 45,
   staleTracksideMin: 3,
+  // radar: a scan reaches the archive 159-166 s after its time (measured 2026-12-05) and comes every two minutes; the
+  // recorder looks each tick for the scans old enough to be there, so the newest it holds is 3-4 minutes old, and a
+  // reading older than ten minutes means two or three scans in a row did not come
+  radarPollMs: 60_000,
+  radarLatencyS: 165,
+  radarMaxPerTick: 8,
+  radarAbsentAfterMin: 20,
+  staleRadarMin: 10,
   eventsTailBytes: 512 * 1024,
   lookaheadDays: 14
 });
@@ -389,14 +406,26 @@ const venueKeyOf = (plan, frame) => `${plan.trackId}@${frame.startLocal.slice(0,
  * createWeatherRecorder({ root, ... }) -> { tick, state, close }
  *
  * Everything with a side effect is injectable so the replay and the tests can
- * run it on a fake clock: nowMs, fetchText, readRunnerStatus, readRunnerEvents,
- * readTrackside, loadCalendar, loadAnnounced.
+ * run it on a fake clock: nowMs, fetchText, fetchBytes (radar scans),
+ * readRunnerStatus, readRunnerEvents, readTrackside, loadCalendar, loadAnnounced.
+ * An injected fetchText without a fetchBytes turns the radar off, so a fake
+ * clock never reaches the network; so does a root with no footprints file.
  */
 export const createWeatherRecorder = (options = {}) => {
   const config = { ...RECORDER_DEFAULTS, ...(options.config ?? {}) };
   const paths = options.paths ?? weatherMinutePaths(options.root, options.env ?? process.env);
   const nowMs = options.nowMs ?? Date.now;
   const fetchText = options.fetchText ?? ((url) => sources.fetchText(url));
+  const fetchBytes = options.fetchBytes ?? (options.fetchText ? null : defaultFetchBytes);
+  const footprints = (() => {
+    if (options.footprints !== undefined) return options.footprints;
+    try {
+      return options.root ? readFootprints(options.root) : null;
+    } catch {
+      return null;
+    }
+  })();
+  const radarOn = Boolean(fetchBytes && footprints);
   const venues = options.venues;
   const readRunnerStatus = options.readRunnerStatus ?? (async () => null);
   const readRunnerEvents = options.readRunnerEvents ?? (async () => []);
@@ -431,7 +460,12 @@ export const createWeatherRecorder = (options = {}) => {
     let venue = state.venues.get(key);
     if (venue) return venue;
     const site = venueFor(venues, { trackId: plan.trackId });
-    venue = { key, site, frame, metar: new Map(), lastMetarPollMs: new Map(), metarBackfilled: new Set(), hrrr: null, hrrrFetchedMs: null, lastHrrrPollMs: null };
+    venue = { key, site, frame, metar: new Map(), lastMetarPollMs: new Map(), metarBackfilled: new Set(), hrrr: null, hrrrFetchedMs: null, lastHrrrPollMs: null, footprint: footprints ? footprintFor(footprints, plan.trackId) : null, radar: new Map(), lastRadarPollMs: new Map(), radarFetchedMs: null };
+    if (venue.footprint) {
+      venue.radar = recordedScanEntries(archive, plan.trackId, key);
+      const lastOk = archive.lastProbe({ endpointId: radarEndpoint(plan.trackId), venueKey: key });
+      if (lastOk) venue.radarFetchedMs = Date.parse(lastOk.fetched_at);
+    }
     for (const station of site.stations) {
       const fetches = archive.payloadsFor({ endpointId: `iem_metar:${station.id}`, venueKey: key }).map((payload) => ({
         fetchedAtMs: Date.parse(payload.fetchedAt),
@@ -478,7 +512,40 @@ export const createWeatherRecorder = (options = {}) => {
     return valid ? { text: result.text, fetchedAtMs: fetchedAt } : null;
   };
 
-  const pollVenue = async (venue, sessionKey) => {
+  /** New radar scans over the circuit: every even minute the session's file can draw on (an hour before the window
+   *  to half an hour after it, as the window stands now) up to the newest the archive can have, newest first, at most
+   *  radarMaxPerTick a tick. A 404 is retried until the scan is radarAbsentAfterMin old, then recorded as absent;
+   *  nothing is ever filled in for it. */
+  const pollRadar = async (venue, sessionKey, plan) => {
+    const now = nowMs();
+    // gated per session: two sessions of a weekend overlap, and each wants its own rows' scans
+    if (!radarOn || !venue.footprint || now - (venue.lastRadarPollMs.get(sessionKey) ?? -Infinity) < config.radarPollMs) return;
+    venue.lastRadarPollMs.set(sessionKey, now);
+    const step = RADAR_SCAN_MIN * MINUTE;
+    const first = core.msOfMinute(plan.windowStartMinute - contract.FILE_BEFORE_MIN);
+    const last = Math.min(core.msOfMinute(plan.windowEndMinute + contract.FILE_AFTER_MIN) + step, now - config.radarLatencyS * 1000);
+    const wanted = [];
+    for (let ms = first - (first % step); ms <= last; ms += step) if (!venue.radar.has(iso(ms).slice(0, 16) + 'Z')) wanted.push(ms);
+    const times = wanted.reverse().slice(0, config.radarMaxPerTick);
+    if (!times.length) return;
+    const requestedAt = iso(now);
+    const { got, failed } = await fetchScans({ footprint: venue.footprint, times, fetchBytes, concurrency: config.radarMaxPerTick, nowMs });
+    const fetchedAt = iso(nowMs());
+    const endpointId = radarEndpoint(venue.site.trackId);
+    for (const entry of got) {
+      if (entry.absent && now - Date.parse(entry.t) < config.radarAbsentAfterMin * MINUTE) continue;
+      venue.radar.set(entry.t, entry);
+      if (!entry.absent) venue.radarFetchedMs = Date.parse(fetchedAt);
+      archive.recordFetch({ sessionKey, venueKey: venue.key, endpointId, url: `${MRMS_BUCKET}/${entry.key}`, requestedAt, fetchedAt, ok: true, httpStatus: entry.absent ? 404 : 200, text: JSON.stringify(entry), contentType: 'application/json', note: entry.absent ? 'not in the archive' : null });
+    }
+    for (const miss of failed) {
+      archive.recordFetch({ sessionKey, venueKey: venue.key, endpointId, url: null, requestedAt, fetchedAt, ok: false, note: `${miss.t}: ${miss.error}` });
+      state.errors.push({ at: fetchedAt, endpointId, error: `${miss.t}: ${miss.error}` });
+    }
+  };
+
+  const pollVenue = async (venue, sessionKey, plan = null) => {
+    if (plan) await pollRadar(venue, sessionKey, plan);
     const now = nowMs();
     for (const station of venue.site.stations) {
       const last = venue.lastMetarPollMs.get(station.id) ?? -Infinity;
@@ -539,12 +606,17 @@ export const createWeatherRecorder = (options = {}) => {
         inputs.push({ source: `iem_metar:${station.id}`, fetches: venueRec.metar.get(station.id)?.length ?? 0, lastFetchedAt: last?.fetched_at ?? null });
       }
       inputs.push({ source: `open_meteo_hrrr_forecast:${plan.trackId}`, lastFetchedAt: venueRec.hrrrFetchedMs ? iso(venueRec.hrrrFetchedMs) : null });
+      if (venueRec.footprint && venueRec.radar.size) {
+        const entries = [...venueRec.radar.values()];
+        inputs.push({ source: radarEndpoint(plan.trackId), scans: entries.filter((e) => !e.absent).length, absent: entries.filter((e) => e.absent).length, lastScanAt: entries.map((e) => e.t).sort().at(-1) ?? null, lastFetchedAt: venueRec.radarFetchedMs ? iso(venueRec.radarFetchedMs) : null });
+      }
     }
     const { file, faults } = contract.buildContractFile({
       plan,
       venue,
       rows: computed.rows,
       airports: computed.airports,
+      radar: venueRec?.footprint && venueRec.radar.size ? { footprint: venueRec.footprint, scans: scansOfEntries([...venueRec.radar.values()]) } : null,
       generatedBy: {
         state: stateLabel,
         revision: 0,
@@ -657,6 +729,14 @@ export const createWeatherRecorder = (options = {}) => {
       if (i === undefined || ageMin(computed.F.grid[i]) > config.staleTracksideMin) return null;
       return reading(computed.F.rt_airTempC[i], computed.trackRecords.find((r) => r.source)?.source ?? 'racetools_trackside', computed.F.grid[i], config.staleTracksideMin, { rhPct: computed.F.rt_rhPct[i] });
     })();
+    // the newest radar scan over the circuit with a value
+    const radarScan = (() => {
+      const newest = [...venue.radar.values()].filter((e) => !e.absent && Date.parse(e.t) <= now).sort((a, b) => a.t.localeCompare(b.t)).at(-1);
+      if (!newest) return null;
+      const scan = scanOfEntry(newest);
+      const ageS = Math.max(0, Math.round((now - Date.parse(scan.t)) / 1000));
+      return { mmPerHour: scan.meanMmH, maxMmPerHour: scan.maxMmH, cells: scan.cells, status: scan.status, src: 'mrms_preciprate', tier: 'measured_radar', observedAt: scan.t, ageS, stale: ageS > config.staleRadarMin * 60 };
+    })();
     const hrrrIndex = nowMinute - computed.F.frame.startMinute;
     const hrrrRain = computed.F.omPrecipMm[hrrrIndex] ?? null;
     const raining = wx ? /RA|DZ|SN|TS|UP|PL|GR|GS/.test(wx.report.wx ?? '') : null;
@@ -700,7 +780,8 @@ export const createWeatherRecorder = (options = {}) => {
               fetchedAt: venue.hrrrFetchedMs ? iso(venue.hrrrFetchedMs) : null,
               ageS: venue.hrrrFetchedMs ? Math.round((now - venue.hrrrFetchedMs) / 1000) : null,
               stale: venue.hrrrFetchedMs ? (now - venue.hrrrFetchedMs) / MINUTE > config.staleHrrrMin : true
-            }
+            },
+        radar: radarScan
       }
     };
   };
@@ -734,7 +815,7 @@ export const createWeatherRecorder = (options = {}) => {
       const known = archive.getSession(plan.sessionKey);
       if (!known) await logEvent({ type: 'session_recording_started', sessionId: plan.sessionId, trackId: plan.trackId, window: [core.isoMinute(plan.windowStartMinute), core.isoMinute(plan.windowEndMinute)], timePrecision: plan.timePrecision });
       if (known?.state === 'recorded') continue;
-      await pollVenue(venue, plan.sessionKey);
+      await pollVenue(venue, plan.sessionKey, plan);
       const computed = await computeSession(plan, venue);
       const at = iso(now);
       const written = archive.writeMinutes(plan.sessionKey, computed.rows, at);

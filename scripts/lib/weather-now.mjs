@@ -5,7 +5,9 @@
  * would otherwise keep showing "1 minute old" forever.
  */
 
-export const NOW_STALE_MIN = Object.freeze({ airport: 30, trackside: 3, model: 45, recorder: 3 });
+// radar: a two-minute MRMS scan is normally 3-5 minutes old when it arrives (about 160 s after its time), so ten
+// minutes means two or three scans in a row did not come
+export const NOW_STALE_MIN = Object.freeze({ airport: 30, trackside: 3, model: 45, radar: 10, recorder: 3 });
 
 const ageS = (iso, nowMs) => {
   const ms = Date.parse(iso ?? '');
@@ -15,6 +17,7 @@ const ageS = (iso, nowMs) => {
 const staleAfterMin = (reading) => {
   if (!reading) return null;
   if (reading.tier === 'measured_trackside') return NOW_STALE_MIN.trackside;
+  if (reading.tier === 'measured_radar') return NOW_STALE_MIN.radar;
   if (reading.tier === 'modeled_nwp' || reading.tier === 'modeled_physics') return NOW_STALE_MIN.model;
   return NOW_STALE_MIN.airport;
 };
@@ -51,7 +54,11 @@ export const ageNowPayload = (payload, nowMs = Date.now()) => {
       air: reage(readings.air, nowMs, recorderStale),
       wind: reage(readings.wind, nowMs, recorderStale),
       rain: readings.rain
-        ? { reported: reage(readings.rain.reported, nowMs, recorderStale), modeled: reage(readings.rain.modeled, nowMs, recorderStale) }
+        ? {
+            reported: reage(readings.rain.reported, nowMs, recorderStale),
+            modeled: reage(readings.rain.modeled, nowMs, recorderStale),
+            ...(readings.rain.radar !== undefined ? { radar: reage(readings.rain.radar, nowMs, recorderStale) } : {})
+          }
         : null
     }
   };

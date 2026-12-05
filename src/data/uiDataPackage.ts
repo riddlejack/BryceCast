@@ -88,6 +88,18 @@ export interface UiRaceWeatherMinute {
   sky: { category: 'clear' | 'partly' | 'overcast' | 'rain' | 'storm' | null; minutes: Record<string, number>; airportCover: Record<string, number>; src: Record<string, number> };
   coverage: { airMeasuredPct: number | null; trackMeasuredPct: number | null; windMeasuredPct: number | null; precipMeasuredPct: number | null };
   wetDry: { call: 'wet' | 'dry' | 'mixed' | null; source: string | null; words?: string; station?: string; rainMinutes?: number; mm?: number };
+  /** NOAA MRMS radar rain over the circuit in the window (the minute file's summary.radar), where the file has radar. */
+  radar?: {
+    coveredPct: number | null;
+    totalMm: number | null;
+    rainMinutes: number;
+    firstRain: string | null;
+    peakMmH: number | null;
+    peakAt: string | null;
+    maxCellMmH: number | null;
+    before60Mm: number | null;
+    call: 'wet' | 'dry' | 'mixed' | null;
+  };
 }
 
 export interface UiRaceWeather {

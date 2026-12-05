@@ -2084,7 +2084,7 @@ export const RaceDetailScreen = ({ sessionId }: { sessionId: string }) => {
         if (hasOwnCapture) parts.push('our Race Control timing capture');
         if (hasRaceTools) parts.push('the RaceTools race-weekend capture');
         if (hasTiming71) parts.push('Timing71 normalised timing');
-        if (story?.weather) parts.push(uiDataPackage.screens.careerLab.raceWeather?.[story.sessionId]?.grain === 'minute' ? 'weather minute by minute (the track’s sensors, the nearest airport, and NOAA HRRR where neither measured)' : 'modeled weather (the ECMWF IFS model via Open-Meteo, an hourly average)');
+        if (story?.weather) parts.push(uiDataPackage.screens.careerLab.raceWeather?.[story.sessionId]?.grain === 'minute' ? 'weather minute by minute (the track’s sensors, the nearest airport, weather radar over the track, and NOAA HRRR where none measured)' : 'modeled weather (the ECMWF IFS model via Open-Meteo, an hourly average)');
         const sources =
           parts.length === 1
             ? parts[0]

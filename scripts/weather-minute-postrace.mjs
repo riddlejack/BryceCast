@@ -15,6 +15,8 @@
  *                                                 (build-weather-minute.mjs --index-only)
  *   analysis/weather-minute/output/ledger.json    attempts, and when the next is due
  *   data/career/raw/weather/<source>/...          raw responses, with their manifest
+ *   data/career/raw/weather/mrms-preciprate/...   the radar scans' cells over the circuit
+ *                                                 (each scan's key and sha256; no GRIB kept)
  *
  * A race the career dataset already holds with its result gets the race
  * record's window (green flag to checkered flag), as the 2024-2026 files do.
@@ -36,6 +38,7 @@ import { openWeatherArchive, weatherMinutePaths } from './lib/weather-archive.mj
 import { raceRecordFromDataset, rebuildMinuteIndex } from './lib/weather-minute-contract.mjs';
 import { createRawStore, dueFinalizations, finalPaths, finalizeSession, nextFinalizationAt, readLedger, writeFinal } from './lib/weather-minute-final.mjs';
 import { venueFor } from './lib/weather-recorder.mjs';
+import { footprintFor, readFootprints, saveExtractScans } from './lib/weather-radar.mjs';
 
 const argValue = (name, fallback = null) => {
   const inline = process.argv.find((arg) => arg.startsWith(`--${name}=`));
@@ -85,6 +88,12 @@ const results = [];
 let wrote = 0;
 if (!dryRun) {
   const saveRaw = createRawStore({ root, rawWeatherDir: paths.rawWeatherDir });
+  let footprints = null;
+  try {
+    footprints = readFootprints(root);
+  } catch {
+    say('  radar: no data/weather/mrms-track-footprints.json; files are built without radar');
+  }
   for (const entry of due) {
     const venue = venueFor(venues, { trackId: entry.plan.trackId });
     if (!venue) {
@@ -92,7 +101,9 @@ if (!dryRun) {
       continue;
     }
     try {
-      const out = await finalizeSession({ plan: entry.plan, venue, archive, attempt: entry.attempt, nowMs, saveRaw, raceRecordFor });
+      const footprint = footprints ? footprintFor(footprints, entry.plan.trackId) : null;
+      const radar = footprint ? { footprint, saveScans: (entries) => saveExtractScans(root, footprint, entries) } : null;
+      const out = await finalizeSession({ plan: entry.plan, venue, archive, attempt: entry.attempt, nowMs, saveRaw, raceRecordFor, radar });
       if (out.faults.length) throw new Error(`the file breaks the format: ${out.faults.slice(0, 3).join('; ')}`);
       writeFinal({ paths, sessionId: entry.sessionId, file: out.file, record: out.record, state: out.state, nextAttemptAt: out.nextAttemptAt, plan: entry.plan });
       wrote += 1;

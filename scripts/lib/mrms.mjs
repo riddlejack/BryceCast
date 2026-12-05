@@ -10,7 +10,7 @@
 // 0.1 mm/h. Nothing here assumes those constants: they are read from each file.
 //
 // Used by scripts/backfill-mrms-radar.mjs (the 2024-2026 archive), scripts/build-mrms-footprints.mjs (the grid) and
-// the live recorder's radar source (scripts/lib/weather-sources.mjs).
+// the live recorder and the post-race job, through scripts/lib/weather-radar.mjs.
 import { createHash } from 'node:crypto';
 import { gunzipSync, inflateSync, constants as zc } from 'node:zlib';
 

@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 /**
  * Session weather, minute by minute: the rules (08's, ported), the archive, the
- * planner, the recorder on a fake clock, the post-race ladder and the API's
- * re-aging. No network: every source is synthetic.
+ * planner, the recorder on a fake clock, the post-race ladder, the radar (a
+ * synthetic MRMS scan decoded, then radar over the circuit while recording and
+ * after) and the API's re-aging. No network: every source is synthetic.
  *
  * The comparison against 08's real 2025 and 2026 minute values needs 08's
  * caches and runs separately: npm run weather:minute:replay.
@@ -12,6 +13,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, rmSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { crc32, deflateSync, gzipSync } from 'node:zlib';
 
 import { buildIndyNxtCalendar } from './lib/indy-nxt-calendar.mjs';
 import { openWeatherArchive, weatherMinutePaths } from './lib/weather-archive.mjs';
@@ -21,6 +23,8 @@ import { validateWeatherMinuteFile } from './lib/weather-minute.mjs';
 import { attemptDueAt, dueFinalizations, finalizeSession, REFETCH_LADDER_DAYS } from './lib/weather-minute-final.mjs';
 import { ageNowPayload } from './lib/weather-now.mjs';
 import { createWeatherRecorder, isPlaceholderSlot, planSessions, sessionTypeOf } from './lib/weather-recorder.mjs';
+import { MRMS_BUCKET, mrmsKeyTime, readMrmsCells } from './lib/mrms.mjs';
+import { footprintFor, readFootprints, stripRadarMinute } from './lib/weather-radar.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const results = [];
@@ -600,6 +604,249 @@ await test('the readout ages on every request and marks a stopped recorder stale
   assert.equal(later.readings.air.stale, true);
   assert.equal(later.readings.track.stale, true);
   assert.equal(ageNowPayload(null).available, false);
+});
+
+// ---------------------------------------------------------------------------
+// Radar: NOAA MRMS PrecipRate over the circuit
+// ---------------------------------------------------------------------------
+
+/**
+ * A synthetic MRMS PrecipRate scan as NOAA writes one: GRIB2 edition 2, the CONUS 0.01 degree grid (7000 x 3500,
+ * template 3.0), PrecipRate (discipline 209, category 6, parameter 1), PNG packing (template 5.41: R -30, E 0, D 1,
+ * 16 bits), every cell `base` mm/h except those given. The rows around the given cells cycle through all five PNG
+ * filters, so the reader's partial unfiltering is exercised; the image is cached by its values.
+ */
+const pngCache = new Map();
+const paethOf = (a, b, c) => {
+  const p = a + b - c;
+  const [pa, pb, pc] = [Math.abs(p - a), Math.abs(p - b), Math.abs(p - c)];
+  return pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
+};
+const mrmsPng = (cells, base) => {
+  const cacheKey = JSON.stringify([cells, base]);
+  if (pngCache.has(cacheKey)) return pngCache.get(cacheKey);
+  const W = 7000;
+  const H = 3500;
+  const stride = 2 * W;
+  const X = (v) => Math.round(v * 10 + 30);
+  const blank = Buffer.alloc(stride + 1);
+  for (let x = 0; x < W; x += 1) blank.writeUInt16BE(X(base), 1 + 2 * x);
+  const raw = Buffer.alloc(H * (stride + 1));
+  for (let y = 0; y < H; y += 1) blank.copy(raw, y * (stride + 1));
+  const plain = (y) => {
+    const line = Buffer.from(blank.subarray(1));
+    for (const c of cells) if (c.row === y) line.writeUInt16BE(X(c.value), 2 * c.col);
+    return line;
+  };
+  const filtered = new Set();
+  for (const c of cells) for (let y = Math.max(0, c.row - 4); y <= Math.min(H - 1, c.row + 1); y += 1) filtered.add(y);
+  for (const y of filtered) {
+    const cur = plain(y);
+    const prev = y > 0 ? plain(y - 1) : Buffer.alloc(stride);
+    const f = y % 5;
+    const at = y * (stride + 1);
+    raw[at] = f;
+    for (let i = 0; i < stride; i += 1) {
+      const a = i >= 2 ? cur[i - 2] : 0;
+      const b = prev[i];
+      const c = i >= 2 ? prev[i - 2] : 0;
+      const pred = f === 0 ? 0 : f === 1 ? a : f === 2 ? b : f === 3 ? (a + b) >> 1 : paethOf(a, b, c);
+      raw[at + 1 + i] = (cur[i] - pred) & 0xff;
+    }
+  }
+  const chunk = (type, body) => {
+    const head = Buffer.alloc(8);
+    head.writeUInt32BE(body.length, 0);
+    head.write(type, 4, 'latin1');
+    const crc = Buffer.alloc(4);
+    crc.writeUInt32BE(crc32(Buffer.concat([head.subarray(4), body])) >>> 0, 0);
+    return Buffer.concat([head, body, crc]);
+  };
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(W, 0);
+  ihdr.writeUInt32BE(H, 4);
+  ihdr[8] = 16;
+  const png = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), chunk('IHDR', ihdr), chunk('IDAT', deflateSync(raw, { level: 1 })), chunk('IEND', Buffer.alloc(0))]);
+  pngCache.set(cacheKey, png);
+  return png;
+};
+const mrmsGrib = (ms, cells, { base = 0, category = 6 } = {}) => {
+  const png = mrmsPng(cells, base);
+  const d = new Date(ms);
+  const s1 = Buffer.alloc(21);
+  s1.writeUInt32BE(21, 0);
+  s1[4] = 1;
+  s1.writeUInt16BE(161, 5);
+  s1.writeUInt16BE(d.getUTCFullYear(), 12);
+  [s1[14], s1[15], s1[16], s1[17], s1[18]] = [d.getUTCMonth() + 1, d.getUTCDate(), d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds()];
+  const s3 = Buffer.alloc(72);
+  s3.writeUInt32BE(72, 0);
+  s3[4] = 3;
+  s3.writeUInt32BE(7000 * 3500, 6);
+  s3.writeUInt32BE(7000, 30);
+  s3.writeUInt32BE(3500, 34);
+  s3.writeUInt32BE(0xffffffff, 42); // basic angle 0: microdegrees
+  s3.writeUInt32BE(54_995_000, 46);
+  s3.writeUInt32BE(230_005_000, 50);
+  s3.writeUInt32BE(20_005_000, 55);
+  s3.writeUInt32BE(299_995_000, 59);
+  s3.writeUInt32BE(10_000, 63);
+  s3.writeUInt32BE(10_000, 67);
+  const s4 = Buffer.alloc(34);
+  s4.writeUInt32BE(34, 0);
+  s4[4] = 4;
+  [s4[9], s4[10]] = [category, 1];
+  const s5 = Buffer.alloc(21);
+  s5.writeUInt32BE(21, 0);
+  s5[4] = 5;
+  s5.writeUInt32BE(7000 * 3500, 5);
+  s5.writeUInt16BE(41, 9);
+  s5.writeFloatBE(-30, 11);
+  s5.writeInt16BE(0, 15);
+  s5.writeInt16BE(1, 17);
+  s5[19] = 16;
+  const s6 = Buffer.from([0, 0, 0, 6, 6, 255]);
+  const s7 = Buffer.alloc(5);
+  s7.writeUInt32BE(5 + png.length, 0);
+  s7[4] = 7;
+  const body = Buffer.concat([s1, s3, s4, s5, s6, s7, png, Buffer.from('7777', 'latin1')]);
+  const s0 = Buffer.alloc(16);
+  s0.write('GRIB', 0, 'latin1');
+  [s0[6], s0[7]] = [209, 2];
+  s0.writeBigUInt64BE(BigInt(16 + body.length), 8);
+  return gzipSync(Buffer.concat([s0, body]), { level: 1 });
+};
+
+await test('radar: a synthetic MRMS scan decodes to the cells written, through every PNG filter; another product is refused', () => {
+  const ms = Date.parse('2027-03-07T15:30:00Z');
+  const cells = [
+    { row: 0, col: 0, value: 12.3 },
+    { row: 1500, col: 1, value: 0.1 },
+    { row: 2722, col: 4736, value: 4.2 },
+    { row: 2723, col: 4736, value: 6.1 },
+    { row: 2723, col: 4737, value: -3 },
+    { row: 3499, col: 6999, value: -1 }
+  ];
+  const bytes = mrmsGrib(ms, cells);
+  const read = readMrmsCells(bytes, [...cells, { row: 2723, col: 4738 }, { row: 2721, col: 4736 }]);
+  assert.equal(read.refTimeMs, ms);
+  assert.equal(read.packing, 'png');
+  assert.deepEqual(read.values, [12.3, 0.1, 4.2, 6.1, -3, -1, 0, 0]);
+  assert.throws(() => readMrmsCells(mrmsGrib(ms, cells, { category: 7 }), cells), /not PrecipRate/);
+});
+
+/** The archive bucket: a scan is there 160 s after its time, except the ones it never got. */
+const radarArchive = (clock, { rain = new Map(), absent = new Set(), unreachable = new Set() } = {}) => {
+  const calls = [];
+  const fetchBytes = async (url) => {
+    assert.ok(url.startsWith(`${MRMS_BUCKET}/CONUS/PrecipRate_00.00/`), url);
+    const t = mrmsKeyTime(url);
+    calls.push({ t, at: clock.now });
+    if (unreachable.has(t)) return { ok: false, status: null, body: null, error: 'timeout' };
+    if (clock.now < t + 160_000 || absent.has(t)) return { ok: false, status: 404, body: null, error: 'HTTP 404' };
+    return { ok: true, status: 200, body: mrmsGrib(t, rain.get(t) ?? []) };
+  };
+  return { fetchBytes, calls };
+};
+
+await test('recorder: radar over the circuit every two minutes; a missing scan stays missing; the readout, the file and the post-race file follow it', async () => {
+  const uninterrupted = JSON.parse(readFileSync(join(weatherMinutePaths(join(tmp, 'rec'), {}).recordedDir, 'session_indy_nxt_2027_6983.json'), 'utf8'));
+  const caseRoot = join(tmp, 'rec-radar');
+  const paths = weatherMinutePaths(caseRoot, {});
+  const clock = { now: Date.parse('2027-03-07T14:00:05Z') };
+  const net = syntheticNetwork(clock);
+  const footprints = readFootprints(root);
+  const footprint = footprintFor(footprints, 'track_streets_of_st_petersburg');
+  const T = (hhmm) => Date.parse(`2027-03-07T${hhmm}:00Z`);
+  // a shower over the circuit, scans 15:30-15:38: 4, 4 and 5 mm/h in its three cells (KSPG shares the last)
+  const shower = footprint.cells.map((c, i) => ({ row: c.row, col: c.col, value: i === 2 ? 5 : 4 }));
+  const rain = new Map(['15:30', '15:32', '15:34', '15:36', '15:38'].map((t) => [T(t), shower]));
+  const absent = new Set([T('15:20'), T('15:22')]);
+  const bucket = radarArchive(clock, { rain, absent });
+  const session = { eventId: '5577', eventSessionId: '6983', eventName: 'Streets of St. Petersburg', sessionName: 'Race', name: 'Race' };
+  const recorder = createWeatherRecorder({
+    root: caseRoot,
+    paths,
+    venues,
+    footprints,
+    nowMs: () => clock.now,
+    fetchText: net.fetchText,
+    fetchBytes: bucket.fetchBytes,
+    readRunnerStatus: async () => ({ phase: 'IDLE', upcomingSessions: [{ ...session, startsAt: '2027-03-07T15:05:00.000Z', endsAt: '2027-03-07T16:00:00.000Z' }] }),
+    readRunnerEvents: async () => (clock.now >= Date.parse('2027-03-07T16:02:00Z') ? [{ at: '2027-03-07T16:02:00.000Z', type: 'session_boundary', action: 'cooldown_started', session }] : []),
+    loadCalendar: async () => calendar,
+    loadAnnounced: async () => announced
+  });
+  let mid = null;
+  for (let i = 0; i < 400; i += 1) {
+    const result = await recorder.tick();
+    if (!mid && clock.now >= T('15:37')) mid = result.now;
+    if (recorder.archive.getSession('session_indy_nxt_2027_6983')?.state === 'recorded') break;
+    clock.now += 60_000;
+  }
+  const recorded = JSON.parse(readFileSync(join(paths.recordedDir, 'session_indy_nxt_2027_6983.json'), 'utf8'));
+  assert.deepEqual(validateWeatherMinuteFile(recorded), []);
+  assert.deepEqual(Object.keys(recorded).slice(-3), ['generatedBy', 'radar', 'minutes']);
+  // the radar changes the rain and nothing else
+  assert.deepEqual(recorded.wetDry, uninterrupted.wetDry, 'the wet or dry call does not move');
+  assert.equal(JSON.stringify(recorded.minutes.map(stripRadarMinute)), JSON.stringify(uninterrupted.minutes), 'without its radar fields, every minute is the one recorded without radar');
+  const minute = (hhmm) => recorded.minutes.find((m) => m.t === `2027-03-07T${hhmm}Z`);
+  assert.deepEqual(recorded.radar.scans.filter((x) => x.status === 'absent').map((x) => x.t), ['2027-03-07T15:20Z', '2027-03-07T15:22Z']);
+  for (const t of ['15:20', '15:21']) assert.notEqual(minute(t).precipSrc, 'radar_mrms', `${t}: two scans missing, nothing filled in`);
+  assert.equal(minute('15:19').precipSrc, 'radar_mrms');
+  assert.equal(minute('15:22').precipSrc, 'radar_mrms', 'an even minute whose scan is missing takes the next');
+  assert.deepEqual([minute('15:33').radarMmH, minute('15:33').radarMaxMmH, minute('15:33').precipMm], [4.33, 5, 0.072]);
+  assert.equal(recorded.summary.radar.firstRain, '2027-03-07T15:29Z');
+  assert.equal(recorded.summary.radar.rainMinutes, 10);
+  assert.equal(recorded.summary.radar.call, 'mixed', 'dry at the green flag, then 0.72 mm');
+  assert.ok(recorded.sources.some((x) => x.id === 'radar_mrms'));
+  assert.ok(recorded.generatedBy.inputs.some((x) => x.source === 'mrms_preciprate:track_streets_of_st_petersburg' && x.absent === 2));
+  // the readout mid-shower
+  assert.equal(mid.readings.rain.radar.tier, 'measured_radar');
+  assert.equal(mid.readings.rain.radar.mmPerHour, 4.33);
+  assert.equal(mid.readings.rain.radar.stale, false);
+  assert.ok(mid.readings.rain.radar.ageS >= 165 && mid.readings.rain.radar.ageS <= 240, `${mid.readings.rain.radar.ageS} s`);
+  // politeness: never before a scan can exist, and few retries
+  assert.ok(bucket.calls.every((c) => c.at >= c.t + 165_000), 'no scan asked for before it can be in the bucket');
+  const scansWanted = recorded.radar.scans.length;
+  // each scan once, plus a missing scan retried each minute until it is 20 minutes old
+  assert.ok(bucket.calls.length <= scansWanted + 2 * 19, `${bucket.calls.length} fetches for ${scansWanted} scans`);
+  recorder.close();
+
+  // after the session: every scan fetched again from the archive; one unreachable comes from the recorder's archive
+  const archive = openWeatherArchive(paths.sqlitePath, { readOnly: true });
+  const sessions = archive.listSessions();
+  const closedMs = core.msOfMinute(sessions[0].plan.rowsEnd + 30);
+  const venue = venues.find((v) => v.trackId === 'track_streets_of_st_petersburg');
+  const after = radarArchive({ now: closedMs }, { rain, absent, unreachable: new Set([T('15:34')]) });
+  const saved = [];
+  const final = await finalizeSession({ plan: sessions[0].plan, venue, archive, attempt: 0, fetchText: net.fetchText, nowMs: closedMs, radar: { footprint, fetchBytes: after.fetchBytes, saveScans: (entries) => (saved.push(...entries), ['data/career/raw/weather/mrms-preciprate/track_streets_of_st_petersburg/2027-03-07.json']) } });
+  assert.deepEqual(final.faults, []);
+  assert.equal(JSON.stringify(final.file.radar.scans), JSON.stringify(recorded.radar.scans), 'the archive gives the scans the recorder read');
+  assert.equal(JSON.stringify(final.file.minutes), JSON.stringify(recorded.minutes));
+  const input = final.file.generatedBy.inputs.find((x) => x.source === 'mrms_preciprate');
+  assert.deepEqual([input.failed, input.fromRecorder, input.absent], [1, 1, 2]);
+  assert.equal(saved.length, scansWanted - 1, 'every scan fetched is saved as an extract');
+  assert.ok(saved.every((e) => e.absent || (e.sha256 && e.key && e.values.length === footprint.cells.length)));
+  // no radar for the post-race job means the airport file, as before
+  const plain = await finalizeSession({ plan: sessions[0].plan, venue, archive, attempt: 0, fetchText: net.fetchText, nowMs: closedMs });
+  assert.equal(plain.file.radar, undefined);
+  assert.equal(JSON.stringify(plain.file.minutes), JSON.stringify(uninterrupted.minutes));
+  archive.close();
+});
+
+await test('the readout: a radar scan is stale after ten minutes', () => {
+  const radar = (observedAt) => ({
+    schema: 'brycecast.weather-now.v1',
+    active: true,
+    generatedAt: '2027-03-07T15:36:30.000Z',
+    readings: { air: null, track: null, wind: null, rain: { reported: null, modeled: null, radar: { mmPerHour: 4.33, maxMmPerHour: 5, cells: 3, status: 'ok', src: 'mrms_preciprate', tier: 'measured_radar', observedAt, ageS: 0, stale: false } } }
+  });
+  const now = Date.parse('2027-03-07T15:37:00Z');
+  assert.equal(ageNowPayload(radar('2027-03-07T15:30Z'), now).readings.rain.radar.stale, false);
+  assert.equal(ageNowPayload(radar('2027-03-07T15:30Z'), now).readings.rain.radar.ageS, 420);
+  assert.equal(ageNowPayload(radar('2027-03-07T15:26Z'), now).readings.rain.radar.stale, true);
+  assert.equal('radar' in ageNowPayload({ ...radar('2027-03-07T15:30Z'), readings: { rain: { reported: null, modeled: null } } }, now).readings.rain, false, 'an older payload without radar stays without');
 });
 
 rmSync(tmp, { recursive: true, force: true });

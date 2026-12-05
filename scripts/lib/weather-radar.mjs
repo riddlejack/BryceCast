@@ -169,6 +169,35 @@ export const fetchScans = async ({ footprint, times, fetchBytes = defaultFetchBy
   return { got, failed };
 };
 
+/* ---------------------------------------------------------------- scans the recorder archived (2027 on) */
+
+/** The recorder archive's endpoint for a track's radar scans: each payload is one scan entry as JSON (never GRIB). */
+export const radarEndpoint = (trackId) => `mrms_preciprate:${trackId}`;
+
+/** A fetched scan entry (fetchScan's shape) as a file's scan. */
+export const scanOfEntry = (entry) => (entry.absent ? absentScan(entry.t) : scanFigures(entry.t, entry.values));
+
+/** Scan entries (any order, possibly repeated) as the sorted scans of a file, the last entry for a time winning. */
+export const scansOfEntries = (entries) => {
+  const byT = new Map();
+  for (const e of entries) byT.set(e.t, e);
+  return [...byT.keys()].sort().map((t) => scanOfEntry(byT.get(t)));
+};
+
+/** The scan entries a recorder archive holds for a track (optionally one venue weekend's), by time. */
+export const recordedScanEntries = (archive, trackId, venueKey = null) => {
+  const byT = new Map();
+  for (const payload of archive.payloadsFor({ endpointId: radarEndpoint(trackId), ...(venueKey ? { venueKey } : {}) })) {
+    try {
+      const e = JSON.parse(payload.text);
+      if (e && typeof e.t === 'string') byT.set(e.t, e);
+    } catch {
+      /* a payload that is not an entry is skipped */
+    }
+  }
+  return byT;
+};
+
 /* ---------------------------------------------------------------- minutes */
 
 const RADAR_KEYS = ['radarMmH', 'radarMaxMmH', 'precipFallbackMm', 'precipFallbackSrc'];

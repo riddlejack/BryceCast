@@ -20,8 +20,15 @@
 //     analysis fetched (data/career/raw/weather/iem-asos-metar/): the nearest report within five minutes, the nearest
 //     airport first.
 //   - wetDry and summary, computed by scripts/lib/weather-minute.mjs.
+//   - radar rain over the circuit (scripts/lib/weather-radar.mjs): every minute a NOAA MRMS PrecipRate scan covers
+//     takes the radar's rain over the track's footprint (precipSrc radar_mrms), with 08's airport or HRRR value kept
+//     as precipFallbackMm/precipFallbackSrc; the scans go into the file's `radar` block. Read from the extracts
+//     scripts/backfill-mrms-radar.mjs saved (data/career/raw/weather/mrms-preciprate/, git-ignored). wetDry is
+//     computed from the fallback values, before the radar, and the run fails if the radar would move it.
 //
 //   node scripts/build-weather-minute.mjs               build every file, the index and the sky check
+//   node scripts/build-weather-minute.mjs --no-radar    the same without the radar (a file lacking extracts is a fault
+//                                                       otherwise)
 //   node scripts/build-weather-minute.mjs --index-only  rebuild the index from the files present
 //
 // BRYCECAST_WEATHER_MINUTE_TABLE overrides the minute table's path. Nothing here fetches.
@@ -50,6 +57,7 @@ import {
   validateWeatherMinuteFile,
   wetDryFromMinutes
 } from './lib/weather-minute.mjs';
+import { footprintFor, readFootprints, scansFromExtracts, withRadar } from './lib/weather-radar.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const lane = join(root, 'analysis/performance-throughlines');
@@ -275,6 +283,7 @@ const main = () => {
   };
 
   mkdirSync(outDir, { recursive: true });
+  const footprints = readFootprints(root);
   const faults = [];
   const consistency = { sessionsChecked: 0, maxAbsDiff: 0, worst: null };
   const sky = { minutes: 0, clearSkyIndex: { agree: 0, n: 0 }, kastenCzeplak: { agree: 0, n: 0 }, hrrrHourly: { agree: 0, n: 0 }, ecmwfHourly: { agree: 0, n: 0 }, byYear: {} };
@@ -542,9 +551,18 @@ const main = () => {
       },
       minutes
     };
-    const problems = validateWeatherMinuteFile(file);
+    // ---- radar rain over the circuit, where the archive's scans cover the minutes
+    let out = file;
+    if (!process.argv.includes('--no-radar')) {
+      const footprint = footprintFor(footprints, track.id);
+      const radar = footprint && scansFromExtracts(root, footprint, Date.parse(minutes[0].t), Date.parse(minutes.at(-1).t));
+      if (!footprint) faults.push(`${sid}: no radar footprint for ${track.id} (node scripts/build-mrms-footprints.mjs)`);
+      else if (radar.missing.length) faults.push(`${sid}: ${radar.missing.length} radar scans not extracted (first ${radar.missing[0]}); run node scripts/backfill-mrms-radar.mjs, or build with --no-radar`);
+      else out = withRadar({ file, footprint, scans: radar.scans, inputs: { extracts: radar.files }, summarize: summarizeWeatherMinutes, wetDryOf: wetDryFromMinutes, sourcesTable: WEATHER_MINUTE_SOURCES });
+    }
+    const problems = validateWeatherMinuteFile(out);
     if (problems.length) faults.push(...problems.slice(0, 3));
-    writeFileSync(join(outDir, `${sid}.json`), serialize(file));
+    writeFileSync(join(outDir, `${sid}.json`), serialize(out));
     written += 1;
 
     // ---- the races where the weather moved most (for the film; reported, not shown)

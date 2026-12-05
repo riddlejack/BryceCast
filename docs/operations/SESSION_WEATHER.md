@@ -27,6 +27,7 @@ as `trackside_sensor` instead. Nothing scrapes anything.
 | What | Source | Cadence | Latency |
 | --- | --- | --- | --- |
 | Air, dew point, wind, gusts, present weather, sky | METAR and specials, the venue's two nearest airports, via IEM `asos.py` (report types 1, 3, 4) | every 3 min per station | about 11 min after observation (measured 2026-12-04) |
+| Rain over the circuit | NOAA MRMS `PrecipRate` (radar, 0.01° grid) over the track's cells (`data/weather/mrms-track-footprints.json`), from the public AWS Open Data bucket `noaa-mrms-pds` | a scan every 2 min; checked each tick | 159-166 s after the scan's time (measured 2026-12-05, the bucket and `mrms.ncep.noaa.gov` alike), so the newest is 3-4 min old |
 | Sun, cloud, rain rate, minutes between reports | NOAA HRRR 15-minute output at the track, Open-Meteo forecast API (`gfs_hrrr`) | every 15 min | the current run |
 | One-minute airport data | NOAA NCEI ASOS one-minute, via IEM `asos1min` | after the session only | archive, typically 12 to 45 days |
 | Track temperature | surface model; trackside sensors only through `BRYCECAST_TRACKSIDE_W_LOG` | every minute | none |
@@ -34,6 +35,21 @@ as `trackside_sensor` instead. Nothing scrapes anything.
 Every value keeps the source it actually came from. A minute filled from HRRR
 before the airport report arrived is rewritten when the report lands, and again
 in the final file when the one-minute data lands.
+
+**Radar.** Each tick the recorder asks the bucket for every two-minute scan the
+session's file can draw on that is at least 165 s old and not yet held, newest
+first, at most 8 at a time. Each scan (about 500 KB of GRIB2) is read in memory
+with `scripts/lib/mrms.mjs` (Node's zlib, no other dependency) and dropped; only
+the track's and the airports' cell values, the key and the file's sha256 go into
+the archive (endpoint `mrms_preciprate:<trackId>`). A scan the bucket does not
+have is asked for again each minute until it is 20 minutes old, then recorded
+as absent; nothing is ever filled in for it. A minute takes the scan nearest its
+middle within 90 seconds (`radar_mrms`), with the airport or HRRR value kept
+beside it, so the rain on the Live screen and in the file is the radar's over the
+track as soon as a scan lands, and the airport's or HRRR's until then. The wet
+or dry call still reads the airport and HRRR values only
+([WEATHER_MINUTE_FORMAT.md](../data/WEATHER_MINUTE_FORMAT.md)). About 40 scans,
+20 MB, per session.
 
 ## How one session flows
 
@@ -57,7 +73,11 @@ in the final file when the one-minute data lands.
    its own by postrace-auto when only a re-fetch is due) writes
    `public/data/weather-minute/<sessionId>.json` at once from the full METAR
    record and archived HRRR, then retries on days 3, 7, 14, 21, 30, 45 and 60
-   for the one-minute data. It stops when the nearest station covers 99% of
+   for the one-minute data. Each attempt also fetches every radar scan the
+   file's minutes can draw on from the archive bucket (a scan it cannot reach
+   comes from the recorder's archive) and saves their cells as extracts under
+   `data/career/raw/weather/mrms-preciprate/`, as the 2024-2026 files have
+   them. It stops when the nearest station covers 99% of
    the minutes, or after day 60, and the file says which. A race the career
    dataset holds with its result gets the race record's window (green to
    checkered), as the 2024-2026 files do. Every file passes the format's
@@ -71,7 +91,7 @@ Under `data/live/weather-minute/` (or `BRYCECAST_WEATHER_MINUTE_DIR`):
 `now.json`, `live/`, `recorded/`, `weather-recorder-status.json`,
 `weather-recorder-events.jsonl`, and the lock. The post-race job keeps its
 ledger at `analysis/weather-minute/output/ledger.json` and raw responses under
-`data/career/raw/weather/`.
+`data/career/raw/weather/` (radar: per-cell extracts, never GRIB).
 
 | Variable | Default | Use |
 | --- | --- | --- |
@@ -81,8 +101,10 @@ ledger at `analysis/weather-minute/output/ledger.json` and raw responses under
 | `BRYCECAST_TRACKSIDE_W_LOG` | unset | a licensed `$W` log, if one exists |
 
 API: `/api/weather/now` (re-aged on every request; a value is stale after 30
-minutes for an airport, 45 for the model, 3 for trackside, and everything is
-stale when the recorder has not written for 3 minutes) and
+minutes for an airport, 45 for the model, 3 for trackside, 10 for a radar scan
+(`readings.rain.radar`, aged from the scan's time: two or three scans in a row
+did not come), and everything is stale when the recorder has not written for 3
+minutes) and
 `/api/weather/minute?sessionId=...` (the site's file, else `recorded/`, else
 `live/`).
 
@@ -93,7 +115,9 @@ coordinates and two nearest airports.
 ## Testing
 
 - `npm run test:weather-live`: the recorder, sources, post-race ladder and
-  format on fixtures.
+  format on fixtures, and the radar on synthetic MRMS scans (a GRIB2/PNG file
+  built in the test, a shower, two missing scans, one unreachable after the
+  race).
 - `npm run weather:minute:replay -- --source-root <checkout with 08's raw
   weather>`: replays Nashville 2026 and Barber 2025 on a fake clock through
   the real recorder and post-race job, and compares with 08 and with the
@@ -131,3 +155,13 @@ None of this has been done.
 - The live HRRR values are a forecast; the final file uses the archived run.
 - METARs arrive about 11 minutes late, so the newest minutes are HRRR until
   they land; the card shows each value's age.
+- Radar rain is an estimate from reflectivity (MRMS blends radars, gauges and
+  models), not a gauge reading. A cell is about 1.1 by 0.9 km; the footprint's
+  mean over 1 to 6 cells can miss a shower narrower than the circuit or put rain
+  on a track where it fell on the infield. The wettest cell is kept beside the
+  mean (`radarMaxMmH`).
+- A scan that never reaches the bucket leaves its minutes on the airport or
+  HRRR value; the 2024-2026 archive lacks 17 of 14,288 scans the files needed.
+- Radar can see rain aloft that evaporates before the ground (virga), and
+  ground clutter can show a trace; the product's step is 0.1 mm/h, and a minute
+  counts as radar rain from 0.1 mm/h.

@@ -14,6 +14,12 @@
  *              plus NOAA's one-minute ASOS data via IEM. NCEI publishes it
  *              monthly, so it typically lands between day 14 and day 45.
  *
+ * Radar rain over the circuit comes from the MRMS archive at every attempt:
+ * every two-minute scan the minutes can draw on, fetched again (injected
+ * `fetchBytes`), its cells saved as the git-ignored extracts the 2024-2026 files
+ * use; a scan the fetch cannot reach falls back to the one the recorder
+ * archived during the session, and a scan neither has stays missing.
+ *
  * Every minute keeps the source of the value it actually holds: a METAR minute
  * stays airport_metar until a one-minute value replaces it with airport_1min.
  * The file is the site's format (docs/data/WEATHER_MINUTE_FORMAT.md), written
@@ -31,6 +37,8 @@ import * as core from './weather-minute-core.mjs';
 import { WEATHER_MINUTE_DIR } from './weather-minute.mjs';
 import { tracksideMinuteOf } from './weather-recorder.mjs';
 import * as sources from './weather-sources.mjs';
+import { MRMS_BUCKET, MRMS_PREFIX } from './mrms.mjs';
+import { RADAR_RAW_REL, defaultFetchBytes, fetchScans, recordedScanEntries, scanTimesFor, scansOfEntries } from './weather-radar.mjs';
 
 export const LEDGER_SCHEMA = 'brycecast.weather-minute-ledger.v1';
 export const REFETCH_LADDER_DAYS = [3, 7, 14, 21, 30, 45, 60];
@@ -145,10 +153,13 @@ export const archivedTrackside = (archive, plan) => {
 
 /**
  * Build one session's final file (attempt `attempt`). Network access is the
- * injected `fetchText`; raw responses go through `saveRaw`. Returns the file,
- * the ledger attempt record and the coverage it reached.
+ * injected `fetchText` (and `radar.fetchBytes`); raw responses go through
+ * `saveRaw`. `radar` is `{ footprint, fetchBytes, saveScans }` (saveScans
+ * writes the extracts; scripts/lib/weather-radar.mjs saveExtractScans), or
+ * null for no radar. Returns the file, the ledger attempt record and the
+ * coverage it reached.
  */
-export const finalizeSession = async ({ plan, venue, archive, attempt, fetchText = sources.fetchText, nowMs = Date.now(), saveRaw = null, closeAfterMin = 30, raceRecordFor = null }) => {
+export const finalizeSession = async ({ plan, venue, archive, attempt, fetchText = sources.fetchText, nowMs = Date.now(), saveRaw = null, closeAfterMin = 30, raceRecordFor = null, radar = null }) => {
   const frame = plan.frame ?? core.weekendFrame([plan.dateLocal], plan.timezone);
   const inputs = [];
   const fetchValid = async (kind, url, validate) => {
@@ -225,24 +236,47 @@ export const finalizeSession = async ({ plan, venue, archive, attempt, fetchText
   // record's window, as the 2024-2026 files do, where the recorded rows cover it.
   let raceRecord = raceRecordFor?.(plan) ?? null;
   if (raceRecord && (!rows.length || raceRecord.startMinute < rows[0]._.minute || raceRecord.endMinute > rows.at(-1)._.minute + 1)) raceRecord = null;
-  const { file, faults } = contract.buildContractFile({
-    plan,
-    venue,
-    rows,
-    airports,
-    raceRecord,
-    generatedBy: {
-      script: 'scripts/weather-minute-postrace.mjs',
-      state,
-      revision: attempt + 1,
-      generatedAt: iso(nowMs),
-      oneMinute: { primaryPct: primaryOneMinPct, anyPct: anyOneMinPct, completeAtPct: ONE_MIN_COMPLETE_PCT },
-      trackside: trackRecords.length
-        ? { present: true, records: trackRecords.length, source: 'racetools_trackside' }
-        : { present: false, note: 'No trackside weather record was recorded for this session; track temperature is the surface model.' },
-      inputs
-    }
-  });
+  const build = (radarArg) =>
+    contract.buildContractFile({
+      plan,
+      venue,
+      rows,
+      airports,
+      raceRecord,
+      radar: radarArg,
+      generatedBy: {
+        script: 'scripts/weather-minute-postrace.mjs',
+        state,
+        revision: attempt + 1,
+        generatedAt: iso(nowMs),
+        oneMinute: { primaryPct: primaryOneMinPct, anyPct: anyOneMinPct, completeAtPct: ONE_MIN_COMPLETE_PCT },
+        trackside: trackRecords.length
+          ? { present: true, records: trackRecords.length, source: 'racetools_trackside' }
+          : { present: false, note: 'No trackside weather record was recorded for this session; track temperature is the surface model.' },
+        inputs
+      }
+    });
+  let { file, faults } = build(null);
+  // radar: every scan the file's minutes can draw on, from the archive bucket; the recorder's own where a fetch fails
+  if (radar?.footprint && file.minutes.length) {
+    const times = scanTimesFor(Date.parse(file.minutes[0].t), Date.parse(file.minutes.at(-1).t));
+    const { got, failed } = await fetchScans({ footprint: radar.footprint, times, fetchBytes: radar.fetchBytes ?? defaultFetchBytes, concurrency: 8, nowMs: () => nowMs });
+    const recorded = recordedScanEntries(archive, venue.trackId);
+    const fromRecorder = failed.map((miss) => recorded.get(miss.t)).filter(Boolean);
+    const saved = got.length ? radar.saveScans?.(got) ?? [] : [];
+    inputs.push({
+      source: 'mrms_preciprate',
+      url: `${MRMS_BUCKET}/${MRMS_PREFIX}`,
+      retrievedAt: iso(nowMs),
+      scans: got.filter((e) => !e.absent).length,
+      absent: got.filter((e) => e.absent).length,
+      failed: failed.length,
+      fromRecorder: fromRecorder.length,
+      ...(saved.length ? { extracts: saved.map((path) => (path.includes(RADAR_RAW_REL) ? path.slice(path.indexOf(RADAR_RAW_REL)) : path)) } : {}),
+      ...(failed.length ? { note: `${failed.length} scan(s) unreachable (first ${failed[0].t}: ${failed[0].error}); ${fromRecorder.length} taken from the recorder's archive` } : {})
+    });
+    ({ file, faults } = build({ footprint: radar.footprint, scans: scansOfEntries([...got, ...fromRecorder]) }));
+  }
   const closedMs = core.msOfMinute(plan.rowsEnd + closeAfterMin);
   const nextAttempt = state === 'final' || state === 'final_without_one_minute' ? null : iso(attemptDueAt(closedMs, attempt + 1));
   return {
