@@ -795,7 +795,8 @@ if (badUnclassifiedDates.length) fail(`careerLab.unclassifiedRaces raceDate must
   }
   const skies = new Set(['clear', 'partly', 'overcast', 'rain', 'storm']);
   const wetDries = new Set(['wet', 'dry', 'mixed', null]);
-  const wetDrySources = new Set(['series_report', 'observed', 'reanalysis', null]);
+  const wetDrySources = new Set(['series_report', 'observed', 'reanalysis', 'measured', 'hrrr', null]);
+  const minuteSources = new Set(['trackside', 'airport_1min', 'airport_metar', 'hrrr_15min', 'hrrr_hourly', 'model_venue_adj', 'model_physics']);
   const isWindowTime = (value) => /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(String(value ?? ''));
   for (const [sessionId, row] of Object.entries(raceWeather)) {
     if (row.sessionId !== sessionId) fail(`careerLab.raceWeather key ${sessionId} carries sessionId ${row.sessionId}.`);
@@ -808,7 +809,22 @@ if (badUnclassifiedDates.length) fail(`careerLab.unclassifiedRaces raceDate must
     if (row.wetDrySource === 'reanalysis' && row.wetDry === 'mixed') fail(`careerLab.raceWeather ${sessionId}: the reanalysis never calls a race mixed.`);
     if (row.wetDrySource === 'series_report' && !row.seriesReport) fail(`careerLab.raceWeather ${sessionId} cites a series report it does not carry.`);
     if (row.wetDrySource === 'observed' && !(row.observed?.evidence ?? []).some((item) => item.url)) fail(`careerLab.raceWeather ${sessionId} makes an observed call with no cited evidence.`);
-    if (row.source?.tier !== 'modelled' || !/Open-Meteo/.test(row.source?.name ?? '')) fail(`careerLab.raceWeather ${sessionId} must label the reanalysis as modelled Open-Meteo.`);
+    /* INDY NXT races are minute by minute: every value names its source, the file the replay loads exists, and the
+     * hourly model's figures stay beside them. Every other race keeps the hourly model, labelled as such. */
+    if (row.grain === 'minute') {
+      const m = row.minute;
+      if (!sessionId.startsWith('session_indy_nxt_')) fail(`careerLab.raceWeather ${sessionId} has minute weather outside INDY NXT.`);
+      if (!m || !/^data\/weather-minute\/session_[a-z0-9_]+\.json$/.test(m.file ?? '') || !fs.existsSync(path.join(repoRoot, 'public', m.file))) fail(`careerLab.raceWeather ${sessionId} names no minute file the site serves.`);
+      if (!['measured', 'modelled'].includes(row.source?.tier) || !/Minute by minute/.test(row.source?.name ?? '')) fail(`careerLab.raceWeather ${sessionId} must label its minute source.`);
+      if (!['wetDry', 'wetDrySource', 'tempC', 'windKph', 'source'].every((key) => key in (row.hourly ?? {})) || row.hourly.source?.tier !== 'modelled' || !/Open-Meteo/.test(row.hourly.source?.name ?? '')) fail(`careerLab.raceWeather ${sessionId} must keep the hourly model beside its minute figures.`);
+      for (const snap of [m?.start, m?.end]) {
+        for (const key of ['airSrc', 'trackSrc', 'windSrc', 'precipSrc', 'skySrc']) {
+          if (snap?.[key] != null && !minuteSources.has(snap[key])) fail(`careerLab.raceWeather ${sessionId} minute ${key} ${snap[key]} is not a known source.`);
+        }
+      }
+      if (row.wetDrySource === 'measured' && !['airport_1min', 'airport_metar'].includes(m?.wetDry?.source)) fail(`careerLab.raceWeather ${sessionId} calls a measured wet/dry the minute file does not.`);
+    } else if (row.source?.tier !== 'modelled' || !/Open-Meteo/.test(row.source?.name ?? '')) fail(`careerLab.raceWeather ${sessionId} must label the reanalysis as modelled Open-Meteo.`);
+    if (['measured', 'hrrr'].includes(row.wetDrySource) && row.grain !== 'minute') fail(`careerLab.raceWeather ${sessionId} makes a minute wet/dry call without minute weather.`);
     for (const key of ['rainMm', 'cloudPct', 'windKph', 'gustKph', 'tempC']) {
       if (row[key] !== null && !Number.isFinite(row[key])) fail(`careerLab.raceWeather ${sessionId}.${key} must be a number or null.`);
     }

@@ -22,6 +22,12 @@
 //   - otherwise wet or dry comes from the reanalysis rain in the window, and is
 //     labelled as such. Reanalysis is modelled, never observed.
 //
+// INDY NXT races (2024 on) are minute by minute instead: their headline figures and wet or dry call come from the
+// minute weather files (public/data/weather-minute/<sessionId>.json, scripts/build-weather-minute.mjs; the trackside
+// sensors, the nearest airport's one-minute data and reports, and NOAA HRRR), and the hourly model's values are kept
+// beside them under `hourly`. analysis/career-weather/output/MINUTE_VS_HOURLY.md lists every race where the two
+// disagree. Every other series keeps the hourly model average.
+//
 // The canonical dataset is not modified: several producers key weather rows by
 // session, so a modelled row there could displace an official report. Raw
 // responses are cached under data/career/raw/weather/open-meteo/career/ (INDY NXT
@@ -35,11 +41,13 @@
 //
 //   node scripts/build-career-race-weather.mjs            # cache first
 //   node scripts/build-career-race-weather.mjs --refresh  # refetch every day
+import { existsSync, readFileSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { clockFaults, loadArchiveDay, loadHours, rainFaults, skyFromRain, utcMsToLocal, windowStamps, zoneOffsetSeconds } from './lib/open-meteo-archive.mjs';
 import { BRYCE, raceWindow } from './lib/race-window.mjs';
+import { WEATHER_MINUTE_DIR, validateWeatherMinuteFile } from './lib/weather-minute.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = dirname(__dirname);
@@ -51,6 +59,8 @@ const outputPath = join(root, 'analysis/career-weather/output/race-weather.json'
 // official series report. They outrank the reanalysis; a series report outranks them.
 const observedCallsPath = join(root, 'analysis/career-weather/data/observed_calls.json');
 const reportPath = join(root, 'data/career/reports/career-race-weather-report.json');
+const minuteDir = join(root, WEATHER_MINUTE_DIR);
+const diffPath = join(root, 'analysis/career-weather/output/MINUTE_VS_HOURLY.md');
 const refresh = process.argv.includes('--refresh');
 const REQUEST_GAP_MS = 400;
 
@@ -73,6 +83,40 @@ const hourlyVariables = [
 ];
 
 const SOURCE_NAME = "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modeled, hourly)";
+const MINUTE_SOURCE_NAME =
+  'Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)';
+// The minute file's wet or dry source, in the race record's terms.
+const MINUTE_WET_DRY_SOURCE = { series_report: 'series_report', airport_1min: 'measured', airport_metar: 'measured', hrrr_15min: 'hrrr' };
+// What the race page and replay need from a minute file; the replay loads the file itself for the minutes.
+const minuteBlock = (file) => {
+  const s = file.summary;
+  const pick = (o, keys) => Object.fromEntries(keys.map((k) => [k, o?.[k] ?? null]));
+  return {
+    file: `data/weather-minute/${file.sessionId}.json`,
+    window: { start: file.window.start, end: file.window.end },
+    timezone: file.timezone,
+    stations: file.stations.filter((st) => st.role !== 'model').map((st) => pick(st, ['id', 'name', 'distanceKm', 'role'])),
+    start: s.start,
+    end: s.end,
+    air: s.air,
+    rh: s.rh,
+    track: pick(s.track, ['meanC', 'minC', 'maxC', 'basis', 'src']),
+    wind: s.wind,
+    precip: s.precip,
+    sky: pick(s.sky, ['category', 'minutes', 'airportCover', 'src']),
+    coverage: s.coverage,
+    wetDry: Object.fromEntries(Object.entries(pick(file.wetDry, ['call', 'source', 'words', 'station', 'rainMinutes', 'mm'])).filter(([, v]) => v !== null))
+  };
+};
+const readMinuteFile = (sessionId) => {
+  const path = join(minuteDir, `${sessionId}.json`);
+  if (!existsSync(path)) return null;
+  const file = JSON.parse(readFileSync(path, 'utf8'));
+  const problems = validateWeatherMinuteFile(file);
+  if (problems.length) throw new Error(`${relative(root, path)}: ${problems[0]} (npm run career:weather-minute:check)`);
+  return file;
+};
+const angleDiff = (a, b) => (a === null || b === null ? null : Math.abs(((a - b + 540) % 360) - 180));
 const WET_MM = 0.5;
 
 const readJson = async (path) => JSON.parse(await readFile(path, 'utf8'));
@@ -168,6 +212,56 @@ const seriesWetDry = (value) => {
 // in the hours before the start only lowered agreement, so the model says wet
 // or dry, never mixed.
 const reanalysisWetDry = (rainMm) => (rainMm >= WET_MM ? 'wet' : 'dry');
+
+/** analysis/career-weather/output/MINUTE_VS_HOURLY.md: every minute race whose call changed, or whose temperature,
+ *  wind or wind direction moved past 2 degC, 5 km/h or 45 degrees from the hourly model's figure. */
+const writeDiff = async (records, observedCalls) => {
+  const rows = records.filter((r) => r.grain === 'minute');
+  const LIMIT = { tempC: 2, windKph: 5, dirDeg: 45 };
+  const lines = [];
+  let calls = 0;
+  let temps = 0;
+  let winds = 0;
+  let dirs = 0;
+  const listed = [];
+  for (const r of rows) {
+    const h = r.hourly;
+    const dT = r.tempC !== null && h.tempC !== null ? round(r.tempC - h.tempC, 1) : null;
+    const dW = r.windKph !== null && h.windKph !== null ? round(r.windKph - h.windKph, 1) : null;
+    const dD = angleDiff(r.windFromDeg, h.windFromDeg);
+    const callChanged = r.wetDry !== h.wetDry;
+    const flags = [];
+    if (callChanged) (flags.push('call'), (calls += 1));
+    if (dT !== null && Math.abs(dT) > LIMIT.tempC) (flags.push('temperature'), (temps += 1));
+    if (dW !== null && Math.abs(dW) > LIMIT.windKph) (flags.push('wind'), (winds += 1));
+    if (dD !== null && dD > LIMIT.dirDeg) (flags.push('direction'), (dirs += 1));
+    if (flags.length) listed.push({ r, h, dT, dW, dD, flags, callChanged });
+  }
+  const fmt = (v, unit = '') => (v === null || v === undefined ? '–' : `${v}${unit}`);
+  const signed = (v, unit) => (v === null ? '–' : `${v > 0 ? '+' : ''}${v}${unit}`);
+  const callText = (call, src) => `${call ?? '–'} (${src ?? '–'})`;
+  lines.push('# INDY NXT race weather: minute by minute against the hourly model');
+  lines.push('');
+  lines.push('Generated by `scripts/build-career-race-weather.mjs`. For every INDY NXT race the race record now takes its figures from the minute file (`public/data/weather-minute/`); this table lists each race where that changes the wet or dry call, or moves the mean air temperature by more than 2 °C, the mean wind by more than 5 km/h or the mean wind direction by more than 45° from the hourly ECMWF IFS figure the site showed before. Both cover the same race window (green flag to checkered flag).');
+  lines.push('');
+  lines.push(`**Headline:** ${rows.length} races. Wet or dry call changed: ${calls}. Temperature more than 2 °C apart: ${temps}. Wind more than 5 km/h apart: ${winds}. Direction more than 45° apart: ${dirs}. ${listed.length} races listed.`);
+  lines.push('');
+  lines.push('The hourly call was the observed call (station and race reports) where one existed, else the model. The minute call is measured at the nearest airport (`measured`), else HRRR. Direction differences in light wind (under about 8 km/h) are large and mean little.');
+  lines.push('');
+  lines.push('| Race | Call: hourly → minute | Air °C: hourly → minute | Wind km/h: hourly → minute | From °: hourly → minute | Why listed |');
+  lines.push('| --- | --- | --- | --- | --- | --- |');
+  for (const { r, h, dT, dW, dD, flags, callChanged } of listed) {
+    const call = callChanged ? `**${callText(h.wetDry, h.wetDrySource)} → ${callText(r.wetDry, r.wetDrySource)}**` : `${r.wetDry} (both)`;
+    lines.push(`| ${r.sessionId} (${r.window.start.slice(0, 10)}, ${r.detail.trackId.replace('track_', '')}) | ${call} | ${fmt(h.tempC)} → ${fmt(r.tempC)} (${signed(dT, '')}) | ${fmt(h.windKph)} → ${fmt(r.windKph)} (${signed(dW, '')}) | ${fmt(h.windFromDeg)} → ${fmt(r.windFromDeg)} (${fmt(dD, '°')}) | ${flags.join(', ')} |`);
+  }
+  const observedDiffer = rows.filter((r) => r.observed && r.observed.call !== r.wetDry);
+  lines.push('');
+  lines.push(`Hand-checked calls (observed_calls.json) kept beside the minute call: ${rows.filter((r) => r.observed).length}; disagreeing with it: ${observedDiffer.length}${observedDiffer.length ? ` (${observedDiffer.map((r) => r.sessionId).join(', ')})` : ''}.`);
+  lines.push('');
+  await mkdir(dirname(diffPath), { recursive: true });
+  await writeFile(diffPath, `${lines.join('\n')}`);
+  return { races: rows.length, calls, temps, winds, dirs, listed: listed.length };
+};
 
 const main = async () => {
   const generatedAt = new Date().toISOString();
@@ -355,10 +449,60 @@ const main = async () => {
     const faults = clockFaults({ kept, payloads: days.map((day) => day.payload), timezone });
     faults.push(...rainFaults({ precedingHours: rainStamps.map((row) => ({ precipitationMm: row.precipitation, weatherCode: row.weather_code })), rainMm: record.rainMm, sky }));
     if (faults.length) throw new Error(`${sessionId}: ${faults[0]}`);
-    records.push(record);
+
+    // INDY NXT: minute by minute where the minute file exists; the hourly model's values kept under `hourly`
+    const minuteFile = event.seriesId === 'series_indy_nxt' ? readMinuteFile(sessionId) : null;
+    let out = { ...record, grain: 'hourly' };
+    if (minuteFile) {
+      const s = minuteFile.summary;
+      const wd = minuteFile.wetDry;
+      const minuteSource = MINUTE_WET_DRY_SOURCE[wd.source] ?? null;
+      if (wd.source && !minuteSource) throw new Error(`${sessionId}: minute wet/dry source ${wd.source}`);
+      const clouds = minuteFile.minutes.filter((m) => m.inSession && Number.isFinite(m.cloudPct)).map((m) => m.cloudPct);
+      const { detail, ...hourlyHead } = record;
+      out = {
+        sessionId,
+        window: record.window,
+        grain: 'minute',
+        sky: s.sky.category,
+        wetDry: wd.call,
+        wetDrySource: minuteSource,
+        rainMm: round(s.precip.totalMm, 1),
+        cloudPct: clouds.length ? round(mean(clouds), 0) : null,
+        windKph: s.wind.meanKph,
+        gustKph: s.wind.gustMaxKph,
+        windFromDeg: s.wind.fromDeg,
+        tempC: s.air.meanC,
+        trackC: s.track.meanC,
+        source: { name: MINUTE_SOURCE_NAME, tier: s.coverage.airMeasuredPct >= 50 && s.coverage.windMeasuredPct >= 50 ? 'measured' : 'modelled', url: null },
+        seriesReport: minuteSource === 'series_report' ? record.seriesReport : null,
+        // a hand-checked call from station and race reports, kept beside the measured one
+        observed: observedCalls.has(sessionId) ? { call: observedCalls.get(sessionId).wetDry, summary: observedCalls.get(sessionId).summary, evidence: asArray(observedCalls.get(sessionId).evidence) } : null,
+        // what HRRR alone would call
+        modelWetDry: wd.modelCall ?? null,
+        minute: minuteBlock(minuteFile),
+        hourly: {
+          sky: hourlyHead.sky,
+          wetDry: hourlyHead.wetDry,
+          wetDrySource: hourlyHead.wetDrySource,
+          rainMm: hourlyHead.rainMm,
+          cloudPct: hourlyHead.cloudPct,
+          windKph: hourlyHead.windKph,
+          gustKph: hourlyHead.gustKph,
+          windFromDeg: hourlyHead.windFromDeg,
+          tempC: hourlyHead.tempC,
+          source: hourlyHead.source,
+          modelWetDry: hourlyHead.modelWetDry
+        },
+        detail
+      };
+    }
+    records.push(out);
+    report.byGrain = report.byGrain ?? {};
+    report.byGrain[out.grain] = (report.byGrain[out.grain] ?? 0) + 1;
     report.byBasis[basis] = (report.byBasis[basis] ?? 0) + 1;
-    report.byWetDrySource[wetDrySource] = (report.byWetDrySource[wetDrySource] ?? 0) + 1;
-    report.bySky[sky] = (report.bySky[sky] ?? 0) + 1;
+    report.byWetDrySource[out.wetDrySource] = (report.byWetDrySource[out.wetDrySource] ?? 0) + 1;
+    report.bySky[out.sky] = (report.bySky[out.sky] ?? 0) + 1;
   }
 
   // How far the model can be trusted: its wet or dry call on the races that
@@ -366,7 +510,7 @@ const main = async () => {
   const calibrationRows = records.filter((row) => row.wetDrySource === 'series_report');
   const calibration = { races: calibrationRows.length, agree: 0, officialWetOrMixed: 0, modelCaughtWetOrMixed: 0, officialDry: 0, modelCalledDry: 0, allDryBaselineAgree: 0, skyRainAgree: 0 };
   for (const row of calibrationRows) {
-    const model = reanalysisWetDry(row.rainMm ?? 0);
+    const model = reanalysisWetDry((row.hourly ?? row).rainMm ?? 0);
     const official = row.wetDry;
     if ((official === 'dry') === (model === 'dry')) calibration.agree += 1;
     if (official === 'dry') {
@@ -377,14 +521,21 @@ const main = async () => {
       calibration.officialWetOrMixed += 1;
       if (model !== 'dry') calibration.modelCaughtWetOrMixed += 1;
     }
-    if ((official === 'dry') === (row.sky !== 'rain' && row.sky !== 'storm')) calibration.skyRainAgree += 1;
+    const modelSky = (row.hourly ?? row).sky;
+    if ((official === 'dry') === (modelSky !== 'rain' && modelSky !== 'storm')) calibration.skyRainAgree += 1;
   }
   report.calibration = calibration;
   for (const sessionId of observedCalls.keys()) {
     const row = records.find((record) => record.sessionId === sessionId);
     if (!row) throw new Error(`observed call ${sessionId} is not a race of the record`);
+    // a minute record's measured call outranks the hand-checked one, which stays beside it; any disagreement is listed
+    if (row.grain === 'minute') {
+      if (row.observed?.call !== observedCalls.get(sessionId).wetDry) throw new Error(`observed call ${sessionId} is not kept beside the minute call`);
+      continue;
+    }
     if (row.wetDrySource !== 'observed') throw new Error(`observed call ${sessionId} is shadowed by ${row.wetDrySource}`);
   }
+  await writeDiff(records, observedCalls);
   report.rawArtifacts = [...new Set(report.rawArtifacts)].sort();
   report.records = records.length;
   const output = {
@@ -392,7 +543,7 @@ const main = async () => {
     generatedAt,
     datasetUpdatedAt: dataset.updatedAt ?? null,
     source: SOURCE_NAME,
-    grain: 'hourly (the finest the Open-Meteo historical archive serves)',
+    grain: 'hourly (the finest the Open-Meteo historical archive serves); INDY NXT races minute by minute (grain: minute)',
     rules: {
       window: 'session_sheet: the official start (actualStart, else scheduledStart) to start + the race length (winner total time, else Bryce total time, else the sheet race format, else winner laps x best lap x 1.05, else 45 min). race_day: 09:00 to 18:00 local.',
       clock: 'Hours are placed in UTC: the window with the track’s true offset on the day, each raw day with the one UTC offset its response carries (that of the request date, which is not the race date’s in the other half of the year).',
@@ -400,9 +551,10 @@ const main = async () => {
       sky: 'storm: a thunderstorm code (95-99) in an hour that overlaps the window; rain: 0.3 mm or more, or a moderate drizzle, rain or shower code in such an hour (a code speaks for the hour before its stamp; light drizzle, code 51, alone is not rain); overcast: mean cloud 80% or more; partly: 30% or more; clear: below 30%.',
       wetDry: 'series_report: the official series condition report on the race session decides (wet; dry; damp, drying or mixed read as mixed). reanalysis: 0.5 mm or more in the window is wet, else dry; the model never says mixed.',
       pending: 'The archive trails real time. A race whose day it has not finished publishing has no record here, is listed under coverage.pending, and is asked for again on the next run; an unfinished day is never read as clear or dry.',
-      tiers: 'The ECMWF IFS model is modeled, never observed. An official series report decides wet or dry where one exists; then an observed call (nearest station reports and race reports, analysis/career-weather/data/observed_calls.json); else the model.'
+      tiers: 'The ECMWF IFS model is modeled, never observed. An official series report decides wet or dry where one exists; then an observed call (nearest station reports and race reports, analysis/career-weather/data/observed_calls.json); else the model.',
+      minute: 'INDY NXT races (grain: minute): every figure comes from the minute file (public/data/weather-minute/<sessionId>.json, docs/data/WEATHER_MINUTE_FORMAT.md): air temperature, wind and rain measured at the track or the nearest airport where they were, HRRR where not; track temperature measured by the trackside sensors (2024-2025) or modeled (2026); the sky from the airport reports. Means are over the race window, gust the maximum. Wet or dry: the series report, else measured precipitation at the airport (wetDrySource measured), else HRRR (hrrr). The hourly model values are kept under hourly; MINUTE_VS_HOURLY.md lists where the two disagree.'
     },
-    coverage: { races: records.length, byBasis: report.byBasis, byWetDrySource: report.byWetDrySource, bySky: report.bySky, pending: report.pending, skipped: report.skipped },
+    coverage: { races: records.length, byGrain: report.byGrain ?? {}, byBasis: report.byBasis, byWetDrySource: report.byWetDrySource, bySky: report.bySky, pending: report.pending, skipped: report.skipped },
     calibration: { ...calibration, note: 'Wet-or-dry agreement of the model rule with the official series reports on the same races (wet, damp and drying count as not dry). allDryBaselineAgree is what calling every race dry would score. A modeled dry is weak evidence.' },
     races: records
   };

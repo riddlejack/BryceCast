@@ -67,6 +67,9 @@ const sources = {
   careerLifeStatsDriverVariants: 'analysis/career-life-stats/data/driver_record_variants.csv',
   careerRaceWeatherOutput: 'analysis/career-weather/output/race-weather.json',
   careerRaceWeatherBuilderScript: 'scripts/build-career-race-weather.mjs',
+  weatherMinuteIndex: 'public/data/weather-minute/index.json',
+  weatherMinuteFormat: 'docs/data/WEATHER_MINUTE_FORMAT.md',
+  weatherMinuteBuilderScript: 'scripts/build-weather-minute.mjs',
   careerRaceWeatherObservedCalls: 'analysis/career-weather/data/observed_calls.json',
   careerAtlasOutput: 'analysis/career-atlas/output/atlas.json',
   careerAtlasGlobeTexture: 'analysis/career-atlas/output/world_land_texture.png',
@@ -2757,6 +2760,9 @@ const buildVenueDossier = ({ canonicalDataset, careerRaceWeather, asOfDate }) =>
   /* Wet or dry is the race record's one call (series report, else observed, else
    * the 0.5 mm reanalysis rule), never the weather observation's own label. */
   const wetDryBySession = new Map((careerRaceWeather.races ?? []).map((row) => [row.sessionId, row.wetDry ?? null]));
+  /* INDY NXT races have minute weather (the race record's grain: minute): their conditions are the race window's,
+   * measured where they were, in place of the hourly model's race hour. */
+  const minuteRowBySession = new Map((careerRaceWeather.races ?? []).filter((row) => row.grain === 'minute' && row.minute).map((row) => [row.sessionId, row]));
   const bryceResultBySession = new Map(
     (canonicalDataset.results ?? [])
       .filter((row) => row.driverId === 'driver_bryce_aron')
@@ -2805,6 +2811,38 @@ const buildVenueDossier = ({ canonicalDataset, careerRaceWeather, asOfDate }) =>
     });
   }
 
+  const conditionsFromMinute = (row) => {
+    const m = row.minute;
+    const tempC = numberOrNull(row.tempC);
+    const windKph = numberOrNull(row.windKph);
+    const gustKph = numberOrNull(row.gustKph);
+    const dirDeg = numberOrNull(row.windFromDeg);
+    const airport = (m.stations ?? []).find((station) => station.role === 'airport_primary') ?? null;
+    const measured = (src) => Object.entries(src ?? {}).filter(([id]) => ['trackside', 'airport_1min', 'airport_metar'].includes(id)).reduce((n, [, count]) => n + count, 0);
+    const total = (src) => Object.values(src ?? {}).reduce((n, count) => n + count, 0);
+    return {
+      observedAt: m.window?.start ?? null,
+      ambientTempC: tempC,
+      ambientTempF: celsiusToF(tempC),
+      apparentTempC: null,
+      humidityPct: numberOrNull(m.rh?.meanPct),
+      windSpeedKph: windKph,
+      windSpeedMph: kphToMph(windKph),
+      windGustKph: gustKph,
+      windGustMph: kphToMph(gustKph),
+      windDirectionDeg: dirDeg,
+      windCardinal: windCardinal(dirDeg),
+      trackTempC: numberOrNull(row.trackC),
+      trackTempBasis: m.track?.basis ?? null,
+      sky: row.sky === 'partly' ? 'Partly cloudy' : row.sky === 'overcast' ? 'Overcast' : row.sky === 'clear' ? 'Clear' : row.sky === 'rain' ? 'Rain' : row.sky === 'storm' ? 'Thunderstorm' : null,
+      wetDry: row.wetDry ?? null,
+      source: row.source?.name ?? 'Minute weather',
+      sourceType: total(m.air?.src) && measured(m.air?.src) >= total(m.air?.src) / 2 ? 'measured_minute' : 'modeled_minute',
+      official: false,
+      confidence: 'measured_minute',
+      caveat: `Race-window means, minute by minute: air and wind measured ${airport ? `at the track or at ${airport.name}, ${airport.distanceKm} km away` : 'at the track'} where they were, NOAA HRRR where not; track temperature ${m.track?.basis === 'measured' ? 'measured by the trackside sensors' : 'modeled'}. Not official series weather.`
+    };
+  };
   const conditionsFrom = (observation) => {
     if (!observation) return null;
     const tempC = numberOrNull(observation.ambientTempC);
@@ -2870,7 +2908,7 @@ const buildVenueDossier = ({ canonicalDataset, careerRaceWeather, asOfDate }) =>
         finish,
         gain: start != null && finish != null ? start - finish : null,
         result,
-        conditions: conditionsFrom(weatherBySession.get(session.id))
+        conditions: minuteRowBySession.has(session.id) ? conditionsFromMinute(minuteRowBySession.get(session.id)) : conditionsFrom(weatherBySession.get(session.id))
       };
     });
 
@@ -2953,7 +2991,7 @@ const buildVenueDossier = ({ canonicalDataset, careerRaceWeather, asOfDate }) =>
     venues,
     venueCount: venues.length,
     caveats: [
-      'Conditions are modeled near-track weather joined to the race hour (Open-Meteo hourly archive) — never official INDY NXT session weather or track temperature.',
+      'Conditions are the race window minute by minute: air and wind measured at the track or the nearest airport where they were, NOAA HRRR where not, and track temperature measured by the trackside sensors (2024–2025) or modeled (2026). Never official INDY NXT session weather.',
       'Deltas compare each visit to Bryce’s previous INDY NXT race at the same venue; a weather delta is a fact about the day, not a verdict on the drive.',
       'This weekend’s forecast and current conditions come from the runtime weather routes, not this static package.'
     ],
@@ -3904,6 +3942,11 @@ const buildPackage = () => {
           windFromDeg: numberOrNull(row.windFromDeg),
           tempC: numberOrNull(row.tempC),
           source: row.source,
+          /* INDY NXT: minute by minute (the minute file's summary; the replay loads the file); else the hourly model. */
+          grain: row.grain ?? 'hourly',
+          trackC: numberOrNull(row.trackC),
+          minute: row.minute ?? null,
+          hourly: row.hourly ?? null,
           /* The official condition words, where the series reported them. */
           seriesReport: row.seriesReport ? { conditionRaw: row.seriesReport.conditionRaw ?? null, source: row.seriesReport.source ?? null, url: row.seriesReport.url ?? null } : null,
           /* Station and race-report evidence behind an observed call. */
@@ -3918,9 +3961,12 @@ const buildPackage = () => {
           coverage: careerRaceWeather.coverage,
           calibration: careerRaceWeather.calibration,
           sourceRefs: [
-            sourceRef('careerRaceWeatherOutput', 'Per-race weather over the official session window: the ECMWF IFS model via Open-Meteo (modeled) with the official series condition report deciding wet or dry where one exists.'),
+            sourceRef('careerRaceWeatherOutput', 'Per-race weather over the official session window: INDY NXT minute by minute (trackside sensors, the nearest airport’s NOAA ASOS one-minute data and METAR reports via the Iowa Environmental Mesonet, NOAA HRRR via Open-Meteo); every other series the ECMWF IFS model via Open-Meteo (modeled, hourly). The official series condition report decides wet or dry where one exists.'),
             sourceRef('careerRaceWeatherObservedCalls', 'Observed wet/dry calls (NOAA GHCNh station reports and race reports) for disputed races with no official report.'),
-            sourceRef('careerRaceWeatherBuilderScript', 'Windowing, hourly aggregation, sky and wet/dry rules, and the calibration against official reports.')
+            sourceRef('careerRaceWeatherBuilderScript', 'Windowing, hourly aggregation, sky and wet/dry rules, and the calibration against official reports.'),
+            sourceRef('weatherMinuteIndex', 'INDY NXT minute weather, one file per session, loaded by the race page and the replay.'),
+            sourceRef('weatherMinuteFormat', 'The minute file format: sources per value, wet/dry order, summary.'),
+            sourceRef('weatherMinuteBuilderScript', 'Minute files from the analysis minute table (analysis/performance-throughlines/scripts/08_weather_minute.py); sky from the airport reports.')
           ]
         },
         lifeStats: {
