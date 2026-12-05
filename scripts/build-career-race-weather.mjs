@@ -84,7 +84,7 @@ const hourlyVariables = [
 
 const SOURCE_NAME = "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modeled, hourly)";
 const MINUTE_SOURCE_NAME =
-  'Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)';
+  'Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)';
 // The minute file's wet or dry source, in the race record's terms.
 const MINUTE_WET_DRY_SOURCE = { series_report: 'series_report', airport_1min: 'measured', airport_metar: 'measured', hrrr_15min: 'hrrr' };
 // What the race page and replay need from a minute file; the replay loads the file itself for the minutes.
@@ -103,6 +103,7 @@ const minuteBlock = (file) => {
     track: pick(s.track, ['meanC', 'minC', 'maxC', 'basis', 'src']),
     wind: s.wind,
     precip: s.precip,
+    ...(s.radar ? { radar: s.radar } : {}),
     sky: pick(s.sky, ['category', 'minutes', 'airportCover', 'src']),
     coverage: s.coverage,
     wetDry: Object.fromEntries(Object.entries(pick(file.wetDry, ['call', 'source', 'words', 'station', 'rainMinutes', 'mm'])).filter(([, v]) => v !== null))

@@ -21,7 +21,7 @@ import {
 } from '../data/sectionObservations';
 import { TrackModelSlot } from '../three/TrackModelSlot';
 import { TrackWeatherProvider, clockOf, sceneWeatherFor, useWeatherMinuteFile } from '../three/weather/sceneWeather';
-import { groupedSources, summarySourceWords, type WeatherMinuteFile } from '../data/weatherMinute';
+import { RADAR_SRC, groupedSources, summarySourceWords, type WeatherMinuteFile } from '../data/weatherMinute';
 import { wetDryCall } from '../app/wetDry';
 import type { TrackModelSection } from '../three/TrackModel3D';
 import { loadSectionLaps, sectionLapVisitsFor, type SectionLapsPack } from '../data/sectionLaps';
@@ -656,7 +656,10 @@ const MinuteStrip = ({ file, minute }: { file: WeatherMinuteFile | null; minute:
       .map((m, i) => (typeof m[key] === 'number' ? `${i === 0 || typeof rows[i - 1][key] !== 'number' ? 'M' : 'L'}${x(i).toFixed(1)},${y(m[key] as number).toFixed(1)}` : ''))
       .join('');
   };
-  const rainy = rows.map((m) => (m.precipMm ?? 0) > 0 || Boolean(m.rainCode && /(RA|SN|UP|PL|GR|GS)/.test(m.rainCode)));
+  // a radar minute is rainy when the radar saw rain over the track; elsewhere the airport's amount or its report
+  const rainy = rows.map((m) =>
+    m.precipSrc === RADAR_SRC ? (m.radarMmH ?? 0) >= 0.1 : (m.precipMm ?? 0) > 0 || Boolean(m.rainCode && /(RA|SN|UP|PL|GR|GS)/.test(m.rainCode))
+  );
   const step = (W - 2) / (rows.length - 1);
   // the rainy minutes as runs [first, last], one band each
   const runs: Array<[number, number]> = [];
@@ -844,17 +847,20 @@ const TheDay = ({ story, pack, venue, visit }: { story: RaceStoryPack; pack: Arc
      minute file loads for the strip. Every other series: the hourly model's average over the race. */
   const minute = rw?.grain === 'minute' ? rw.minute ?? null : null;
   const { file: minuteFile } = useWeatherMinuteFile(minute ? story.sessionId : null);
+  /* The race record's copy of the summary is for the first paint; once the minute file is in, its own precipitation
+     figures (radar over the track where the scans cover the race) name the rain's source and amount. */
+  const minuteNow = minute && minuteFile?.summary?.precip ? { ...minute, precip: minuteFile.summary.precip } : minute;
   const weather = rw
     ? {
         ambientTempC: rw.tempC,
         windSpeedKph: rw.windKph,
         windGustKph: rw.gustKph,
         humidityPct: null as number | null,
-        precipitationMm: rw.rainMm,
+        precipitationMm: minuteFile?.summary?.precip && minuteFile.summary.precip.totalMm !== null ? Math.round(minuteFile.summary.precip.totalMm * 10) / 10 : rw.rainMm,
         conditionRaw: scene ? (scene.skyWords ?? { clear: 'clear', partly: 'partly cloudy', overcast: 'overcast', rain: 'rain', storm: 'thunderstorm' }[scene.sky]) : null,
         source: rw.source.name,
         caveat: minute
-          ? `Minute by minute over the race window (${rw.window.start.slice(11)} to ${rw.window.end.slice(11)} local). ${minuteSources(minute)}${call ? ` Wet or dry: ${call.words} (${call.tierWords}).` : ''}`
+          ? `Minute by minute over the race window (${rw.window.start.slice(11)} to ${rw.window.end.slice(11)} local). ${minuteSources(minuteNow ?? minute)}${call ? ` Wet or dry: ${call.words} (${call.tierWords}).` : ''}`
           : `Hourly model average over the race window (${rw.window.start.slice(11)} to ${rw.window.end.slice(11)} local), not track temperature.${call && call.tier !== 'modelled' ? ` Wet or dry: ${call.tierWords}.${rw.observed?.summary ? ` ${rw.observed.summary}` : ''}` : ''}`
       }
     : story.weather;
@@ -907,7 +913,7 @@ const TheDay = ({ story, pack, venue, visit }: { story: RaceStoryPack; pack: Arc
               ? {
                   label: 'Race weather · minute by minute',
                   path: `public/${minute.file}`,
-                  note: `${minuteSources(minute)} Trackside: the INDYCAR timing feed's sensors (RaceTools replay files). Airport: NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet. Modeled: NOAA HRRR via Open-Meteo, and BryceCast's track-surface model.`
+                  note: `${minuteSources(minuteNow ?? minute)} Trackside: the INDYCAR timing feed's sensors (RaceTools replay files). Radar: NOAA MRMS precipitation rate over the circuit every two minutes, via AWS Open Data. Airport: NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet. Modeled: NOAA HRRR via Open-Meteo, and BryceCast's track-surface model.`
                 }
               : {
                   label: rw ? 'Race weather · hourly model average' : 'Race weather · race hour',

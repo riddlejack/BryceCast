@@ -43,10 +43,15 @@ export const WEATHER_MINUTE_SOURCES = {
     name: "BryceCast's asphalt surface energy-balance model, driven by the airport and HRRR, with no venue adjustment (no trackside sensors on record at this venue)",
     url: 'https://github.com/riddlejack/brycecast/blob/main/analysis/performance-throughlines/output/WEATHER_MINUTE.md'
   },
+  radar_mrms: {
+    tier: 'measured',
+    name: 'NOAA MRMS radar precipitation rate over the circuit (the mean of the 0.01° grid cells the track passes through), every two minutes, via AWS Open Data',
+    url: 'https://registry.opendata.aws/noaa-mrms-pds/'
+  },
   series_report: { tier: 'official', name: "The series' own condition report on the session", url: null }
 };
-export const MEASURED_SOURCES = new Set(['trackside', 'airport_1min', 'airport_metar']);
-const MINUTE_SRC = { airSrc: ['trackside', 'airport_1min', 'airport_metar', 'hrrr_15min'], trackSrc: ['trackside', 'model_venue_adj', 'model_physics'], windSrc: ['airport_1min', 'airport_metar', 'hrrr_15min'], gustSrc: ['airport_1min', 'airport_metar', 'hrrr_15min'], dewSrc: ['trackside', 'airport_1min', 'airport_metar', 'hrrr_15min'], precipSrc: ['airport_1min', 'hrrr_15min'], skySrc: ['airport_metar', 'hrrr_15min', 'hrrr_hourly'] };
+export const MEASURED_SOURCES = new Set(['trackside', 'airport_1min', 'airport_metar', 'radar_mrms']);
+const MINUTE_SRC = { airSrc: ['trackside', 'airport_1min', 'airport_metar', 'hrrr_15min'], trackSrc: ['trackside', 'model_venue_adj', 'model_physics'], windSrc: ['airport_1min', 'airport_metar', 'hrrr_15min'], gustSrc: ['airport_1min', 'airport_metar', 'hrrr_15min'], dewSrc: ['trackside', 'airport_1min', 'airport_metar', 'hrrr_15min'], precipSrc: ['radar_mrms', 'airport_1min', 'hrrr_15min'], precipFallbackSrc: ['airport_1min', 'hrrr_15min'], skySrc: ['airport_metar', 'hrrr_15min', 'hrrr_hourly'] };
 const SRC_OF = { airC: 'airSrc', trackC: 'trackSrc', windKph: 'windSrc', precipMm: 'precipSrc' };
 export const WINDOW_BASES = ['race_record', 'schedule', 'capture', 'group_union', 'default_duration', 'daytime', 'live_capture'];
 const STATION_ROLES = ['trackside', 'airport_primary', 'airport_secondary', 'model'];
@@ -61,6 +66,48 @@ export const METAR_WET_MINUTES = 10;
 export const DRY_START_MINUTES = 10;
 /** Precipitation codes that count as rain falling (not drizzle alone, not a storm in the vicinity). */
 export const RAIN_CODE = /(RA|SN|UP|PL|GR|GS)/;
+
+/* ---------------------------------------------------------------- radar (radar_mrms) */
+
+/** The radar's source id: NOAA MRMS PrecipRate over the track's footprint (data/weather/mrms-track-footprints.json). */
+export const RADAR_SRC = 'radar_mrms';
+/** MRMS PrecipRate comes every two minutes, at even minutes, seconds zero. */
+export const RADAR_SCAN_MIN = 2;
+/** A minute has radar rain when the footprint's mean rate is at least the product's step, 0.1 mm/h. */
+export const RADAR_RAIN_MMH = 0.1;
+/**
+ * The radar call (summary.radar.call): wet when at least 0.2 mm fell over the footprint in the window. 0.2 mm is the
+ * smallest amount a standard gauge reports as measurable rain (the 0.2 mm tipping bucket; the ASOS bucket's step is
+ * 0.25 mm), so radar and airport calls stand on the same footing; on the site's own water-film model 0.2 mm leaves
+ * the asphalt about 92 % wet; and a 60-minute race at the product's lowest non-zero rate (0.1 mm/h) gathers 0.1 mm,
+ * so a persistent trace or clutter alone never makes a race wet. It is not used for wetDry, which stays the series
+ * report, then the airport, then HRRR.
+ */
+export const RADAR_WET_MM = 0.2;
+/** Scan statuses: every cell had a value (`ok`), some (`partial`), none because the radars could not see the cells
+ *  (`no_coverage`) or had no value (`missing`), or the archive has no such scan (`absent`). */
+export const RADAR_SCAN_STATUS = ['ok', 'partial', 'no_coverage', 'missing', 'absent'];
+
+/**
+ * The scan a minute takes: the one nearest the minute's middle, within 90 seconds, that has a value. An even minute
+ * t takes the scan at t, else the one at t+2; an odd minute takes the scan at t+1, else the one at t-1. A minute
+ * with neither keeps the airport or HRRR (nothing is filled in between scans further apart). `scansByMs` maps a scan's
+ * UTC ms to `{ meanMmH, maxMmH }` (null mean = no value).
+ */
+export const radarScanForMinute = (scansByMs, tMs) => {
+  const step = RADAR_SCAN_MIN * 60000;
+  const even = Math.floor(tMs / 60000) % RADAR_SCAN_MIN === 0;
+  const order = even ? [tMs, tMs + step] : [tMs + 60000, tMs - 60000];
+  for (const ms of order) {
+    const scan = scansByMs.get(ms);
+    if (scan && typeof scan.meanMmH === 'number' && Number.isFinite(scan.meanMmH)) return { ms, ...scan };
+  }
+  return null;
+};
+
+/** The precipitation a minute has without the radar: its airport or HRRR value, which the wet or dry call reads. */
+export const fallbackPrecip = (m) =>
+  m?.precipSrc === RADAR_SRC ? { mm: m.precipFallbackMm ?? null, src: m.precipFallbackSrc ?? null } : { mm: m?.precipMm ?? null, src: m?.precipSrc ?? null };
 
 export const MINUTE_MS = 60000;
 export const isoMinute = (ms) => `${new Date(ms).toISOString().slice(0, 16)}Z`;
@@ -178,13 +225,15 @@ export const wetDryFromMinutes = ({ minutes, window, seriesReport = null, modelM
   if (official) return { call: official, source: 'series_report', ...base };
   if (!inside.length) return { call: null, source: null, ...base };
 
-  const amount = (m) => m.precipSrc === 'airport_1min' && finite(m.precipMm);
+  // the airport's amounts, never the radar's: a minute the radar fills keeps its airport value beside it
+  const gauge = (m) => fallbackPrecip(m);
+  const amount = (m) => gauge(m).src === 'airport_1min' && finite(gauge(m).mm);
   const reportRain = (m) => typeof m.rainCode === 'string' && RAIN_CODE.test(m.rainCode);
   const known = (m) => amount(m) || m.windSrc === 'airport_metar';
-  const rainy = (m) => (amount(m) && m.precipMm > 0) || reportRain(m);
+  const rainy = (m) => (amount(m) && gauge(m).mm > 0) || reportRain(m);
   if (inside.filter(known).length >= MEASURED_COVER * inside.length) {
     const amounts = inside.filter(amount);
-    const mm = amounts.reduce((sum, m) => sum + m.precipMm, 0);
+    const mm = amounts.reduce((sum, m) => sum + gauge(m).mm, 0);
     const rainMinutes = inside.filter(rainy).length;
     const byAmount = amounts.length >= MEASURED_COVER * inside.length && mm >= WET_MM - 1e-9;
     let call = byAmount || rainMinutes >= METAR_WET_MINUTES ? 'wet' : 'dry';
@@ -228,6 +277,48 @@ const snapshot = (minutes, i) => {
     precipSrc: m.precipSrc,
     sky: skyOfMinute(m),
     skySrc: m.skySrc
+  };
+};
+
+/**
+ * The radar's own figures over the window (the format's `summary.radar`, present when any minute's rain is
+ * `radar_mrms`): how much of the window the scans cover, the rain they put over the footprint, its first minute and
+ * peak, the wettest single cell, the hour before, and the radar call (RADAR_WET_MM). The call is `null` when the scans
+ * cover under 80 % of the window; `mixed` when the rain came after a dry start (under RADAR_WET_MM over the hour
+ * before, which the scans cover at least 80 %, and the window's first ten minutes together).
+ */
+export const radarSummary = (minutes) => {
+  const inside = minutes.filter((m) => m.inSession);
+  const first = minutes.findIndex((m) => m.inSession);
+  const startMs = first >= 0 ? minuteMs(minutes[first].t) : null;
+  const isRadar = (m) => m.precipSrc === RADAR_SRC && finite(m.radarMmH);
+  const mmOf = (rows) => rows.filter(isRadar).reduce((sum, m) => sum + m.radarMmH / 60, 0);
+  const covered = inside.filter(isRadar);
+  const before = startMs === null ? [] : minutes.filter((m) => minuteMs(m.t) < startMs && minuteMs(m.t) >= startMs - 60 * MINUTE_MS);
+  const opening = startMs === null ? [] : inside.filter((m) => minuteMs(m.t) < startMs + DRY_START_MINUTES * MINUTE_MS);
+  const n = inside.length;
+  const totalMm = mmOf(inside);
+  const rainy = covered.filter((m) => m.radarMmH >= RADAR_RAIN_MMH - 1e-9);
+  const peak = covered.reduce((best, m) => (!best || m.radarMmH > best.radarMmH ? m : best), null);
+  const cell = covered.reduce((best, m) => (!best || m.radarMaxMmH > best.radarMaxMmH ? m : best), null);
+  let call = null;
+  if (n && covered.length >= MEASURED_COVER * n) {
+    if (totalMm < RADAR_WET_MM - 1e-9) call = 'dry';
+    else {
+      const beforeCovered = before.filter(isRadar).length >= MEASURED_COVER * 60;
+      call = beforeCovered && mmOf(before) + mmOf(opening) < RADAR_WET_MM - 1e-9 ? 'mixed' : 'wet';
+    }
+  }
+  return {
+    coveredPct: n ? Math.round((1000 * covered.length) / n) / 10 : null,
+    totalMm: r2(totalMm),
+    rainMinutes: rainy.length,
+    firstRain: rainy[0]?.t ?? null,
+    peakMmH: peak ? peak.radarMmH : null,
+    peakAt: peak && peak.radarMmH > 0 ? peak.t : null,
+    maxCellMmH: cell ? cell.radarMaxMmH : null,
+    before60Mm: r2(mmOf(before)),
+    call
   };
 };
 
@@ -290,6 +381,7 @@ export const summarizeWeatherMinutes = ({ minutes, wetDry }) => {
       before60Mm: r2(before.reduce((sum, m) => sum + (finite(m.precipMm) ? m.precipMm : 0), 0)),
       src: countBy(inside, 'precipSrc')
     },
+    ...(minutes.some((m) => m.precipSrc === RADAR_SRC) ? { radar: radarSummary(minutes) } : {}),
     sky: {
       category,
       minutes: skies,
@@ -360,6 +452,14 @@ export const validateWeatherMinuteFile = (file) => {
         used.add(src);
       }
     }
+    if (m.precipSrc === RADAR_SRC) {
+      if (!finite(m.radarMmH) || m.radarMmH < 0 || !finite(m.radarMaxMmH) || m.radarMaxMmH < m.radarMmH - 0.051) fail(`minute ${m.t} radar rates ${m.radarMmH}/${m.radarMaxMmH}`);
+      else if (m.precipMm !== Math.round((m.radarMmH / 60) * 1000) / 1000) fail(`minute ${m.t} precipMm ${m.precipMm} is not its radar rate ${m.radarMmH} mm/h over a minute`);
+      if (!('precipFallbackMm' in m) || !('precipFallbackSrc' in m)) fail(`minute ${m.t} has radar rain but no fallback`);
+      else if (m.precipFallbackMm === null ? m.precipFallbackSrc !== null : !finite(m.precipFallbackMm) || m.precipFallbackMm < 0 || !MINUTE_SRC.precipFallbackSrc.includes(m.precipFallbackSrc)) {
+        fail(`minute ${m.t} fallback ${m.precipFallbackMm}/${m.precipFallbackSrc}`);
+      } else if (m.precipFallbackSrc) used.add(m.precipFallbackSrc);
+    } else if (['radarMmH', 'radarMaxMmH', 'precipFallbackMm', 'precipFallbackSrc'].some((k) => k in m)) fail(`minute ${m.t} has radar fields without radar rain`);
     if (m.ghiWm2 != null && !(m.ghiWm2 >= 0)) fail(`minute ${m.t} radiation ${m.ghiWm2}`);
     for (const k of ['gustSrc', 'dewSrc']) if (m[k] !== undefined && m[k] !== null) {
       if (!MINUTE_SRC[k].includes(m[k])) fail(`minute ${m.t} ${k} ${m[k]}`);
@@ -391,6 +491,34 @@ export const validateWeatherMinuteFile = (file) => {
     }
     if (m.skySrc) used.add(m.skySrc);
   }
+  // the radar's scans: each minute's rain is the scan radarScanForMinute picks, and only where one has a value
+  if (file.radar !== undefined) {
+    const r = file.radar;
+    const scans = Array.isArray(r?.scans) ? r.scans : null;
+    const nCells = Array.isArray(r?.footprint?.cells) ? r.footprint.cells.length : 0;
+    if (!scans || r.source !== RADAR_SRC || !nCells) fail('bad radar block');
+    else {
+      const byMs = new Map();
+      let prev = -Infinity;
+      for (const sc of scans) {
+        const ms = minuteMs(sc.t ?? '');
+        if (!iso.test(sc.t ?? '') || (ms / MINUTE_MS) % RADAR_SCAN_MIN !== 0 || ms <= prev) fail(`radar scan ${sc.t} is not an even minute after the one before`);
+        prev = ms;
+        if (!RADAR_SCAN_STATUS.includes(sc.status)) fail(`radar scan ${sc.t} status ${sc.status}`);
+        const valued = sc.status === 'ok' || sc.status === 'partial';
+        if (valued ? !(finite(sc.meanMmH) && sc.meanMmH >= 0 && finite(sc.maxMmH) && sc.maxMmH >= sc.meanMmH - 0.051 && sc.cells >= 1 && sc.cells <= nCells && (sc.status === 'ok') === (sc.cells === nCells)) : sc.meanMmH != null || sc.maxMmH != null) {
+          fail(`radar scan ${sc.t} values do not fit its status ${sc.status}`);
+        }
+        byMs.set(ms, sc);
+      }
+      for (const m of minutes) {
+        const scan = radarScanForMinute(byMs, minuteMs(m.t));
+        if (!scan ? m.precipSrc === RADAR_SRC : m.precipSrc !== RADAR_SRC || m.radarMmH !== scan.meanMmH || m.radarMaxMmH !== scan.maxMmH) {
+          fail(`minute ${m.t} radar rain does not match its scan (${scan ? `${isoMinute(scan.ms)} ${scan.meanMmH}` : 'none'})`);
+        }
+      }
+    }
+  } else if (minutes.some((m) => m.precipSrc === RADAR_SRC)) fail('radar rain without a radar block');
   for (const id of used) if (!ids.has(id)) fail(`source ${id} is used but not listed`);
   const wd = file.wetDry;
   if (!wd || !['wet', 'mixed', 'dry', null].includes(wd.call)) fail('bad wetDry call');

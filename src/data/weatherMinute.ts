@@ -24,6 +24,12 @@ export interface WeatherMinuteRow {
   windSrc: string | null;
   precipMm: number | null;
   precipSrc: string | null;
+  /** With precipSrc radar_mrms: the radar's mean rate over the track's footprint and its wettest cell (mm/h), and the
+   *  airport or HRRR amount it replaced (which the wet or dry call reads). */
+  radarMmH?: number;
+  radarMaxMmH?: number;
+  precipFallbackMm?: number | null;
+  precipFallbackSrc?: string | null;
   ghiWm2: number | null;
   skySrc: string | null;
   skyCover?: string;
@@ -43,8 +49,26 @@ export interface WeatherMinuteFile {
   window: { start: string; end: string; basis: string };
   stations: Array<{ id: string; name: string; distanceKm: number; dzM: number | null; role: string }>;
   wetDry: { call: 'wet' | 'dry' | 'mixed' | null; source: string | null; words?: string };
+  /** The file's own summary (docs/data/WEATHER_MINUTE_FORMAT.md); the race record carries a copy. */
+  summary?: { precip?: { totalMm: number | null; minutes: number; before60Mm: number | null; src: Record<string, number> }; radar?: WeatherMinuteRadarSummary };
   minutes: WeatherMinuteRow[];
 }
+
+/** summary.radar: NOAA MRMS radar rain over the track's footprint across the window. */
+export interface WeatherMinuteRadarSummary {
+  coveredPct: number | null;
+  totalMm: number | null;
+  rainMinutes: number;
+  firstRain: string | null;
+  peakMmH: number | null;
+  peakAt: string | null;
+  maxCellMmH: number | null;
+  before60Mm: number | null;
+  call: 'wet' | 'mixed' | 'dry' | null;
+}
+
+/** The radar's source id: rain over the track itself, every two minutes. */
+export const RADAR_SRC = 'radar_mrms';
 
 const files = new Map<string, Promise<WeatherMinuteFile | null>>();
 
@@ -68,6 +92,7 @@ type Stations = Array<{ id: string; name: string; distanceKm: number; role: stri
 export const sourceWords = (src: string | null | undefined, stations: Stations, stationId?: string | null): string | null => {
   if (!src) return null;
   if (src === 'trackside') return 'measured at the track';
+  if (src === RADAR_SRC) return 'measured by weather radar over the track';
   if (src === 'airport_1min' || src === 'airport_metar') {
     const station = (stationId ? stations.find((s) => s.id === stationId) : null) ?? stations.find((s) => s.role === 'airport_primary');
     return station ? `measured at ${station.name}, ${Math.round(station.distanceKm)} km away` : 'measured at the nearest airport';
@@ -125,9 +150,10 @@ const rainOf = (rateMmH: number | null, code: string | undefined): number => {
 export const TRACK_DRY_MIN = 15;
 /** Asphalt looks fully wet under a film of about a tenth of a millimetre (it darkens as the pores fill). */
 const WET_FILM_MM = 0.08;
-/** The rain reaching the track in a minute (mm): the gauge's rate over the quarter hour round the minute, and where the
- *  gauge reads nothing (light rain below its 0.25 mm tip) the airport's reported rain at its usual rate: light 0.5 mm an
- *  hour, moderate 2.5, heavy 8; drizzle 0.2. */
+/** The rain reaching the track in a minute (mm): the rate round the minute (rateAround: the radar over the track, else
+ *  the gauge over the quarter hour), and where the gauge reads nothing (light rain below its 0.25 mm tip) the airport's
+ *  reported rain at its usual rate: light 0.5 mm an hour, moderate 2.5, heavy 8; drizzle 0.2. A radar minute passes no
+ *  code: the radar has measured the track itself. */
 export const rainMmPerMinute = (rateMmH: number | null, code: string | undefined | null): number => {
   const gauge = finite(rateMmH) && rateMmH > 0 ? rateMmH : 0;
   let reported = 0;
@@ -137,6 +163,26 @@ export const rainMmPerMinute = (rateMmH: number | null, code: string | undefined
 };
 /** 0 dry .. 1 fully wet, from the water film (mm). */
 export const wetnessOfFilm = (mm: number): number => (mm > 0 ? 1 - Math.exp(-mm / WET_FILM_MM) : 0);
+
+/** The rain rate (mm/h) round minute i. Radar: the radar's own rate, the mean of the five minutes centred on i (its
+ *  scans come every two minutes, so the onset lands within a minute or two of when the radar saw it). Airport and
+ *  HRRR: the amount over the fifteen minutes centred on i, as a rate (a gauge tips in 0.25 mm steps). */
+export const rateAround = (rows: WeatherMinuteRow[], i: number): number | null => {
+  const radar = rows[i]?.precipSrc === RADAR_SRC;
+  const half = radar ? 2 : 7;
+  let sum = 0;
+  let count = 0;
+  for (let j = i - half; j <= i + half; j += 1) {
+    const row = rows[j];
+    if (!row) continue;
+    const v = radar ? (row.precipSrc === RADAR_SRC ? row.radarMmH : null) : finite(row.precipMm) ? row.precipMm * 60 : null;
+    if (finite(v)) {
+      sum += v;
+      count += 1;
+    }
+  }
+  return count ? sum / count : null;
+};
 
 interface Series {
   ms: number[];
@@ -159,19 +205,10 @@ const series = (file: WeatherMinuteFile): Series => {
   const m = file.minutes;
   const n = m.length;
   const rawCloud = m.map((row) => (finite(row.cloudPct) ? row.cloudPct / 100 : finite(row.skyK) ? cloudOfK(row.skyK) : null));
-  const rate = m.map((_, i) => {
-    let sum = 0;
-    let count = 0;
-    for (let j = i - 7; j <= i + 7; j += 1) {
-      const p = m[j]?.precipMm;
-      if (finite(p)) {
-        sum += p;
-        count += 1;
-      }
-    }
-    return count ? (sum / count) * 60 : null;
-  });
-  const rawRain = m.map((row, i) => rainOf(rate[i], row.rainCode));
+  const rate = m.map((_, i) => rateAround(m, i));
+  // where the radar measured the track, its rain is the picture's; the airport's present weather (kilometres away)
+  // adds rain only to minutes the radar did not cover
+  const rawRain = m.map((row, i) => rainOf(rate[i], row.precipSrc === RADAR_SRC ? undefined : row.rainCode));
   const mean = (values: Array<number | null>, i: number, half: number) => {
     let sum = 0;
     let count = 0;
@@ -207,7 +244,13 @@ const series = (file: WeatherMinuteFile): Series => {
   let film = 0;
   const keep = Math.exp(-1 / TRACK_DRY_MIN);
   for (let i = 0; i < n; i += 1) {
-    film = file.wetDry.call === 'dry' ? 0 : film * keep + rainMmPerMinute(rate[i], m[i].rainCode);
+    // a radar minute adds what the radar saw over the track, whatever the call; elsewhere a race called dry stays dry
+    film =
+      m[i].precipSrc === RADAR_SRC
+        ? film * keep + rainMmPerMinute(rate[i], null)
+        : file.wetDry.call === 'dry'
+          ? 0
+          : film * keep + rainMmPerMinute(rate[i], m[i].rainCode);
     water.push(film);
     wet.push(wetnessOfFilm(film));
   }
@@ -229,7 +272,8 @@ export interface MinuteAt {
   windFromDeg: number | null;
   gustKph: number | null;
   windSrc: string | null;
-  /** Precipitation over the quarter hour round the moment, as mm/h. */
+  /** The rain rate round the moment, mm/h (rateAround): the radar's over five minutes where it measured the track,
+   *  else the airport's or HRRR's precipitation over the quarter hour. */
   rainMmH: number | null;
   precipSrc: string | null;
   /** 0 clear .. 1 overcast, for the light; and the sky in words' categories. */
@@ -265,18 +309,7 @@ export const minuteAt = (file: WeatherMinuteFile, atMs: number): MinuteAt | null
   const v = lerp(s.v[i], s.v[j]);
   const speed = lerp(s.speed[i], s.speed[j]);
   const cloud = lerp(s.cloud[i], s.cloud[j]);
-  const rate = (() => {
-    let sum = 0;
-    let count = 0;
-    for (let k = Math.round(pos) - 7; k <= Math.round(pos) + 7; k += 1) {
-      const p = file.minutes[k]?.precipMm;
-      if (finite(p)) {
-        sum += p;
-        count += 1;
-      }
-    }
-    return count ? (sum / count) * 60 : null;
-  })();
+  const rate = rateAround(file.minutes, Math.round(pos));
   return {
     atMs,
     t: near.t,

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "career-race-weather.v1",
-  "generatedAt": "2026-12-05T00:06:42.299Z",
+  "generatedAt": "2026-12-05T20:58:27.795Z",
   "datasetUpdatedAt": "2026-12-03T23:09:55.410Z",
   "source": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modeled, hourly)",
   "grain": "hourly (the finest the Open-Meteo historical archive serves); INDY NXT races minute by minute (grain: minute)",
@@ -8619,7 +8619,7 @@
       "tempC": 22.7,
       "trackC": 34.1,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -8659,7 +8659,7 @@
           "gustKph": 29.6,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "partly",
           "skySrc": "airport_metar"
         },
@@ -8675,7 +8675,7 @@
           "gustKph": 22.2,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "partly",
           "skySrc": "airport_metar"
         },
@@ -8716,8 +8716,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 46
+            "radar_mrms": 46
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "partly",
@@ -8822,7 +8833,7 @@
       "tempC": 20,
       "trackC": 33.7,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -8862,7 +8873,7 @@
           "gustKph": 29.6,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "partly",
           "skySrc": "airport_metar"
         },
@@ -8878,7 +8889,7 @@
           "gustKph": 16.7,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "partly",
           "skySrc": "airport_metar"
         },
@@ -8919,8 +8930,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 49
+            "radar_mrms": 49
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "overcast",
@@ -9026,7 +9048,7 @@
       "tempC": 21.8,
       "trackC": 39.8,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -9066,7 +9088,7 @@
           "gustKph": 48.2,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -9082,7 +9104,7 @@
           "gustKph": 31.5,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -9123,8 +9145,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 49
+            "radar_mrms": 49
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "partly",
@@ -9229,7 +9262,7 @@
       "tempC": 25.2,
       "trackC": 54,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -9269,7 +9302,7 @@
           "gustKph": 13,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -9285,7 +9318,7 @@
           "gustKph": 14.8,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -9326,8 +9359,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 46
+            "radar_mrms": 46
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",
@@ -9441,7 +9485,7 @@
       "tempC": 26,
       "trackC": 42.2,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -9481,7 +9525,7 @@
           "gustKph": 7.4,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -9497,7 +9541,7 @@
           "gustKph": 16.7,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -9536,10 +9580,21 @@
         "precip": {
           "totalMm": 0,
           "minutes": 0,
-          "before60Mm": 0.25,
+          "before60Mm": 0,
           "src": {
-            "airport_1min": 45
+            "radar_mrms": 45
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",
@@ -9644,7 +9699,7 @@
       "tempC": 30.3,
       "trackC": 48.5,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -9684,7 +9739,7 @@
           "gustKph": 29.6,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "partly",
           "skySrc": "airport_metar"
         },
@@ -9700,7 +9755,7 @@
           "gustKph": 18.5,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "partly",
           "skySrc": "airport_metar"
         },
@@ -9741,8 +9796,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 28
+            "radar_mrms": 28
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "partly",
@@ -9847,7 +9913,7 @@
       "tempC": 31.8,
       "trackC": 51.3,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -9893,7 +9959,7 @@
           "gustKph": 46.2,
           "windSrc": "airport_metar",
           "rainMmH": 0,
-          "precipSrc": "hrrr_15min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -9909,7 +9975,7 @@
           "gustKph": 42.6,
           "windSrc": "airport_metar",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -9950,9 +10016,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "hrrr_15min": 24,
-            "airport_1min": 20
+            "radar_mrms": 44
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",
@@ -9973,7 +10049,7 @@
           "airMeasuredPct": 100,
           "trackMeasuredPct": 100,
           "windMeasuredPct": 100,
-          "precipMeasuredPct": 45.5
+          "precipMeasuredPct": 100
         },
         "wetDry": {
           "call": "dry",
@@ -10067,7 +10143,7 @@
       "tempC": 18.5,
       "trackC": 30.7,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -10107,7 +10183,7 @@
           "gustKph": 9.3,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -10123,7 +10199,7 @@
           "gustKph": 11.1,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -10164,8 +10240,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 39
+            "radar_mrms": 39
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",
@@ -10270,7 +10357,7 @@
       "tempC": 29.1,
       "trackC": 45.9,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -10310,7 +10397,7 @@
           "gustKph": 29.6,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -10326,7 +10413,7 @@
           "gustKph": 29.6,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -10367,8 +10454,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 42
+            "radar_mrms": 42
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",
@@ -10483,7 +10581,7 @@
       "tempC": 29.1,
       "trackC": 37.5,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -10523,7 +10621,7 @@
           "gustKph": 24.1,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "partly",
           "skySrc": "airport_metar"
         },
@@ -10539,7 +10637,7 @@
           "gustKph": 25.9,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -10580,8 +10678,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 32
+            "radar_mrms": 32
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",
@@ -10697,7 +10806,7 @@
       "tempC": 23,
       "trackC": 29.8,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -10737,7 +10846,7 @@
           "gustKph": 33.3,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -10753,7 +10862,7 @@
           "gustKph": 35.2,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -10795,8 +10904,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 53
+            "radar_mrms": 53
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",
@@ -10901,7 +11021,7 @@
       "tempC": 20.7,
       "trackC": 41.6,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -10941,7 +11061,7 @@
           "gustKph": 35.2,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "partly",
           "skySrc": "airport_metar"
         },
@@ -10957,7 +11077,7 @@
           "gustKph": 33.3,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "partly",
           "skySrc": "airport_metar"
         },
@@ -10998,8 +11118,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 46
+            "radar_mrms": 46
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "partly",
@@ -11104,7 +11235,7 @@
       "tempC": 19.8,
       "trackC": 22,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -11166,7 +11297,7 @@
           "gustKph": 13,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "overcast",
           "skySrc": "airport_metar"
         },
@@ -11182,7 +11313,7 @@
           "gustKph": 14.8,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "overcast",
           "skySrc": "airport_metar"
         },
@@ -11223,8 +11354,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 57
+            "radar_mrms": 57
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "overcast",
@@ -11338,7 +11480,7 @@
       "tempC": 21.8,
       "trackC": 54.9,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -11378,7 +11520,7 @@
           "gustKph": 11.1,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -11394,7 +11536,7 @@
           "gustKph": 18.5,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -11435,8 +11577,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 45
+            "radar_mrms": 45
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",
@@ -11550,7 +11703,7 @@
       "tempC": 19.2,
       "trackC": 47.5,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -11596,7 +11749,7 @@
           "gustKph": 33.3,
           "windSrc": "airport_metar",
           "rainMmH": 0,
-          "precipSrc": "hrrr_15min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -11612,7 +11765,7 @@
           "gustKph": 35.2,
           "windSrc": "airport_metar",
           "rainMmH": 0,
-          "precipSrc": "hrrr_15min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -11653,8 +11806,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "hrrr_15min": 47
+            "radar_mrms": 47
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",
@@ -11674,7 +11838,7 @@
           "airMeasuredPct": 100,
           "trackMeasuredPct": 100,
           "windMeasuredPct": 100,
-          "precipMeasuredPct": 0
+          "precipMeasuredPct": 100
         },
         "wetDry": {
           "call": "dry",
@@ -11767,7 +11931,7 @@
       "tempC": 22.4,
       "trackC": 43.2,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -11813,7 +11977,7 @@
           "gustKph": 13.7,
           "windSrc": "airport_metar",
           "rainMmH": 0,
-          "precipSrc": "hrrr_15min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -11829,7 +11993,7 @@
           "gustKph": 13.5,
           "windSrc": "airport_metar",
           "rainMmH": 0,
-          "precipSrc": "hrrr_15min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -11870,8 +12034,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "hrrr_15min": 47
+            "radar_mrms": 47
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",
@@ -11891,7 +12066,7 @@
           "airMeasuredPct": 100,
           "trackMeasuredPct": 100,
           "windMeasuredPct": 100,
-          "precipMeasuredPct": 0
+          "precipMeasuredPct": 100
         },
         "wetDry": {
           "call": "dry",
@@ -11974,7 +12149,7 @@
       "tempC": 20,
       "trackC": 32.8,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -12014,7 +12189,7 @@
           "gustKph": 18,
           "windSrc": "airport_metar",
           "rainMmH": 0,
-          "precipSrc": "hrrr_15min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -12030,7 +12205,7 @@
           "gustKph": 16.3,
           "windSrc": "airport_metar",
           "rainMmH": 0,
-          "precipSrc": "hrrr_15min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -12071,8 +12246,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "hrrr_15min": 48
+            "radar_mrms": 48
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",
@@ -12092,7 +12278,7 @@
           "airMeasuredPct": 100,
           "trackMeasuredPct": 100,
           "windMeasuredPct": 100,
-          "precipMeasuredPct": 0
+          "precipMeasuredPct": 100
         },
         "wetDry": {
           "call": "dry",
@@ -12175,7 +12361,7 @@
       "tempC": 17.4,
       "trackC": 33.8,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -12215,7 +12401,7 @@
           "gustKph": 25.9,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "partly",
           "skySrc": "airport_metar"
         },
@@ -12231,7 +12417,7 @@
           "gustKph": 27.8,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "partly",
           "skySrc": "airport_metar"
         },
@@ -12272,8 +12458,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 47
+            "radar_mrms": 47
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "partly",
@@ -12389,7 +12586,7 @@
       "tempC": 22.5,
       "trackC": 32.4,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -12435,7 +12632,7 @@
           "gustKph": 18.5,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -12451,7 +12648,7 @@
           "gustKph": 20.4,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -12492,8 +12689,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 57
+            "radar_mrms": 57
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",
@@ -12597,7 +12805,7 @@
       "tempC": 28.9,
       "trackC": 37.1,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -12637,7 +12845,7 @@
           "gustKph": 9,
           "windSrc": "airport_metar",
           "rainMmH": 0,
-          "precipSrc": "hrrr_15min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -12653,7 +12861,7 @@
           "gustKph": 9.1,
           "windSrc": "airport_metar",
           "rainMmH": 0,
-          "precipSrc": "hrrr_15min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -12694,8 +12902,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "hrrr_15min": 36
+            "radar_mrms": 36
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",
@@ -12717,7 +12936,7 @@
           "airMeasuredPct": 100,
           "trackMeasuredPct": 100,
           "windMeasuredPct": 100,
-          "precipMeasuredPct": 0
+          "precipMeasuredPct": 100
         },
         "wetDry": {
           "call": "dry",
@@ -12810,7 +13029,7 @@
       "tempC": 23.2,
       "trackC": 31.6,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -12850,7 +13069,7 @@
           "gustKph": 35.2,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "partly",
           "skySrc": "airport_metar"
         },
@@ -12866,7 +13085,7 @@
           "gustKph": 33.3,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "partly",
           "skySrc": "airport_metar"
         },
@@ -12907,8 +13126,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 42
+            "radar_mrms": 42
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "partly",
@@ -13022,7 +13252,7 @@
       "tempC": 25.1,
       "trackC": 37.4,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -13062,7 +13292,7 @@
           "gustKph": 11.1,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -13078,7 +13308,7 @@
           "gustKph": 14.8,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -13120,8 +13350,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 40
+            "radar_mrms": 40
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",
@@ -13225,7 +13466,7 @@
       "tempC": 18.1,
       "trackC": 46.7,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -13265,7 +13506,7 @@
           "gustKph": 22.3,
           "windSrc": "airport_metar",
           "rainMmH": 0,
-          "precipSrc": "hrrr_15min",
+          "precipSrc": "radar_mrms",
           "sky": "partly",
           "skySrc": "airport_metar"
         },
@@ -13281,7 +13522,7 @@
           "gustKph": 23.4,
           "windSrc": "airport_metar",
           "rainMmH": 0,
-          "precipSrc": "hrrr_15min",
+          "precipSrc": "radar_mrms",
           "sky": "overcast",
           "skySrc": "airport_metar"
         },
@@ -13322,8 +13563,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "hrrr_15min": 55
+            "radar_mrms": 55
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "overcast",
@@ -13344,7 +13596,7 @@
           "airMeasuredPct": 100,
           "trackMeasuredPct": 100,
           "windMeasuredPct": 100,
-          "precipMeasuredPct": 0
+          "precipMeasuredPct": 100
         },
         "wetDry": {
           "call": "dry",
@@ -13437,7 +13689,7 @@
       "tempC": 24.9,
       "trackC": 41.7,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -13477,7 +13729,7 @@
           "gustKph": 27.8,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -13493,7 +13745,7 @@
           "gustKph": 25.9,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -13534,8 +13786,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 29
+            "radar_mrms": 29
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",
@@ -13640,7 +13903,7 @@
       "tempC": 30.4,
       "trackC": 42.1,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -13680,7 +13943,7 @@
           "gustKph": 20.4,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -13696,7 +13959,7 @@
           "gustKph": 29.6,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -13738,8 +14001,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 43
+            "radar_mrms": 43
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",
@@ -13853,7 +14127,7 @@
       "tempC": 30.3,
       "trackC": 44.2,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -13899,7 +14173,7 @@
           "gustKph": 33.3,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -13915,7 +14189,7 @@
           "gustKph": 35.2,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -13956,8 +14230,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 39
+            "radar_mrms": 39
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",
@@ -14061,7 +14346,7 @@
       "tempC": 29.8,
       "trackC": 44,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -14101,7 +14386,7 @@
           "gustKph": 14.4,
           "windSrc": "airport_metar",
           "rainMmH": 0,
-          "precipSrc": "hrrr_15min",
+          "precipSrc": "radar_mrms",
           "sky": "partly",
           "skySrc": "airport_metar"
         },
@@ -14117,7 +14402,7 @@
           "gustKph": 15,
           "windSrc": "airport_metar",
           "rainMmH": 0,
-          "precipSrc": "hrrr_15min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -14158,8 +14443,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "hrrr_15min": 36
+            "radar_mrms": 36
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "partly",
@@ -14182,7 +14478,7 @@
           "airMeasuredPct": 100,
           "trackMeasuredPct": 100,
           "windMeasuredPct": 100,
-          "precipMeasuredPct": 0
+          "precipMeasuredPct": 100
         },
         "wetDry": {
           "call": "dry",
@@ -14275,7 +14571,7 @@
       "tempC": 13.3,
       "trackC": 25.5,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -14315,7 +14611,7 @@
           "gustKph": 21.2,
           "windSrc": "airport_metar",
           "rainMmH": 0,
-          "precipSrc": "hrrr_15min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -14331,7 +14627,7 @@
           "gustKph": 24.9,
           "windSrc": "airport_metar",
           "rainMmH": 0,
-          "precipSrc": "hrrr_15min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -14372,8 +14668,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "hrrr_15min": 56
+            "radar_mrms": 56
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",
@@ -14393,7 +14700,7 @@
           "airMeasuredPct": 100,
           "trackMeasuredPct": 100,
           "windMeasuredPct": 100,
-          "precipMeasuredPct": 0
+          "precipMeasuredPct": 100
         },
         "wetDry": {
           "call": "dry",
@@ -14486,7 +14793,7 @@
       "tempC": 18.9,
       "trackC": 34.1,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -14520,7 +14827,7 @@
           "gustKph": 24.1,
           "windSrc": "airport_metar",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -14536,7 +14843,7 @@
           "gustKph": 24.1,
           "windSrc": "airport_metar",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -14577,8 +14884,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 56
+            "radar_mrms": 56
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",
@@ -14692,7 +15010,7 @@
       "tempC": 15.6,
       "trackC": 35.7,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -14732,7 +15050,7 @@
           "gustKph": 24.1,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -14748,7 +15066,7 @@
           "gustKph": 14.8,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -14790,8 +15108,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 48
+            "radar_mrms": 48
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",
@@ -14895,7 +15224,7 @@
       "tempC": 20.5,
       "trackC": 30.3,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -14935,7 +15264,7 @@
           "gustKph": 27.8,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "overcast",
           "skySrc": "airport_metar"
         },
@@ -14951,7 +15280,7 @@
           "gustKph": 13,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -14992,8 +15321,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 56
+            "radar_mrms": 56
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",
@@ -15101,7 +15441,7 @@
       "tempC": 16.5,
       "trackC": 26.3,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -15135,7 +15475,7 @@
           "gustKph": 33.3,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "partly",
           "skySrc": "airport_metar"
         },
@@ -15151,7 +15491,7 @@
           "gustKph": 42.6,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -15192,8 +15532,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 37
+            "radar_mrms": 37
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",
@@ -15299,7 +15650,7 @@
       "tempC": 21.8,
       "trackC": 26.6,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -15333,7 +15684,7 @@
           "gustKph": 37,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -15349,7 +15700,7 @@
           "gustKph": 37,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -15390,8 +15741,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 32
+            "radar_mrms": 32
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",
@@ -15506,7 +15868,7 @@
       "tempC": 20.3,
       "trackC": 42.3,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -15540,7 +15902,7 @@
           "gustKph": 16.7,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -15556,7 +15918,7 @@
           "gustKph": 11.1,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -15597,8 +15959,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 39
+            "radar_mrms": 39
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",
@@ -15702,7 +16075,7 @@
       "tempC": 32.6,
       "trackC": 50.5,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -15736,7 +16109,7 @@
           "gustKph": 7.4,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "partly",
           "skySrc": "airport_metar"
         },
@@ -15752,7 +16125,7 @@
           "gustKph": 13,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "partly",
           "skySrc": "airport_metar"
         },
@@ -15793,8 +16166,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 35
+            "radar_mrms": 35
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "partly",
@@ -15891,7 +16275,7 @@
       "sky": "rain",
       "wetDry": "mixed",
       "wetDrySource": "measured",
-      "rainMm": 0.3,
+      "rainMm": 0.7,
       "cloudPct": 100,
       "windKph": 8.5,
       "gustKph": 25.9,
@@ -15899,7 +16283,7 @@
       "tempC": 17.5,
       "trackC": 26.7,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -15957,7 +16341,7 @@
           "gustKph": 16.7,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "overcast",
           "skySrc": "airport_metar"
         },
@@ -15972,8 +16356,8 @@
           "windDirDeg": 291,
           "gustKph": 13,
           "windSrc": "airport_1min",
-          "rainMmH": 1,
-          "precipSrc": "airport_1min",
+          "rainMmH": 1.4,
+          "precipSrc": "radar_mrms",
           "sky": "overcast",
           "skySrc": "airport_metar"
         },
@@ -16010,12 +16394,23 @@
           }
         },
         "precip": {
-          "totalMm": 0.25,
-          "minutes": 1,
+          "totalMm": 0.71,
+          "minutes": 35,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 56
+            "radar_mrms": 56
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0.7,
+          "rainMinutes": 35,
+          "firstRain": "2026-05-08T20:21Z",
+          "peakMmH": 1.9,
+          "peakAt": "2026-05-08T20:45Z",
+          "maxCellMmH": 2.9,
+          "before60Mm": 0,
+          "call": "mixed"
         },
         "sky": {
           "category": "rain",
@@ -16120,7 +16515,7 @@
       "tempC": 26.2,
       "trackC": 34.8,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -16160,7 +16555,7 @@
           "gustKph": 29.6,
           "windSrc": "airport_metar",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -16176,7 +16571,7 @@
           "gustKph": 31.5,
           "windSrc": "airport_metar",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -16217,8 +16612,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 46
+            "radar_mrms": 46
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",
@@ -16322,7 +16728,7 @@
       "tempC": 16.9,
       "trackC": 33.7,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -16356,7 +16762,7 @@
           "gustKph": 9.3,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -16372,7 +16778,7 @@
           "gustKph": 16.7,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -16413,8 +16819,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 42
+            "radar_mrms": 42
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",
@@ -16528,7 +16945,7 @@
       "tempC": 19.9,
       "trackC": 45.2,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -16562,7 +16979,7 @@
           "gustKph": 25.9,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -16578,7 +16995,7 @@
           "gustKph": 24.1,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -16619,8 +17036,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 52
+            "radar_mrms": 52
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",
@@ -16734,7 +17162,7 @@
       "tempC": 26,
       "trackC": 28.8,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -16790,7 +17218,7 @@
           "gustKph": 25.9,
           "windSrc": "airport_metar",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -16806,7 +17234,7 @@
           "gustKph": 16.7,
           "windSrc": "airport_metar",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "overcast",
           "skySrc": "airport_metar"
         },
@@ -16847,8 +17275,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 37
+            "radar_mrms": 37
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "partly",
@@ -16956,7 +17395,7 @@
       "tempC": 31.1,
       "trackC": 49.4,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -16990,7 +17429,7 @@
           "gustKph": 20.6,
           "windSrc": "airport_metar",
           "rainMmH": 0,
-          "precipSrc": "hrrr_15min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -17006,7 +17445,7 @@
           "gustKph": 27.1,
           "windSrc": "airport_metar",
           "rainMmH": 0,
-          "precipSrc": "hrrr_15min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -17047,8 +17486,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "hrrr_15min": 48
+            "radar_mrms": 48
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",
@@ -17069,7 +17519,7 @@
           "airMeasuredPct": 100,
           "trackMeasuredPct": 0,
           "windMeasuredPct": 100,
-          "precipMeasuredPct": 0
+          "precipMeasuredPct": 100
         },
         "wetDry": {
           "call": "dry",
@@ -17152,7 +17602,7 @@
       "tempC": 20.6,
       "trackC": 39.3,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -17186,7 +17636,7 @@
           "gustKph": 24.1,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -17202,7 +17652,7 @@
           "gustKph": 31.5,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -17243,8 +17693,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 49
+            "radar_mrms": 49
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",
@@ -17358,7 +17819,7 @@
       "tempC": 30.3,
       "trackC": 45.7,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -17410,7 +17871,7 @@
           "gustKph": 22.2,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -17426,7 +17887,7 @@
           "gustKph": 22.2,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -17467,8 +17928,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 44
+            "radar_mrms": 44
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",
@@ -17583,7 +18055,7 @@
       "tempC": 20.9,
       "trackC": 36.8,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -17623,7 +18095,7 @@
           "gustKph": 20.4,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -17639,7 +18111,7 @@
           "gustKph": 20.4,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -17680,8 +18152,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 39
+            "radar_mrms": 39
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",
@@ -17785,7 +18268,7 @@
       "tempC": 21.1,
       "trackC": 42.9,
       "source": {
-        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
+        "name": "Minute by minute: the trackside sensors (INDYCAR timing feed, RaceTools replay files), NOAA MRMS radar rain over the circuit (via AWS Open Data), the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet) and NOAA HRRR (via Open-Meteo)",
         "tier": "measured",
         "url": null
       },
@@ -17825,7 +18308,7 @@
           "gustKph": 22.2,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -17841,7 +18324,7 @@
           "gustKph": 33.3,
           "windSrc": "airport_1min",
           "rainMmH": 0,
-          "precipSrc": "airport_1min",
+          "precipSrc": "radar_mrms",
           "sky": "clear",
           "skySrc": "airport_metar"
         },
@@ -17882,8 +18365,19 @@
           "minutes": 0,
           "before60Mm": 0,
           "src": {
-            "airport_1min": 39
+            "radar_mrms": 39
           }
+        },
+        "radar": {
+          "coveredPct": 100,
+          "totalMm": 0,
+          "rainMinutes": 0,
+          "firstRain": null,
+          "peakMmH": 0,
+          "peakAt": null,
+          "maxCellMmH": 0,
+          "before60Mm": 0,
+          "call": "dry"
         },
         "sky": {
           "category": "clear",

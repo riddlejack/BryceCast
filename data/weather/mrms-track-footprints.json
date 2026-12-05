@@ -1,0 +1,719 @@
+{
+ "schema": "brycecast.mrms-footprints.v1",
+ "description": "The MRMS 0.01 degree grid cells each INDY NXT circuit passes through (the radar footprint whose mean and wettest cell the minute weather files carry as radar rain), and the cell over each of the venue's airports. Built by scripts/build-mrms-footprints.mjs from the site's 3D track models; regenerate, never edit.",
+ "grid": {
+  "ni": 7000,
+  "nj": 3500,
+  "la1": 54.995,
+  "lo1": -129.995,
+  "di": 0.01,
+  "dj": 0.01,
+  "rowFrom": "north edge (row 0 = 54.995 N)",
+  "colFrom": "west edge (col 0 = 129.995 W)",
+  "product": "MRMS CONUS PrecipRate_00.00"
+ },
+ "stepM": 5,
+ "venues": [
+  {
+   "trackId": "track_streets_of_st_petersburg",
+   "name": "Streets of St. Petersburg",
+   "centreline": "model.circuit.pts about model.meta.centre 27.7675689, -82.6299479 (public/tracks-3d/models/streets-of-st-petersburg.json)",
+   "lengthM": 2895,
+   "bbox": {
+    "south": 27.76391,
+    "north": 27.77123,
+    "west": -82.634,
+    "east": -82.6259
+   },
+   "venueCoordinateOffKm": 0.21,
+   "cells": [
+    {
+     "row": 2722,
+     "col": 4736,
+     "lat": 27.775,
+     "lon": -82.635,
+     "metres": 370
+    },
+    {
+     "row": 2723,
+     "col": 4736,
+     "lat": 27.765,
+     "lon": -82.635,
+     "metres": 1596
+    },
+    {
+     "row": 2723,
+     "col": 4737,
+     "lat": 27.765,
+     "lon": -82.625,
+     "metres": 928
+    }
+   ],
+   "airports": [
+    {
+     "id": "KSPG",
+     "row": 2723,
+     "col": 4737,
+     "lat": 27.765,
+     "lon": -82.625,
+     "distanceKm": 0.6
+    },
+    {
+     "id": "KPIE",
+     "row": 2708,
+     "col": 4731,
+     "lat": 27.915,
+     "lon": -82.685,
+     "distanceKm": 16.7
+    }
+   ]
+  },
+  {
+   "trackId": "track_streets_of_arlington",
+   "name": "Streets of Arlington",
+   "centreline": "model.circuit.pts about model.meta.centre 32.7479719, -97.0892556 (public/tracks-3d/models/streets-of-arlington.json)",
+   "lengthM": 4529,
+   "bbox": {
+    "south": 32.74543,
+    "north": 32.75052,
+    "west": -97.09757,
+    "east": -97.08094
+   },
+   "venueCoordinateOffKm": 0.5,
+   "cells": [
+    {
+     "row": 2224,
+     "col": 3290,
+     "lat": 32.755,
+     "lon": -97.095,
+     "metres": 634
+    },
+    {
+     "row": 2224,
+     "col": 3291,
+     "lat": 32.755,
+     "lon": -97.085,
+     "metres": 916
+    },
+    {
+     "row": 2225,
+     "col": 3290,
+     "lat": 32.745,
+     "lon": -97.095,
+     "metres": 1282
+    },
+    {
+     "row": 2225,
+     "col": 3291,
+     "lat": 32.745,
+     "lon": -97.085,
+     "metres": 1698
+    }
+   ],
+   "airports": [
+    {
+     "id": "KGKY",
+     "row": 2233,
+     "col": 3290,
+     "lat": 32.665,
+     "lon": -97.095,
+     "distanceKm": 9.3
+    },
+    {
+     "id": "KDFW",
+     "row": 2210,
+     "col": 3296,
+     "lat": 32.895,
+     "lon": -97.035,
+     "distanceKm": 17.4
+    }
+   ]
+  },
+  {
+   "trackId": "track_barber_motorsports_park",
+   "name": "Barber Motorsports Park",
+   "centreline": "model.circuit.pts about model.meta.centre 33.532586, -86.6194745 (public/tracks-3d/models/barber-motorsports-park.json)",
+   "lengthM": 3723,
+   "bbox": {
+    "south": 33.52928,
+    "north": 33.53589,
+    "west": -86.62437,
+    "east": -86.61458
+   },
+   "venueCoordinateOffKm": 0.05,
+   "cells": [
+    {
+     "row": 2146,
+     "col": 4337,
+     "lat": 33.535,
+     "lon": -86.625,
+     "metres": 866
+    },
+    {
+     "row": 2146,
+     "col": 4338,
+     "lat": 33.535,
+     "lon": -86.615,
+     "metres": 2531
+    },
+    {
+     "row": 2147,
+     "col": 4337,
+     "lat": 33.525,
+     "lon": -86.625,
+     "metres": 326
+    }
+   ],
+   "airports": [
+    {
+     "id": "KBHM",
+     "row": 2143,
+     "col": 4325,
+     "lat": 33.565,
+     "lon": -86.745,
+     "distanceKm": 12.2
+    },
+    {
+     "id": "KEET",
+     "row": 2182,
+     "col": 4321,
+     "lat": 33.175,
+     "lon": -86.785,
+     "distanceKm": 42.2
+    }
+   ]
+  },
+  {
+   "trackId": "track_indianapolis_motor_speedway_road_course",
+   "name": "Indianapolis Motor Speedway Road Course",
+   "centreline": "model.circuit.pts about model.meta.centre 39.7946991, -86.2349437 (public/tracks-3d/models/indianapolis-motor-speedway-road-course.json)",
+   "lengthM": 3892,
+   "bbox": {
+    "south": 39.78816,
+    "north": 39.80123,
+    "west": -86.23893,
+    "east": -86.23096
+   },
+   "venueCoordinateOffKm": 0.13,
+   "cells": [
+    {
+     "row": 1519,
+     "col": 4376,
+     "lat": 39.805,
+     "lon": -86.235,
+     "metres": 376
+    },
+    {
+     "row": 1520,
+     "col": 4376,
+     "lat": 39.795,
+     "lon": -86.235,
+     "metres": 2580
+    },
+    {
+     "row": 1521,
+     "col": 4376,
+     "lat": 39.785,
+     "lon": -86.235,
+     "metres": 936
+    }
+   ],
+   "airports": [
+    {
+     "id": "KEYE",
+     "row": 1517,
+     "col": 4370,
+     "lat": 39.825,
+     "lon": -86.295,
+     "distanceKm": 6.2
+    },
+    {
+     "id": "KIND",
+     "row": 1529,
+     "col": 4369,
+     "lat": 39.705,
+     "lon": -86.305,
+     "distanceKm": 11.2
+    }
+   ]
+  },
+  {
+   "trackId": "track_streets_of_detroit",
+   "name": "Streets of Detroit",
+   "centreline": "model.circuit.pts about model.meta.centre 42.3313836, -83.0393897 (public/tracks-3d/models/streets-of-detroit.json)",
+   "lengthM": 2653,
+   "bbox": {
+    "south": 42.32735,
+    "north": 42.33325,
+    "west": -83.04546,
+    "east": -83.03332
+   },
+   "venueCoordinateOffKm": 0.13,
+   "cells": [
+    {
+     "row": 1266,
+     "col": 4695,
+     "lat": 42.335,
+     "lon": -83.045,
+     "metres": 176
+    },
+    {
+     "row": 1266,
+     "col": 4696,
+     "lat": 42.335,
+     "lon": -83.035,
+     "metres": 1115
+    },
+    {
+     "row": 1267,
+     "col": 4695,
+     "lat": 42.325,
+     "lon": -83.045,
+     "metres": 952
+    },
+    {
+     "row": 1267,
+     "col": 4696,
+     "lat": 42.325,
+     "lon": -83.035,
+     "metres": 410
+    }
+   ],
+   "airports": [
+    {
+     "id": "KDET",
+     "row": 1259,
+     "col": 4699,
+     "lat": 42.405,
+     "lon": -83.005,
+     "distanceKm": 9.2
+    },
+    {
+     "id": "KDTW",
+     "row": 1277,
+     "col": 4667,
+     "lat": 42.225,
+     "lon": -83.325,
+     "distanceKm": 26.3
+    }
+   ]
+  },
+  {
+   "trackId": "track_world_wide_technology_raceway",
+   "name": "World Wide Technology Raceway",
+   "centreline": "model.circuit.pts about model.meta.centre 38.6509904, -90.1356235 (public/tracks-3d/models/world-wide-technology-raceway.json)",
+   "lengthM": 2045,
+   "bbox": {
+    "south": 38.64714,
+    "north": 38.65484,
+    "west": -90.13789,
+    "east": -90.13336
+   },
+   "venueCoordinateOffKm": 0.03,
+   "cells": [
+    {
+     "row": 1634,
+     "col": 3986,
+     "lat": 38.655,
+     "lon": -90.135,
+     "metres": 1264
+    },
+    {
+     "row": 1635,
+     "col": 3986,
+     "lat": 38.645,
+     "lon": -90.135,
+     "metres": 781
+    }
+   ],
+   "airports": [
+    {
+     "id": "KCPS",
+     "row": 1642,
+     "col": 3984,
+     "lat": 38.575,
+     "lon": -90.155,
+     "distanceKm": 9.1
+    },
+    {
+     "id": "KSTL",
+     "row": 1624,
+     "col": 3962,
+     "lat": 38.755,
+     "lon": -90.375,
+     "distanceKm": 23.5
+    }
+   ]
+  },
+  {
+   "trackId": "track_road_america",
+   "name": "Road America",
+   "centreline": "model.circuit.pts about model.meta.centre 43.7981956, -87.9964113 (public/tracks-3d/models/road-america.json)",
+   "lengthM": 6500,
+   "bbox": {
+    "south": 43.79138,
+    "north": 43.80501,
+    "west": -88.00334,
+    "east": -87.98948
+   },
+   "venueCoordinateOffKm": 0.61,
+   "cells": [
+    {
+     "row": 1119,
+     "col": 4199,
+     "lat": 43.805,
+     "lon": -88.005,
+     "metres": 154
+    },
+    {
+     "row": 1119,
+     "col": 4200,
+     "lat": 43.805,
+     "lon": -87.995,
+     "metres": 1832
+    },
+    {
+     "row": 1119,
+     "col": 4201,
+     "lat": 43.805,
+     "lon": -87.985,
+     "metres": 454
+    },
+    {
+     "row": 1120,
+     "col": 4199,
+     "lat": 43.795,
+     "lon": -88.005,
+     "metres": 856
+    },
+    {
+     "row": 1120,
+     "col": 4200,
+     "lat": 43.795,
+     "lon": -87.995,
+     "metres": 2287
+    },
+    {
+     "row": 1120,
+     "col": 4201,
+     "lat": 43.795,
+     "lon": -87.985,
+     "metres": 916
+    }
+   ],
+   "airports": [
+    {
+     "id": "KSBM",
+     "row": 1123,
+     "col": 4214,
+     "lat": 43.765,
+     "lon": -87.855,
+     "distanceKm": 11.4
+    },
+    {
+     "id": "KFLD",
+     "row": 1122,
+     "col": 4151,
+     "lat": 43.775,
+     "lon": -88.485,
+     "distanceKm": 40.2
+    }
+   ]
+  },
+  {
+   "trackId": "track_mid_ohio_sports_car_course",
+   "name": "Mid-Ohio Sports Car Course",
+   "centreline": "model.circuit.pts about model.meta.centre 40.6892286, -82.6361416 (public/tracks-3d/models/mid-ohio-sports-car-course.json)",
+   "lengthM": 3648,
+   "bbox": {
+    "south": 40.68388,
+    "north": 40.69458,
+    "west": -82.64031,
+    "east": -82.63197
+   },
+   "venueCoordinateOffKm": 0.05,
+   "cells": [
+    {
+     "row": 1430,
+     "col": 4736,
+     "lat": 40.695,
+     "lon": -82.635,
+     "metres": 1530
+    },
+    {
+     "row": 1431,
+     "col": 4735,
+     "lat": 40.685,
+     "lon": -82.645,
+     "metres": 570
+    },
+    {
+     "row": 1431,
+     "col": 4736,
+     "lat": 40.685,
+     "lon": -82.635,
+     "metres": 1548
+    }
+   ],
+   "airports": [
+    {
+     "id": "KMFD",
+     "row": 1417,
+     "col": 4748,
+     "lat": 40.825,
+     "lon": -82.515,
+     "distanceKm": 17.5
+    },
+    {
+     "id": "KMNN",
+     "row": 1438,
+     "col": 4693,
+     "lat": 40.615,
+     "lon": -83.065,
+     "distanceKm": 37
+    }
+   ]
+  },
+  {
+   "trackId": "track_portland_international_raceway",
+   "name": "Portland International Raceway",
+   "centreline": "model.circuit.pts about model.meta.centre 45.5967995, -122.6954735 (public/tracks-3d/models/portland-international-raceway.json)",
+   "lengthM": 3160,
+   "bbox": {
+    "south": 45.59363,
+    "north": 45.59997,
+    "west": -122.70314,
+    "east": -122.68781
+   },
+   "venueCoordinateOffKm": 0.33,
+   "cells": [
+    {
+     "row": 940,
+     "col": 729,
+     "lat": 45.595,
+     "lon": -122.705,
+     "metres": 642
+    },
+    {
+     "row": 940,
+     "col": 730,
+     "lat": 45.595,
+     "lon": -122.695,
+     "metres": 2054
+    },
+    {
+     "row": 940,
+     "col": 731,
+     "lat": 45.595,
+     "lon": -122.685,
+     "metres": 464
+    }
+   ],
+   "airports": [
+    {
+     "id": "KVUO",
+     "row": 937,
+     "col": 734,
+     "lat": 45.625,
+     "lon": -122.655,
+     "distanceKm": 4.2
+    },
+    {
+     "id": "KPDX",
+     "row": 940,
+     "col": 739,
+     "lat": 45.595,
+     "lon": -122.605,
+     "distanceKm": 7.3
+    }
+   ]
+  },
+  {
+   "trackId": "track_the_milwaukee_mile",
+   "name": "The Milwaukee Mile",
+   "centreline": "model.circuit.pts about model.meta.centre 43.0208696, -88.0111288 (public/tracks-3d/models/the-milwaukee-mile.json)",
+   "lengthM": 1664,
+   "bbox": {
+    "south": 43.01785,
+    "north": 43.02389,
+    "west": -88.01294,
+    "east": -88.00932
+   },
+   "venueCoordinateOffKm": 0.06,
+   "cells": [
+    {
+     "row": 1197,
+     "col": 4198,
+     "lat": 43.025,
+     "lon": -88.015,
+     "metres": 608
+    },
+    {
+     "row": 1197,
+     "col": 4199,
+     "lat": 43.025,
+     "lon": -88.005,
+     "metres": 416
+    },
+    {
+     "row": 1198,
+     "col": 4198,
+     "lat": 43.015,
+     "lon": -88.015,
+     "metres": 418
+    },
+    {
+     "row": 1198,
+     "col": 4199,
+     "lat": 43.015,
+     "lon": -88.005,
+     "metres": 222
+    }
+   ],
+   "airports": [
+    {
+     "id": "KMKE",
+     "row": 1205,
+     "col": 4210,
+     "lat": 42.945,
+     "lon": -87.895,
+     "distanceKm": 12.3
+    },
+    {
+     "id": "KRAC",
+     "row": 1223,
+     "col": 4218,
+     "lat": 42.765,
+     "lon": -87.815,
+     "distanceKm": 33
+    }
+   ]
+  },
+  {
+   "trackId": "track_weathertech_raceway_laguna_seca",
+   "name": "WeatherTech Raceway Laguna Seca",
+   "centreline": "model.track un-rotated by turnY about mapCentre and shift, about model.originLatLon 36.5841, -121.7534 (public/tracks-3d/models/weathertech-raceway-laguna-seca.json)",
+   "lengthM": 3600,
+   "bbox": {
+    "south": 36.57988,
+    "north": 36.58868,
+    "west": -121.75778,
+    "east": -121.74899
+   },
+   "venueCoordinateOffKm": 0.05,
+   "cells": [
+    {
+     "row": 1841,
+     "col": 824,
+     "lat": 36.585,
+     "lon": -121.755,
+     "metres": 2671
+    },
+    {
+     "row": 1841,
+     "col": 825,
+     "lat": 36.585,
+     "lon": -121.745,
+     "metres": 787
+    },
+    {
+     "row": 1842,
+     "col": 824,
+     "lat": 36.575,
+     "lon": -121.755,
+     "metres": 142
+    }
+   ],
+   "airports": [
+    {
+     "id": "KMRY",
+     "row": 1840,
+     "col": 815,
+     "lat": 36.595,
+     "lon": -121.845,
+     "distanceKm": 8.5
+    },
+    {
+     "id": "KSNS",
+     "row": 1833,
+     "col": 839,
+     "lat": 36.665,
+     "lon": -121.605,
+     "distanceKm": 15.6
+    }
+   ]
+  },
+  {
+   "trackId": "track_nashville_superspeedway",
+   "name": "Nashville Superspeedway",
+   "centreline": "model.circuit.pts about model.meta.centre 36.045861, -86.4071195 (public/tracks-3d/models/nashville-superspeedway.json)",
+   "lengthM": 2119,
+   "bbox": {
+    "south": 36.04208,
+    "north": 36.04964,
+    "west": -86.40972,
+    "east": -86.40452
+   },
+   "venueCoordinateOffKm": 0.45,
+   "cells": [
+    {
+     "row": 1895,
+     "col": 4359,
+     "lat": 36.045,
+     "lon": -86.405,
+     "metres": 2119
+    }
+   ],
+   "airports": [
+    {
+     "id": "KBNA",
+     "row": 1888,
+     "col": 4331,
+     "lat": 36.115,
+     "lon": -86.685,
+     "distanceKm": 26.2
+    }
+   ]
+  },
+  {
+   "trackId": "track_iowa_speedway",
+   "name": "Iowa Speedway",
+   "centreline": "model.circuit.pts about model.meta.centre 41.6746682, -93.0131722 (public/tracks-3d/models/iowa-speedway.json)",
+   "lengthM": 1432,
+   "bbox": {
+    "south": 41.67245,
+    "north": 41.67689,
+    "west": -93.01586,
+    "east": -93.01049
+   },
+   "venueCoordinateOffKm": 0.38,
+   "cells": [
+    {
+     "row": 1332,
+     "col": 3698,
+     "lat": 41.675,
+     "lon": -93.015,
+     "metres": 1432
+    }
+   ],
+   "airports": [
+    {
+     "id": "KMIW",
+     "row": 1288,
+     "col": 3708,
+     "lat": 42.115,
+     "lon": -92.915,
+     "distanceKm": 48.8
+    },
+    {
+     "id": "KDSM",
+     "row": 1346,
+     "col": 3634,
+     "lat": 41.535,
+     "lon": -93.655,
+     "distanceKm": 55.4
+    }
+   ]
+  }
+ ]
+}
