@@ -223,7 +223,10 @@ export const SeasonCompleteHero = ({ review }: { review: SeasonReview }) => (
 
       <div className="hero-now__foot">
         <span className="caption">
-          {review.seasonYear} season complete · {nextSeasonOutlook.seasonYear} calendar on the way
+          {review.seasonYear} season complete
+          {nextSeasonOutlook
+            ? ` · ${nextSeasonOutlook.races.length} races in ${nextSeasonOutlook.seasonYear}, from ${formatDate(nextSeasonOutlook.races[0].date, { month: 'long', day: 'numeric' })}`
+            : ' · next calendar on the way'}
         </span>
         <div className="row row--wrap" style={{ gap: 20 }}>
           <Link to="/races" className="hero-now__action">
@@ -364,7 +367,7 @@ export const FeatureDoors = ({
 
 /* ---------- next season's calendar ----------
  * The packaged INDY NXT window wins the moment it exists; until then this shows
- * the INDYCAR weekends announced so far, labeled as exactly that. */
+ * the INDY NXT calendar INDYCAR announced (data/schedules/indy-nxt-announced.json). */
 
 export const NextSeasonCalendar = ({ compact = false }: { compact?: boolean }) => {
   const published = getUpcomingEvents();
@@ -378,44 +381,44 @@ export const NextSeasonCalendar = ({ compact = false }: { compact?: boolean }) =
           sub: event.trackName,
           trackName: event.trackName
         }))
-      : outlook.indycarWeekends.map((weekend) => ({
-          key: weekend.date,
-          date: weekend.date,
-          title: weekend.venue,
-          sub: weekend.eventName ?? null,
-          trackName: weekend.trackName
+      : (outlook?.races ?? []).map((race) => ({
+          key: `${race.date}-${race.round}`,
+          date: race.date,
+          title: race.venue,
+          sub: race.label,
+          trackName: race.trackName
         }));
-  const pending = published.length === 0;
+  const announced = published.length === 0 ? outlook : null;
   const shown = compact ? rows.slice(0, 5) : rows;
+  if (rows.length === 0) return null;
 
   return (
     <Card
       title={
         <>
           <CalendarDays size={15} aria-hidden />
-          {pending ? `${outlook.seasonYear}: the dates so far` : 'The calendar ahead'}
+          {announced ? `The ${announced.seasonYear} calendar` : 'The calendar ahead'}
         </>
       }
       action={
-        pending ? (
+        announced ? (
           <SourcePill
-            title={`${outlook.seasonYear} schedule`}
+            title={`${announced.seasonYear} schedule`}
             entries={[
               {
-                label: outlook.source.label,
-                path: outlook.source.url,
-                note: `Checked ${formatDate(outlook.checkedOn, { month: 'long', day: 'numeric', year: 'numeric' })}`
+                label: announced.source.label,
+                path: announced.source.url,
+                note: `Checked ${formatDate(announced.checkedOn, { month: 'long', day: 'numeric', year: 'numeric' })}`
               }
             ]}
-            caveats={['INDY NXT by Firestone has not published its own 2027 calendar. These are NTT INDYCAR SERIES race dates; INDY NXT rounds run on INDYCAR weekends but not all of them.']}
+            caveats={['Race dates as INDYCAR announced them. Session times are published nearer each weekend.']}
           />
         ) : undefined
       }
     >
-      {pending ? (
+      {announced ? (
         <p style={{ margin: '0 0 12px', fontSize: 13.5, color: 'var(--ink-secondary)', maxWidth: '64ch' }}>
-          INDY NXT’s own {outlook.seasonYear} calendar isn’t out yet. INDYCAR has announced its first eight race
-          weekends. INDY NXT shares most of them, and its own rounds take over this list once they’re published.
+          {announced.races.length} INDY NXT races at {announced.venues} tracks. Session times come nearer each weekend.
         </p>
       ) : null}
       <div className="tower">
@@ -437,8 +440,6 @@ export const NextSeasonCalendar = ({ compact = false }: { compact?: boolean }) =
                   <Link to={tracksHref(row.trackName)} className="navlink" style={{ padding: 0, fontSize: 12 }}>
                     {best.finish <= 10 ? `his best here ${formatPosition(best.finish)}` : 'his laps here'} →
                   </Link>
-                ) : pending ? (
-                  <span style={{ color: 'var(--ink-muted)' }}>INDYCAR weekend</span>
                 ) : null}
               </span>
             </div>
@@ -543,7 +544,7 @@ const WeekendCard = ({ date, venue, eventName, trackName }: { date: string; venu
         <span className="weekend__venue">{venue}</span>
         {eventName ? <span className="caption">{eventName}</span> : null}
         <span className="caption caption--secondary">
-          {history ? `${history} · his pace map →` : 'INDYCAR weekend · INDY NXT round not yet confirmed'}
+          {history ? `${history} · his pace map →` : 'No INDY NXT laps of his here yet'}
         </span>
       </span>
     </>
@@ -560,14 +561,14 @@ const WeekendCard = ({ date, venue, eventName, trackName }: { date: string; venu
 export const OffSeasonRaceWeek = ({ children }: { children?: ReactNode }) => {
   const review = getSeasonReview();
   const outlook = nextSeasonOutlook;
-  const opener = outlook.indycarWeekends[0] ?? null;
-  if (!opener) {
+  const opener = outlook?.races[0] ?? null;
+  if (!outlook || !opener) {
     return (
       <div className="page stack">
         <ScreenHead kicker="Race week" title="Off-season" />
         {children}
         <Card>
-          <Unavailable>The next event appears here as soon as the calendar is published.</Unavailable>
+          <Unavailable>The next season appears here as soon as INDYCAR announces its calendar.</Unavailable>
         </Card>
       </div>
     );
@@ -577,17 +578,17 @@ export const OffSeasonRaceWeek = ({ children }: { children?: ReactNode }) => {
       <ScreenHead
         kicker="Race week · off-season"
         title={`The road to ${outlook.seasonYear}.`}
-        sub={`Race week is where the next weekend gets prepared. With ${review ? review.seasonYear : 'the season'} complete, it turns to the calendar ahead: every ${outlook.seasonYear} date announced so far, and what he has already done at each place.`}
+        sub={`Race week is where the next weekend gets prepared. With ${review ? review.seasonYear : 'the season'} complete, it turns to the calendar ahead: all ${outlook.races.length} races of ${outlook.seasonYear}, and what he has already done at each place.`}
       />
 
       <HeroPanel tint="bryce" className="hero--wash">
         <div className="hero-now">
           <div className="hero-now__head">
-            <span className="kicker">First weekend on the board</span>
+            <span className="kicker">Season opener</span>
             <h2 className="hero-now__title" style={{ marginTop: 6 }}>{opener.venue}</h2>
             <p className="hero-now__meta">
-              {formatDate(opener.date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })} · the NTT INDYCAR
-              SERIES opener. INDY NXT’s own {outlook.seasonYear} calendar is still to come.
+              {formatDate(opener.date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })} · round 1 of{' '}
+              {outlook.races.length}. Session times are published nearer the weekend.
             </p>
           </div>
           {/* Round 7 (Jack: "too small for Streets of St. Petersburg"): the still fills
@@ -610,7 +611,7 @@ export const OffSeasonRaceWeek = ({ children }: { children?: ReactNode }) => {
 
       <section aria-label={`${outlook.seasonYear} dates`}>
         <div className="row row--between" style={{ alignItems: 'baseline', gap: 12 }}>
-          <h2 className="section-title">{outlook.seasonYear}: the dates so far</h2>
+          <h2 className="section-title">The {outlook.seasonYear} calendar</h2>
           <SourcePill
             title={`${outlook.seasonYear} schedule`}
             entries={[
@@ -620,16 +621,22 @@ export const OffSeasonRaceWeek = ({ children }: { children?: ReactNode }) => {
                 note: `Checked ${formatDate(outlook.checkedOn, { month: 'long', day: 'numeric', year: 'numeric' })}`
               }
             ]}
-            caveats={['INDY NXT by Firestone has not published its own calendar for this season. These are NTT INDYCAR SERIES race dates; INDY NXT rounds run on INDYCAR weekends but not all of them.']}
+            caveats={['Race dates as INDYCAR announced them. Session times are published nearer each weekend.']}
           />
         </div>
         <p style={{ margin: '0 2px 12px', fontSize: 13.5, color: 'var(--ink-secondary)', maxWidth: '68ch' }}>
-          INDYCAR has announced its first {outlook.indycarWeekends.length} race weekends. INDY NXT shares most INDYCAR
-          weekends, and its own rounds take over this board once they’re published.
+          {outlook.races.length} INDY NXT races at {outlook.venues} tracks, from {formatDate(opener.date, { month: 'long', day: 'numeric' })} to{' '}
+          {formatDate(outlook.races[outlook.races.length - 1].date, { month: 'long', day: 'numeric' })}.
         </p>
         <div className="weekends">
-          {outlook.indycarWeekends.map((weekend) => (
-            <WeekendCard key={weekend.date} date={weekend.date} venue={weekend.venue} eventName={weekend.eventName} trackName={weekend.trackName ?? weekend.venue} />
+          {outlook.races.map((race) => (
+            <WeekendCard
+              key={`${race.date}-${race.round}`}
+              date={race.date}
+              venue={race.venue}
+              eventName={race.label ? `Round ${race.round} · ${race.label}` : `Round ${race.round}`}
+              trackName={race.trackName ?? race.venue}
+            />
           ))}
         </div>
       </section>

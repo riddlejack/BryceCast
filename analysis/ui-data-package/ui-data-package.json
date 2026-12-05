@@ -285,9 +285,9 @@
     },
     "weatherMinuteFormat": {
       "path": "docs/data/WEATHER_MINUTE_FORMAT.md",
-      "bytes": 15376,
-      "modifiedAt": "2026-12-05T00:01:53.942Z",
-      "sha256": "365598b5aba2237ed4b4cef5f6e1b7796aec9cb9e3db5665d0db1c326d08047a"
+      "bytes": 18219,
+      "modifiedAt": "2026-12-05T00:51:34.450Z",
+      "sha256": "aa92daa288897792a372c96e553aa83990534bbd8241a92af1dc726615511f65"
     },
     "weatherMinuteBuilderScript": {
       "path": "scripts/build-weather-minute.mjs",
@@ -591,9 +591,9 @@
     },
     "uiDataPackageBuilderScript": {
       "path": "scripts/build-ui-data-package.mjs",
-      "bytes": 214943,
-      "modifiedAt": "2026-12-05T00:16:42.183Z",
-      "sha256": "edcec455cc8c7c1c61afeced9607622dc81b642e7dec0b76da8592a845842ff3"
+      "bytes": 215246,
+      "modifiedAt": "2026-12-05T00:48:47.299Z",
+      "sha256": "7d449f357c6f1be55c4db05d23d96ffeec1cfafe8c071bac291f460528416979"
     },
     "uiDataPackageValidatorScript": {
       "path": "scripts/validate-ui-data-package.mjs",
@@ -603,9 +603,9 @@
     },
     "indyNxtCalendar": {
       "path": "public/data/indy-nxt-calendar.json",
-      "bytes": 37393,
-      "modifiedAt": "2026-12-03T23:15:21.646Z",
-      "sha256": "361cd51691f77cc39269ff11adfcda780a43ee4b803c78497ae6b55051980190"
+      "bytes": 47024,
+      "modifiedAt": "2026-12-05T00:48:47.298Z",
+      "sha256": "7933877cf49e49ad7798acf5cd62980ce91e9e026251cb6141d5992cc949fe2e"
     },
     "timingCoverageLedger": {
       "path": "data/historical-data-lake/catalog/timing-coverage-ledger.json",

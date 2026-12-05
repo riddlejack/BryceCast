@@ -3,7 +3,7 @@
 One JSON file per INDY NXT session gives the weather minute by minute: air, track temperature, humidity, wind, rain and sunshine, each value naming where it came from. The site reads a session's file only when a page needs it (a race page's minute strip, a replay). Two producers write this format and must agree to the value:
 
 - `scripts/build-weather-minute.mjs` writes the 2024–2026 sessions from the minute table that `analysis/performance-throughlines/scripts/08_weather_minute.py` builds (sources, tiers, priorities and the held-value rule are that script's; see [WEATHER_MINUTE.md](../../analysis/performance-throughlines/output/WEATHER_MINUTE.md)).
-- The live builder writes new sessions from 2027 on.
+- From 2027 on, `scripts/weather-recorder.mjs` writes each session while it runs and `scripts/weather-minute-postrace.mjs` writes the file that lands here after it (see [SESSION_WEATHER.md](../operations/SESSION_WEATHER.md)).
 
 Both compute `summary` and `wetDry` with `scripts/lib/weather-minute.mjs` and pass `scripts/check-weather-minute.mjs` before a file is committed. The owner of this format is the `weather-minute-site` branch. A later version may add optional fields; it never renames or drops a field below.
 
@@ -45,7 +45,7 @@ Each file is a derived product, small enough to track in Git (one race is about 
 | `sources` | yes | One entry per source id used in the file (below). |
 | `minutes` | yes | One row per minute, oldest first, no gaps (below). |
 | `sessionType`, `sessionName` | optional | From the dataset (`race`, `qualifying`, `practice`). |
-| `generatedBy` | optional | `{ script, input, inputSha256 }`: the producer and the minute table it read. |
+| `generatedBy` | optional | The producer's bookkeeping (below). Never read by the site's pages or the checks. |
 
 ### `window`
 
@@ -59,9 +59,35 @@ Each file is a derived product, small enough to track in Git (one race is about 
 | `group_union` | combined qualifying | The union of the group sessions' windows. |
 | `default_duration` | other sessions | The start plus a default length (practice 50, qualifying 25 min). |
 | `daytime` | other sessions | 07:00–19:00 local, for a date-only session with no capture. |
-| `live_capture` | 2027 on | The live builder's own capture of the session. |
+| `live_capture` | 2027 on | The recorder's window: the Race Control schedule's start and end, with the end (and, for a date-only session, the start) taken from the live runner's `cooldown_started` and `live_started` events when they come. |
 
-Optional `window.detail` keeps the producer's exact provenance string (08's `windowStartSource`/`windowEndSource`), and `window.analysis` keeps 08's own window for a race (its start to the schedule or capture end), so a figure in the analysis can be traced.
+Optional `window.detail` keeps the producer's exact provenance string (08's `windowStartSource`/`windowEndSource`), and `window.analysis` keeps 08's own window for a race (its start to the schedule or capture end), so a figure in the analysis can be traced. A recorded 2027 race that takes the `race_record` window keeps the recorder's own window beside it as `window.capture` (`{ start, end, detail }`).
+
+### `generatedBy`
+
+Optional, and free to grow: it says who wrote the file from what, so a value can be traced, and nothing else depends on it. Two shapes exist.
+
+The 2024–2026 files (`scripts/build-weather-minute.mjs`):
+
+| Field | Meaning |
+| --- | --- |
+| `script` | `scripts/build-weather-minute.mjs` |
+| `input`, `inputSha256` | The minute table it read (`analysis/performance-throughlines/work/weather_minute.csv.gz`) and its hash. |
+| `builder` | The script that built that table (`08_weather_minute.py`). |
+
+The recorded files from 2027 on (`scripts/weather-recorder.mjs` while the session runs, `scripts/weather-minute-postrace.mjs` after it; both through `scripts/lib/weather-minute-contract.mjs`):
+
+| Field | Meaning |
+| --- | --- |
+| `script` | The writer: `scripts/weather-recorder.mjs` or `scripts/weather-minute-postrace.mjs`. |
+| `builder` | `scripts/lib/weather-minute-contract.mjs`, which turns the recorded rows into this format. |
+| `state` | `live` (the session so far, rewritten each minute), `recorded` (the recorder closed it), `recorded_awaiting_one_minute` (the post-race file from the full airport reports), `awaiting_one_minute` (a re-fetch found too little one-minute data), `final` (the nearest airport's one-minute data covers at least 99% of the window), `final_without_one_minute` (day 60 passed without it). |
+| `revision` | 0 from the recorder; the post-race attempt plus one after it. |
+| `generatedAt` | When the file was written, ISO UTC. |
+| `live` | `state: live` only: `{ lastAirportReportAt, provisionalFrom, note }`. Minutes from `provisionalFrom` on hold the HRRR value until the next airport report arrives, and are rewritten then. |
+| `oneMinute` | Post-race only: `{ primaryPct, anyPct, completeAtPct }`, the share of window minutes with one-minute air data from the nearest airport and from either airport, and the share that makes the file final. |
+| `trackside` | `{ present, records, source }` when a trackside weather record (`$W`) was read; `{ present: false, … }` with a note otherwise, in which case track temperature is the surface model. |
+| `inputs[]` | The raw inputs: `{ source, … }` with fetch counts and times while live, and `url`, `retrievedAt` and `sha256` for each archive download after the session. The raw responses themselves stay out of Git, under `data/career/raw/weather/`. |
 
 ### Source ids
 

@@ -370,8 +370,8 @@ const MoreLinks = () => (
     <Link to="/race-week" className="home-more__item">
       <span className="home-more__title">Race Week →</span>
       <span>
-        The next weekend’s schedule, forecast and his record at the track. Off-season, the {nextSeasonOutlook.seasonYear} dates so
-        far.
+        The next weekend’s schedule, forecast and his record at the track.
+        {nextSeasonOutlook ? ` Off-season, the ${nextSeasonOutlook.seasonYear} calendar.` : ''}
       </span>
     </Link>
   </section>

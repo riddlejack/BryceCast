@@ -1,51 +1,79 @@
-/* ---------- next season, as far as it is officially known ----------
+/* ---------- next season, as INDYCAR has announced it ----------
  * The packaged upcoming-event window (screens.upcomingPrep.events) is the
- * authority the moment INDY NXT publishes its own calendar; this file only
- * bridges the gap between a finished season and that publication.
+ * authority once the career dataset holds the season's events; until then the
+ * off-season pages show the INDY NXT calendar INDYCAR announced, read from
+ * data/schedules/indy-nxt-announced.json (the same file the calendar builder
+ * and the session-weather recorder read). A new season is a data change there,
+ * not a code change here.
  *
- * As of 2026-09-19 INDYCAR has released Phase One of the 2027 NTT INDYCAR
- * SERIES schedule (eight dates) and has said the INDY NXT by Firestone calendar
- * "will be announced at a later date". INDY NXT runs on INDYCAR weekends, so
- * these dates are shown as INDYCAR weekends — never as confirmed NXT rounds.
- * Replace or empty this list when the NXT calendar lands in the package. */
+ * The season shown is the latest one in that file with a race still ahead.
+ * With none (a season finished, the next not yet announced) the outlook is
+ * null and the pages say the calendar is still to come. */
 
-export interface AnnouncedWeekend {
+import announced from '../../data/schedules/indy-nxt-announced.json';
+
+export interface SeasonRace {
   /** Race day, ISO date (venue-local). */
   date: string;
-  /** Only where the source names the event itself. */
-  eventName?: string;
+  /** 1-based, in date order. */
+  round: number;
   /** Venue as INDYCAR names it. */
   venue: string;
-  /** Canonical BryceCast track name — drives the outline, and his record there
-   *  when it is a venue he has raced. Null only when no outline is traced. */
+  /** "Race 1" / "Race 2" at a doubleheader, else null. */
+  label: string | null;
+  /** Canonical BryceCast track name: drives the outline, and his record there. */
   trackName: string | null;
 }
 
 export interface NextSeasonOutlook {
   seasonYear: number;
-  /** 'pending' until INDY NXT publishes its own calendar. */
-  indyNxtCalendar: 'pending' | 'published';
+  races: SeasonRace[];
+  /** Distinct tracks. */
+  venues: number;
   checkedOn: string;
   source: { label: string; url: string };
-  indycarWeekends: AnnouncedWeekend[];
 }
 
-export const nextSeasonOutlook: NextSeasonOutlook = {
-  seasonYear: 2027,
-  indyNxtCalendar: 'pending',
-  checkedOn: '2026-09-19',
-  source: {
-    label: 'INDYCAR — Phase One of the 2027 NTT INDYCAR SERIES schedule (Aug 12, 2026)',
-    url: 'https://www.indycar.com/news/2026/08/08-12-early-2027-sked'
-  },
-  indycarWeekends: [
-    { date: '2027-03-07', venue: 'Streets of St. Petersburg', trackName: 'Streets of St. Petersburg' },
-    { date: '2027-03-13', venue: 'Phoenix Raceway', trackName: 'Phoenix Raceway' },
-    { date: '2027-03-21', venue: 'Streets of Arlington', trackName: 'Streets of Arlington' },
-    { date: '2027-04-04', venue: 'Barber Motorsports Park', trackName: 'Barber Motorsports Park' },
-    { date: '2027-04-18', venue: 'Streets of Long Beach', trackName: 'Streets of Long Beach' },
-    { date: '2027-05-15', venue: 'Indianapolis Motor Speedway Road Course', trackName: 'Indianapolis Motor Speedway Road Course' },
-    { date: '2027-05-30', eventName: 'The 111th Indianapolis 500', venue: 'Indianapolis Motor Speedway', trackName: 'Indianapolis Motor Speedway' },
-    { date: '2027-06-06', venue: 'Streets of Detroit', trackName: 'Streets of Detroit' }
-  ]
+interface AnnouncedFile {
+  retrievedAt: string;
+  sources: { label: string; url: string }[];
+  events: {
+    seasonYear: number;
+    eventName: string;
+    eventStartDate: string;
+    track: { id: string; name: string };
+    sessions: { sessionType?: string; dateLocal?: string }[];
+  }[];
+}
+
+const localToday = (now: Date): string =>
+  `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+export const outlookFrom = (file: AnnouncedFile, now = new Date()): NextSeasonOutlook | null => {
+  const today = localToday(now);
+  const raceDay = (event: AnnouncedFile['events'][number]) =>
+    event.sessions.find((session) => session.sessionType === 'R')?.dateLocal ?? event.eventStartDate;
+  const years = [...new Set(file.events.map((event) => event.seasonYear))].sort((a, b) => b - a);
+  const seasonYear = years.find((year) => file.events.some((event) => event.seasonYear === year && raceDay(event) >= today));
+  if (seasonYear === undefined) return null;
+  const races = file.events
+    .filter((event) => event.seasonYear === seasonYear)
+    .map((event) => ({
+      date: raceDay(event),
+      venue: event.track.name,
+      label: /\bRace \d+$/.exec(event.eventName)?.[0] ?? null,
+      trackName: event.track.name
+    }))
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .map((race, index) => ({ ...race, round: index + 1 }));
+  const source = file.sources[0];
+  return {
+    seasonYear,
+    races,
+    venues: new Set(races.map((race) => race.venue)).size,
+    checkedOn: file.retrievedAt,
+    source: { label: source.label, url: source.url }
+  };
 };
+
+export const nextSeasonOutlook: NextSeasonOutlook | null = outlookFrom(announced as AnnouncedFile);
