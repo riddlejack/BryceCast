@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ReplaySession } from '../app/useReplaySession';
-import { periodAt, type ReplayTimeline } from '../data/replayTimeline';
+import { flagAt, periodAt, type ReplayTimeline } from '../data/replayTimeline';
+import { isNeutralisedFlag } from '../data/replayStart';
 import { lapPositionAt, timeAtLapPosition, type RaceClockModel } from './liveMarker';
 import type { VirtualNow } from './liveTrack';
 import { readingWords, type BryceMove, type BryceMoves } from '../data/overtakeModel';
@@ -69,11 +70,17 @@ export const lapStepTarget = (axis: LapAxis, nowMs: number, laps: number): numbe
   return axis.timeAt(Math.max(0, Math.min(last, current + laps)));
 };
 
+/** The flag at the clock, as the feed showed it then (flagAt): green to the first yellow, yellow to the red, red to
+ *  the next yellow or green. The stoppage's period (periodAt) speaks only where no frame carries a flag. */
 const flagWordsAt = (timeline: ReplayTimeline | null, axis: LapAxis, atMs: number): string => {
   if (atMs < axis.startMs) return 'before the start';
+  if (timeline?.checkeredMs && atMs >= timeline.checkeredMs) return 'finished';
+  const flag = flagAt(timeline, atMs);
+  if (flag && /(^|[^A-Z])RED([^A-Z]|$)/.test(flag)) return 'red flag';
+  if (flag && isNeutralisedFlag(flag)) return 'caution';
+  if (flag === 'GREEN') return 'green';
   const period = periodAt(timeline, atMs);
   if (period) return period.kind === 'red' ? 'red flag' : 'caution';
-  if (timeline?.checkeredMs && atMs >= timeline.checkeredMs) return 'finished';
   return 'green';
 };
 

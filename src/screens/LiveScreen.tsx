@@ -1089,7 +1089,7 @@ const LiveDesk = ({
         <>
           <ReplayBar replay={replay} payload={payload} onExit={onExit} lead={readout} />
           {axis ? <RaceBar replay={replay} axis={axis} timeline={replay.timeline} virtualNow={virtualNow} now={now} place={isRace ? place : undefined} moves={isRace && !passesQuiet ? moves : null} onSeek={seek} /> : null}
-          {minuteWeather ? <ReplayWeatherReadout weather={minuteWeather} /> : null}
+          <ReplayWeatherReadout weather={minuteWeather} sessionId={weatherSession} />
         </>
       ) : payload ? (
         <div className="live-desk__bar live-desk__bar--live">

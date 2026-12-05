@@ -18,7 +18,7 @@ import {
   tOfDistance,
   timeAtLapPosition
 } from '../src/screens/liveMarker.ts';
-import { buildReplayTimeline, flagPeriodsOf, openingCautionFromTimeline, periodAt, timelineFramesOf } from '../src/data/replayTimeline.ts';
+import { buildReplayTimeline, flagAt, flagPeriodsOf, openingCautionFromTimeline, periodAt, timelineFramesOf } from '../src/data/replayTimeline.ts';
 import { isNeutralisedFlag } from '../src/data/replayStart.ts';
 
 // The replay's track (round 7): Bryce's marker placed on the clock by time
@@ -213,6 +213,26 @@ const timeline = buildReplayTimeline(frames, true);
 assert.equal(timeline.checkeredMs, Date.parse('2026-09-06T17:22:15.351Z'));
 assert.equal(periodAt(timeline, Date.parse('2026-09-06T16:45:00Z'))?.kind, 'caution');
 assert.equal(periodAt(timeline, Date.parse('2026-09-06T16:55:00Z')), null);
+// The header's flag is the feed's at each moment, not the stoppage's: a yellow that turns red reads yellow first
+// (IMS 2026: yellow 20:21:29, red 20:26:17, yellow 20:31:43, green 20:42:48), while the period stays one red stretch.
+const stoppage = buildReplayTimeline(
+  timelineFramesOf({
+    frames: [
+      frame('2026-05-08T20:09:35Z', 1, 'GREEN'),
+      frame('2026-05-08T20:21:29Z', 10, 'YELLOW'),
+      frame('2026-05-08T20:26:17Z', 12, 'RED'),
+      frame('2026-05-08T20:31:43Z', 12, 'YELLOW'),
+      frame('2026-05-08T20:42:48Z', 15, 'GREEN'),
+      frame('2026-05-08T21:03:39Z', 28, 'CHECKERED')
+    ]
+  }),
+  true
+);
+assert.deepEqual(
+  ['20:09:00', '20:21:10', '20:21:28', '20:21:29', '20:26:16', '20:26:17', '20:31:43', '20:42:48', '21:04:00'].map((t) => flagAt(stoppage, Date.parse(`2026-05-08T${t}Z`))),
+  [null, 'GREEN', 'GREEN', 'YELLOW', 'YELLOW', 'RED', 'YELLOW', 'GREEN', 'CHECKERED']
+);
+assert.equal(periodAt(stoppage, Date.parse('2026-05-08T20:21:40Z'))?.kind, 'red', 'the band and its skip keep the whole stoppage');
 const opening = openingCautionFromTimeline(timeline, { greenMs: Date.parse('2026-09-06T16:40:16.200Z') });
 assert.equal(opening.thrownMs, Date.parse('2026-09-06T16:40:22.356Z'), 'Monterey 2026 Race 2: thrown on lap 1');
 assert.equal(opening.restartMs, Date.parse('2026-09-06T16:50:14.366Z'));

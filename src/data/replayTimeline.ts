@@ -153,6 +153,25 @@ export const buildReplayTimeline = (frames: TimelineFrame[], complete: boolean):
   )
 });
 
+/** The flag the feed showed at the clock: the latest frame at or before it that carries one (upper case), or null
+ *  before any. A stoppage reads as it was flagged (IMS 2026: yellow at 20:21:29, red at 20:26:17, yellow again at
+ *  20:31:43); `periods` keep it as one stretch for the race bar's band and its skip. */
+export const flagAt = (timeline: ReplayTimeline | null, atMs: number): string | null => {
+  const frames = timeline?.frames ?? [];
+  let lo = 0;
+  let hi = frames.length - 1;
+  let last = -1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (frames[mid].atMs <= atMs) {
+      last = mid;
+      lo = mid + 1;
+    } else hi = mid - 1;
+  }
+  for (let i = last; i >= 0; i -= 1) if (frames[i].flag) return frames[i].flag;
+  return null;
+};
+
 /** The flag period the clock is inside, or null. */
 export const periodAt = (timeline: ReplayTimeline | null, atMs: number): FlagPeriod | null =>
   timeline?.periods.find((period) => atMs >= period.fromMs && (period.toMs === null || atMs < period.toMs)) ?? null;

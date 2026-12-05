@@ -1,5 +1,15 @@
-/* The weather at a replay's clock (replayWeather.tsx): one quiet line of readings and one of sources. */
-.replay-weather { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+/* The weather at a replay's clock (replayWeather.tsx): one quiet line of readings and one of sources.
+ * The live readout and, out of sight beneath it, every wording the race's file can show share one grid cell, so the
+ * box is as tall as the race's longest readout and a reading that wraps never moves what follows. */
+.replay-weather { display: grid; min-width: 0; }
+.replay-weather__live,
+.replay-weather__room { grid-area: 1 / 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.replay-weather__room { visibility: hidden; pointer-events: none; user-select: none; }
 .replay-weather__now { margin: 0; display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 14px; color: var(--ink-primary); }
 .replay-weather__clock { color: var(--ink-muted); }
 .replay-weather__src { margin: 0; font-size: 12px; line-height: 1.4; color: var(--ink-muted); }
+/* each slot as wide as its widest wording; the sources as tall as the longest sentence */
+.replay-weather__room .replay-weather__now > span { display: inline-grid; }
+.replay-weather__room .replay-weather__now > span > span { grid-area: 1 / 1; }
+.replay-weather__room .replay-weather__src { display: grid; }
+.replay-weather__room .replay-weather__src > span { grid-area: 1 / 1; }

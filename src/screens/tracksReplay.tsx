@@ -82,7 +82,8 @@ const TracksReplay = ({
           <RaceBar replay={replay} axis={stage.axis} timeline={replay.timeline} virtualNow={stage.virtualNow} now={stage.now} place={stage.place} onSeek={stage.seek} />
         ) : null}
       </div>
-      {minuteWeather ? <ReplayWeatherReadout weather={minuteWeather} /> : null}
+      {/* The readout's box holds the race's longest readout, so a reading that wraps never moves the track. */}
+      <ReplayWeatherReadout weather={minuteWeather} sessionId={sessionId} />
       {/* The race's weather on the replay's track: at the replay's clock where the race has minute weather, else the
           race's own (the hourly model's average for every series but INDY NXT). */}
       <TrackWeatherProvider sessionId={sessionId} weather={minuteWeather ?? undefined}>

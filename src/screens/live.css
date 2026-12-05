@@ -667,7 +667,9 @@
 /* ---------- round 7: the race bar ---------- */
 
 .race-bar { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.race-bar__head { display: flex; align-items: center; gap: 6px 16px; flex-wrap: wrap; min-height: 26px; }
+/* The head is as tall as the skip button (13 px type at 1.5 plus 7 px padding: 33.5 px), which shows only under a
+ * caution, so its arrival never moves the track below (December 5: the track dropped 7.5 px at IMS 2026's yellow). */
+.race-bar__head { display: flex; align-items: center; gap: 6px 16px; flex-wrap: wrap; min-height: 34px; }
 .race-bar__readout { font-size: 13px; font-weight: 600; color: var(--ink-primary); font-variant-numeric: tabular-nums; min-width: 13ch; }
 .race-bar__readout.is-pointing { color: var(--link); }
 .race-bar__keys { font-size: 12px; }
