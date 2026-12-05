@@ -106,20 +106,24 @@ coordinates and two nearest airports.
 
 None of this has been done.
 
-1. Land `weather-minute-site`, then `weather-minute-live`, and deploy. Restart
+1. Before the release, in a full checkout with the private overlay, run
+   `npm run analytics:predictive-race-intelligence && npm run analytics:ui-data-package:refresh-validate`
+   and commit what they write. The predictive live-race-day context pack
+   records the hash of `scripts/api-server.mjs`, which this branch changes, so
+   `analytics:ui-data-package:validate` (a gate in the mini's updater) fails
+   until then. The package's own source inventory is already current.
+2. Land `weather-minute-site`, then `weather-minute-live`, and deploy. Restart
    the live runner (its status gains `upcomingSessions`) and the API server
    (`/api/weather/*`).
-2. On the production checkout, install the recorder LaunchAgent from the
+3. On the production checkout, install the recorder LaunchAgent from the
    private overlay (`ops/macos/install-weather-recorder.sh`). It runs
    `scripts/weather-recorder.mjs` with KeepAlive and logs to
    `~/Library/Logs/brycecast/`.
-3. On the automation clone, reinstall postrace-auto with
+4. On the automation clone, reinstall postrace-auto with
    `BRYCECAST_WEATHER_MINUTE_DIR=<production checkout>/data/live/weather-minute`
    so the post-race job reads the recorder's archive.
-4. Check: `npm run weather:record -- --once` prints `phase`, and
+5. Check: `npm run weather:record -- --once` prints `phase`, and
    `/api/weather/now` answers `available: true`.
-5. Rebuild the UI data package in a full checkout: its inventory hashes for the
-   calendar and the package builder change with this branch.
 
 ## Limits
 
@@ -127,5 +131,3 @@ None of this has been done.
 - The live HRRR values are a forecast; the final file uses the archived run.
 - METARs arrive about 11 minutes late, so the newest minutes are HRRR until
   they land; the card shows each value's age.
-- The off-season Race Week copy still says the 2027 calendar is unpublished; it
-  was announced on November 13.
