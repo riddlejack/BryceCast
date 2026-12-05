@@ -1,6 +1,6 @@
 {
   "asOfDate": "2026-09-19",
-  "generatedAt": "2026-12-03T23:15:00Z",
+  "generatedAt": "2026-12-05T20:47:48Z",
   "items": [
     {
       "availability": "partial",
@@ -1080,7 +1080,7 @@
       "label": "indySummary",
       "productizationStatus": "productized",
       "recommendedAction": "Use as source precedence, caveat, or validation input.",
-      "sha256": "63d20b292dd421e79bd881668dce57435beb852d25adb3b545b5366fde14d636",
+      "sha256": "35df46d8b384fc5c8e7bcb610a0c78a2228c2dddaca528cd52bb6dfeebba38d4",
       "sourcePath": "analysis/indy-nxt-discovery/output/summary.json",
       "surface": "governance"
     },
@@ -1155,7 +1155,7 @@
       "surface": "governance"
     }
   ],
-  "repoHead": "d21d022",
+  "repoHead": "790e12d",
   "schemaVersion": "brycecast.predictiveRaceIntelligence.inventory.v1",
   "sourceHash": "550e61140463305e3036dddfed638b21dc2f47cb226f60481b0ac90461a5a44a",
   "sourceRefs": [
@@ -1187,7 +1187,7 @@
       "bytes": 1805,
       "path": "analysis/indy-nxt-discovery/output/summary.json",
       "role": "indySummary",
-      "sha256": "63d20b292dd421e79bd881668dce57435beb852d25adb3b545b5366fde14d636"
+      "sha256": "35df46d8b384fc5c8e7bcb610a0c78a2228c2dddaca528cd52bb6dfeebba38d4"
     },
     {
       "bytes": 1461,

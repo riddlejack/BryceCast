@@ -21,7 +21,7 @@
     "teamRadioAudio": false,
     "tireStrategy": false
   },
-  "generatedAt": "2026-12-03T23:15:08Z",
+  "generatedAt": "2026-12-05T20:47:57Z",
   "id": "live_race_day_context",
   "replayQuality": {
     "archiveState": "runtime_only",
@@ -48,10 +48,10 @@
       "sha256": "569bf18e1aae13d9f43aff10291509912c03e1ad1bbb0d9e53325bb4ff26e3ae"
     },
     {
-      "bytes": 146314,
+      "bytes": 147876,
       "path": "scripts/api-server.mjs",
       "role": "runtime API",
-      "sha256": "0398556360a737d1d220221e20be7013df7752b6563bd891193f9f715c936e50"
+      "sha256": "0311f7f930081e36a992007e12f9208c8c7f83c0e21028d70da4ceddfa5b71c0"
     },
     {
       "bytes": 4720,

@@ -1,7 +1,7 @@
 # Predictive Race Intelligence Productization Pass
 
-Generated: `2026-12-03T23:15:08Z`
-Repo head: `d21d022`
+Generated: `2026-12-05T20:47:57Z`
+Repo head: `790e12d`
 
 ## Decision
 
