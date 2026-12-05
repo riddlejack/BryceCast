@@ -23,8 +23,8 @@
   "gaugeOnly": 0,
   "bothDry": 170,
   "wetSessions": 7,
-  "radarMm": 49.96,
-  "gaugeMm": 21.09
+  "radarMm": 50.15,
+  "gaugeMm": 21.35
  },
  "biggest": [
   "session_indy_nxt_2025_6690",
@@ -40,17 +40,17 @@
    "date": "2024-04-28",
    "timezone": "America/Chicago",
    "window": {
-    "start": "2024-04-28T15:05Z",
-    "end": "2024-04-28T15:51Z",
+    "start": "2024-04-28T15:14Z",
+    "end": "2024-04-28T16:01Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2024-04-28T15:05Z",
      "end": "2024-04-28T15:59Z",
      "basis": "capture"
     }
    },
-   "windowLocal": "10:05 AM-10:51 AM",
+   "windowLocal": "10:14 AM-11:01 AM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -95,17 +95,17 @@
    "date": "2024-05-10",
    "timezone": "America/Indiana/Indianapolis",
    "window": {
-    "start": "2024-05-10T22:10Z",
-    "end": "2024-05-10T22:59Z",
+    "start": "2024-05-10T22:19Z",
+    "end": "2024-05-10T23:09Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2024-05-10T22:10Z",
      "end": "2024-05-10T23:08Z",
      "basis": "capture"
     }
    },
-   "windowLocal": "6:10 PM-6:59 PM",
+   "windowLocal": "6:19 PM-7:09 PM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -150,17 +150,17 @@
    "date": "2024-06-09",
    "timezone": "America/Chicago",
    "window": {
-    "start": "2024-06-09T17:05Z",
-    "end": "2024-06-09T17:54Z",
+    "start": "2024-06-09T17:13Z",
+    "end": "2024-06-09T18:03Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2024-06-09T17:05Z",
      "end": "2024-06-09T18:01Z",
      "basis": "capture"
     }
    },
-   "windowLocal": "12:05 PM-12:54 PM",
+   "windowLocal": "12:13 PM-1:03 PM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -205,17 +205,17 @@
    "date": "2024-06-22",
    "timezone": "America/Los_Angeles",
    "window": {
-    "start": "2024-06-22T19:25Z",
-    "end": "2024-06-22T20:11Z",
+    "start": "2024-06-22T19:34Z",
+    "end": "2024-06-22T20:22Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2024-06-22T19:25Z",
      "end": "2024-06-22T20:20Z",
      "basis": "capture"
     }
    },
-   "windowLocal": "12:25 PM-1:11 PM",
+   "windowLocal": "12:34 PM-1:22 PM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -260,17 +260,17 @@
    "date": "2024-07-07",
    "timezone": "America/New_York",
    "window": {
-    "start": "2024-07-07T15:15Z",
-    "end": "2024-07-07T16:00Z",
+    "start": "2024-07-07T15:24Z",
+    "end": "2024-07-07T16:11Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2024-07-07T15:15Z",
      "end": "2024-07-07T16:09Z",
      "basis": "capture"
     }
    },
-   "windowLocal": "11:15 AM-12:00 PM",
+   "windowLocal": "11:24 AM-12:11 PM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -315,17 +315,17 @@
    "date": "2024-07-13",
    "timezone": "America/Chicago",
    "window": {
-    "start": "2024-07-13T18:05Z",
-    "end": "2024-07-13T18:33Z",
+    "start": "2024-07-13T18:13Z",
+    "end": "2024-07-13T18:42Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2024-07-13T18:05Z",
      "end": "2024-07-13T18:40Z",
      "basis": "capture"
     }
    },
-   "windowLocal": "1:05 PM-1:33 PM",
+   "windowLocal": "1:13 PM-1:42 PM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -370,17 +370,17 @@
    "date": "2024-08-17",
    "timezone": "America/Chicago",
    "window": {
-    "start": "2024-08-17T19:55Z",
-    "end": "2024-08-17T20:39Z",
+    "start": "2024-08-17T20:03Z",
+    "end": "2024-08-17T20:48Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2024-08-17T19:55Z",
      "end": "2024-08-17T20:47Z",
      "basis": "capture"
     }
    },
-   "windowLocal": "2:55 PM-3:39 PM",
+   "windowLocal": "3:03 PM-3:48 PM",
    "call": {
     "call": "dry",
     "source": "airport_metar",
@@ -403,7 +403,7 @@
     "id": "KCPS",
     "distanceKm": 9.1,
     "gaugeMm": 0,
-    "gaugePct": 45.5,
+    "gaugePct": 64.4,
     "rainMinutes": 0,
     "firstRain": null,
     "codes": []
@@ -425,17 +425,17 @@
    "date": "2024-08-25",
    "timezone": "America/Los_Angeles",
    "window": {
-    "start": "2024-08-25T17:10Z",
-    "end": "2024-08-25T17:49Z",
+    "start": "2024-08-25T17:18Z",
+    "end": "2024-08-25T17:59Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2024-08-25T17:10Z",
      "end": "2024-08-25T17:58Z",
      "basis": "capture"
     }
    },
-   "windowLocal": "10:10 AM-10:49 AM",
+   "windowLocal": "10:18 AM-10:59 AM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -480,17 +480,17 @@
    "date": "2024-08-31",
    "timezone": "America/Chicago",
    "window": {
-    "start": "2024-08-31T19:50Z",
-    "end": "2024-08-31T20:32Z",
+    "start": "2024-08-31T19:57Z",
+    "end": "2024-08-31T20:40Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2024-08-31T19:50Z",
      "end": "2024-08-31T20:39Z",
      "basis": "capture"
     }
    },
-   "windowLocal": "2:50 PM-3:32 PM",
+   "windowLocal": "2:57 PM-3:40 PM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -535,17 +535,17 @@
    "date": "2024-09-15",
    "timezone": "America/Chicago",
    "window": {
-    "start": "2024-09-15T15:50Z",
-    "end": "2024-09-15T16:22Z",
+    "start": "2024-09-15T15:58Z",
+    "end": "2024-09-15T16:31Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2024-09-15T15:50Z",
      "end": "2024-09-15T16:30Z",
      "basis": "capture"
     }
    },
-   "windowLocal": "10:50 AM-11:22 AM",
+   "windowLocal": "10:58 AM-11:31 AM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -590,17 +590,17 @@
    "date": "2024-03-10",
    "timezone": "America/New_York",
    "window": {
-    "start": "2024-03-10T14:00Z",
-    "end": "2024-03-10T14:53Z",
+    "start": "2024-03-10T14:09Z",
+    "end": "2024-03-10T15:03Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2024-03-10T14:00Z",
      "end": "2024-03-10T15:02Z",
      "basis": "capture"
     }
    },
-   "windowLocal": "10:00 AM-10:53 AM",
+   "windowLocal": "10:09 AM-11:03 AM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -645,17 +645,17 @@
    "date": "2024-05-11",
    "timezone": "America/Indiana/Indianapolis",
    "window": {
-    "start": "2024-05-11T17:00Z",
-    "end": "2024-05-11T17:46Z",
+    "start": "2024-05-11T17:09Z",
+    "end": "2024-05-11T17:57Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2024-05-11T17:00Z",
      "end": "2024-05-11T17:55Z",
      "basis": "capture"
     }
    },
-   "windowLocal": "1:00 PM-1:46 PM",
+   "windowLocal": "1:09 PM-1:57 PM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -700,17 +700,17 @@
    "date": "2024-06-02",
    "timezone": "America/Detroit",
    "window": {
-    "start": "2024-06-02T14:20Z",
-    "end": "2024-06-02T15:17Z",
+    "start": "2024-06-02T14:29Z",
+    "end": "2024-06-02T15:27Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2024-06-02T14:20Z",
      "end": "2024-06-02T15:25Z",
      "basis": "capture"
     }
    },
-   "windowLocal": "10:20 AM-11:17 AM",
+   "windowLocal": "10:29 AM-11:27 AM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -755,17 +755,17 @@
    "date": "2024-06-23",
    "timezone": "America/Los_Angeles",
    "window": {
-    "start": "2024-06-23T19:55Z",
-    "end": "2024-06-23T20:40Z",
+    "start": "2024-06-23T20:04Z",
+    "end": "2024-06-23T20:51Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2024-06-23T19:55Z",
      "end": "2024-06-23T20:49Z",
      "basis": "capture"
     }
    },
-   "windowLocal": "12:55 PM-1:40 PM",
+   "windowLocal": "1:04 PM-1:51 PM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -3522,17 +3522,17 @@
    "date": "2025-07-26",
    "timezone": "America/Los_Angeles",
    "window": {
-    "start": "2025-07-26T20:30Z",
-    "end": "2025-07-26T21:17Z",
+    "start": "2025-07-26T20:35Z",
+    "end": "2025-07-26T21:25Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2025-07-26T20:30Z",
      "end": "2025-07-26T21:23Z",
      "basis": "capture"
     }
    },
-   "windowLocal": "1:30 PM-2:17 PM",
+   "windowLocal": "1:35 PM-2:25 PM",
    "call": {
     "call": "dry",
     "source": "airport_metar",
@@ -3577,17 +3577,17 @@
    "date": "2025-05-10",
    "timezone": "America/Indiana/Indianapolis",
    "window": {
-    "start": "2025-05-10T17:00Z",
-    "end": "2025-05-10T17:47Z",
+    "start": "2025-05-10T17:06Z",
+    "end": "2025-05-10T17:54Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2025-05-10T17:00Z",
      "end": "2025-05-10T17:53Z",
      "basis": "capture"
     }
    },
-   "windowLocal": "1:00 PM-1:47 PM",
+   "windowLocal": "1:06 PM-1:54 PM",
    "call": {
     "call": "dry",
     "source": "airport_metar",
@@ -3632,17 +3632,17 @@
    "date": "2025-05-09",
    "timezone": "America/Indiana/Indianapolis",
    "window": {
-    "start": "2025-05-09T23:00Z",
-    "end": "2025-05-09T23:48Z",
+    "start": "2025-05-09T23:05Z",
+    "end": "2025-05-09T23:54Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2025-05-09T23:00Z",
      "end": "2025-05-09T23:53Z",
      "basis": "capture"
     }
    },
-   "windowLocal": "7:00 PM-7:48 PM",
+   "windowLocal": "7:05 PM-7:54 PM",
    "call": {
     "call": "dry",
     "source": "airport_metar",
@@ -3687,17 +3687,17 @@
    "date": "2025-05-04",
    "timezone": "America/Chicago",
    "window": {
-    "start": "2025-05-04T15:30Z",
-    "end": "2025-05-04T16:17Z",
+    "start": "2025-05-04T15:35Z",
+    "end": "2025-05-04T16:24Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2025-05-04T15:30Z",
      "end": "2025-05-04T16:22Z",
      "basis": "capture"
     }
    },
-   "windowLocal": "10:30 AM-11:17 AM",
+   "windowLocal": "10:35 AM-11:24 AM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -3742,17 +3742,17 @@
    "date": "2025-03-02",
    "timezone": "America/New_York",
    "window": {
-    "start": "2025-03-02T15:00Z",
-    "end": "2025-03-02T15:57Z",
+    "start": "2025-03-02T15:10Z",
+    "end": "2025-03-02T16:08Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2025-03-02T15:00Z",
      "end": "2025-03-02T16:06Z",
      "basis": "capture"
     }
    },
-   "windowLocal": "10:00 AM-10:57 AM",
+   "windowLocal": "10:10 AM-11:08 AM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -3797,17 +3797,17 @@
    "date": "2025-08-31",
    "timezone": "America/Chicago",
    "window": {
-    "start": "2025-08-31T15:30Z",
-    "end": "2025-08-31T16:06Z",
+    "start": "2025-08-31T15:34Z",
+    "end": "2025-08-31T16:10Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2025-08-31T15:30Z",
      "end": "2025-08-31T16:09Z",
      "basis": "capture"
     }
    },
-   "windowLocal": "10:30 AM-11:06 AM",
+   "windowLocal": "10:34 AM-11:10 AM",
    "call": {
     "call": "dry",
     "source": "airport_metar",
@@ -3852,17 +3852,17 @@
    "date": "2025-08-24",
    "timezone": "America/Chicago",
    "window": {
-    "start": "2025-08-24T15:30Z",
-    "end": "2025-08-24T16:12Z",
+    "start": "2025-08-24T15:34Z",
+    "end": "2025-08-24T16:16Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2025-08-24T15:30Z",
      "end": "2025-08-24T16:15Z",
      "basis": "capture"
     }
    },
-   "windowLocal": "10:30 AM-11:12 AM",
+   "windowLocal": "10:34 AM-11:16 AM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -3907,17 +3907,17 @@
    "date": "2025-08-10",
    "timezone": "America/Los_Angeles",
    "window": {
-    "start": "2025-08-10T17:00Z",
-    "end": "2025-08-10T17:40Z",
+    "start": "2025-08-10T17:05Z",
+    "end": "2025-08-10T17:46Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2025-08-10T17:00Z",
      "end": "2025-08-10T17:45Z",
      "basis": "capture"
     }
    },
-   "windowLocal": "10:00 AM-10:40 AM",
+   "windowLocal": "10:05 AM-10:46 AM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -3962,17 +3962,17 @@
    "date": "2025-07-27",
    "timezone": "America/Los_Angeles",
    "window": {
-    "start": "2025-07-27T22:30Z",
-    "end": "2025-07-27T23:25Z",
+    "start": "2025-07-27T22:35Z",
+    "end": "2025-07-27T23:33Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2025-07-27T22:30Z",
      "end": "2025-07-27T23:31Z",
      "basis": "capture"
     }
    },
-   "windowLocal": "3:30 PM-4:25 PM",
+   "windowLocal": "3:35 PM-4:33 PM",
    "call": {
     "call": "dry",
     "source": "airport_metar",
@@ -4017,17 +4017,17 @@
    "date": "2025-07-12",
    "timezone": "America/Chicago",
    "window": {
-    "start": "2025-07-12T16:00Z",
-    "end": "2025-07-12T16:29Z",
+    "start": "2025-07-12T16:04Z",
+    "end": "2025-07-12T16:34Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2025-07-12T16:00Z",
      "end": "2025-07-12T16:33Z",
      "basis": "capture"
     }
    },
-   "windowLocal": "11:00 AM-11:29 AM",
+   "windowLocal": "11:04 AM-11:34 AM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -4072,17 +4072,17 @@
    "date": "2025-07-06",
    "timezone": "America/New_York",
    "window": {
-    "start": "2025-07-06T14:30Z",
-    "end": "2025-07-06T15:13Z",
+    "start": "2025-07-06T14:35Z",
+    "end": "2025-07-06T15:56Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2025-07-06T14:30Z",
      "end": "2025-07-06T15:55Z",
      "basis": "capture"
     }
    },
-   "windowLocal": "10:30 AM-11:13 AM",
+   "windowLocal": "10:35 AM-11:56 AM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -4127,17 +4127,17 @@
    "date": "2025-06-22",
    "timezone": "America/Chicago",
    "window": {
-    "start": "2025-06-22T15:00Z",
-    "end": "2025-06-22T15:39Z",
+    "start": "2025-06-22T15:04Z",
+    "end": "2025-06-22T15:45Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2025-06-22T15:00Z",
      "end": "2025-06-22T15:44Z",
      "basis": "capture"
     }
    },
-   "windowLocal": "10:00 AM-10:39 AM",
+   "windowLocal": "10:04 AM-10:45 AM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -4182,17 +4182,17 @@
    "date": "2025-06-15",
    "timezone": "America/Chicago",
    "window": {
-    "start": "2025-06-15T20:30Z",
-    "end": "2025-06-15T21:06Z",
+    "start": "2025-06-15T20:35Z",
+    "end": "2025-06-15T21:13Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2025-06-15T20:30Z",
      "end": "2025-06-15T21:11Z",
      "basis": "capture"
     }
    },
-   "windowLocal": "3:30 PM-4:06 PM",
+   "windowLocal": "3:35 PM-4:13 PM",
    "call": {
     "call": "dry",
     "source": "airport_metar",
@@ -4237,17 +4237,17 @@
    "date": "2025-06-01",
    "timezone": "America/Detroit",
    "window": {
-    "start": "2025-06-01T14:30Z",
-    "end": "2025-06-01T15:26Z",
+    "start": "2025-06-01T14:35Z",
+    "end": "2025-06-01T15:40Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2025-06-01T14:30Z",
      "end": "2025-06-01T15:39Z",
      "basis": "capture"
     }
    },
-   "windowLocal": "10:30 AM-11:26 AM",
+   "windowLocal": "10:35 AM-11:40 AM",
    "call": {
     "call": "dry",
     "source": "airport_metar",
@@ -6924,16 +6924,16 @@
    "timezone": "America/Detroit",
    "window": {
     "start": "2026-05-31T14:36Z",
-    "end": "2026-05-31T15:32Z",
+    "end": "2026-05-31T15:33Z",
     "basis": "race_record",
-    "detail": "official start (actualStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (timing71_normalized, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-05-31T14:36Z",
      "end": "2026-05-31T15:30Z",
      "basis": "schedule"
     }
    },
-   "windowLocal": "10:36 AM-11:32 AM",
+   "windowLocal": "10:36 AM-11:33 AM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -6978,17 +6978,17 @@
    "date": "2026-03-28",
    "timezone": "America/Chicago",
    "window": {
-    "start": "2026-03-28T17:00Z",
-    "end": "2026-03-28T17:48Z",
+    "start": "2026-03-28T17:07Z",
+    "end": "2026-03-28T17:56Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (timing71_normalized, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-03-28T17:00Z",
      "end": "2026-03-28T18:00Z",
      "basis": "default_duration"
     }
    },
-   "windowLocal": "12:00 PM-12:48 PM",
+   "windowLocal": "12:07 PM-12:56 PM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -7033,17 +7033,17 @@
    "date": "2026-03-01",
    "timezone": "America/New_York",
    "window": {
-    "start": "2026-03-01T15:00Z",
-    "end": "2026-03-01T15:56Z",
+    "start": "2026-03-01T15:06Z",
+    "end": "2026-03-01T16:03Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (timing71_normalized, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-03-01T15:00Z",
      "end": "2026-03-01T16:00Z",
      "basis": "schedule"
     }
    },
-   "windowLocal": "10:00 AM-10:56 AM",
+   "windowLocal": "10:06 AM-11:03 AM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -7088,17 +7088,17 @@
    "date": "2026-03-29",
    "timezone": "America/Chicago",
    "window": {
-    "start": "2026-03-29T15:00Z",
-    "end": "2026-03-29T15:37Z",
+    "start": "2026-03-29T15:09Z",
+    "end": "2026-03-29T15:48Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (timing71_normalized, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-03-29T15:00Z",
      "end": "2026-03-29T16:00Z",
      "basis": "schedule"
     }
    },
-   "windowLocal": "10:00 AM-10:37 AM",
+   "windowLocal": "10:09 AM-10:48 AM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -7143,17 +7143,17 @@
    "date": "2026-03-15",
    "timezone": "America/Chicago",
    "window": {
-    "start": "2026-03-15T14:30Z",
-    "end": "2026-03-15T15:02Z",
+    "start": "2026-03-15T14:43Z",
+    "end": "2026-03-15T15:17Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (timing71_normalized, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-03-15T14:30Z",
      "end": "2026-03-15T15:30Z",
      "basis": "schedule"
     }
    },
-   "windowLocal": "9:30 AM-10:02 AM",
+   "windowLocal": "9:43 AM-10:17 AM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -7198,17 +7198,17 @@
    "date": "2026-06-21",
    "timezone": "America/Chicago",
    "window": {
-    "start": "2026-06-21T16:06Z",
-    "end": "2026-06-21T16:45Z",
+    "start": "2026-06-21T16:08Z",
+    "end": "2026-06-21T16:48Z",
     "basis": "race_record",
-    "detail": "official start (actualStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (timing71_normalized, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-06-21T16:06Z",
      "end": "2026-06-21T17:00Z",
      "basis": "schedule"
     }
    },
-   "windowLocal": "11:06 AM-11:45 AM",
+   "windowLocal": "11:08 AM-11:48 AM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -7256,7 +7256,7 @@
     "start": "2026-07-19T17:05Z",
     "end": "2026-07-19T17:40Z",
     "basis": "race_record",
-    "detail": "official start (actualStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (race_control_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-07-19T17:05Z",
      "end": "2026-07-19T18:00Z",
@@ -7308,28 +7308,28 @@
    "date": "2026-05-08",
    "timezone": "America/Indiana/Indianapolis",
    "window": {
-    "start": "2026-05-08T20:00Z",
-    "end": "2026-05-08T20:56Z",
+    "start": "2026-05-08T20:08Z",
+    "end": "2026-05-08T21:05Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (timing71_normalized, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-05-08T20:00Z",
      "end": "2026-05-08T21:00Z",
      "basis": "schedule"
     }
    },
-   "windowLocal": "4:00 PM-4:56 PM",
+   "windowLocal": "4:08 PM-5:05 PM",
    "call": {
     "call": "mixed",
-    "source": "airport_metar",
+    "source": "airport_1min",
     "station": "KEYE",
-    "mm": 0.25,
-    "rainMinutes": 38
+    "mm": 0.51,
+    "rainMinutes": 47
    },
    "radar": {
     "coveredPct": 100,
-    "totalMm": 0.7,
-    "rainMinutes": 35,
+    "totalMm": 0.88,
+    "rainMinutes": 44,
     "firstRain": "2026-05-08T20:21Z",
     "peakMmH": 1.9,
     "peakAt": "2026-05-08T20:45Z",
@@ -7340,22 +7340,22 @@
    "airport": {
     "id": "KEYE",
     "distanceKm": 6.2,
-    "gaugeMm": 0.25,
+    "gaugeMm": 0.51,
     "gaugePct": 100,
-    "rainMinutes": 38,
+    "rainMinutes": 47,
     "firstRain": "2026-05-08T20:18Z",
     "codes": [
      "-RA"
     ]
    },
    "airportCellRadar": {
-    "mm": 0.42,
+    "mm": 0.61,
     "coveredPct": 100,
-    "rainMinutes": 30,
+    "rainMinutes": 36,
     "firstRain": "2026-05-08T20:15Z"
    },
    "disagree": [],
-   "gapMm": 0.45
+   "gapMm": 0.37
   },
   {
    "sessionId": "session_indy_nxt_2026_6757",
@@ -7365,17 +7365,17 @@
    "date": "2026-08-30",
    "timezone": "America/Chicago",
    "window": {
-    "start": "2026-08-30T15:06Z",
+    "start": "2026-08-30T15:05Z",
     "end": "2026-08-30T15:52Z",
     "basis": "race_record",
-    "detail": "official start (actualStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (race_control_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-08-30T15:06Z",
      "end": "2026-08-30T16:00Z",
      "basis": "schedule"
     }
    },
-   "windowLocal": "10:06 AM-10:52 AM",
+   "windowLocal": "10:05 AM-10:52 AM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -7420,17 +7420,17 @@
    "date": "2026-09-06",
    "timezone": "America/Los_Angeles",
    "window": {
-    "start": "2026-09-06T16:30Z",
-    "end": "2026-09-06T17:12Z",
+    "start": "2026-09-06T16:40Z",
+    "end": "2026-09-06T17:23Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (race_control_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-09-06T16:30Z",
      "end": "2026-09-06T17:30Z",
      "basis": "schedule"
     }
    },
-   "windowLocal": "9:30 AM-10:12 AM",
+   "windowLocal": "9:40 AM-10:23 AM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -7475,17 +7475,17 @@
    "date": "2026-09-05",
    "timezone": "America/Los_Angeles",
    "window": {
-    "start": "2026-09-05T22:30Z",
-    "end": "2026-09-05T23:22Z",
+    "start": "2026-09-05T22:38Z",
+    "end": "2026-09-05T23:31Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (race_control_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-09-05T22:30Z",
      "end": "2026-09-05T23:30Z",
      "basis": "schedule"
     }
    },
-   "windowLocal": "3:30 PM-4:22 PM",
+   "windowLocal": "3:38 PM-4:31 PM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -7530,17 +7530,17 @@
    "date": "2026-07-05",
    "timezone": "America/New_York",
    "window": {
-    "start": "2026-07-05T14:08Z",
+    "start": "2026-07-05T14:07Z",
     "end": "2026-07-05T14:45Z",
     "basis": "race_record",
-    "detail": "official start (actualStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (timing71_normalized, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-07-05T14:08Z",
      "end": "2026-07-05T15:00Z",
      "basis": "schedule"
     }
    },
-   "windowLocal": "10:08 AM-10:45 AM",
+   "windowLocal": "10:07 AM-10:45 AM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -7588,7 +7588,7 @@
     "start": "2026-07-04T17:08Z",
     "end": "2026-07-04T17:56Z",
     "basis": "race_record",
-    "detail": "official start (actualStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (timing71_normalized, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-07-04T17:08Z",
      "end": "2026-07-04T18:00Z",
@@ -7640,17 +7640,17 @@
    "date": "2026-06-20",
    "timezone": "America/Chicago",
    "window": {
-    "start": "2026-06-20T16:36Z",
-    "end": "2026-06-20T17:25Z",
+    "start": "2026-06-20T16:37Z",
+    "end": "2026-06-20T17:27Z",
     "basis": "race_record",
-    "detail": "official start (actualStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (timing71_normalized, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-06-20T16:36Z",
      "end": "2026-06-20T17:30Z",
      "basis": "schedule"
     }
    },
-   "windowLocal": "11:36 AM-12:25 PM",
+   "windowLocal": "11:37 AM-12:27 PM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -7695,17 +7695,17 @@
    "date": "2026-06-07",
    "timezone": "America/Chicago",
    "window": {
-    "start": "2026-06-07T21:35Z",
-    "end": "2026-06-07T22:19Z",
+    "start": "2026-06-07T21:44Z",
+    "end": "2026-06-07T22:29Z",
     "basis": "race_record",
-    "detail": "official start (actualStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (timing71_normalized, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-06-07T21:35Z",
      "end": "2026-06-07T22:30Z",
      "basis": "schedule"
     }
    },
-   "windowLocal": "4:35 PM-5:19 PM",
+   "windowLocal": "4:44 PM-5:29 PM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -7750,17 +7750,17 @@
    "date": "2026-08-09",
    "timezone": "America/Los_Angeles",
    "window": {
-    "start": "2026-08-09T18:08Z",
-    "end": "2026-08-09T18:47Z",
+    "start": "2026-08-09T18:06Z",
+    "end": "2026-08-09T18:46Z",
     "basis": "race_record",
-    "detail": "official start (actualStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (race_control_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-08-09T18:08Z",
      "end": "2026-08-09T19:00Z",
      "basis": "schedule"
     }
    },
-   "windowLocal": "11:08 AM-11:47 AM",
+   "windowLocal": "11:06 AM-11:46 AM",
    "call": {
     "call": "dry",
     "source": "airport_1min",
@@ -7805,17 +7805,17 @@
    "date": "2026-05-09",
    "timezone": "America/Indiana/Indianapolis",
    "window": {
-    "start": "2026-05-09T18:30Z",
-    "end": "2026-05-09T19:09Z",
+    "start": "2026-05-09T18:40Z",
+    "end": "2026-05-09T19:21Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (timing71_normalized, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-05-09T18:30Z",
      "end": "2026-05-09T19:30Z",
      "basis": "schedule"
     }
    },
-   "windowLocal": "2:30 PM-3:09 PM",
+   "windowLocal": "2:40 PM-3:21 PM",
    "call": {
     "call": "dry",
     "source": "airport_1min",

@@ -30,7 +30,7 @@ import {
   validateWeatherMinuteFile,
   wetDryFromMinutes
 } from './weather-minute.mjs';
-import { raceWindow } from './race-window.mjs';
+import { raceWindow, raceWindowDetail } from './race-window.mjs';
 import { withRadar } from './weather-radar.mjs';
 import { isoMinute, msOfMinute } from './weather-minute-core.mjs';
 
@@ -133,7 +133,7 @@ export const raceRecordFromDataset = (dataset, sessionId) => {
   return {
     startMinute: Math.floor(w.startMs / 60_000),
     endMinute: Math.floor((w.endMs - 1) / 60_000) + 1,
-    detail: `official start (${session.actualStart ? 'actualStart' : 'scheduledStart'}) + ${w.durationSource}`
+    detail: raceWindowDetail(w, session)
   };
 };
 

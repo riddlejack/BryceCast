@@ -39,7 +39,7 @@ import { fileURLToPath } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { solarPosition } from '../src/three/weather/sun.js';
 import { utcMsToLocal } from './lib/open-meteo-archive.mjs';
-import { raceWindow } from './lib/race-window.mjs';
+import { raceWindow, raceWindowDetail } from './lib/race-window.mjs';
 import {
   MINUTE_MS,
   RAIN_CODE,
@@ -316,7 +316,7 @@ const main = () => {
         start: isoMinute(startMin),
         end: isoMinute(lastMin + MINUTE_MS),
         basis: 'race_record',
-        detail: `official start (${session.actualStart ? 'actualStart' : 'scheduledStart'}) + ${w.durationSource}`,
+        detail: raceWindowDetail(w, session),
         analysis: analysisWindow
       };
       // the hourly race record covers the same race (its window is written on the track's clock)

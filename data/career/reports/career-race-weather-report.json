@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T20:58:27.795Z",
+  "generatedAt": "2026-12-05T21:23:58.171Z",
   "source": "ECMWF IFS, via Open-Meteo's Historical Weather API (Best match; modeled, hourly)",
   "refresh": false,
   "races": 175,
@@ -16,9 +16,9 @@
     "measured": 45
   },
   "bySky": {
-    "partly": 47,
+    "partly": 46,
     "overcast": 56,
-    "clear": 59,
+    "clear": 60,
     "rain": 13
   },
   "pending": [],

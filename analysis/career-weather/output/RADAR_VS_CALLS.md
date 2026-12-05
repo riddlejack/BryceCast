@@ -36,7 +36,7 @@ Sessions where the nearest airport's one-minute gauge and the radar over the air
 | Radar wet | 4 | 0 |
 | Radar dry | 0 | 170 |
 
-Over the 7 of those sessions where either saw any rain, the radar totals 49.96 mm at the airports' cells and the gauges 21.09 mm.
+Over the 7 of those sessions where either saw any rain, the radar totals 50.15 mm at the airports' cells and the gauges 21.35 mm.
 
 ## Limits
 

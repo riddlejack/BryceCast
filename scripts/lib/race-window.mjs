@@ -2,11 +2,24 @@
 // the hourly race record; scripts/build-weather-minute.mjs, the minute files' race window), so the hourly and the
 // minute figures cover the same minutes.
 //
-// session_sheet: the official start (actualStart, else scheduledStart) to start + the race length (the winner's
-// official total time, else Bryce's, else the format printed on the sheet, else laps times the winner's best lap
-// x 1.05, else 45 min). For INDY NXT this is green flag to checkered flag: the 2026 Race Control captures put the
-// first green and the checkered within a minute or two of it.
+// session_sheet: green flag to checkered flag. Where the race has a replay feed
+// (analysis/replay-feeds/output/replay-feeds-manifest.json: every INDY NXT race 2024-2026), the feed's first green to
+// its last checkered, as the replay plays it. Otherwise the official start (actualStart, else scheduledStart) to
+// start + the race length (the winner's official total time, else Bryce's, else the format printed on the sheet,
+// else laps times the winner's best lap x 1.05, else 45 min).
+//   Why the feed first: the schedule's start is the planned time, and the INDY NXT green came 4 to 14 minutes after
+//   it in 2024-2026 (36 races with a feed and no actualStart). The dataset's 2026 actualStart is Race Control's
+//   estimatedGreenFlag, a planned time too: within 2.2 minutes of the green for eight races, 9.7 minutes early at
+//   World Wide Technology Raceway (session 6763), whose start was delayed. And a winner's total time leaves out a
+//   red-flag stoppage (Mid-Ohio 2025, 6452: 36 minutes stopped, so start + total time ended the window 43 minutes
+//   before the checkered).
+//   The feeds' clocks: Timing71 and the Race Control captures carry UTC (the two agree within a second on the five
+//   races both have); a RaceTools feed carries the track's local wall clock labelled Z (the manifest's clockCaveat),
+//   read here in the track's zone. Read that way the 28 RaceTools greens fall 4.2 to 10.7 minutes after the planned
+//   start, the same spread as the UTC feeds' greens on schedule-only races (6.5 to 13.5); read as UTC or as Eastern
+//   time they would be hours off.
 // race_day: 09:00 to 18:00 local, where a race has no clock start.
+import { readFileSync } from 'node:fs';
 import { localToUtcMs } from './open-meteo-archive.mjs';
 
 export const BRYCE = 'driver_bryce_aron';
@@ -31,9 +44,38 @@ export const formatMinutes = (raceFormat) => {
   return m ? Number(m[1]) + Number(m[2]) / 60 : null;
 };
 
+export const REPLAY_FEEDS_MANIFEST = 'analysis/replay-feeds/output/replay-feeds-manifest.json';
+let feedsBySession = null;
+/** A race's replay feed entry from the tracked manifest, or null. */
+export const replayFeedFor = (sessionId) => {
+  if (!feedsBySession) {
+    feedsBySession = new Map();
+    try {
+      const manifest = JSON.parse(readFileSync(new URL(`../../${REPLAY_FEEDS_MANIFEST}`, import.meta.url), 'utf8'));
+      for (const feed of manifest.sessions ?? []) feedsBySession.set(feed.canonicalSessionId, feed);
+    } catch {
+      /* no manifest in this checkout: every race keeps the sheet's window */
+    }
+  }
+  return feedsBySession.get(sessionId) ?? null;
+};
+/** A feed's time as UTC ms: a RaceTools feed's clock is the track's local wall time labelled Z. */
+export const feedTimeMs = (feed, text, timezone) => {
+  if (typeof text !== 'string') return NaN;
+  return feed.sourceTier === 'racetools_capture' ? localToUtcMs(text.slice(0, 19), timezone) : Date.parse(text);
+};
+/** A feed further than this from the sheet's start is not this race's. */
+const FEED_MAX_OFFSET_MIN = 90;
+
+/** The window's provenance in words, for a file's `window.detail`. */
+export const raceWindowDetail = (w, session) =>
+  w.startSource === 'replay_feed_first_green'
+    ? `first green to last checkered of the replay feed (${w.feedTier}, ${REPLAY_FEEDS_MANIFEST})`
+    : `official start (${session.actualStart ? 'actualStart' : 'scheduledStart'}) + ${w.durationSource}`;
+
 /**
- * The race window as UTC ms. Returns { basis, startMs, endMs, durationSource, timezone } or { skip: reason }.
- * `results` are the session's rows of dataset.results.
+ * The race window as UTC ms. Returns { basis, startMs, endMs, durationSource, startSource, timezone } (and feedTier
+ * when a replay feed set it) or { skip: reason }. `results` are the session's rows of dataset.results.
  */
 export const raceWindow = ({ session, event, track, results }) => {
   const timezone = session.timezone ?? track.timezone;
@@ -55,7 +97,14 @@ export const raceWindow = ({ session, event, track, results }) => {
     else if (formatMin) [seconds, durationSource] = [formatMin * 60, 'sheet_race_format'];
     else if (bestLap && Number.isFinite(laps) && laps > 0) [seconds, durationSource] = [bestLap * laps * 1.05, 'winner_laps_times_best_lap'];
     else [seconds, durationSource] = [45 * 60, 'assumed_45_minutes'];
-    return { basis: 'session_sheet', startMs, endMs: startMs + seconds * 1000, durationSource, timezone };
+    // the replay feed's green and checkered, where the race has one that sits near the sheet's start
+    const feed = replayFeedFor(session.id);
+    const greenMs = feed ? feedTimeMs(feed, feed.firstGreenAt, timezone) : NaN;
+    const checkeredMs = feed ? feedTimeMs(feed, feed.lastCheckedAt, timezone) : NaN;
+    if (Number.isFinite(greenMs) && Number.isFinite(checkeredMs) && checkeredMs > greenMs && Math.abs(greenMs - startMs) <= FEED_MAX_OFFSET_MIN * 60_000) {
+      return { basis: 'session_sheet', startMs: greenMs, endMs: checkeredMs, durationSource: 'replay_feed_last_checkered', startSource: 'replay_feed_first_green', feedTier: feed.sourceTier, timezone };
+    }
+    return { basis: 'session_sheet', startMs, endMs: startMs + seconds * 1000, durationSource, startSource: session.actualStart ? 'actualStart' : 'scheduledStart', timezone };
   }
   const day = String(startText ?? event?.eventEndDate ?? event?.eventStartDate ?? '').slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return { skip: 'no_race_date' };

@@ -5,11 +5,13 @@
 // (Best match, ECMWF IFS), hourly, at the track's coordinates. Hourly is
 // the finest grain that archive serves.
 //
-// The window is the race itself: its start on the official sheet (actualStart,
-// else scheduledStart) to that start plus the race's length (the winner's
-// official total time, else Bryce's, else the format printed on the sheet, else
-// laps times the winner's best lap). Where a race has no clock start, the stated
-// race-day window 09:00 to 18:00 local is used instead (basis 'race_day').
+// The window is the race itself (scripts/lib/race-window.mjs): green flag to
+// checkered flag from the race's replay feed where it has one (every INDY NXT race
+// 2024-2026), else its start on the official sheet (actualStart, else
+// scheduledStart) to that start plus the race's length (the winner's official
+// total time, else Bryce's, else the format printed on the sheet, else laps times
+// the winner's best lap). Where a race has no clock start, the stated race-day
+// window 09:00 to 18:00 local is used instead (basis 'race_day').
 //
 // The window is turned into UTC with the track's true offset on the day, and each raw
 // day's hours with the offset that day carries, so a raw day asked for in the other
@@ -300,7 +302,7 @@ const main = async () => {
       continue;
     }
     // Every instant below is UTC ms; the track's wall clock only at the edges.
-    const { timezone, basis, startMs, endMs, durationSource } = raceWin;
+    const { timezone, basis, startMs, endMs, durationSource, startSource } = raceWin;
     const fromMs = (ms) => utcMsToLocal(ms, timezone);
 
     // Hourly stamps: instantaneous values at every hour from the hour before the
@@ -414,6 +416,7 @@ const main = async () => {
       modelWetDry: reanalysisWetDry(rainMm),
       detail: {
         timezone,
+        ...(startSource === 'replay_feed_first_green' ? { startSource } : {}),
         durationSource,
         trackId: track.id,
         latitude: track.latitude,
@@ -546,7 +549,7 @@ const main = async () => {
     source: SOURCE_NAME,
     grain: 'hourly (the finest the Open-Meteo historical archive serves); INDY NXT races minute by minute (grain: minute)',
     rules: {
-      window: 'session_sheet: the official start (actualStart, else scheduledStart) to start + the race length (winner total time, else Bryce total time, else the sheet race format, else winner laps x best lap x 1.05, else 45 min). race_day: 09:00 to 18:00 local.',
+      window: 'session_sheet: green flag to checkered flag. Where the race has a replay feed (analysis/replay-feeds/output/replay-feeds-manifest.json), its first green to its last checkered (a RaceTools feed on the track’s local clock); else the official start (actualStart, else scheduledStart) to start + the race length (winner total time, else Bryce total time, else the sheet race format, else winner laps x best lap x 1.05, else 45 min). race_day: 09:00 to 18:00 local.',
       clock: 'Hours are placed in UTC: the window with the track’s true offset on the day, each raw day with the one UTC offset its response carries (that of the request date, which is not the race date’s in the other half of the year).',
       aggregation: 'Instantaneous values (temperature, cloud, wind) average the hourly stamps from the hour at or before the start to the hour at or after the end; gust is the maximum; wind direction is the speed-weighted circular mean of the from-direction. Rain sums the hourly precipitation of the hours that overlap the window; each is stamped at its end, so the stamp at or before the start is not among them.',
       sky: 'storm: a thunderstorm code (95-99) in an hour that overlaps the window; rain: 0.3 mm or more, or a moderate drizzle, rain or shower code in such an hour (a code speaks for the hour before its stamp; light drizzle, code 51, alone is not rain); overcast: mean cloud 80% or more; partly: 30% or more; clear: below 30%.',

@@ -2,18 +2,18 @@
  "schema": "brycecast.weather-minute-index.v1",
  "format": "docs/data/WEATHER_MINUTE_FORMAT.md",
  "files": 213,
- "bytes": 14693187,
- "gzipBytes": 984671,
+ "bytes": 14745541,
+ "gzipBytes": 987771,
  "sessions": {
   "session_indy_nxt_2024_6314": {
    "file": "session_indy_nxt_2024_6314.json",
    "trackId": "track_barber_motorsports_park",
    "sessionType": "race",
    "window": {
-    "start": "2024-04-28T15:05Z",
-    "end": "2024-04-28T15:51Z",
+    "start": "2024-04-28T15:14Z",
+    "end": "2024-04-28T16:01Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2024-04-28T15:05Z",
      "end": "2024-04-28T15:59Z",
@@ -22,19 +22,19 @@
    },
    "trackside": true,
    "wetDry": "dry",
-   "bytes": 70492,
-   "gzipBytes": 5184,
-   "sha256": "a61e152e33184d32266984dd40e0b3337b9e39d63d0362cdd7880ef7165571ad"
+   "bytes": 71078,
+   "gzipBytes": 5192,
+   "sha256": "02dee669526d18ea107181447c6df8fe64c2a8ec66083037bdc71ae7b2288aa1"
   },
   "session_indy_nxt_2024_6315": {
    "file": "session_indy_nxt_2024_6315.json",
    "trackId": "track_indianapolis_motor_speedway_road_course",
    "sessionType": "race",
    "window": {
-    "start": "2024-05-10T22:10Z",
-    "end": "2024-05-10T22:59Z",
+    "start": "2024-05-10T22:19Z",
+    "end": "2024-05-10T23:09Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2024-05-10T22:10Z",
      "end": "2024-05-10T23:08Z",
@@ -43,19 +43,19 @@
    },
    "trackside": true,
    "wetDry": "dry",
-   "bytes": 71822,
-   "gzipBytes": 5131,
-   "sha256": "3eaf7a5f4b2213840d9a0e876adcb60444a25e29e5b7f06506ebb0dab6f8695a"
+   "bytes": 72493,
+   "gzipBytes": 5096,
+   "sha256": "8991294b799ae365cb474b05511b5f36797a474ae975c5d3a9351a74a9dc32c6"
   },
   "session_indy_nxt_2024_6316": {
    "file": "session_indy_nxt_2024_6316.json",
    "trackId": "track_road_america",
    "sessionType": "race",
    "window": {
-    "start": "2024-06-09T17:05Z",
-    "end": "2024-06-09T17:54Z",
+    "start": "2024-06-09T17:13Z",
+    "end": "2024-06-09T18:03Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2024-06-09T17:05Z",
      "end": "2024-06-09T18:01Z",
@@ -64,19 +64,19 @@
    },
    "trackside": true,
    "wetDry": "dry",
-   "bytes": 71750,
-   "gzipBytes": 5006,
-   "sha256": "636f03a14adac03c4190f18e80ef269ab9797fbb8e9f0df5ba6bd9d5b1de6f25"
+   "bytes": 72422,
+   "gzipBytes": 5085,
+   "sha256": "1359c68b7f84c0fe2dd3f115acaba8f27128f1644e5e648e366aa8e90a3d1f7c"
   },
   "session_indy_nxt_2024_6317": {
    "file": "session_indy_nxt_2024_6317.json",
    "trackId": "track_weathertech_raceway_laguna_seca",
    "sessionType": "race",
    "window": {
-    "start": "2024-06-22T19:25Z",
-    "end": "2024-06-22T20:11Z",
+    "start": "2024-06-22T19:34Z",
+    "end": "2024-06-22T20:22Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2024-06-22T19:25Z",
      "end": "2024-06-22T20:20Z",
@@ -85,19 +85,19 @@
    },
    "trackside": true,
    "wetDry": "dry",
-   "bytes": 69282,
-   "gzipBytes": 4560,
-   "sha256": "3a6c384fea47f21cf01b97bc47240bffda0c8abac58c7379dfeea43e738b352c"
+   "bytes": 70268,
+   "gzipBytes": 4573,
+   "sha256": "5930f781ba3dffb87fa90600ecf427489f3cd926a0fa62d7b201be5534502ff9"
   },
   "session_indy_nxt_2024_6318": {
    "file": "session_indy_nxt_2024_6318.json",
    "trackId": "track_mid_ohio_sports_car_course",
    "sessionType": "race",
    "window": {
-    "start": "2024-07-07T15:15Z",
-    "end": "2024-07-07T16:00Z",
+    "start": "2024-07-07T15:24Z",
+    "end": "2024-07-07T16:11Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2024-07-07T15:15Z",
      "end": "2024-07-07T16:09Z",
@@ -106,19 +106,19 @@
    },
    "trackside": true,
    "wetDry": "dry",
-   "bytes": 69798,
-   "gzipBytes": 5305,
-   "sha256": "428c34a315c4d1bd36553b232c96766cad48406eb7b9d8dd142c2cde39533808"
+   "bytes": 70746,
+   "gzipBytes": 5262,
+   "sha256": "1454473142308f87d0edf280cd1f0269d1bda2e6e1bf535c7f72b7218d63a8c7"
   },
   "session_indy_nxt_2024_6319": {
    "file": "session_indy_nxt_2024_6319.json",
    "trackId": "track_iowa_speedway",
    "sessionType": "race",
    "window": {
-    "start": "2024-07-13T18:05Z",
-    "end": "2024-07-13T18:33Z",
+    "start": "2024-07-13T18:13Z",
+    "end": "2024-07-13T18:42Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2024-07-13T18:05Z",
      "end": "2024-07-13T18:40Z",
@@ -127,19 +127,19 @@
    },
    "trackside": true,
    "wetDry": "dry",
-   "bytes": 62025,
-   "gzipBytes": 4453,
-   "sha256": "f2f33c507953f2273525a86609bbdaf717b49013ccf6481b3704ac6d8e72159a"
+   "bytes": 62559,
+   "gzipBytes": 4487,
+   "sha256": "b8adea05ec791b8cf40efa8eec92d25fb0748b6f566fa65024ce1e13299f269f"
   },
   "session_indy_nxt_2024_6320": {
    "file": "session_indy_nxt_2024_6320.json",
    "trackId": "track_world_wide_technology_raceway",
    "sessionType": "race",
    "window": {
-    "start": "2024-08-17T19:55Z",
-    "end": "2024-08-17T20:39Z",
+    "start": "2024-08-17T20:03Z",
+    "end": "2024-08-17T20:48Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2024-08-17T19:55Z",
      "end": "2024-08-17T20:47Z",
@@ -148,19 +148,19 @@
    },
    "trackside": true,
    "wetDry": "dry",
-   "bytes": 72407,
-   "gzipBytes": 4607,
-   "sha256": "277c2dfe915a06c976ae4977cbf367ca574e6b7caccefd81ef437d964cf56546"
+   "bytes": 72975,
+   "gzipBytes": 4590,
+   "sha256": "e37cb81102411929a02927a2a48c6b374fcad0abebed7df6263baecf1a99295a"
   },
   "session_indy_nxt_2024_6321": {
    "file": "session_indy_nxt_2024_6321.json",
    "trackId": "track_portland_international_raceway",
    "sessionType": "race",
    "window": {
-    "start": "2024-08-25T17:10Z",
-    "end": "2024-08-25T17:49Z",
+    "start": "2024-08-25T17:18Z",
+    "end": "2024-08-25T17:59Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2024-08-25T17:10Z",
      "end": "2024-08-25T17:58Z",
@@ -169,19 +169,19 @@
    },
    "trackside": true,
    "wetDry": "dry",
-   "bytes": 67199,
-   "gzipBytes": 4898,
-   "sha256": "6fd76057544b10660319ba90ff713c9ac27576f2fefa4b12d547771e480ad017"
+   "bytes": 68263,
+   "gzipBytes": 5019,
+   "sha256": "814d69f072072a7dafb68c8c572b2056b3beaf121e64b4a512f33662bdd150c1"
   },
   "session_indy_nxt_2024_6322": {
    "file": "session_indy_nxt_2024_6322.json",
    "trackId": "track_the_milwaukee_mile",
    "sessionType": "race",
    "window": {
-    "start": "2024-08-31T19:50Z",
-    "end": "2024-08-31T20:32Z",
+    "start": "2024-08-31T19:57Z",
+    "end": "2024-08-31T20:40Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2024-08-31T19:50Z",
      "end": "2024-08-31T20:39Z",
@@ -190,19 +190,19 @@
    },
    "trackside": true,
    "wetDry": "dry",
-   "bytes": 67536,
-   "gzipBytes": 4368,
-   "sha256": "e8476bfa23e60a68a6ab3956e77d2c1093cb3f0e2ebf9efceff8660fe86030f7"
+   "bytes": 68120,
+   "gzipBytes": 4421,
+   "sha256": "0d292447037d3c2b17781b82b67a59346105facf01e8607b569fbb8357d546ec"
   },
   "session_indy_nxt_2024_6323": {
    "file": "session_indy_nxt_2024_6323.json",
    "trackId": "track_nashville_superspeedway",
    "sessionType": "race",
    "window": {
-    "start": "2024-09-15T15:50Z",
-    "end": "2024-09-15T16:22Z",
+    "start": "2024-09-15T15:58Z",
+    "end": "2024-09-15T16:31Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2024-09-15T15:50Z",
      "end": "2024-09-15T16:30Z",
@@ -211,19 +211,19 @@
    },
    "trackside": true,
    "wetDry": "dry",
-   "bytes": 63848,
-   "gzipBytes": 4690,
-   "sha256": "a5bfeb6487230b9b653a040b5a479ee731ee1774790a6ba3044261ef238f725a"
+   "bytes": 64480,
+   "gzipBytes": 4695,
+   "sha256": "fd2e9fee582ba5ba33db13d8e4653bd02519e3ee0bb16f14c715aec999a0fdb1"
   },
   "session_indy_nxt_2024_6324": {
    "file": "session_indy_nxt_2024_6324.json",
    "trackId": "track_streets_of_st_petersburg",
    "sessionType": "race",
    "window": {
-    "start": "2024-03-10T14:00Z",
-    "end": "2024-03-10T14:53Z",
+    "start": "2024-03-10T14:09Z",
+    "end": "2024-03-10T15:03Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2024-03-10T14:00Z",
      "end": "2024-03-10T15:02Z",
@@ -232,19 +232,19 @@
    },
    "trackside": true,
    "wetDry": "dry",
-   "bytes": 73687,
-   "gzipBytes": 5317,
-   "sha256": "cd041e3d34c58bab7a8ae2df4694c6bc3df01ab943607c2bef562aa33f17e1fb"
+   "bytes": 74318,
+   "gzipBytes": 5286,
+   "sha256": "b96474786ecba57a2907e8a791c024eb82a5e0af468d2125ba1e8780b15f4c5b"
   },
   "session_indy_nxt_2024_6325": {
    "file": "session_indy_nxt_2024_6325.json",
    "trackId": "track_indianapolis_motor_speedway_road_course",
    "sessionType": "race",
    "window": {
-    "start": "2024-05-11T17:00Z",
-    "end": "2024-05-11T17:46Z",
+    "start": "2024-05-11T17:09Z",
+    "end": "2024-05-11T17:57Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2024-05-11T17:00Z",
      "end": "2024-05-11T17:55Z",
@@ -253,19 +253,19 @@
    },
    "trackside": true,
    "wetDry": "dry",
-   "bytes": 70492,
-   "gzipBytes": 4944,
-   "sha256": "d06e15d0bb83b0434d73962af4c6493c1d826704ce23b58578b2622231472940"
+   "bytes": 71666,
+   "gzipBytes": 4997,
+   "sha256": "41e7cbee8a60d01552efdc4910da199d653f291404a0c9ebc43ca89e06152604"
   },
   "session_indy_nxt_2024_6326": {
    "file": "session_indy_nxt_2024_6326.json",
    "trackId": "track_streets_of_detroit",
    "sessionType": "race",
    "window": {
-    "start": "2024-06-02T14:20Z",
-    "end": "2024-06-02T15:17Z",
+    "start": "2024-06-02T14:29Z",
+    "end": "2024-06-02T15:27Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2024-06-02T14:20Z",
      "end": "2024-06-02T15:25Z",
@@ -274,19 +274,19 @@
    },
    "trackside": true,
    "wetDry": "dry",
-   "bytes": 76033,
-   "gzipBytes": 4853,
-   "sha256": "45eba57bb224a0388608b34aeb5f7ccdb973d31b488abd0cfebefe25e3672200"
+   "bytes": 76715,
+   "gzipBytes": 4935,
+   "sha256": "06693104bf2b9247c55354da360302f4911c8f57872de4089b966cbe9b7d0f52"
   },
   "session_indy_nxt_2024_6327": {
    "file": "session_indy_nxt_2024_6327.json",
    "trackId": "track_weathertech_raceway_laguna_seca",
    "sessionType": "race",
    "window": {
-    "start": "2024-06-23T19:55Z",
-    "end": "2024-06-23T20:40Z",
+    "start": "2024-06-23T20:04Z",
+    "end": "2024-06-23T20:51Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2024-06-23T19:55Z",
      "end": "2024-06-23T20:49Z",
@@ -295,9 +295,9 @@
    },
    "trackside": true,
    "wetDry": "dry",
-   "bytes": 69741,
-   "gzipBytes": 4538,
-   "sha256": "bee901be06e8add2191a4b75f8cf91ffabcf226879214175ed1b7d200905463d"
+   "bytes": 70891,
+   "gzipBytes": 4578,
+   "sha256": "232839c6f6124bf64b96d2f4cbf7efdb667e850c3dace01802c27ba80c38c829"
   },
   "session_indy_nxt_2024_6328": {
    "file": "session_indy_nxt_2024_6328.json",
@@ -313,7 +313,7 @@
    "wetDry": "dry",
    "bytes": 81081,
    "gzipBytes": 5037,
-   "sha256": "7e67ca7ea0f1c363c96e212cd4a28dbf38a7eec097b968c6e57622838efd928e"
+   "sha256": "6ea75b3ea687f89b715c6790b3464d50bc7a6af7f395cb45b083655fc12d8bfc"
   },
   "session_indy_nxt_2024_6329": {
    "file": "session_indy_nxt_2024_6329.json",
@@ -328,8 +328,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 83614,
-   "gzipBytes": 5481,
-   "sha256": "8cf8809f0f16e81fb92ec6ad942a78ff19f77cef031343420895f2a564851302"
+   "gzipBytes": 5482,
+   "sha256": "1eec2504afdfc8f7f433f5be24e398c736ee3a0fccd6002c8b4b8d7c479aac6b"
   },
   "session_indy_nxt_2024_6330": {
    "file": "session_indy_nxt_2024_6330.json",
@@ -344,8 +344,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 59364,
-   "gzipBytes": 4243,
-   "sha256": "84efca9e6fb00c4d7f75a45184a15130ca62e5c8aa11dd9376070c0a6c706a8a"
+   "gzipBytes": 4244,
+   "sha256": "d8bffb1ac9bfc738f0df3104f8e0fb80736a0634d6440e9a64dc13d842d474aa"
   },
   "session_indy_nxt_2024_6346": {
    "file": "session_indy_nxt_2024_6346.json",
@@ -360,8 +360,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 60583,
-   "gzipBytes": 4543,
-   "sha256": "e1a2a023b4d2896a9af8f3f38388c775e31bdb1f09b7c96381ac5750a4b1b684"
+   "gzipBytes": 4544,
+   "sha256": "57a40cab8ea96915d9b8d70a5d8509ac2224dba67c0bc96780cdacd133a6c4d4"
   },
   "session_indy_nxt_2024_6354": {
    "file": "session_indy_nxt_2024_6354.json",
@@ -376,8 +376,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 70887,
-   "gzipBytes": 5236,
-   "sha256": "c4773619efebed01d999db32e869696fc5f7d4a6acfb43aac9ffff42b5836f98"
+   "gzipBytes": 5233,
+   "sha256": "3c06ae20ff4219b556f8d85b40b3bb32cd295db489204e7668529573bf7cc3fc"
   },
   "session_indy_nxt_2024_6355": {
    "file": "session_indy_nxt_2024_6355.json",
@@ -392,8 +392,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 79108,
-   "gzipBytes": 5595,
-   "sha256": "51f090c47c6ee1a4165e7930f62601011553a3585915bf2a92ee89ef3accbd0f"
+   "gzipBytes": 5594,
+   "sha256": "94a445df60fd47f7819f39507bd9901a74db159643705fe6dd591a68bb016a50"
   },
   "session_indy_nxt_2024_6356": {
    "file": "session_indy_nxt_2024_6356.json",
@@ -408,8 +408,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 60350,
-   "gzipBytes": 4528,
-   "sha256": "dfe8157eb72ef588f4d67a283c2d9d0dc53d91f04af4135426777ba1923f2a6c"
+   "gzipBytes": 4526,
+   "sha256": "96943ada7d75b5a9d9b649e4899f30dc457e49c459a9355ec90cefaf4099c396"
   },
   "session_indy_nxt_2024_6357": {
    "file": "session_indy_nxt_2024_6357.json",
@@ -424,8 +424,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 56016,
-   "gzipBytes": 4516,
-   "sha256": "fe0ca46fe35aac2739a06fe3002262ab252c3f758b362d8a6409204cc15ae939"
+   "gzipBytes": 4515,
+   "sha256": "1292fa8c4fdb3aa8ede839b61a0410d8565be2c27505a178184456b7d4e71fc1"
   },
   "session_indy_nxt_2024_6365": {
    "file": "session_indy_nxt_2024_6365.json",
@@ -440,8 +440,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 73329,
-   "gzipBytes": 4941,
-   "sha256": "76015ae19780bd5376bd638f4c9ac735797c064fcc1fcc35ae8ad3be2a8db5bb"
+   "gzipBytes": 4942,
+   "sha256": "d8d7e196b99e5392271b6954772364e96ed1f608c8ce906d7e5971e48e2cb414"
   },
   "session_indy_nxt_2024_6366": {
    "file": "session_indy_nxt_2024_6366.json",
@@ -456,8 +456,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 61476,
-   "gzipBytes": 5003,
-   "sha256": "275f7aca33c7fcf194b9bf2ed73ca0ba0f44d158dd084373f16af174ebafd165"
+   "gzipBytes": 5005,
+   "sha256": "08212c40167e9175cd784f700064f07b48047e12e5c7de2888b706c5e8232fc9"
   },
   "session_indy_nxt_2024_6367": {
    "file": "session_indy_nxt_2024_6367.json",
@@ -472,8 +472,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 55405,
-   "gzipBytes": 4552,
-   "sha256": "d83937ef1b4bcb6769351a8df9e27d4284197935b37270ee6448c3ed91c2201a"
+   "gzipBytes": 4553,
+   "sha256": "8c2110e80c2a0bde4ec0737ef1ba0f8aa5a60d2e32ba11c57040c50013f3b3d1"
   },
   "session_indy_nxt_2024_6389": {
    "file": "session_indy_nxt_2024_6389.json",
@@ -488,8 +488,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 61476,
-   "gzipBytes": 5003,
-   "sha256": "cfd2982aef8dcad789f74bf7fd9c0a58e3638e7d0b24f6615769129b206672d2"
+   "gzipBytes": 5005,
+   "sha256": "58b3428f6f6d7ef67dbe5de3433ae72667cbf201aff905fa9864eea656ee47e6"
   },
   "session_indy_nxt_2024_6390": {
    "file": "session_indy_nxt_2024_6390.json",
@@ -504,8 +504,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 55405,
-   "gzipBytes": 4551,
-   "sha256": "ec2365166eb96f247593911e52a3cb90559bf541d0d41c24148114c7b5ed409a"
+   "gzipBytes": 4553,
+   "sha256": "d020deaad526abaaa08966a90f1c67d4336ab6d2def1b06c71c47165a02fafed"
   },
   "session_indy_nxt_2024_6391": {
    "file": "session_indy_nxt_2024_6391.json",
@@ -520,8 +520,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 71247,
-   "gzipBytes": 4741,
-   "sha256": "d2d9f05188a2ae36108b2e0d2fc50570beb262f4208c4f711c388b04d907f1a1"
+   "gzipBytes": 4739,
+   "sha256": "63fe93958bd7b508034b40b4a0e0c9f83c56ee5d56c10888b038eabc81014c36"
   },
   "session_indy_nxt_2024_6392": {
    "file": "session_indy_nxt_2024_6392.json",
@@ -536,8 +536,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 70683,
-   "gzipBytes": 4516,
-   "sha256": "2e649b3327c8c2108f40952749137a7fb0e6af764aaf3f56174272d87d845a5d"
+   "gzipBytes": 4519,
+   "sha256": "ae1afd3a0be876451730597c39eebc14095f5edc876bb1a65b27f047c070e883"
   },
   "session_indy_nxt_2024_6393": {
    "file": "session_indy_nxt_2024_6393.json",
@@ -553,7 +553,7 @@
    "wetDry": "dry",
    "bytes": 59790,
    "gzipBytes": 4368,
-   "sha256": "407d1afad7367d1b070032e1f20bc0d499eb3c5db0d82081fbec1a5aae8f71af"
+   "sha256": "2572c645d41e7a5b8e8940cd2519634bf0aa4dceea9afbdbee540fa3998707ef"
   },
   "session_indy_nxt_2024_6394": {
    "file": "session_indy_nxt_2024_6394.json",
@@ -568,8 +568,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 56236,
-   "gzipBytes": 4379,
-   "sha256": "f2beec9b50bf9f84668a72279b5b5ba0873263240c67962dfb74f8c3addfa7eb"
+   "gzipBytes": 4381,
+   "sha256": "eaabc350edc20a97b6cda21f7a1ce38f71a911cb552fc4639edda3c77586d396"
   },
   "session_indy_nxt_2024_6402": {
    "file": "session_indy_nxt_2024_6402.json",
@@ -584,8 +584,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 72708,
-   "gzipBytes": 4831,
-   "sha256": "c6197e7f987e313c78ff48d08a99e5bb03ae7ba0d4f625c94de646a9fdf7fa65"
+   "gzipBytes": 4830,
+   "sha256": "ba9c258ca23356856ffa89a5ca483ec67402fc802b2a8108a75879be4287e49f"
   },
   "session_indy_nxt_2024_6403": {
    "file": "session_indy_nxt_2024_6403.json",
@@ -601,7 +601,7 @@
    "wetDry": "wet",
    "bytes": 73036,
    "gzipBytes": 5060,
-   "sha256": "b6d27c4aacb460df745990dc6981e91631d46e10be63d360dbf5c0e04f90675a"
+   "sha256": "aecdff9c10fb227a151a9f6e3e6c13c1555b9bc2bdfaeefab3a55ce41a708937"
   },
   "session_indy_nxt_2024_6404": {
    "file": "session_indy_nxt_2024_6404.json",
@@ -616,8 +616,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 63873,
-   "gzipBytes": 5049,
-   "sha256": "236e5b51252ba01f27166701622528f42c6232ff803d887463f9998c030a7e36"
+   "gzipBytes": 5047,
+   "sha256": "3fe834053fc49bc7c56216f3ec8bfbca3f83dd953fb155a2e9eddd9b3f2c2b3d"
   },
   "session_indy_nxt_2024_6405": {
    "file": "session_indy_nxt_2024_6405.json",
@@ -632,8 +632,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 56122,
-   "gzipBytes": 4437,
-   "sha256": "167085ef582d9c005625b006f73fb91502205d6e0ba7a9c53392ad202e913d44"
+   "gzipBytes": 4438,
+   "sha256": "54e1cac9cc26eeedf85efe2f2ffabfd49a8f14413f381c525851003b3bdf01a9"
   },
   "session_indy_nxt_2024_6413": {
    "file": "session_indy_nxt_2024_6413.json",
@@ -648,8 +648,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 61361,
-   "gzipBytes": 4351,
-   "sha256": "303b5b6c869ae95bbc2108bc874971af466619e3d00a0d439bcde19e20f78182"
+   "gzipBytes": 4350,
+   "sha256": "ecdce09b1cc77be9137ec1dfc554b85f7cea5edb75db670cf788e930281e0da7"
   },
   "session_indy_nxt_2024_6414": {
    "file": "session_indy_nxt_2024_6414.json",
@@ -665,7 +665,7 @@
    "wetDry": "dry",
    "bytes": 61109,
    "gzipBytes": 4258,
-   "sha256": "f4f60e4aa9bb3ed275a1898c2d78edb61a1a71e26427e82075391d8ae8896e3c"
+   "sha256": "a1533c3f282fa68b6c5a5553ea92d58bb59d967f8a9abbde1ecc68e27423e4b8"
   },
   "session_indy_nxt_2024_6415": {
    "file": "session_indy_nxt_2024_6415.json",
@@ -680,8 +680,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 59402,
-   "gzipBytes": 4526,
-   "sha256": "a88384d3ac93fc8ec6f4c88ddd14ea87d0a45395701ef8508b649149a7f7200e"
+   "gzipBytes": 4525,
+   "sha256": "0df1a874756428e97bb00b0c82b4fe784bfb4424d41e48a438dd370753dcc8a4"
   },
   "session_indy_nxt_2024_6416": {
    "file": "session_indy_nxt_2024_6416.json",
@@ -696,8 +696,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 55088,
-   "gzipBytes": 4415,
-   "sha256": "594dbfa7572c46ad257dff8a7889e8e49c628f212a24d1c2ee11375e086ad41a"
+   "gzipBytes": 4414,
+   "sha256": "ea39b922417c7842993dc15feb666a30730926174b4737b662c53862c7592915"
   },
   "session_indy_nxt_2024_6417": {
    "file": "session_indy_nxt_2024_6417.json",
@@ -712,8 +712,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 59402,
-   "gzipBytes": 4526,
-   "sha256": "3c720e90a8e614468ab1d839f491cb809c287ed4219c1bf74136c3dc936917d0"
+   "gzipBytes": 4525,
+   "sha256": "9496052ea019d3494a681c97409a727a93002481250f1f051b16c8404678587e"
   },
   "session_indy_nxt_2024_6418": {
    "file": "session_indy_nxt_2024_6418.json",
@@ -728,8 +728,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 55088,
-   "gzipBytes": 4415,
-   "sha256": "fb2e61c27ca6df4a76f5076d0e5f138e92f779d0cf6b40b26594a933a90e48be"
+   "gzipBytes": 4414,
+   "sha256": "3581a016b739664d3428c9bc8f7556559d8fb528afea838fcd88c9b338931fed"
   },
   "session_indy_nxt_2024_6426": {
    "file": "session_indy_nxt_2024_6426.json",
@@ -744,8 +744,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 70909,
-   "gzipBytes": 5016,
-   "sha256": "88e0e4a718812e7a0db259daf8918cff1082fc35fd89117fb516ae7710dc756a"
+   "gzipBytes": 5014,
+   "sha256": "e781fc79dba9af28aa4a4fd3be8eb982a7e89138dda56e49e6d7bfc66c63eb52"
   },
   "session_indy_nxt_2024_6427": {
    "file": "session_indy_nxt_2024_6427.json",
@@ -760,8 +760,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 70002,
-   "gzipBytes": 4950,
-   "sha256": "6f7fac4e0868172e3c365a930f596eda9bb17f9596a8b0510baec9d64334ee84"
+   "gzipBytes": 4949,
+   "sha256": "a08e2577bf8ee83f0c065142d02b21d0982b679db1490e7372c8a118add7caca"
   },
   "session_indy_nxt_2024_6428": {
    "file": "session_indy_nxt_2024_6428.json",
@@ -777,7 +777,7 @@
    "wetDry": "dry",
    "bytes": 58993,
    "gzipBytes": 4578,
-   "sha256": "60cf1f6071a427c53fd09e30d6d46553def3aca4b78f6311f8310faa6594c21a"
+   "sha256": "4e6d6f5a62ebb4b3519c7f76b281abb16d362afcc6535db39b61eeacd0981f9f"
   },
   "session_indy_nxt_2024_6429": {
    "file": "session_indy_nxt_2024_6429.json",
@@ -793,7 +793,7 @@
    "wetDry": "dry",
    "bytes": 55152,
    "gzipBytes": 4411,
-   "sha256": "827099cb084f3cff82e9d4446300bcf94f17f75f7d6d48f6ab708f6082a886d4"
+   "sha256": "8be711edca19c237ccae5a75f05737ebe7fd9f28e9846a995cc31e1764fbd0b2"
   },
   "session_indy_nxt_2024_6437": {
    "file": "session_indy_nxt_2024_6437.json",
@@ -809,7 +809,7 @@
    "wetDry": "dry",
    "bytes": 84554,
    "gzipBytes": 5307,
-   "sha256": "955caa8157f046e2f9ec595d62c1dce66adf86019ffa3c03aad34f41c093a7ce"
+   "sha256": "47bcfd752dda5f41cf5a8f0374f2ba5f0b554679c03ee3d082c16ad068ab5c63"
   },
   "session_indy_nxt_2024_6438": {
    "file": "session_indy_nxt_2024_6438.json",
@@ -824,8 +824,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 62217,
-   "gzipBytes": 4453,
-   "sha256": "a89e3093592874b64ff32184a3d6b7fc985614c1baa1192e0c248667e04a124d"
+   "gzipBytes": 4454,
+   "sha256": "0db5fb62b1bd708a4b078667872de603065be941598920255df95d66896a8c8b"
   },
   "session_indy_nxt_2024_6480": {
    "file": "session_indy_nxt_2024_6480.json",
@@ -840,8 +840,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 71319,
-   "gzipBytes": 5098,
-   "sha256": "9cd401bdf76defdfa59a0ed0f02f14ab07881c928f467b2684d36e56687632eb"
+   "gzipBytes": 5099,
+   "sha256": "bf1c021d44cd9318737fbeda7d120d3fc2d14dbd392ad2389b6e72730e388355"
   },
   "session_indy_nxt_2024_6481": {
    "file": "session_indy_nxt_2024_6481.json",
@@ -856,8 +856,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 66072,
-   "gzipBytes": 4541,
-   "sha256": "22625856a0ea83b05fb9e2a1d34da3eda5434839aac63afa073f21a32dc91c5d"
+   "gzipBytes": 4542,
+   "sha256": "4b8e85d7b7dd1afdb5ba101db7cd72322bbc152c9a62411ccbf44a1578096bfd"
   },
   "session_indy_nxt_2024_6488": {
    "file": "session_indy_nxt_2024_6488.json",
@@ -872,8 +872,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 62732,
-   "gzipBytes": 4199,
-   "sha256": "b4c10835e385471bf9d6f59b3b43f3146cecbd30caed732c7dc367d96de88f18"
+   "gzipBytes": 4196,
+   "sha256": "2b4e42821f3e7bef611bda0003a97e675f191bdec8a7d7b1563e4fabc4fd8233"
   },
   "session_indy_nxt_2024_6489": {
    "file": "session_indy_nxt_2024_6489.json",
@@ -888,8 +888,8 @@
    "trackside": true,
    "wetDry": "mixed",
    "bytes": 94256,
-   "gzipBytes": 6366,
-   "sha256": "9dfdd5eb14c41a6506d44f64a5c7968a1332daad8cd9df915fb7f080d9b38a36"
+   "gzipBytes": 6362,
+   "sha256": "cc22e79b9e87c8e15f72daa42992fa0d2ab3428200d869cbcdc9d3cabb3e3dcb"
   },
   "session_indy_nxt_2024_6490": {
    "file": "session_indy_nxt_2024_6490.json",
@@ -904,8 +904,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 62908,
-   "gzipBytes": 4666,
-   "sha256": "4e133390f1ed19e63e8364a75848905b3f5556ba2a4bba7a8507005978ab5d62"
+   "gzipBytes": 4662,
+   "sha256": "8c8c6763c0c7b38f829005ba5fad93035e45497e2d26e75dea67a6d5f9ff0cf5"
   },
   "session_indy_nxt_2024_6494": {
    "file": "session_indy_nxt_2024_6494.json",
@@ -921,7 +921,7 @@
    "wetDry": "dry",
    "bytes": 69829,
    "gzipBytes": 5002,
-   "sha256": "b0d2c3c072561b14472c12e358b968d0e1532bea68b1d1a85510a6cdc1f500d7"
+   "sha256": "5820b311a473abe07707f96029358eaaa747044952de07938a678b95263a50c8"
   },
   "session_indy_nxt_2024_6495": {
    "file": "session_indy_nxt_2024_6495.json",
@@ -936,8 +936,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 70850,
-   "gzipBytes": 5261,
-   "sha256": "dc73d2e25b558241d551a0a2600bad79798abc40fc18e45e53f74d048ea4ebe5"
+   "gzipBytes": 5259,
+   "sha256": "c56969a69f2c5607ed0e9d67fb9c0c2ecf486b5d739daf77fb6600ddf50ba59d"
   },
   "session_indy_nxt_2024_6496": {
    "file": "session_indy_nxt_2024_6496.json",
@@ -952,8 +952,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 59898,
-   "gzipBytes": 4132,
-   "sha256": "3d089b9d4190dc98465114dd90eaf6a5bba3b001c7a1206657a8a361a602cbef"
+   "gzipBytes": 4129,
+   "sha256": "90a118ea792da4216b12c4805986ee6bf8ad4366c2ce265bf24a72863eb4c616"
   },
   "session_indy_nxt_2024_6505": {
    "file": "session_indy_nxt_2024_6505.json",
@@ -968,8 +968,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 70547,
-   "gzipBytes": 4739,
-   "sha256": "235a7ccdeafe155568836e2b4c5d6bb94d4b35d44ae01caf202974b45542477e"
+   "gzipBytes": 4738,
+   "sha256": "92a3c4588da967edd5434a25faddf5649e6296f283e2741d2a09862dde8f0502"
   },
   "session_indy_nxt_2024_6506": {
    "file": "session_indy_nxt_2024_6506.json",
@@ -984,8 +984,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 65070,
-   "gzipBytes": 4487,
-   "sha256": "182347507845c6ffa9e4b8596c28d07b52c6f5bf5e36f78efa70cbea73579baf"
+   "gzipBytes": 4485,
+   "sha256": "224956c67a40cfa5e94f90c2b973e11107e4ee7430bd085b78034c67ca8d2e5c"
   },
   "session_indy_nxt_2024_6513": {
    "file": "session_indy_nxt_2024_6513.json",
@@ -1000,8 +1000,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 55877,
-   "gzipBytes": 4157,
-   "sha256": "f58b0385f621a972d7ddfb67b3761d6a7accb241262bcb0fff2554bb0c9ad424"
+   "gzipBytes": 4155,
+   "sha256": "b4fbd38ecdc65d18cd31ac631ad0ac0d41df4438f25349144a593d6e99972be3"
   },
   "session_indy_nxt_2024_6536": {
    "file": "session_indy_nxt_2024_6536.json",
@@ -1017,7 +1017,7 @@
    "wetDry": "dry",
    "bytes": 72902,
    "gzipBytes": 4936,
-   "sha256": "9c68a621584099225b097d591eeb2d031107989b77742f0e9d84c9dd3ea6a0a9"
+   "sha256": "dfa1e98f88265c56c77fb06b2dcc7d79d95547b1610d700261a9f2c5f450cb4c"
   },
   "session_indy_nxt_2024_6537": {
    "file": "session_indy_nxt_2024_6537.json",
@@ -1032,8 +1032,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 69296,
-   "gzipBytes": 5042,
-   "sha256": "1ff46c48523b1436a33e690644d6bd31bf023e7c49bb9f1d05e87690caa25e98"
+   "gzipBytes": 5041,
+   "sha256": "ca792eeaf587291b29c23843f9a53838808ef80deb8a4e0304db50aa57f6fc6e"
   },
   "session_indy_nxt_2024_6538": {
    "file": "session_indy_nxt_2024_6538.json",
@@ -1048,8 +1048,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 69338,
-   "gzipBytes": 5265,
-   "sha256": "5a4743c07901d263ee866a9c4e1228fad071f09cf90395566d3c9bc3e5f5f6ec"
+   "gzipBytes": 5266,
+   "sha256": "3d6377b2627918e11e6fc0a8887991d941c26a0a68253cb36fed8a27d2854f9b"
   },
   "session_indy_nxt_2024_6539": {
    "file": "session_indy_nxt_2024_6539.json",
@@ -1064,8 +1064,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 69338,
-   "gzipBytes": 5265,
-   "sha256": "55fcc1283bf63d9fb1d62acd14627d836625c26aa9f9d8237d9863c0f6ff6428"
+   "gzipBytes": 5266,
+   "sha256": "f83a39ffaceaa668195b6e5dda3bdab474bc2a9980129d29d04340078523cd58"
   },
   "session_indy_nxt_2024_6540": {
    "file": "session_indy_nxt_2024_6540.json",
@@ -1080,8 +1080,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 68457,
-   "gzipBytes": 4798,
-   "sha256": "2b8979acc9c7199aa3f7a11d7920bf845cf74d34ce0cf07c24d79e07ec2a00b3"
+   "gzipBytes": 4799,
+   "sha256": "60055ed7672a014a6ac231736af6df90c0caf61f77b86a9f4489b51679a3f7c5"
   },
   "session_indy_nxt_2024_6541": {
    "file": "session_indy_nxt_2024_6541.json",
@@ -1097,7 +1097,7 @@
    "wetDry": "dry",
    "bytes": 73191,
    "gzipBytes": 5375,
-   "sha256": "13d11d5a8885b21be3f0855ba2df9ffe420d911c363ade1668607fe8df0be9f3"
+   "sha256": "c2d8ae0ead803445d3460278273fccfecec5cb4ab79b6747453c2dfa794f8fb2"
   },
   "session_indy_nxt_2024_6542": {
    "file": "session_indy_nxt_2024_6542.json",
@@ -1112,8 +1112,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 68061,
-   "gzipBytes": 4997,
-   "sha256": "a597d36ee32f4435216bcf9dc78823f20ff921b7ea66270428b2002135030551"
+   "gzipBytes": 4996,
+   "sha256": "5d40d40e8f11a4db3b690dbf84b82ee10183b462c59046b7a568bce21106a82f"
   },
   "session_indy_nxt_2024_6543": {
    "file": "session_indy_nxt_2024_6543.json",
@@ -1128,8 +1128,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 68061,
-   "gzipBytes": 4997,
-   "sha256": "ed9ee9428faea889ce20cca899e3eb3028a027640e05748d0d21b96222d0c266"
+   "gzipBytes": 4996,
+   "sha256": "6efba2b6e76d897a3ed3f5b4f943568df0088e23669020022fdf60f53b5f729e"
   },
   "session_indy_nxt_2024_6544": {
    "file": "session_indy_nxt_2024_6544.json",
@@ -1145,7 +1145,7 @@
    "wetDry": "dry",
    "bytes": 67690,
    "gzipBytes": 5045,
-   "sha256": "c1395d00007203adc4b6f7aa38aab7b29eeb12c8d1e8812ed1731777b500c7f7"
+   "sha256": "05daafccf3b83a50a44d02d415997942a332bde4cbd197ca2b6f90fb2c2d4816"
   },
   "session_indy_nxt_2024_6545": {
    "file": "session_indy_nxt_2024_6545.json",
@@ -1160,18 +1160,18 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 68660,
-   "gzipBytes": 4548,
-   "sha256": "8095e42e1509cbd446eb6066185566879078972d03aab7d7ce5fa6d326191e72"
+   "gzipBytes": 4546,
+   "sha256": "5d480d3822110044f71425e757bc906d615050786c0fa0130f06820fa0db3f00"
   },
   "session_indy_nxt_2025_6442": {
    "file": "session_indy_nxt_2025_6442.json",
    "trackId": "track_weathertech_raceway_laguna_seca",
    "sessionType": "race",
    "window": {
-    "start": "2025-07-26T20:30Z",
-    "end": "2025-07-26T21:17Z",
+    "start": "2025-07-26T20:35Z",
+    "end": "2025-07-26T21:25Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2025-07-26T20:30Z",
      "end": "2025-07-26T21:23Z",
@@ -1180,19 +1180,19 @@
    },
    "trackside": true,
    "wetDry": "dry",
-   "bytes": 72110,
-   "gzipBytes": 4207,
-   "sha256": "8971b86c74b3526577f83fff9740cf684611a9090d1e1ca6cedbf0e3d59ae289"
+   "bytes": 73599,
+   "gzipBytes": 4279,
+   "sha256": "8c4f139a70f074bece34e30ab0ed555528f0367a46fc27d0fdb52a83bbc97c42"
   },
   "session_indy_nxt_2025_6443": {
    "file": "session_indy_nxt_2025_6443.json",
    "trackId": "track_indianapolis_motor_speedway_road_course",
    "sessionType": "race",
    "window": {
-    "start": "2025-05-10T17:00Z",
-    "end": "2025-05-10T17:47Z",
+    "start": "2025-05-10T17:06Z",
+    "end": "2025-05-10T17:54Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2025-05-10T17:00Z",
      "end": "2025-05-10T17:53Z",
@@ -1201,19 +1201,19 @@
    },
    "trackside": true,
    "wetDry": "dry",
-   "bytes": 73787,
-   "gzipBytes": 4384,
-   "sha256": "36ba73122d43a8e105c2f213d21342814ae4b5313fa8bb91411de917783ae503"
+   "bytes": 74198,
+   "gzipBytes": 4415,
+   "sha256": "2a265d8941a3548c40898f689b7cc053a3d5acc3b16a275c4852941c75a3f1b6"
   },
   "session_indy_nxt_2025_6444": {
    "file": "session_indy_nxt_2025_6444.json",
    "trackId": "track_indianapolis_motor_speedway_road_course",
    "sessionType": "race",
    "window": {
-    "start": "2025-05-09T23:00Z",
-    "end": "2025-05-09T23:48Z",
+    "start": "2025-05-09T23:05Z",
+    "end": "2025-05-09T23:54Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2025-05-09T23:00Z",
      "end": "2025-05-09T23:53Z",
@@ -1222,19 +1222,19 @@
    },
    "trackside": true,
    "wetDry": "dry",
-   "bytes": 72525,
-   "gzipBytes": 4645,
-   "sha256": "50f901773908b6db01d1db349c50a3c812675f5b3eb27276a266bebbf4af3aa2"
+   "bytes": 73062,
+   "gzipBytes": 4719,
+   "sha256": "5340d873cdffbd1d99a536f6aaf921414a741bdbcbebc5c35fe01ed2fc2111a1"
   },
   "session_indy_nxt_2025_6445": {
    "file": "session_indy_nxt_2025_6445.json",
    "trackId": "track_barber_motorsports_park",
    "sessionType": "race",
    "window": {
-    "start": "2025-05-04T15:30Z",
-    "end": "2025-05-04T16:17Z",
+    "start": "2025-05-04T15:35Z",
+    "end": "2025-05-04T16:24Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2025-05-04T15:30Z",
      "end": "2025-05-04T16:22Z",
@@ -1243,19 +1243,19 @@
    },
    "trackside": true,
    "wetDry": "dry",
-   "bytes": 70188,
-   "gzipBytes": 5358,
-   "sha256": "25874a77bfe03af8a05090d3f8b8b63e476307d1af85c358bfa63c490684911e"
+   "bytes": 71217,
+   "gzipBytes": 5440,
+   "sha256": "7c912d1a67dc2c79ffba4ac85e41ab62643ac7d7f968542e7bdcd98a7e62d3df"
   },
   "session_indy_nxt_2025_6446": {
    "file": "session_indy_nxt_2025_6446.json",
    "trackId": "track_streets_of_st_petersburg",
    "sessionType": "race",
    "window": {
-    "start": "2025-03-02T15:00Z",
-    "end": "2025-03-02T15:57Z",
+    "start": "2025-03-02T15:10Z",
+    "end": "2025-03-02T16:08Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2025-03-02T15:00Z",
      "end": "2025-03-02T16:06Z",
@@ -1264,19 +1264,19 @@
    },
    "trackside": true,
    "wetDry": "dry",
-   "bytes": 75960,
-   "gzipBytes": 5377,
-   "sha256": "960546e16ca92aff7271603539eccf49fe22067e0d419c1a96eb2a07cdd1906c"
+   "bytes": 76597,
+   "gzipBytes": 5388,
+   "sha256": "e3f67452ee858752b50d4867f2710dfe3e84e26b52367052786998d96573f2d2"
   },
   "session_indy_nxt_2025_6447": {
    "file": "session_indy_nxt_2025_6447.json",
    "trackId": "track_nashville_superspeedway",
    "sessionType": "race",
    "window": {
-    "start": "2025-08-31T15:30Z",
-    "end": "2025-08-31T16:06Z",
+    "start": "2025-08-31T15:34Z",
+    "end": "2025-08-31T16:10Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2025-08-31T15:30Z",
      "end": "2025-08-31T16:09Z",
@@ -1285,19 +1285,19 @@
    },
    "trackside": true,
    "wetDry": "dry",
-   "bytes": 67766,
-   "gzipBytes": 4619,
-   "sha256": "735fb06262dded979a47c0e7b2e23e7038c62f61634c92ce8b16baab697ca398"
+   "bytes": 67827,
+   "gzipBytes": 4649,
+   "sha256": "a4218305ef21006478d8bc7bcfb2cd4ebcbdd4e99563ddcb06fe4682058be2c6"
   },
   "session_indy_nxt_2025_6448": {
    "file": "session_indy_nxt_2025_6448.json",
    "trackId": "track_the_milwaukee_mile",
    "sessionType": "race",
    "window": {
-    "start": "2025-08-24T15:30Z",
-    "end": "2025-08-24T16:12Z",
+    "start": "2025-08-24T15:34Z",
+    "end": "2025-08-24T16:16Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2025-08-24T15:30Z",
      "end": "2025-08-24T16:15Z",
@@ -1306,19 +1306,19 @@
    },
    "trackside": true,
    "wetDry": "dry",
-   "bytes": 69214,
-   "gzipBytes": 4797,
-   "sha256": "f102334e63b2e7d7d1bfa4b213da59efb1871f24e8b4cb61aabbdfe4439e4d04"
+   "bytes": 69296,
+   "gzipBytes": 4803,
+   "sha256": "3b4416a7abde7edc896c2027131034258d1fdbb5cacd60775a7f942a108d465b"
   },
   "session_indy_nxt_2025_6449": {
    "file": "session_indy_nxt_2025_6449.json",
    "trackId": "track_portland_international_raceway",
    "sessionType": "race",
    "window": {
-    "start": "2025-08-10T17:00Z",
-    "end": "2025-08-10T17:40Z",
+    "start": "2025-08-10T17:05Z",
+    "end": "2025-08-10T17:46Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2025-08-10T17:00Z",
      "end": "2025-08-10T17:45Z",
@@ -1327,19 +1327,19 @@
    },
    "trackside": true,
    "wetDry": "dry",
-   "bytes": 67595,
-   "gzipBytes": 4684,
-   "sha256": "db636a486837c1f23404cf4c08d0cf19d24447de72ad7897d237e5c600112ce8"
+   "bytes": 68189,
+   "gzipBytes": 4727,
+   "sha256": "412e2a449b92d63f111995d5ede4b7e34588be72f8831b26e668a5fcbfb01390"
   },
   "session_indy_nxt_2025_6450": {
    "file": "session_indy_nxt_2025_6450.json",
    "trackId": "track_weathertech_raceway_laguna_seca",
    "sessionType": "race",
    "window": {
-    "start": "2025-07-27T22:30Z",
-    "end": "2025-07-27T23:25Z",
+    "start": "2025-07-27T22:35Z",
+    "end": "2025-07-27T23:33Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2025-07-27T22:30Z",
      "end": "2025-07-27T23:31Z",
@@ -1348,19 +1348,19 @@
    },
    "trackside": true,
    "wetDry": "dry",
-   "bytes": 77439,
-   "gzipBytes": 4722,
-   "sha256": "041cbc0ba557c319ce0b1fcb2b7f59821cca4debff3c9fc7ff13072a36197f95"
+   "bytes": 79263,
+   "gzipBytes": 4898,
+   "sha256": "8e559c71d3dd64f9f8381fd1226960abbe9b4c5dca20a25916e80c1bad255ddc"
   },
   "session_indy_nxt_2025_6451": {
    "file": "session_indy_nxt_2025_6451.json",
    "trackId": "track_iowa_speedway",
    "sessionType": "race",
    "window": {
-    "start": "2025-07-12T16:00Z",
-    "end": "2025-07-12T16:29Z",
+    "start": "2025-07-12T16:04Z",
+    "end": "2025-07-12T16:34Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2025-07-12T16:00Z",
      "end": "2025-07-12T16:33Z",
@@ -1369,19 +1369,19 @@
    },
    "trackside": true,
    "wetDry": "dry",
-   "bytes": 62635,
-   "gzipBytes": 4739,
-   "sha256": "5313573af72cb0be5d71635d9e2243d0aee90596b245c3c9407492dfa2a883f7"
+   "bytes": 63334,
+   "gzipBytes": 4726,
+   "sha256": "e008de9f1ebc571c3f69b50f3fbd812645333702a5378c473f5ba16776fcdd84"
   },
   "session_indy_nxt_2025_6452": {
    "file": "session_indy_nxt_2025_6452.json",
    "trackId": "track_mid_ohio_sports_car_course",
    "sessionType": "race",
    "window": {
-    "start": "2025-07-06T14:30Z",
-    "end": "2025-07-06T15:13Z",
+    "start": "2025-07-06T14:35Z",
+    "end": "2025-07-06T15:56Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2025-07-06T14:30Z",
      "end": "2025-07-06T15:55Z",
@@ -1390,19 +1390,19 @@
    },
    "trackside": true,
    "wetDry": "dry",
-   "bytes": 69621,
-   "gzipBytes": 4925,
-   "sha256": "89255102d369b5eadd5a0c83f76ff98a05ee4dc0f808fcdd54663e1dc76ec4eb"
+   "bytes": 88105,
+   "gzipBytes": 5690,
+   "sha256": "949b098a13f0d8d24fc0537c4d354851c570e631c66a28dcae11ef25d6060401"
   },
   "session_indy_nxt_2025_6453": {
    "file": "session_indy_nxt_2025_6453.json",
    "trackId": "track_road_america",
    "sessionType": "race",
    "window": {
-    "start": "2025-06-22T15:00Z",
-    "end": "2025-06-22T15:39Z",
+    "start": "2025-06-22T15:04Z",
+    "end": "2025-06-22T15:45Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2025-06-22T15:00Z",
      "end": "2025-06-22T15:44Z",
@@ -1411,19 +1411,19 @@
    },
    "trackside": true,
    "wetDry": "dry",
-   "bytes": 69524,
-   "gzipBytes": 4757,
-   "sha256": "5404515d92e4606f872ac92f0a4b07e16483391d666a3d4f46acfdd5c72d532e"
+   "bytes": 70660,
+   "gzipBytes": 4790,
+   "sha256": "8aa7e18490e845976fd7e8fb6176abfa0147591bce6695fbe139f14dfbefed7a"
   },
   "session_indy_nxt_2025_6454": {
    "file": "session_indy_nxt_2025_6454.json",
    "trackId": "track_world_wide_technology_raceway",
    "sessionType": "race",
    "window": {
-    "start": "2025-06-15T20:30Z",
-    "end": "2025-06-15T21:06Z",
+    "start": "2025-06-15T20:35Z",
+    "end": "2025-06-15T21:13Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2025-06-15T20:30Z",
      "end": "2025-06-15T21:11Z",
@@ -1432,19 +1432,19 @@
    },
    "trackside": true,
    "wetDry": "dry",
-   "bytes": 68266,
-   "gzipBytes": 4475,
-   "sha256": "0cbe598bdf3a7638ed5f41185bfea6a8bb52ece59be7b482ac4b76fa37fcf6b0"
+   "bytes": 69353,
+   "gzipBytes": 4552,
+   "sha256": "62e5bd6ce7a05d925c75f3e7b834290b16c45a0229e0aa50e4eb0d532b5233ac"
   },
   "session_indy_nxt_2025_6455": {
    "file": "session_indy_nxt_2025_6455.json",
    "trackId": "track_streets_of_detroit",
    "sessionType": "race",
    "window": {
-    "start": "2025-06-01T14:30Z",
-    "end": "2025-06-01T15:26Z",
+    "start": "2025-06-01T14:35Z",
+    "end": "2025-06-01T15:40Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (racetools_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2025-06-01T14:30Z",
      "end": "2025-06-01T15:39Z",
@@ -1453,9 +1453,9 @@
    },
    "trackside": true,
    "wetDry": "dry",
-   "bytes": 77678,
-   "gzipBytes": 4875,
-   "sha256": "1f203ee04945a84878ed496e7514ece8ada471cc1a27c61c74526793267478c4"
+   "bytes": 82409,
+   "gzipBytes": 5040,
+   "sha256": "4e23ac0596139429ba9e781a1d32fe747b93c2057088f73500c425951769b2ab"
   },
   "session_indy_nxt_2025_6515": {
    "file": "session_indy_nxt_2025_6515.json",
@@ -1470,8 +1470,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 69732,
-   "gzipBytes": 4474,
-   "sha256": "b7a90c364c58d0a4b8bd39fc97f98dac769b21c22af0cf2ba04158ad6b9747d7"
+   "gzipBytes": 4470,
+   "sha256": "1f44c28dba8f4ff5c79132e2d407406b82910921893a95922be51f3a52ea8c9e"
   },
   "session_indy_nxt_2025_6516": {
    "file": "session_indy_nxt_2025_6516.json",
@@ -1486,8 +1486,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 81652,
-   "gzipBytes": 5245,
-   "sha256": "438d3c0e1c1009a71f4ab17037964a1cb5e011e9ff800730feaaeac279fea328"
+   "gzipBytes": 5246,
+   "sha256": "00c17781c785e499bf46afc0bbc2d280e3d80463297b944a434f2d7a3e8391de"
   },
   "session_indy_nxt_2025_6517": {
    "file": "session_indy_nxt_2025_6517.json",
@@ -1503,7 +1503,7 @@
    "wetDry": "dry",
    "bytes": 59395,
    "gzipBytes": 4061,
-   "sha256": "e74b0b729bdb2d595f3a7f796aee57906c94a0627058ff81342ed8289ac10be6"
+   "sha256": "c58e68d06de81e4bd1945998f0280ceee5c0a84260a2bace5dbb31ddc4145af5"
   },
   "session_indy_nxt_2025_6518": {
    "file": "session_indy_nxt_2025_6518.json",
@@ -1519,7 +1519,7 @@
    "wetDry": "dry",
    "bytes": 55002,
    "gzipBytes": 4023,
-   "sha256": "f21ac80eeec53677931dae34151180ef4749ae2657b6d4eb1f023d736fc45dc9"
+   "sha256": "e15bcb11da0e1f4704664fa421e1e7638049fcd84bb9c2f29a152710220f7236"
   },
   "session_indy_nxt_2025_6588": {
    "file": "session_indy_nxt_2025_6588.json",
@@ -1534,8 +1534,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 70707,
-   "gzipBytes": 5133,
-   "sha256": "1eff20e1548901d30fb3a1f324010c9edbab16594102ba24517044d6be66ae9c"
+   "gzipBytes": 5132,
+   "sha256": "2b8e2b8c37b542590f7829612717270bb38ee552d980c18e9e48b0a0dbbbfd4d"
   },
   "session_indy_nxt_2025_6589": {
    "file": "session_indy_nxt_2025_6589.json",
@@ -1550,8 +1550,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 67065,
-   "gzipBytes": 4841,
-   "sha256": "5e8fc6f6866043068468b8724ae5ef8e290372e9c3abf7a234832df17ad20e6e"
+   "gzipBytes": 4840,
+   "sha256": "3ced8e809e2a9237b2b8fa889e2f233b6050a5d1b5c7a3de83a39400dac189f7"
   },
   "session_indy_nxt_2025_6590": {
    "file": "session_indy_nxt_2025_6590.json",
@@ -1567,7 +1567,7 @@
    "wetDry": "dry",
    "bytes": 71393,
    "gzipBytes": 4360,
-   "sha256": "6c0626469db7dbf6004214b425206221b0d8facad4805bc9fdf0cf8d001ae86b"
+   "sha256": "492ee551d8c847fda9eaeceebca769cad1e5b9ef1aaf60bce98400a490d4a417"
   },
   "session_indy_nxt_2025_6591": {
    "file": "session_indy_nxt_2025_6591.json",
@@ -1583,7 +1583,7 @@
    "wetDry": "dry",
    "bytes": 71393,
    "gzipBytes": 4358,
-   "sha256": "9c920539b3069b722c4d6e63f220921e6dd5e0ade3663baf340b708391c368b4"
+   "sha256": "c86f19573a39875a1880144e91337a445ab7f65778ce6072b35aec886e1dc7f2"
   },
   "session_indy_nxt_2025_6592": {
    "file": "session_indy_nxt_2025_6592.json",
@@ -1599,7 +1599,7 @@
    "wetDry": "dry",
    "bytes": 70779,
    "gzipBytes": 5250,
-   "sha256": "135a6da3da3f2b80dd4f54db2b7912f882ee69e7c39875bc67f3b098056fcd3d"
+   "sha256": "9d311173c5ec863175d930ac2de018d688140af165386f1ed8c9dff40a8504b4"
   },
   "session_indy_nxt_2025_6593": {
    "file": "session_indy_nxt_2025_6593.json",
@@ -1614,8 +1614,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 73451,
-   "gzipBytes": 4772,
-   "sha256": "71349c6618be517a37b28a4568486111a8735bcfa3030af545740e67abec70bb"
+   "gzipBytes": 4771,
+   "sha256": "50e840fae973c798dcbb0f2e0140467401eab5574aa4f399493f4e49ab30011d"
   },
   "session_indy_nxt_2025_6594": {
    "file": "session_indy_nxt_2025_6594.json",
@@ -1630,8 +1630,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 68418,
-   "gzipBytes": 4723,
-   "sha256": "8293edc8f0eb9809f93591319050064687f36ab44d020a2e11b4243dcd86a7ef"
+   "gzipBytes": 4725,
+   "sha256": "510437b1f2b10a72783e3cc9a4f052d2f3449cff0e7a7a967d3f104206431c0a"
   },
   "session_indy_nxt_2025_6595": {
    "file": "session_indy_nxt_2025_6595.json",
@@ -1646,8 +1646,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 67065,
-   "gzipBytes": 4841,
-   "sha256": "0287d1014c8a313ab4b03c988511f10f88ae118244e7c3029bbb963b044b7c2a"
+   "gzipBytes": 4840,
+   "sha256": "ab1981e073663aceea80d68ee9a39ea20b6e73dba018fe26304e88261de5a209"
   },
   "session_indy_nxt_2025_6596": {
    "file": "session_indy_nxt_2025_6596.json",
@@ -1662,8 +1662,8 @@
    "trackside": true,
    "wetDry": "wet",
    "bytes": 379515,
-   "gzipBytes": 16630,
-   "sha256": "1d4dfd6b78ef31557f97eb025c01a33c8c1387a5a1dcafc126d5b8ea6220415a"
+   "gzipBytes": 16628,
+   "sha256": "802be77eb1b3b59989d7395f4c8a50d2febd0d3de6bc733849600e035dc8e7b3"
   },
   "session_indy_nxt_2025_6597": {
    "file": "session_indy_nxt_2025_6597.json",
@@ -1678,8 +1678,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 66711,
-   "gzipBytes": 4802,
-   "sha256": "691521e7c122ca8189b3b6b099fa88e1f8c8f2661812784de52bbbb80e25c763"
+   "gzipBytes": 4801,
+   "sha256": "53239a050182a070c32844ea86f453cb14058cf4947a6bdb41f156490af2e2e2"
   },
   "session_indy_nxt_2025_6598": {
    "file": "session_indy_nxt_2025_6598.json",
@@ -1694,8 +1694,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 73869,
-   "gzipBytes": 4650,
-   "sha256": "f5a96122ba412358e0399fc902aef1c105a7e1836582740df057eedd33fbcc72"
+   "gzipBytes": 4649,
+   "sha256": "19e4f8a6afa51b5d2b3ccf226055082735a6f00e9835188dea0dbb7ce16bb7f4"
   },
   "session_indy_nxt_2025_6599": {
    "file": "session_indy_nxt_2025_6599.json",
@@ -1710,8 +1710,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 80061,
-   "gzipBytes": 5151,
-   "sha256": "70c150f06f8908a5752cc4f317408c846ca77c124c5c41b11ff1be09fd999d1a"
+   "gzipBytes": 5150,
+   "sha256": "502b1b3665b7e594cf8a0f800c49730862d99d53a092d45738ef068aa269eca5"
   },
   "session_indy_nxt_2025_6600": {
    "file": "session_indy_nxt_2025_6600.json",
@@ -1727,7 +1727,7 @@
    "wetDry": "dry",
    "bytes": 70483,
    "gzipBytes": 4765,
-   "sha256": "96b59fb45fbe702bb7c9343bde007113bfc75b4c73c12c9046543ec440393de4"
+   "sha256": "349c3925c1e7ddbbfd1ed2018c5f63040e982e63fc4c687c09024db5a701b771"
   },
   "session_indy_nxt_2025_6611": {
    "file": "session_indy_nxt_2025_6611.json",
@@ -1742,8 +1742,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 70581,
-   "gzipBytes": 5273,
-   "sha256": "f99013a395a66111f6a25981bab8cd4aee1ed2ff48f07d1a4e8a00bad18af757"
+   "gzipBytes": 5270,
+   "sha256": "70d18eaf72eaf887fb6e7f4e4c43dec612f0228e23cdb802af444bd64cce8489"
   },
   "session_indy_nxt_2025_6612": {
    "file": "session_indy_nxt_2025_6612.json",
@@ -1758,8 +1758,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 76256,
-   "gzipBytes": 4908,
-   "sha256": "f8b5c9899eaac6b6e6ed36d6d2d7ef5eadcffffcf7118aa00583ac0788fac319"
+   "gzipBytes": 4909,
+   "sha256": "843aeb0be30d5efe93f21e106afd76f2b90e41c3537547f97d4f1db3bd47b0ad"
   },
   "session_indy_nxt_2025_6613": {
    "file": "session_indy_nxt_2025_6613.json",
@@ -1775,7 +1775,7 @@
    "wetDry": "dry",
    "bytes": 62004,
    "gzipBytes": 4831,
-   "sha256": "9bc2d22ad99af513e191b975921ae8dbd7a70c6b2caca435da5dbe357b135783"
+   "sha256": "c8388dccaf9daa587ebf37f637daad9aab3dfe84ce6d3214f3741fafacb73966"
   },
   "session_indy_nxt_2025_6614": {
    "file": "session_indy_nxt_2025_6614.json",
@@ -1790,8 +1790,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 56331,
-   "gzipBytes": 4426,
-   "sha256": "f28f0fdecedd2c414035f71c267203d0c1500e2eec31be5f9a572a7255353b00"
+   "gzipBytes": 4425,
+   "sha256": "973a70837c8a4e9f297affef68491b21fcbe5fdbef145a420231979b2db73d63"
   },
   "session_indy_nxt_2025_6627": {
    "file": "session_indy_nxt_2025_6627.json",
@@ -1806,8 +1806,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 74431,
-   "gzipBytes": 4824,
-   "sha256": "e0f0b7390f1ea763dc40ed9609e9a5adbd71c5b0d6849d90039384768354fc2b"
+   "gzipBytes": 4823,
+   "sha256": "148aee44391bffc90df1471c534087f18a5bf1feaf2ebcf53a1533c669b7d5e7"
   },
   "session_indy_nxt_2025_6628": {
    "file": "session_indy_nxt_2025_6628.json",
@@ -1823,7 +1823,7 @@
    "wetDry": "dry",
    "bytes": 61920,
    "gzipBytes": 4022,
-   "sha256": "a91a18e0cdb2241e0697440bdf7d9c057e4754faaa2726e5ab1bf10b7b28ded7"
+   "sha256": "aaa284d0291bb1115e88afdf10bb39fd015ca4ce546d027a47f1469535002a4a"
   },
   "session_indy_nxt_2025_6629": {
    "file": "session_indy_nxt_2025_6629.json",
@@ -1839,7 +1839,7 @@
    "wetDry": "dry",
    "bytes": 58198,
    "gzipBytes": 3923,
-   "sha256": "dbf5544bd5472c836936515c2cc160fe50f9ee035d32dd040753e75f52c99034"
+   "sha256": "d89e8765878cf77fa9bf34f99b54ba1ede140ee7ad1d2404d0c89e6e44440be1"
   },
   "session_indy_nxt_2025_6630": {
    "file": "session_indy_nxt_2025_6630.json",
@@ -1855,7 +1855,7 @@
    "wetDry": "dry",
    "bytes": 61920,
    "gzipBytes": 4021,
-   "sha256": "e1a9136794aba462b53f9cff6d295e12319ca5052082307942d023a2b3c7acb2"
+   "sha256": "d64bb42917e5821a284cd6e69c6c5b5a8fbb2f23ec1f3bd62c052265311d90f6"
   },
   "session_indy_nxt_2025_6631": {
    "file": "session_indy_nxt_2025_6631.json",
@@ -1871,7 +1871,7 @@
    "wetDry": "dry",
    "bytes": 58198,
    "gzipBytes": 3922,
-   "sha256": "39d565c908b04fd31773c07dff7aa14ea03ca3c03627efe7b7a17c30791d3806"
+   "sha256": "1ea62b0cadda7151daf8770ba5df853ba17890dc072b1d40237c1417d8b4c637"
   },
   "session_indy_nxt_2025_6639": {
    "file": "session_indy_nxt_2025_6639.json",
@@ -1886,8 +1886,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 74339,
-   "gzipBytes": 4729,
-   "sha256": "1838183f5eb5e90beeaa189d63388a45f0648d610d96a8865aacc9e9e17a2263"
+   "gzipBytes": 4728,
+   "sha256": "4a22f97f7cc60e4abf0497f8a560350cb22ed40046ede75e524edd89e1ee2645"
   },
   "session_indy_nxt_2025_6640": {
    "file": "session_indy_nxt_2025_6640.json",
@@ -1903,7 +1903,7 @@
    "wetDry": "dry",
    "bytes": 73981,
    "gzipBytes": 4432,
-   "sha256": "972a2a74ba5aad64e985c003a782164f01d5379bd4d62f4f16a0aca4f3d0017b"
+   "sha256": "1caaeb45ecf840080151e018391df2b6f8f6bd9771470df3c53b075a0329090b"
   },
   "session_indy_nxt_2025_6641": {
    "file": "session_indy_nxt_2025_6641.json",
@@ -1918,8 +1918,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 60069,
-   "gzipBytes": 4290,
-   "sha256": "8475a280fc6f39db68636330aef08f9e088e018601f259a12d44a19fbf0c4b4f"
+   "gzipBytes": 4289,
+   "sha256": "ad470919160ecd0b83ba40e249f56a209c37186cac88e9031f08b72357180f7e"
   },
   "session_indy_nxt_2025_6642": {
    "file": "session_indy_nxt_2025_6642.json",
@@ -1935,7 +1935,7 @@
    "wetDry": "dry",
    "bytes": 58545,
    "gzipBytes": 4277,
-   "sha256": "eec6de5850caf5c76a2cdbf80c4b9c48035daedf2385c4c8ac2d50504887c185"
+   "sha256": "b30579becc49f6ec91394588425ce9c06119654b40688c2fed4d3d617aac96b7"
   },
   "session_indy_nxt_2025_6667": {
    "file": "session_indy_nxt_2025_6667.json",
@@ -1950,8 +1950,8 @@
    "trackside": true,
    "wetDry": "wet",
    "bytes": 76862,
-   "gzipBytes": 5322,
-   "sha256": "7893f56a232b6a05eb67505572088a4dec15b34bfd085faa3bc4fe6992df3b8f"
+   "gzipBytes": 5321,
+   "sha256": "5b2372074f98829c2031c45e910c23c8c7cf1aaabfc73c033fb11e4933718f1f"
   },
   "session_indy_nxt_2025_6675": {
    "file": "session_indy_nxt_2025_6675.json",
@@ -1966,8 +1966,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 70610,
-   "gzipBytes": 4764,
-   "sha256": "9bf2c1665468db894f31213f8a2ae43c3a50f65fa0b9d8f30fad8c0ad14e5036"
+   "gzipBytes": 4765,
+   "sha256": "55c922a94e43cc0bd2106cd6dc6ae913d9f76b50564a04f8cf7436cc3f007fe1"
   },
   "session_indy_nxt_2025_6676": {
    "file": "session_indy_nxt_2025_6676.json",
@@ -1982,8 +1982,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 71619,
-   "gzipBytes": 5217,
-   "sha256": "718f95cb1b1a7306812c6792894ee1e8b17e17e77f7d7e8188ee4f413f73569d"
+   "gzipBytes": 5216,
+   "sha256": "a7d63c4df2d5711136ab0d3f6a7449f1f877b6c312b55229b78bb02737d75f8c"
   },
   "session_indy_nxt_2025_6677": {
    "file": "session_indy_nxt_2025_6677.json",
@@ -1998,8 +1998,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 62311,
-   "gzipBytes": 4202,
-   "sha256": "2241211abe5cbc3c8a76bdc21da786a1b608095421c34441a77e102c0e25b4cf"
+   "gzipBytes": 4201,
+   "sha256": "d0d1d57cf1fffdabb729f32cfb7123149c72652a54de989d5ee4d4076000a027"
   },
   "session_indy_nxt_2025_6678": {
    "file": "session_indy_nxt_2025_6678.json",
@@ -2015,7 +2015,7 @@
    "wetDry": "dry",
    "bytes": 59813,
    "gzipBytes": 4050,
-   "sha256": "a3b9ceb4b92f8c6671448efce8f76d6e270a7cb6e82d519f7ab913370608ae42"
+   "sha256": "78238d368d2c8a16355cc1cc3a75af3f0c67b2f0713dc117e8d713fc2403e363"
   },
   "session_indy_nxt_2025_6679": {
    "file": "session_indy_nxt_2025_6679.json",
@@ -2031,7 +2031,7 @@
    "wetDry": "dry",
    "bytes": 94658,
    "gzipBytes": 5708,
-   "sha256": "4560834c6a3afb4ca534f8d1f47036ddff7f80fc6537287e573cdab47964d19c"
+   "sha256": "3967c7399682d306b924bc5e349214d031e8c6dbbf5a8f436289e6ebf9e020f1"
   },
   "session_indy_nxt_2025_6680": {
    "file": "session_indy_nxt_2025_6680.json",
@@ -2046,8 +2046,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 71539,
-   "gzipBytes": 4613,
-   "sha256": "3a72a2ed83d7806bb247944e687bdfe139ab909c2b5b62dd550ea85e2afa590b"
+   "gzipBytes": 4612,
+   "sha256": "7370748e942261f96d23c2212ae44df3eac5cfdf29c1d3eb76324c19a345db66"
   },
   "session_indy_nxt_2025_6681": {
    "file": "session_indy_nxt_2025_6681.json",
@@ -2062,8 +2062,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 58477,
-   "gzipBytes": 4395,
-   "sha256": "5f0c6cfe6ccc5980030e05f2fc9c184820b70bbfe739b3710c232da5307e5873"
+   "gzipBytes": 4394,
+   "sha256": "0ace43edee692ebb282de13c1de817cdde2d66fffcad1008a4af1c9e4d1a4f25"
   },
   "session_indy_nxt_2025_6682": {
    "file": "session_indy_nxt_2025_6682.json",
@@ -2078,8 +2078,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 55101,
-   "gzipBytes": 4299,
-   "sha256": "bfc0f6c79af61a22b4490fc2d144d0d5a247ed84f01a64bface03914a37bb66f"
+   "gzipBytes": 4297,
+   "sha256": "ee3a2dfb0ea2d1be55d266992c3e216cc8373fe08a0e473218a6487372515724"
   },
   "session_indy_nxt_2025_6690": {
    "file": "session_indy_nxt_2025_6690.json",
@@ -2094,8 +2094,8 @@
    "trackside": true,
    "wetDry": "wet",
    "bytes": 71031,
-   "gzipBytes": 4896,
-   "sha256": "7f3d40de910d11e6970f6a4ff80755ff68c0c7c999db86fb0d2fd00ae9c115dd"
+   "gzipBytes": 4895,
+   "sha256": "6dbe6d93fbfab55e43c1007531b0fb0037316f6860d90511b34d23b858793ad7"
   },
   "session_indy_nxt_2025_6707": {
    "file": "session_indy_nxt_2025_6707.json",
@@ -2111,7 +2111,7 @@
    "wetDry": "dry",
    "bytes": 61767,
    "gzipBytes": 4504,
-   "sha256": "51a3d07c252559845f0602cdb75acf8a44b61521b3dec2c063a664158aae2e1e"
+   "sha256": "93379861e82a25ce276de59c14855d568be6159980d678e5017ebbe35bf1e8e9"
   },
   "session_indy_nxt_2025_6708": {
    "file": "session_indy_nxt_2025_6708.json",
@@ -2127,7 +2127,7 @@
    "wetDry": "dry",
    "bytes": 66204,
    "gzipBytes": 4452,
-   "sha256": "033ab1f6d1020c35bee257bfae0f386744c8a975219146a8130730e670b90e5c"
+   "sha256": "65396405406c7e580ba18be9dc4322236cf387554c3dbc7bd281873fb0990cad"
   },
   "session_indy_nxt_2025_6709": {
    "file": "session_indy_nxt_2025_6709.json",
@@ -2142,8 +2142,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 58004,
-   "gzipBytes": 4362,
-   "sha256": "511ac6ea9be114e37082c024786de57fc2f1a93f50791e6e3bf2b16edaa8da99"
+   "gzipBytes": 4360,
+   "sha256": "abb0be239a946d8c8e4d012f80bdcd94d6f9acfd71572c39874bc5ffc27a6c9c"
   },
   "session_indy_nxt_2025_6710": {
    "file": "session_indy_nxt_2025_6710.json",
@@ -2158,8 +2158,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 57520,
-   "gzipBytes": 4501,
-   "sha256": "48cfa94369a114f0bf1b5e8067447419e4e9061c6f4716344831c77f816a9ac7"
+   "gzipBytes": 4500,
+   "sha256": "21be2133e115db0130d436ad2f9c951dd1a2d891151a46fb6f1c5f35ff3fffe5"
   },
   "session_indy_nxt_2025_6711": {
    "file": "session_indy_nxt_2025_6711.json",
@@ -2174,8 +2174,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 58004,
-   "gzipBytes": 4361,
-   "sha256": "d7e2303f8906abd711b1c893960372f7724a3412d2c9d03995c2b3f0837fc87a"
+   "gzipBytes": 4358,
+   "sha256": "169f1ed0c46be4becd094bd9267374e926ec5355a4260f5fd8e014617ed2fa55"
   },
   "session_indy_nxt_2025_6712": {
    "file": "session_indy_nxt_2025_6712.json",
@@ -2190,8 +2190,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 57520,
-   "gzipBytes": 4501,
-   "sha256": "163f10b6d2a42e8dfda35dae5a772328ec0e8024bb0409a7b6b17319c5ce54ef"
+   "gzipBytes": 4499,
+   "sha256": "a13798beb86ec797f2a70f03efa9b29635b16c410f421cf2613f970e18a5ec49"
   },
   "session_indy_nxt_2025_6713": {
    "file": "session_indy_nxt_2025_6713.json",
@@ -2206,8 +2206,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 72679,
-   "gzipBytes": 4884,
-   "sha256": "009207d0e880fae9ceb79f412f565aebf2e0d0f63f93b5db83b42c46237e7a44"
+   "gzipBytes": 4886,
+   "sha256": "54194de8decc871d1851cde53609e382f2a3a87be245e7172da1b8217f9bfae9"
   },
   "session_indy_nxt_2025_6714": {
    "file": "session_indy_nxt_2025_6714.json",
@@ -2222,8 +2222,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 69050,
-   "gzipBytes": 4709,
-   "sha256": "c0ff3c379d86e6c8b806df405802bd47f4493df48387f62e11756b5492299e11"
+   "gzipBytes": 4711,
+   "sha256": "9160638bf50e162972117ed4480b05ea9fadc8423b9e380043d2ea0c1c3c9e4b"
   },
   "session_indy_nxt_2025_6715": {
    "file": "session_indy_nxt_2025_6715.json",
@@ -2238,8 +2238,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 60422,
-   "gzipBytes": 4386,
-   "sha256": "8a0473d9d97202c9ccc00440b937218641cd527cb91b4868cf23c6370f5080ec"
+   "gzipBytes": 4389,
+   "sha256": "74028e094ebf594a71602a4068a2384a8a0f55f1b4ffea0aee7f84254bd66ff4"
   },
   "session_indy_nxt_2025_6716": {
    "file": "session_indy_nxt_2025_6716.json",
@@ -2254,8 +2254,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 56457,
-   "gzipBytes": 4209,
-   "sha256": "636b36f04ce96f0fb66832786565dfaed693b774810fd5dd8abbcd7a70c379d4"
+   "gzipBytes": 4211,
+   "sha256": "d35eb2586f3f5d9566c791b27ed3942099828e4f274c8dc8843fc61c30b3860d"
   },
   "session_indy_nxt_2025_6727": {
    "file": "session_indy_nxt_2025_6727.json",
@@ -2270,8 +2270,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 80220,
-   "gzipBytes": 5050,
-   "sha256": "f8cf6e9c1aaf957044afdd45aa250a2a1eb4e5faf05faff7b07f50cce3ed7e8f"
+   "gzipBytes": 5049,
+   "sha256": "5bcfea28e0c8ebe32f8bfde61b0cb16e15c1f48a1acdf904c2754bbe55d0b939"
   },
   "session_indy_nxt_2025_6731": {
    "file": "session_indy_nxt_2025_6731.json",
@@ -2286,8 +2286,8 @@
    "trackside": true,
    "wetDry": "dry",
    "bytes": 76993,
-   "gzipBytes": 4809,
-   "sha256": "644c41e7480c9a603a0a0b609adc0c5ff5fe08797b18c6d99669c522c4ddd803"
+   "gzipBytes": 4807,
+   "sha256": "00cc2fb64dc79e088be1afea8e82cf553bdc089415f4a0a6fc65a98b3a55aa80"
   },
   "session_indy_nxt_2026_6749": {
    "file": "session_indy_nxt_2026_6749.json",
@@ -2295,9 +2295,9 @@
    "sessionType": "race",
    "window": {
     "start": "2026-05-31T14:36Z",
-    "end": "2026-05-31T15:32Z",
+    "end": "2026-05-31T15:33Z",
     "basis": "race_record",
-    "detail": "official start (actualStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (timing71_normalized, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-05-31T14:36Z",
      "end": "2026-05-31T15:30Z",
@@ -2306,19 +2306,19 @@
    },
    "trackside": false,
    "wetDry": "dry",
-   "bytes": 76962,
-   "gzipBytes": 4324,
-   "sha256": "f94a4ef182e3a870bc8898d7807bd16b5c002ef904fbbc1818311aa9635739ca"
+   "bytes": 77588,
+   "gzipBytes": 4371,
+   "sha256": "c57b7d9725d665cb4101a239c2c77256f78632915ee9c8c4f6e27d8e71e1290f"
   },
   "session_indy_nxt_2026_6750": {
    "file": "session_indy_nxt_2026_6750.json",
    "trackId": "track_barber_motorsports_park",
    "sessionType": "race",
    "window": {
-    "start": "2026-03-28T17:00Z",
-    "end": "2026-03-28T17:48Z",
+    "start": "2026-03-28T17:07Z",
+    "end": "2026-03-28T17:56Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (timing71_normalized, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-03-28T17:00Z",
      "end": "2026-03-28T18:00Z",
@@ -2327,19 +2327,19 @@
    },
    "trackside": false,
    "wetDry": "dry",
-   "bytes": 73722,
-   "gzipBytes": 4646,
-   "sha256": "a44d396898ae093c1161d1ae43af9aa18f9211d27cdb58ad596b25a988461758"
+   "bytes": 74188,
+   "gzipBytes": 4716,
+   "sha256": "1be2652bb252b5a26827e1ab9e36a02b58474dbb30016e6369a29a45e3e0862d"
   },
   "session_indy_nxt_2026_6751": {
    "file": "session_indy_nxt_2026_6751.json",
    "trackId": "track_streets_of_st_petersburg",
    "sessionType": "race",
    "window": {
-    "start": "2026-03-01T15:00Z",
-    "end": "2026-03-01T15:56Z",
+    "start": "2026-03-01T15:06Z",
+    "end": "2026-03-01T16:03Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (timing71_normalized, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-03-01T15:00Z",
      "end": "2026-03-01T16:00Z",
@@ -2348,19 +2348,19 @@
    },
    "trackside": false,
    "wetDry": "dry",
-   "bytes": 75894,
-   "gzipBytes": 4695,
-   "sha256": "bded1c356f5bcbde3149425288f40a92c53f1cebf77925a64a6177e0443e0ba1"
+   "bytes": 76462,
+   "gzipBytes": 4758,
+   "sha256": "c3ce09ab5de943f7096bd2bf28271a49d42b4af92017bf72dc0e1a32f6cf3b78"
   },
   "session_indy_nxt_2026_6752": {
    "file": "session_indy_nxt_2026_6752.json",
    "trackId": "track_barber_motorsports_park",
    "sessionType": "race",
    "window": {
-    "start": "2026-03-29T15:00Z",
-    "end": "2026-03-29T15:37Z",
+    "start": "2026-03-29T15:09Z",
+    "end": "2026-03-29T15:48Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (timing71_normalized, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-03-29T15:00Z",
      "end": "2026-03-29T16:00Z",
@@ -2369,19 +2369,19 @@
    },
    "trackside": false,
    "wetDry": "dry",
-   "bytes": 66435,
-   "gzipBytes": 4554,
-   "sha256": "ab46663f36d6bcd5554472b636c90223bfc3bc9abd40c1ebec745eeb41b756c0"
+   "bytes": 67479,
+   "gzipBytes": 4630,
+   "sha256": "e7fc264aff5dc9360a57d30072a4a749ca8a16e540ef38ff801665725fe994fa"
   },
   "session_indy_nxt_2026_6753": {
    "file": "session_indy_nxt_2026_6753.json",
    "trackId": "track_streets_of_arlington",
    "sessionType": "race",
    "window": {
-    "start": "2026-03-15T14:30Z",
-    "end": "2026-03-15T15:02Z",
+    "start": "2026-03-15T14:43Z",
+    "end": "2026-03-15T15:17Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (timing71_normalized, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-03-15T14:30Z",
      "end": "2026-03-15T15:30Z",
@@ -2390,19 +2390,19 @@
    },
    "trackside": false,
    "wetDry": "dry",
-   "bytes": 63717,
-   "gzipBytes": 4306,
-   "sha256": "94681f80bd79e331ea80e59249a0749c3af8679c65e25702966e40c9cb6fc5e6"
+   "bytes": 64851,
+   "gzipBytes": 4449,
+   "sha256": "b5a375447bf7926b310b9ac86a8c6c25eb92ad0cb81bacc24a0bc52386de5a6b"
   },
   "session_indy_nxt_2026_6754": {
    "file": "session_indy_nxt_2026_6754.json",
    "trackId": "track_road_america",
    "sessionType": "race",
    "window": {
-    "start": "2026-06-21T16:06Z",
-    "end": "2026-06-21T16:45Z",
+    "start": "2026-06-21T16:08Z",
+    "end": "2026-06-21T16:48Z",
     "basis": "race_record",
-    "detail": "official start (actualStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (timing71_normalized, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-06-21T16:06Z",
      "end": "2026-06-21T17:00Z",
@@ -2411,9 +2411,9 @@
    },
    "trackside": false,
    "wetDry": "dry",
-   "bytes": 67017,
-   "gzipBytes": 4215,
-   "sha256": "2c03de465c011a3982853e421600581c1f3f6cb329aa57dce04c9a26b477bf4f"
+   "bytes": 67549,
+   "gzipBytes": 4286,
+   "sha256": "79c7dddcffdcbbe6628e8fba4e698ac57c015eb0f3cb787c3bc6ad5930fb4cc5"
   },
   "session_indy_nxt_2026_6755": {
    "file": "session_indy_nxt_2026_6755.json",
@@ -2423,7 +2423,7 @@
     "start": "2026-07-19T17:05Z",
     "end": "2026-07-19T17:40Z",
     "basis": "race_record",
-    "detail": "official start (actualStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (race_control_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-07-19T17:05Z",
      "end": "2026-07-19T18:00Z",
@@ -2432,19 +2432,19 @@
    },
    "trackside": false,
    "wetDry": "dry",
-   "bytes": 65697,
-   "gzipBytes": 4476,
-   "sha256": "ed53a65c41a53d4e300709958999d1bb4030932656ed9335627c42a6ae4b0f47"
+   "bytes": 65777,
+   "gzipBytes": 4516,
+   "sha256": "91079f8e79d6690736b3e6024718dc9a422b4efdd27df99d79833b6bcadbbe09"
   },
   "session_indy_nxt_2026_6756": {
    "file": "session_indy_nxt_2026_6756.json",
    "trackId": "track_indianapolis_motor_speedway_road_course",
    "sessionType": "race",
    "window": {
-    "start": "2026-05-08T20:00Z",
-    "end": "2026-05-08T20:56Z",
+    "start": "2026-05-08T20:08Z",
+    "end": "2026-05-08T21:05Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (timing71_normalized, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-05-08T20:00Z",
      "end": "2026-05-08T21:00Z",
@@ -2453,19 +2453,19 @@
    },
    "trackside": false,
    "wetDry": "mixed",
-   "bytes": 78015,
-   "gzipBytes": 5330,
-   "sha256": "b63226315ccba35f89b2819fc0673d172a7567118148fd127a6114742c88f21b"
+   "bytes": 78921,
+   "gzipBytes": 5491,
+   "sha256": "fe887d0828c4056a5f93b318d6abbf26311b00e6bbd543c6de3c875c02f13bbe"
   },
   "session_indy_nxt_2026_6757": {
    "file": "session_indy_nxt_2026_6757.json",
    "trackId": "track_the_milwaukee_mile",
    "sessionType": "race",
    "window": {
-    "start": "2026-08-30T15:06Z",
+    "start": "2026-08-30T15:05Z",
     "end": "2026-08-30T15:52Z",
     "basis": "race_record",
-    "detail": "official start (actualStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (race_control_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-08-30T15:06Z",
      "end": "2026-08-30T16:00Z",
@@ -2474,19 +2474,19 @@
    },
    "trackside": false,
    "wetDry": "dry",
-   "bytes": 73841,
-   "gzipBytes": 4558,
-   "sha256": "9371405498f16237ae848c7beff898cf78fb34e65d23071f59bf1fb14e56ff34"
+   "bytes": 73920,
+   "gzipBytes": 4601,
+   "sha256": "2ef24a95be47386c99c1641789dfd345fc7c54af103b0b686ceccf8c07438aa9"
   },
   "session_indy_nxt_2026_6758": {
    "file": "session_indy_nxt_2026_6758.json",
    "trackId": "track_weathertech_raceway_laguna_seca",
    "sessionType": "race",
    "window": {
-    "start": "2026-09-06T16:30Z",
-    "end": "2026-09-06T17:12Z",
+    "start": "2026-09-06T16:40Z",
+    "end": "2026-09-06T17:23Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (race_control_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-09-06T16:30Z",
      "end": "2026-09-06T17:30Z",
@@ -2495,19 +2495,19 @@
    },
    "trackside": false,
    "wetDry": "dry",
-   "bytes": 68608,
-   "gzipBytes": 4411,
-   "sha256": "2fce78833481f11a2f18f289d6360b508e09b3f15ad5d4e1f2ebb3ed6db00cca"
+   "bytes": 69224,
+   "gzipBytes": 4445,
+   "sha256": "ebfa4f3f963bca71f437b338ea165e4dfeead6c1f29f806b1d9a388bbb507809"
   },
   "session_indy_nxt_2026_6759": {
    "file": "session_indy_nxt_2026_6759.json",
    "trackId": "track_weathertech_raceway_laguna_seca",
    "sessionType": "race",
    "window": {
-    "start": "2026-09-05T22:30Z",
-    "end": "2026-09-05T23:22Z",
+    "start": "2026-09-05T22:38Z",
+    "end": "2026-09-05T23:31Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (race_control_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-09-05T22:30Z",
      "end": "2026-09-05T23:30Z",
@@ -2516,19 +2516,19 @@
    },
    "trackside": false,
    "wetDry": "dry",
-   "bytes": 73620,
-   "gzipBytes": 4477,
-   "sha256": "18f7d37b7a0c69af754ad6646e99345c7e8a6b3065bb2e8ea5a46e6251d9ad72"
+   "bytes": 74406,
+   "gzipBytes": 4666,
+   "sha256": "86c211967fec99700264a023b996031d12656e9c1f95b9d24f8bd943361e6171"
   },
   "session_indy_nxt_2026_6760": {
    "file": "session_indy_nxt_2026_6760.json",
    "trackId": "track_mid_ohio_sports_car_course",
    "sessionType": "race",
    "window": {
-    "start": "2026-07-05T14:08Z",
+    "start": "2026-07-05T14:07Z",
     "end": "2026-07-05T14:45Z",
     "basis": "race_record",
-    "detail": "official start (actualStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (timing71_normalized, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-07-05T14:08Z",
      "end": "2026-07-05T15:00Z",
@@ -2537,9 +2537,9 @@
    },
    "trackside": false,
    "wetDry": "dry",
-   "bytes": 70155,
-   "gzipBytes": 4657,
-   "sha256": "3510a0f3669e8a0bc8af21f218e2426984f88a3c1e3f7b758e661a64277b155e"
+   "bytes": 70233,
+   "gzipBytes": 4706,
+   "sha256": "01f936ad4db448dc066015c7ddd00d5b038d0284c47ee15ea448dce7d6460f80"
   },
   "session_indy_nxt_2026_6761": {
    "file": "session_indy_nxt_2026_6761.json",
@@ -2549,7 +2549,7 @@
     "start": "2026-07-04T17:08Z",
     "end": "2026-07-04T17:56Z",
     "basis": "race_record",
-    "detail": "official start (actualStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (timing71_normalized, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-07-04T17:08Z",
      "end": "2026-07-04T18:00Z",
@@ -2558,19 +2558,19 @@
    },
    "trackside": false,
    "wetDry": "dry",
-   "bytes": 74417,
-   "gzipBytes": 4336,
-   "sha256": "7556581c3d8e938595430cb385e5364761399dbd887841e3f9528f9e1070c83e"
+   "bytes": 74496,
+   "gzipBytes": 4375,
+   "sha256": "cd316b1eca3a091655f317a22d7b453374b71d956b272fa124035576d7d0c871"
   },
   "session_indy_nxt_2026_6762": {
    "file": "session_indy_nxt_2026_6762.json",
    "trackId": "track_road_america",
    "sessionType": "race",
    "window": {
-    "start": "2026-06-20T16:36Z",
-    "end": "2026-06-20T17:25Z",
+    "start": "2026-06-20T16:37Z",
+    "end": "2026-06-20T17:27Z",
     "basis": "race_record",
-    "detail": "official start (actualStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (timing71_normalized, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-06-20T16:36Z",
      "end": "2026-06-20T17:30Z",
@@ -2579,19 +2579,19 @@
    },
    "trackside": false,
    "wetDry": "dry",
-   "bytes": 72274,
-   "gzipBytes": 4499,
-   "sha256": "b97b00d64eba8dd79f94b4f577920431cf375fdceb3444b6c6113bf73cce4776"
+   "bytes": 72880,
+   "gzipBytes": 4566,
+   "sha256": "90f5a779af07c58e53c78b2b7f2d073e2ba4eeaa617eb27cee9dd2a42777a6b5"
   },
   "session_indy_nxt_2026_6763": {
    "file": "session_indy_nxt_2026_6763.json",
    "trackId": "track_world_wide_technology_raceway",
    "sessionType": "race",
    "window": {
-    "start": "2026-06-07T21:35Z",
-    "end": "2026-06-07T22:19Z",
+    "start": "2026-06-07T21:44Z",
+    "end": "2026-06-07T22:29Z",
     "basis": "race_record",
-    "detail": "official start (actualStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (timing71_normalized, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-06-07T21:35Z",
      "end": "2026-06-07T22:30Z",
@@ -2600,19 +2600,19 @@
    },
    "trackside": false,
    "wetDry": "dry",
-   "bytes": 70552,
-   "gzipBytes": 4578,
-   "sha256": "d5970754ad52505b3810b6d7d2acc7ee43b73b8d99faf0b11955002a1093a989"
+   "bytes": 71041,
+   "gzipBytes": 4565,
+   "sha256": "d96252f8ed624d105517019916d90d1aaa6de56fbd2f58925baf6dd2f9b69fe4"
   },
   "session_indy_nxt_2026_6764": {
    "file": "session_indy_nxt_2026_6764.json",
    "trackId": "track_portland_international_raceway",
    "sessionType": "race",
    "window": {
-    "start": "2026-08-09T18:08Z",
-    "end": "2026-08-09T18:47Z",
+    "start": "2026-08-09T18:06Z",
+    "end": "2026-08-09T18:46Z",
     "basis": "race_record",
-    "detail": "official start (actualStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (race_control_capture, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-08-09T18:08Z",
      "end": "2026-08-09T19:00Z",
@@ -2621,19 +2621,19 @@
    },
    "trackside": false,
    "wetDry": "dry",
-   "bytes": 67537,
-   "gzipBytes": 4438,
-   "sha256": "7b3a1256564c0f95a002cf248f2931cda7ab618ae06264f022477d735cfcb8a1"
+   "bytes": 67090,
+   "gzipBytes": 4465,
+   "sha256": "d29ef80f5ec88c886ee8174882a08ddc2b6aa098038ed6502ee3ecf49584ae1a"
   },
   "session_indy_nxt_2026_6765": {
    "file": "session_indy_nxt_2026_6765.json",
    "trackId": "track_indianapolis_motor_speedway_road_course",
    "sessionType": "race",
    "window": {
-    "start": "2026-05-09T18:30Z",
-    "end": "2026-05-09T19:09Z",
+    "start": "2026-05-09T18:40Z",
+    "end": "2026-05-09T19:21Z",
     "basis": "race_record",
-    "detail": "official start (scheduledStart) + winner_total_time",
+    "detail": "first green to last checkered of the replay feed (timing71_normalized, analysis/replay-feeds/output/replay-feeds-manifest.json)",
     "analysis": {
      "start": "2026-05-09T18:30Z",
      "end": "2026-05-09T19:30Z",
@@ -2642,9 +2642,9 @@
    },
    "trackside": false,
    "wetDry": "dry",
-   "bytes": 67517,
-   "gzipBytes": 4251,
-   "sha256": "658a320273d7eeac3251ef2e286f61dd116f6097fd3f2082d8020551e89e1130"
+   "bytes": 68546,
+   "gzipBytes": 4331,
+   "sha256": "674cfeb28e352cd4c776dc1f3450dd641f4de3cf5c9cc76630b38973e38bb912"
   },
   "session_indy_nxt_2026_6766": {
    "file": "session_indy_nxt_2026_6766.json",
@@ -2659,8 +2659,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 77337,
-   "gzipBytes": 4508,
-   "sha256": "5b2f9b63a24a9d70748de0f71a79f069196e93512b975b7537762274a7f38196"
+   "gzipBytes": 4510,
+   "sha256": "0e2794b393ec42bb87b4fea286b36aebf25dd634e6548880388c173641ce7a78"
   },
   "session_indy_nxt_2026_6767": {
    "file": "session_indy_nxt_2026_6767.json",
@@ -2675,8 +2675,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 77341,
-   "gzipBytes": 4598,
-   "sha256": "0bd064489b98ad2913411258c396725c4954db5bb0f237dfcd60314c741e1455"
+   "gzipBytes": 4597,
+   "sha256": "f48b5e59b57565038f0b73ce3d63a343d6041d2c7bb8b813fd133b4546a87636"
   },
   "session_indy_nxt_2026_6768": {
    "file": "session_indy_nxt_2026_6768.json",
@@ -2691,8 +2691,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 69591,
-   "gzipBytes": 4302,
-   "sha256": "1a9747bd7f225c5302da78736a7c588a51558b83b80c63a29d840348a7c016f0"
+   "gzipBytes": 4301,
+   "sha256": "d57c9a9dbac8243da382dcba92cae0a4c34eaeaea0de32ad07cd360ea65ec52c"
   },
   "session_indy_nxt_2026_6769": {
    "file": "session_indy_nxt_2026_6769.json",
@@ -2707,8 +2707,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 69591,
-   "gzipBytes": 4303,
-   "sha256": "cd325bc01e449b226f973c768ad38dcc1cc849c79c21035f9c9ef62f806617c5"
+   "gzipBytes": 4302,
+   "sha256": "475d39029bd0d932780dc2ddf7c6f886ebc2a71b65d452146c5373d19e2ed7c4"
   },
   "session_indy_nxt_2026_6770": {
    "file": "session_indy_nxt_2026_6770.json",
@@ -2723,8 +2723,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 69562,
-   "gzipBytes": 4292,
-   "sha256": "ad0d3eded7d48ff66e27a58da22c561af2b0755d899997d4ccbb879655fb2877"
+   "gzipBytes": 4291,
+   "sha256": "5d05dc5eed14f98cb348135c3b49167347390ab2d6fa4759b427ff278d205bf5"
   },
   "session_indy_nxt_2026_6783": {
    "file": "session_indy_nxt_2026_6783.json",
@@ -2739,8 +2739,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 77042,
-   "gzipBytes": 4386,
-   "sha256": "28c94846fe05b59e6f64ffdfb50c79a468db868ab44b9c50fa4428e9126705ec"
+   "gzipBytes": 4387,
+   "sha256": "7d603bdcc046487754f450860c37ffe75dc07fb274de43186598533dc633f4e8"
   },
   "session_indy_nxt_2026_6784": {
    "file": "session_indy_nxt_2026_6784.json",
@@ -2755,8 +2755,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 77401,
-   "gzipBytes": 4772,
-   "sha256": "746c11d74fbb2e77cbdf7e96b7361fb4b693a927db5f9cc91fc6bd3c771be802"
+   "gzipBytes": 4773,
+   "sha256": "239f400f0e280083d5f94fd329f8dc201f603930c20954b6334d05f4bce25853"
   },
   "session_indy_nxt_2026_6785": {
    "file": "session_indy_nxt_2026_6785.json",
@@ -2771,8 +2771,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 69487,
-   "gzipBytes": 4261,
-   "sha256": "bbdd7d6d95a2a25d138d20dd874a65835dd1f210bf051b235a48f745e0accbdf"
+   "gzipBytes": 4262,
+   "sha256": "0c376a15e6e4719edc80517a808a2fca2e33f87da2c62e53d3eb694970beb472"
   },
   "session_indy_nxt_2026_6786": {
    "file": "session_indy_nxt_2026_6786.json",
@@ -2787,8 +2787,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 69487,
-   "gzipBytes": 4262,
-   "sha256": "caaa4e350e39845794fdca34394e56fc58f5aaf712a5ae09e63bedc4bad2250e"
+   "gzipBytes": 4263,
+   "sha256": "c8980dc8f61a14980e5a9816c3632e9e3674be1e3fd68ed88abd54bb81b19937"
   },
   "session_indy_nxt_2026_6787": {
    "file": "session_indy_nxt_2026_6787.json",
@@ -2803,8 +2803,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 69458,
-   "gzipBytes": 4249,
-   "sha256": "90bfd7bfaf8a33dba1aa9b9a1a1c2ece4bd0b8d963841183b9527ea5a57c5bd9"
+   "gzipBytes": 4251,
+   "sha256": "3d549b81b2c8b4acdf9b783016828e684cb20118e574a643a3d99639b61dd535"
   },
   "session_indy_nxt_2026_6804": {
    "file": "session_indy_nxt_2026_6804.json",
@@ -2819,8 +2819,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 77843,
-   "gzipBytes": 5035,
-   "sha256": "39d2474b04e2dd87c07b6f99136a29ff352191ea4aa0941f217d0f9e23d68170"
+   "gzipBytes": 5039,
+   "sha256": "f19eed0e288b6bd253a3609a22915ced0df9d39c4da53bbc725c81847b05aff7"
   },
   "session_indy_nxt_2026_6805": {
    "file": "session_indy_nxt_2026_6805.json",
@@ -2835,8 +2835,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 69673,
-   "gzipBytes": 4609,
-   "sha256": "0e7f21f7c06c30f0c08d5e6341fba983267a7c177369bfb6db1a516a866b291f"
+   "gzipBytes": 4611,
+   "sha256": "19c9fb11a0b467f44e0286bae30c20cfeb6c5aaaccc54bfd2ea62ae0551018c2"
   },
   "session_indy_nxt_2026_6806": {
    "file": "session_indy_nxt_2026_6806.json",
@@ -2851,8 +2851,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 69673,
-   "gzipBytes": 4610,
-   "sha256": "376a2c5dbc6a81f4f2e9d8a43864320b888e04a9c34b0642902f2461d53f2c3c"
+   "gzipBytes": 4612,
+   "sha256": "c841580b56b57faf736fe0849d61a6d6b1e77268dedfd7f3840649e9506a338c"
   },
   "session_indy_nxt_2026_6807": {
    "file": "session_indy_nxt_2026_6807.json",
@@ -2867,8 +2867,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 69646,
-   "gzipBytes": 4603,
-   "sha256": "3049ae49d7e17aa942b4a4a67ae3709fcdec36a23d2b846b33df459417c7f520"
+   "gzipBytes": 4604,
+   "sha256": "5eb86dd9d6b47efd95cf3477d792e3fbf4b8c9cfa3ded22c550718dfda23cad5"
   },
   "session_indy_nxt_2026_6808": {
    "file": "session_indy_nxt_2026_6808.json",
@@ -2883,8 +2883,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 69673,
-   "gzipBytes": 4609,
-   "sha256": "3630e50e7b7f0bc5f283d984aa12504256d8dfb2b0ce9440a7283c743c52b265"
+   "gzipBytes": 4612,
+   "sha256": "565a1781c4693be61633b1f30370241c38b566cf77c6fe5d67d655c929eaa96c"
   },
   "session_indy_nxt_2026_6809": {
    "file": "session_indy_nxt_2026_6809.json",
@@ -2899,8 +2899,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 69673,
-   "gzipBytes": 4610,
-   "sha256": "a06c032103174d0b9cfd81d439c168770eeb7f4cbc19804d8c2001f4bd040e73"
+   "gzipBytes": 4612,
+   "sha256": "2ad2b3b8d7e4b4ccfbb2a92d6def6ad538b02e6437921dab82582e40fbe15c81"
   },
   "session_indy_nxt_2026_6810": {
    "file": "session_indy_nxt_2026_6810.json",
@@ -2915,8 +2915,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 69646,
-   "gzipBytes": 4603,
-   "sha256": "b6d35b87002fe93bec2812c0cd1f3916632bef18c55157eff0158df538930176"
+   "gzipBytes": 4604,
+   "sha256": "635bc0433dfff0ae1f0a463060d253c0d28fe9a96435de9f613bf5ba92cb7560"
   },
   "session_indy_nxt_2026_6828": {
    "file": "session_indy_nxt_2026_6828.json",
@@ -2932,7 +2932,7 @@
    "wetDry": "dry",
    "bytes": 77098,
    "gzipBytes": 4690,
-   "sha256": "e0d09dc84969c3ba84ee97cd23dad80a48d1948432d0713da0ba0045b270e25b"
+   "sha256": "b05d67c9d41a675b90249cfecec4c87b1fedc7eca7624404b2b8b7df8027297a"
   },
   "session_indy_nxt_2026_6829": {
    "file": "session_indy_nxt_2026_6829.json",
@@ -2947,8 +2947,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 69934,
-   "gzipBytes": 4463,
-   "sha256": "ee20bcbb226a387ee99a18d58972c9d24719f7358cb9a2f560556be1f27bf484"
+   "gzipBytes": 4465,
+   "sha256": "601c31f876eb3dd64727f7437427f4fbf2f054eb0a0adfa6813c709ccf1361da"
   },
   "session_indy_nxt_2026_6830": {
    "file": "session_indy_nxt_2026_6830.json",
@@ -2963,8 +2963,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 69961,
-   "gzipBytes": 4470,
-   "sha256": "c7fbf4182f6ed9047b55c032d9114cf5365f3cbc339e4910129e8cab6536c9df"
+   "gzipBytes": 4472,
+   "sha256": "d897369f328b671da8024337ff9352cfbdef678f383cbef6bb9653bf8a2c1698"
   },
   "session_indy_nxt_2026_6831": {
    "file": "session_indy_nxt_2026_6831.json",
@@ -2979,8 +2979,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 69961,
-   "gzipBytes": 4470,
-   "sha256": "e376f302eee40d1e036e178b9275680a6d16915e196fdfcc259839544040a95d"
+   "gzipBytes": 4471,
+   "sha256": "e53815bb4d077fccaa24627f2edb28716682febca7edfcc840c9418f3f6db890"
   },
   "session_indy_nxt_2026_6832": {
    "file": "session_indy_nxt_2026_6832.json",
@@ -2995,8 +2995,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 69934,
-   "gzipBytes": 4463,
-   "sha256": "0876bc4eea614a45352eedf8878e8865a0f95980dba0b607e85d3b4f38c72ea8"
+   "gzipBytes": 4465,
+   "sha256": "9ee635326f0de7bb256fb6b68bcf6aa8bf43686f21e183c5d4ce115a65a24caa"
   },
   "session_indy_nxt_2026_6833": {
    "file": "session_indy_nxt_2026_6833.json",
@@ -3011,8 +3011,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 69961,
-   "gzipBytes": 4471,
-   "sha256": "7a25148870d3ba63967fccbcdce622f8578b9e599927331aa09d22267469affd"
+   "gzipBytes": 4472,
+   "sha256": "60fc0e220d4bf44674114122a437fe3d9168323a596275fb4a0e1ddaba71dea8"
   },
   "session_indy_nxt_2026_6834": {
    "file": "session_indy_nxt_2026_6834.json",
@@ -3027,8 +3027,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 69961,
-   "gzipBytes": 4472,
-   "sha256": "b7cea1cc03fc33b7a20f6e26d6a40494561ea040c4562739d4c7083e46851acf"
+   "gzipBytes": 4473,
+   "sha256": "3b7601f21dce61f5437cdd0016d17260070cc41c300cd09e98f05c95b123ffd5"
   },
   "session_indy_nxt_2026_6850": {
    "file": "session_indy_nxt_2026_6850.json",
@@ -3044,7 +3044,7 @@
    "wetDry": "dry",
    "bytes": 73307,
    "gzipBytes": 4026,
-   "sha256": "7f5e948a3a01e67fecc569c8bc0b08605a806d2c7862fc891b10215dae8396f3"
+   "sha256": "f55cbd61bf27493eb7869c72df9c091c4572949e8c5042bf2f6a88e1e2dc0118"
   },
   "session_indy_nxt_2026_6851": {
    "file": "session_indy_nxt_2026_6851.json",
@@ -3059,8 +3059,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 71878,
-   "gzipBytes": 4073,
-   "sha256": "e42f0a4734782ff82425456e33abfd6f1bc1be350ad006579f8b3f77cea5215c"
+   "gzipBytes": 4074,
+   "sha256": "d011c3e8ecaf80d1329a295ecc48ef2d77ac52320bdc7da610361a4bc096e86a"
   },
   "session_indy_nxt_2026_6852": {
    "file": "session_indy_nxt_2026_6852.json",
@@ -3076,7 +3076,7 @@
    "wetDry": "dry",
    "bytes": 56193,
    "gzipBytes": 3617,
-   "sha256": "b66c7325722dfc0868f6de025819e2f1eeaf457d57f11fc2bff47acaf578e499"
+   "sha256": "ca16add94c2e091d226f2e97fd5d83052d92da13ad5394ed4cea3a0051c0ce48"
   },
   "session_indy_nxt_2026_6853": {
    "file": "session_indy_nxt_2026_6853.json",
@@ -3091,8 +3091,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 56232,
-   "gzipBytes": 3604,
-   "sha256": "dfdbd8c72165f4640bb04b1f43b6fa1e9f16e85b738e1f957b057a50c95a9381"
+   "gzipBytes": 3605,
+   "sha256": "b48e97b7f679364f9a4faca37079ac5cf7c4c82b46c6a6f8c4e36271cd4ec3eb"
   },
   "session_indy_nxt_2026_6854": {
    "file": "session_indy_nxt_2026_6854.json",
@@ -3108,7 +3108,7 @@
    "wetDry": "dry",
    "bytes": 65459,
    "gzipBytes": 3931,
-   "sha256": "b1809d4d56880040c6dfd8253285ed700d5b0e9627404510e7f30a4e3592311c"
+   "sha256": "9cc105ddc3b1af48066bae7b3100ebc2625d0d9322456211efc920f87d221222"
   },
   "session_indy_nxt_2026_6863": {
    "file": "session_indy_nxt_2026_6863.json",
@@ -3123,8 +3123,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 75435,
-   "gzipBytes": 4557,
-   "sha256": "dd17eeb23b4410ebbc957d63b112f2aed06e3111bdc89b191d184b20ce992208"
+   "gzipBytes": 4559,
+   "sha256": "2ead53a8a0709e72fe2d340a232f7f240c7db9798b651ba1442251520d836cd0"
   },
   "session_indy_nxt_2026_6864": {
    "file": "session_indy_nxt_2026_6864.json",
@@ -3139,8 +3139,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 75205,
-   "gzipBytes": 4520,
-   "sha256": "962f4099cd07793aa0b8845252feca6994cc35083bbc79ad91bac6b663fcd637"
+   "gzipBytes": 4521,
+   "sha256": "33ca96e1e7636aeb72423af2a011433e69d95001ca77c76679b7340236df9802"
   },
   "session_indy_nxt_2026_6869": {
    "file": "session_indy_nxt_2026_6869.json",
@@ -3156,7 +3156,7 @@
    "wetDry": "dry",
    "bytes": 77333,
    "gzipBytes": 4453,
-   "sha256": "ca3129d49ea64ca547c63ca383d095da1804a82d792732c1087692fa1c084c89"
+   "sha256": "f6355e4efba047152a4cee7d194400682eda1623fc28d4ad44b5c7a148f91d84"
   },
   "session_indy_nxt_2026_6870": {
    "file": "session_indy_nxt_2026_6870.json",
@@ -3171,8 +3171,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 54076,
-   "gzipBytes": 3792,
-   "sha256": "25db491f14deb89087347f86b2bc6ea4ef94bcf96a7bce92413371d6611d669d"
+   "gzipBytes": 3793,
+   "sha256": "c8f37ef2e886da36f5817cc173678f866679fbd9bc8a992c1f5ad0daab996fef"
   },
   "session_indy_nxt_2026_6871": {
    "file": "session_indy_nxt_2026_6871.json",
@@ -3187,8 +3187,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 54067,
-   "gzipBytes": 3833,
-   "sha256": "feb930d3791b137a4a5c82670cfbd7dbd133dd57e15557caa883a8376150efbd"
+   "gzipBytes": 3834,
+   "sha256": "46a9bc270e6ae7c0eb6c18d92d46d7026036e9f79f48ba011dce8d6fb09ccca4"
   },
   "session_indy_nxt_2026_6872": {
    "file": "session_indy_nxt_2026_6872.json",
@@ -3204,7 +3204,7 @@
    "wetDry": "dry",
    "bytes": 62918,
    "gzipBytes": 4160,
-   "sha256": "54fed81fb3da14fb0dded3cc9cf413993d9714e3bef029fdaf3214c36e765d1e"
+   "sha256": "9f9a50fd13f3ed88feeedb58cf868182be359fec8f4fe4280d6ea9ac1ee602f3"
   },
   "session_indy_nxt_2026_6873": {
    "file": "session_indy_nxt_2026_6873.json",
@@ -3219,8 +3219,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 54076,
-   "gzipBytes": 3792,
-   "sha256": "87ccc34178ba762417e828060f730d3533b0c01b7c28bd944ae2dcaee6ba1972"
+   "gzipBytes": 3794,
+   "sha256": "aa13260a5cd4e6dc2cca9e8da5971a2e95a42f5e7d041c7371e4bf2144c96d97"
   },
   "session_indy_nxt_2026_6874": {
    "file": "session_indy_nxt_2026_6874.json",
@@ -3236,7 +3236,7 @@
    "wetDry": "dry",
    "bytes": 54067,
    "gzipBytes": 3835,
-   "sha256": "26618963cb332207c3f223af29d7786c8a3c2e9a4c7307fbe1c7e81ba2a968be"
+   "sha256": "4c575d20fd441d7348542bd53859837c88a12790fdeba68546527c92136a66b1"
   },
   "session_indy_nxt_2026_6875": {
    "file": "session_indy_nxt_2026_6875.json",
@@ -3252,7 +3252,7 @@
    "wetDry": "dry",
    "bytes": 62918,
    "gzipBytes": 4161,
-   "sha256": "7d3800a8e9a397f30282b32ad0998fa2237b7867cd660ae3b2c27b418e95e1c1"
+   "sha256": "907d428115269aee186cbf4a2c7f739d6c7a4f0d8993f533325bc84fd67e5d31"
   },
   "session_indy_nxt_2026_6891": {
    "file": "session_indy_nxt_2026_6891.json",
@@ -3268,7 +3268,7 @@
    "wetDry": "dry",
    "bytes": 72775,
    "gzipBytes": 3993,
-   "sha256": "eb6c87fd1f1554fb0415b87a76dd1f493cc337701e2060842e661b5f7f713f17"
+   "sha256": "e29962dad456ec3ef5042590dcb9aa950723bd6b7b240d309a08bf12b7464b94"
   },
   "session_indy_nxt_2026_6892": {
    "file": "session_indy_nxt_2026_6892.json",
@@ -3283,8 +3283,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 55930,
-   "gzipBytes": 3692,
-   "sha256": "034f146da194425c268b69f493917304bfc56b22d464a190c5650553aa2c6f0a"
+   "gzipBytes": 3691,
+   "sha256": "534a2c6a08bd9163a920ec20ad2c395588640e16354427aefd74c7121af8388b"
   },
   "session_indy_nxt_2026_6893": {
    "file": "session_indy_nxt_2026_6893.json",
@@ -3299,8 +3299,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 55981,
-   "gzipBytes": 3721,
-   "sha256": "2efa78abcc9234bb68a402281d554b9aebb4824618452911c087539df0efb58c"
+   "gzipBytes": 3720,
+   "sha256": "c17dcb9335920abf188049e52302ab7b7687ab6b7030604544fc674918bb1388"
   },
   "session_indy_nxt_2026_6894": {
    "file": "session_indy_nxt_2026_6894.json",
@@ -3316,7 +3316,7 @@
    "wetDry": "dry",
    "bytes": 65145,
    "gzipBytes": 4046,
-   "sha256": "ecc81eff9d6500a560f03d0b2cf796d531ccbdb9dd39d92abc93082dff5f402c"
+   "sha256": "168f1eb1eca0129487d020180cb9339e03b7bd6e89d20727c4cd5b7427a4b16c"
   },
   "session_indy_nxt_2026_6895": {
    "file": "session_indy_nxt_2026_6895.json",
@@ -3331,8 +3331,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 55930,
-   "gzipBytes": 3692,
-   "sha256": "afaa0798c97bbf1eda682b93a3ccd5acb5ece397fa8da14eb1ba9715b28f8471"
+   "gzipBytes": 3691,
+   "sha256": "7d292e774beb66c7203c3ceae90cea9020d03d25e114f6f9bdfdf629a267b536"
   },
   "session_indy_nxt_2026_6896": {
    "file": "session_indy_nxt_2026_6896.json",
@@ -3347,8 +3347,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 55981,
-   "gzipBytes": 3721,
-   "sha256": "436097fd178660d55918f4bb7c49ea04fa2ac1f032d3c51cea5555693f05b12d"
+   "gzipBytes": 3720,
+   "sha256": "77089b08bece6e776dc34683b7de4a5d75565426f75492e583e675815a822139"
   },
   "session_indy_nxt_2026_6897": {
    "file": "session_indy_nxt_2026_6897.json",
@@ -3363,8 +3363,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 65145,
-   "gzipBytes": 4047,
-   "sha256": "db33b12c2ec3dcd04ba97bf13a2d8d790ca4928a50b5e965b25c2dd653ea5d40"
+   "gzipBytes": 4046,
+   "sha256": "2fddb3ff9b5c11980adb769c30bf0c3dd6bfcf0f16245f1d5e5153531e5f129f"
   },
   "session_indy_nxt_2026_6898": {
    "file": "session_indy_nxt_2026_6898.json",
@@ -3380,7 +3380,7 @@
    "wetDry": "dry",
    "bytes": 70083,
    "gzipBytes": 4411,
-   "sha256": "55f664522247ff21719042d125837e08d9c36c5fbf4b365d3535ef95f783e20f"
+   "sha256": "7f7b0cf81eca65857abf63356de875e99a766776d7c5a0e35e436e568e70573f"
   },
   "session_indy_nxt_2026_6899": {
    "file": "session_indy_nxt_2026_6899.json",
@@ -3395,8 +3395,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 70377,
-   "gzipBytes": 4531,
-   "sha256": "920d99b36bc8a463b84ab537a4dd61e80b68f3e96ea4ec6573c985c935a50caf"
+   "gzipBytes": 4533,
+   "sha256": "1b3a277f5b64eccda65c2df05959d921f6a5182011f8f174b4543f6d55f1f549"
   },
   "session_indy_nxt_2026_6900": {
    "file": "session_indy_nxt_2026_6900.json",
@@ -3411,8 +3411,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 53999,
-   "gzipBytes": 3869,
-   "sha256": "956d8b29b789d5c0243f6ba17bcd57268c6a70e4ba5adbfeca038fb0f5794452"
+   "gzipBytes": 3871,
+   "sha256": "73921223608e90f2d147fda7b79bc9871e195f7119f1e7f74a41315bb29eea36"
   },
   "session_indy_nxt_2026_6901": {
    "file": "session_indy_nxt_2026_6901.json",
@@ -3427,8 +3427,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 53931,
-   "gzipBytes": 3883,
-   "sha256": "ab4e55a69edfcf4c39b5a0389dd88e8d368c3054e774b5c528a1eab1cbf11f9d"
+   "gzipBytes": 3884,
+   "sha256": "4bef7f51e1f56ebc654a3589285f6cfdbc16c234c519fb32dd92cb4d258daff6"
   },
   "session_indy_nxt_2026_6902": {
    "file": "session_indy_nxt_2026_6902.json",
@@ -3443,8 +3443,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 62764,
-   "gzipBytes": 4221,
-   "sha256": "2404639f718aefcdae64662dae2211b606d6f72481f22da2cea7fee6b42c1cdb"
+   "gzipBytes": 4223,
+   "sha256": "c687fcd9d5840422a1700bec24a082795159e4bb77a735c59ffc806d12307d30"
   },
   "session_indy_nxt_2026_6923": {
    "file": "session_indy_nxt_2026_6923.json",
@@ -3459,8 +3459,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 77993,
-   "gzipBytes": 4573,
-   "sha256": "c0f9995b60698eef6cae6b6626ec8972e6f7fb56d78d33b683f4214e63a5f3fe"
+   "gzipBytes": 4572,
+   "sha256": "91e40c1b5a81487b733465f621b0155793136d0384d5d5a766a3454207f923c1"
   },
   "session_indy_nxt_2026_6924": {
    "file": "session_indy_nxt_2026_6924.json",
@@ -3475,8 +3475,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 78067,
-   "gzipBytes": 4559,
-   "sha256": "0011d7bccd6efb9d92e0427c2e90a883cc0d08044aced8272b63cb68d8928406"
+   "gzipBytes": 4560,
+   "sha256": "9fabce19e344dd73cdb296b33d64e9d26e4828d96fd978d84daa56ce01ca3ec8"
   },
   "session_indy_nxt_2026_6934": {
    "file": "session_indy_nxt_2026_6934.json",
@@ -3491,8 +3491,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 79608,
-   "gzipBytes": 4521,
-   "sha256": "065fd2ba0eb46417e9194dbe5963431fa6e76eb2e60d645a87f3d2b143533295"
+   "gzipBytes": 4523,
+   "sha256": "190ad3ac98d8548b703f74026ec2db461721efab6112c545c1b4de9d29094288"
   },
   "session_indy_nxt_2026_6935": {
    "file": "session_indy_nxt_2026_6935.json",
@@ -3507,8 +3507,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 78948,
-   "gzipBytes": 4606,
-   "sha256": "fb55116910b5b92603d1371923aa29c979515b12e626b012ebce0b4cf4dfb1ee"
+   "gzipBytes": 4607,
+   "sha256": "29e29e872205ed35852859c50eead3f898845f0b69ff51629e0584ee186678af"
   },
   "session_indy_nxt_2026_6947": {
    "file": "session_indy_nxt_2026_6947.json",
@@ -3523,8 +3523,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 60376,
-   "gzipBytes": 3881,
-   "sha256": "45afa501b1e0cc09d5d585953b15f71edf996a816a6dc39cbd27ff013ed76633"
+   "gzipBytes": 3882,
+   "sha256": "c0b98d962868fd06e2ef64dad036a610bc1e48000a6ba072500f5ae8de41d44f"
   },
   "session_indy_nxt_2026_6948": {
    "file": "session_indy_nxt_2026_6948.json",
@@ -3540,7 +3540,7 @@
    "wetDry": "dry",
    "bytes": 60287,
    "gzipBytes": 3957,
-   "sha256": "515164e90f3e8f4be9e4f61824c66ab591f21ae5d1e334ee852488579d0433f6"
+   "sha256": "1ab24ba4d65bfb296624cf909a57e646ef210b7d2b1a61379b788ada9cc8ce92"
   },
   "session_indy_nxt_2026_6949": {
    "file": "session_indy_nxt_2026_6949.json",
@@ -3555,8 +3555,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 53979,
-   "gzipBytes": 3935,
-   "sha256": "a5e61ff7884c00e886a3da04ffbfefdcc885c3862181df5ba44e229ff9cc88e5"
+   "gzipBytes": 3936,
+   "sha256": "ba51e8e88e18b328d9ef0b87a9bdde94740d2241c940c660a281cf1840a62057"
   },
   "session_indy_nxt_2026_6950": {
    "file": "session_indy_nxt_2026_6950.json",
@@ -3572,7 +3572,7 @@
    "wetDry": "dry",
    "bytes": 54000,
    "gzipBytes": 3915,
-   "sha256": "eb34be890af7a06dda707863a7b1938310628e7e80819720729777b1ecb83694"
+   "sha256": "52f66c45b278874ad971ad9a7f2e7b8708b60b2d503ddd882c8d01c4991410dd"
   },
   "session_indy_nxt_2026_6951": {
    "file": "session_indy_nxt_2026_6951.json",
@@ -3587,8 +3587,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 62834,
-   "gzipBytes": 4264,
-   "sha256": "fe81724d1613196b01486d24837fe91e3515bd84680ae4de3967ce2be1f30ecc"
+   "gzipBytes": 4265,
+   "sha256": "b5098bb04b701370334515ef5093165f704730039c682892e1514324021d966c"
   },
   "session_indy_nxt_2026_6952": {
    "file": "session_indy_nxt_2026_6952.json",
@@ -3603,8 +3603,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 53979,
-   "gzipBytes": 3935,
-   "sha256": "d1761945e17f576e341ae99f3a27b17f0f2de6d696ae53792e172853df5ef8bb"
+   "gzipBytes": 3936,
+   "sha256": "ab1c711204ba5388a20df6cdb8abdec798c5280a5f7f8dffaab2bd9b67a7fc6c"
   },
   "session_indy_nxt_2026_6953": {
    "file": "session_indy_nxt_2026_6953.json",
@@ -3619,8 +3619,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 54000,
-   "gzipBytes": 3915,
-   "sha256": "76e1b82fe66a51ceed6557b2ca1961c2824fac1300bab21c6b72c3a812e9a749"
+   "gzipBytes": 3916,
+   "sha256": "f9a969a8b1ebc614bfdf3040481aa8cb03079aa3b3565bdba2f87020501244ec"
   },
   "session_indy_nxt_2026_6954": {
    "file": "session_indy_nxt_2026_6954.json",
@@ -3635,8 +3635,8 @@
    "trackside": false,
    "wetDry": "dry",
    "bytes": 62834,
-   "gzipBytes": 4266,
-   "sha256": "a78147c4695a43758177171d80fa20f19097000bd108f63f93110eebdd9a8d55"
+   "gzipBytes": 4267,
+   "sha256": "5e3ac6155f8a2512b3e34b5ad712c7b9459bb3bb7e2fcb2db5339bae1d5cb509"
   }
  }
 }
