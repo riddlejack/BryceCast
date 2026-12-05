@@ -22,10 +22,9 @@
  *
  * Nothing here reads a clock, a file or the network. The recorder
  * (weather-recorder.mjs) and the post-race job (weather-minute-postrace.mjs)
- * supply the raw responses; this module turns them into minute rows.
+ * supply the raw responses; this module turns them into minute rows, and
+ * weather-minute-contract.mjs writes those rows in the site's format.
  */
-
-export const WEATHER_MINUTE_SCHEMA = 'brycecast.weather-minute.v1';
 
 export const RULES = Object.freeze({
   staleRunMin: 30,
@@ -232,9 +231,20 @@ const T_GROUP = /\sT([01])(\d{3})([01])(\d{3})/;
  */
 export const parseIemMetarCsv = (text, { elevationM }) => {
   const parsed = [];
+  // Sky and present weather per minute, merged across the reports that share it
+  // the way scripts/build-weather-minute.mjs reads the same archive: present
+  // weather from the first report that has one, the sky from the fuller report.
+  const skyWx = new Map();
   parseCsv(text).forEach((row, order) => {
     const minute = minuteOfIso(row.valid);
     if (minute === null) return;
+    const wxRaw = String(row.wxcodes ?? '').trim();
+    const layers = [row.skyc1, row.skyc2, row.skyc3, row.skyc4].map((v) => String(v ?? '').trim()).filter((v) => v && v !== 'M');
+    const prev = skyWx.get(minute);
+    skyWx.set(minute, {
+      wxRaw: prev?.wxRaw && prev.wxRaw !== 'M' ? prev.wxRaw : wxRaw,
+      skyLayers: (prev?.skyLayers?.length ?? 0) >= layers.length ? prev?.skyLayers ?? layers : layers
+    });
     const metar = String(row.metar ?? '');
     const tg = metar.match(T_GROUP);
     let airC = tg ? (tg[1] === '1' ? -1 : 1) * (Number(tg[2]) / 10) : null;
@@ -265,7 +275,7 @@ export const parseIemMetarCsv = (text, { elevationM }) => {
   parsed.sort((a, b) => a.minute - b.minute || completeness(b) - completeness(a) || a.order - b.order);
   const out = [];
   for (const report of parsed) if (!out.length || out.at(-1).minute !== report.minute) out.push(report);
-  return out.map(({ order, ...rest }) => rest);
+  return out.map(({ order, ...rest }) => ({ ...rest, ...skyWx.get(rest.minute) }));
 };
 
 /** Union of several fetches of one station: the latest fetch wins a minute (a
@@ -949,8 +959,9 @@ const best = (layers, i) => {
   return [null, null];
 };
 
-/** One session's rows from its venue frame, as contract minute objects plus the
- *  internal columns the summary and the live readout need. */
+/** One session's rows from its venue frame, in 08's source labels, plus the
+ *  internal columns (`_`) the format file and the live readout need.
+ *  weather-minute-contract.mjs turns them into the site's format. */
 export const sessionMinuteRows = (F, session, { tracksideLabel = 'racetools_trackside' } = {}) => {
   const tz = F.venue.timezone;
   const range = sessionRowRange(session, tz);
@@ -970,7 +981,7 @@ export const sessionMinuteRows = (F, session, { tracksideLabel = 'racetools_trac
     const rhPct = airSrc === tracksideLabel ? F.rt_rhPct[i] : rhFromDew(airC, dewC);
     const [windKph, windSrc] = best([[F.asos_windKph, asosSrc('windKph')], [F.omWindKph, 'hrrr_open_meteo']], i);
     const [windDirDeg] = best([[F.asos_windDirDeg, asosSrc('windDirDeg')], [F.omWindDirDeg, 'hrrr_open_meteo']], i);
-    const [gustKph] = best([[F.asos_gustKph, asosSrc('gustKph')], [F.omGustKph, 'hrrr_open_meteo']], i);
+    const [gustKph, gustSrc] = best([[F.asos_gustKph, asosSrc('gustKph')], [F.omGustKph, 'hrrr_open_meteo']], i);
     const [precipMm, precipSrc] = best([[F.asos_precipMm, asosSrc('precipMm')], [F.omPrecipMm, 'hrrr_open_meteo']], i);
     let trackC = F.trackTempMeasuredC[i];
     let trackSrc = trackC !== null ? tracksideSensorLabel : null;
@@ -1002,11 +1013,17 @@ export const sessionMinuteRows = (F, session, { tracksideLabel = 'racetools_trac
       precipSrc,
       ghiWm2: round(ghi),
       skySrc: ghi !== null ? 'hrrr_open_meteo' : null,
-      // internal: never part of the contract minute, stripped by toContractMinute
+      // internal: what the format file (weather-minute-contract.mjs) and the live readout need
       _: {
         minute: m,
         dewSrc,
+        gustSrc,
+        // unrounded, so the format's own rounding is applied once
+        raw: { airC, dewC, rhPct, windKph, windDirDeg, gustKph, precipMm, trackC, trackMinC, trackMaxC, ghiWm2: ghi },
         airportAirSrc: F.asos_airTempCSrc[i] || null,
+        airportWindSrc: F.asos_windKphSrc[i] || null,
+        ghiWm2: ghi,
+        omCloudCoverPct: F.omCloudCoverPct?.[i] ?? null,
         precipType: F.asos_precipType[i] ?? null,
         airportReportMinute: F.asos_airTempCSrc[i]?.endsWith('_metar') ? F.asosReportMinute[i] : null,
         trackMeasuredC: F.trackTempMeasuredC[i],
@@ -1016,133 +1033,4 @@ export const sessionMinuteRows = (F, session, { tracksideLabel = 'racetools_trac
     });
   }
   return { rows, range };
-};
-
-export const CONTRACT_MINUTE_KEYS = ['t', 'inSession', 'airC', 'airSrc', 'trackC', 'trackMinC', 'trackMaxC', 'trackSrc', 'rhPct', 'dewC', 'windKph', 'windDirDeg', 'gustKph', 'windSrc', 'precipMm', 'precipSrc', 'ghiWm2', 'skySrc'];
-export const toContractMinute = (row) => Object.fromEntries(CONTRACT_MINUTE_KEYS.map((key) => [key, row[key] ?? null]));
-
-const stats = (values) => {
-  const v = values.filter(finite);
-  if (!v.length) return { mean: null, min: null, max: null, n: 0 };
-  return { mean: round(v.reduce((a, b) => a + b, 0) / v.length), min: round(Math.min(...v)), max: round(Math.max(...v)), n: v.length };
-};
-const pct = (count, total) => (total ? round((100 * count) / total, 1) : null);
-
-/**
- * Wet or dry for the session, from measured airport evidence only: a wet minute
- * has one-minute precipitation above zero or a precipitation code in the
- * nearest METAR. HRRR rain is reported beside it, never used for the call.
- */
-export const wetDryCall = (rows) => {
-  const inSession = rows.filter((row) => row.inSession);
-  const total = inSession.length;
-  let measured = 0;
-  let wet = 0;
-  let hrrrWet = 0;
-  for (const row of inSession) {
-    const type = row._?.precipType ?? null;
-    const oneMinPrecip = row.precipSrc?.endsWith('_1min') ? row.precipMm : null;
-    const airportReported = row.airSrc?.startsWith('asos_') || oneMinPrecip !== null;
-    if (airportReported) measured += 1;
-    const typeWet = type !== null && /RA|DZ|SN|TS|UP|PL|GR|GS/.test(String(type)) && !/^NP$/.test(String(type));
-    if ((oneMinPrecip !== null && oneMinPrecip > 0) || typeWet) wet += 1;
-    if ((row._?.omPrecipMm ?? 0) > 0.2 / 60) hrrrWet += 1;
-  }
-  const call = !total ? 'unknown' : wet > 0 ? 'wet' : measured / total >= 0.5 ? 'dry' : 'unknown';
-  return {
-    call,
-    basis: 'measured_airport_precip_or_present_weather',
-    wetMinutes: wet,
-    inSessionMinutes: total,
-    airportCoveragePct: pct(measured, total),
-    hrrrWetMinutes: hrrrWet
-  };
-};
-
-/** Session summary: 08's per-session aggregates over the in-session minutes. */
-export const summarizeRows = (rows) => {
-  const inSession = rows.filter((row) => row.inSession);
-  const n = inSession.length;
-  const tierCounts = (key) => {
-    const counts = {};
-    for (const row of inSession) {
-      const tier = row[key] ? sourceLabelInfo(row[key]).tier : 'missing';
-      counts[tier] = (counts[tier] ?? 0) + 1;
-    }
-    return Object.fromEntries(Object.entries(counts).map(([tier, count]) => [tier, pct(count, n)]));
-  };
-  // Session track temperature: measured when the sensors cover at least half
-  // the session, otherwise the venue-adjusted model; never a mix (08).
-  const measuredShare = n ? inSession.filter((row) => finite(row._?.trackMeasuredC)).length / n : 0;
-  const trackBasis = measuredShare >= 0.5 ? 'measured_trackside' : 'modeled_physics';
-  const trackValues = inSession.map((row) => (trackBasis === 'measured_trackside' ? row._?.trackMeasuredC : row._?.trackModelAdjC));
-  return {
-    inSessionMinutes: n,
-    airC: stats(inSession.map((row) => row.airC)),
-    trackC: { ...stats(trackValues), basis: trackBasis, measuredCoveragePct: pct(Math.round(measuredShare * n), n) },
-    rhPct: stats(inSession.map((row) => row.rhPct)),
-    windKph: stats(inSession.map((row) => row.windKph)),
-    ghiWm2: stats(inSession.map((row) => row.ghiWm2)),
-    airTierPct: tierCounts('airSrc'),
-    trackTierPct: tierCounts('trackSrc'),
-    windTierPct: tierCounts('windSrc')
-  };
-};
-
-/**
- * The minute file, in the shape `docs/data/WEATHER_MINUTE_FORMAT.md` (branch
- * weather-minute-site) owns: { schema, sessionId, trackId, timezone, window,
- * stations, wetDry, summary, sources, minutes }.
- */
-export const buildMinuteFile = ({ session, venue, rows, range, state, revision = 1, inputs = [], trackside = null, generatedAt = null, extraSummary = {} }) => {
-  const labels = new Set();
-  for (const row of rows) for (const key of ['airSrc', 'trackSrc', 'windSrc', 'precipSrc', 'skySrc']) if (row[key]) labels.add(row[key]);
-  const summary = summarizeRows(rows);
-  return {
-    schema: WEATHER_MINUTE_SCHEMA,
-    sessionId: session.sessionId,
-    trackId: venue.trackId,
-    timezone: venue.timezone,
-    window: {
-      start: isoMinute(session.windowStartMinute),
-      end: isoMinute(session.windowEndMinute),
-      startLocal: localIsoOfMinute(session.windowStartMinute, venue.timezone),
-      endLocal: localIsoOfMinute(session.windowEndMinute, venue.timezone),
-      startSource: session.windowStartSource ?? null,
-      endSource: session.windowEndSource ?? null,
-      timePrecision: session.timePrecision ?? 'local_datetime',
-      rowsStart: isoMinute(range.rowsStart),
-      rowsEnd: isoMinute(range.rowsEnd),
-      rowWindow: range.rowWindow
-    },
-    stations: venue.stations.map((station, index) => ({
-      id: station.id,
-      icao: station.icao ?? null,
-      name: station.name ?? null,
-      role: index === 0 ? 'nearest' : 'second',
-      distanceKm: station.distanceKm,
-      elevationM: station.elevationM,
-      elevDiffM: station.elevDiffM ?? null,
-      representativeForModel: index === 0 ? airportIsRepresentative(venue) : false
-    })),
-    wetDry: wetDryCall(rows),
-    summary: {
-      ...summary,
-      state: state ?? 'live',
-      revision,
-      generatedAt,
-      airportOneMinute: (() => {
-        const inSession = rows.filter((row) => row.inSession);
-        const oneMin = inSession.filter((row) => /_1min$/.test(row._?.airportAirSrc ?? '')).length;
-        return !inSession.length || oneMin === 0 ? 'pending' : oneMin === inSession.length ? 'complete' : 'partial';
-      })(),
-      ...extraSummary
-    },
-    sources: {
-      labels: Object.fromEntries([...labels].sort().map((label) => [label, sourceLabelInfo(label)])),
-      inputs,
-      trackside: trackside ?? { present: false, note: 'The Race Control live timing feed carries no trackside weather record.' }
-    },
-    minutes: rows.map(toContractMinute)
-  };
 };

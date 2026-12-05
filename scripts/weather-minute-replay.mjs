@@ -5,7 +5,10 @@
  * Plays a finished session through the real recorder and the real post-race
  * job on a fake clock, one minute at a time, with every network call answered
  * from the raw files 08 cached for 2024-2026, then compares what the recorder
- * wrote with 08's minute values for the same session.
+ * wrote with 08's minute values for the same session, and the final file with
+ * the site's own 2024-2026 file for it (public/data/weather-minute/, written by
+ * scripts/build-weather-minute.mjs from 08's table): the two producers of the
+ * format must agree to the value.
  *
  * The fake sources behave like the real ones in the ways that matter:
  *   METAR        a report becomes visible 11 minutes after its observation time
@@ -32,7 +35,9 @@ import { gunzipSync } from 'node:zlib';
 
 import { defaultRoot } from './lib/race-poller-core.mjs';
 import { openWeatherArchive, weatherMinutePaths } from './lib/weather-archive.mjs';
+import { raceRecordFromDataset } from './lib/weather-minute-contract.mjs';
 import * as core from './lib/weather-minute-core.mjs';
+import { WEATHER_MINUTE_DIR, validateWeatherMinuteFile } from './lib/weather-minute.mjs';
 import { createRawStore, dueFinalizations, finalPaths, finalizeSession, readLedger, writeFinal } from './lib/weather-minute-final.mjs';
 import { createTracksideReaders, createWeatherRecorder, venueFor } from './lib/weather-recorder.mjs';
 
@@ -206,10 +211,49 @@ const compare = (rows, ref, pairs) => {
 const tierShare = (rows, key) => {
   const counts = {};
   for (const row of rows) {
-    const tier = row[key] ? core.sourceLabelInfo(row[key]).tier : 'missing';
-    counts[tier] = (counts[tier] ?? 0) + 1;
+    const id = row[key] ?? 'missing';
+    counts[id] = (counts[id] ?? 0) + 1;
   }
   return counts;
+};
+
+/** The final file against the site's file for the same session, minute by minute and as a whole. */
+const MINUTE_FIELDS = ['inSession', 'airC', 'airSrc', 'trackC', 'trackMinC', 'trackMaxC', 'trackSrc', 'rhPct', 'dewC', 'windKph', 'windDirDeg', 'gustKph', 'windSrc', 'precipMm', 'precipSrc', 'ghiWm2', 'skySrc', 'skyCover', 'cloudPct', 'skyK', 'rainCode', 'airStation', 'windStation', 'skyStation', 'dewSrc', 'gustSrc'];
+const compareWithSite = (mine, site) => {
+  const byT = new Map(site.minutes.map((m) => [m.t, m]));
+  const common = mine.minutes.filter((m) => byT.has(m.t));
+  const fields = {};
+  const firstDiffs = [];
+  for (const key of MINUTE_FIELDS) {
+    let equal = 0;
+    for (const m of common) {
+      const a = m[key] ?? null;
+      const b = byT.get(m.t)[key] ?? null;
+      if (a === b) equal += 1;
+      else if (firstDiffs.length < 8) firstDiffs.push({ t: m.t, key, mine: a, site: b });
+    }
+    fields[key] = equal === common.length ? 'all' : `${equal}/${common.length}`;
+  }
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  return {
+    minutes: { mine: mine.minutes.length, site: site.minutes.length, common: common.length },
+    window: { mine: mine.window, site: { start: site.window.start, end: site.window.end, basis: site.window.basis } },
+    windowSame: mine.window.start === site.window.start && mine.window.end === site.window.end,
+    fieldsEqual: fields,
+    firstDiffs,
+    summarySame: same(mine.summary, site.summary),
+    summaryDiffKeys: Object.keys(site.summary).filter((k) => !same(mine.summary[k], site.summary[k])),
+    wetDry: { mine: [mine.wetDry.call, mine.wetDry.source], site: [site.wetDry.call, site.wetDry.source] },
+    stationsSame: same(mine.stations, site.stations),
+    sourcesSame: same(mine.sources.map((s) => s.id), site.sources.map((s) => s.id)),
+    validatorFaults: validateWeatherMinuteFile(mine).slice(0, 5),
+    // everything but the producer's own bookkeeping (generatedBy) and the
+    // window's provenance notes (the site keeps 08's window, this the capture's)
+    wholeFileSame: same(
+      { ...mine, generatedBy: null, window: { start: mine.window.start, end: mine.window.end, basis: mine.window.basis, detail: mine.window.detail } },
+      { ...site, generatedBy: null, window: { start: site.window.start, end: site.window.end, basis: site.window.basis, detail: site.window.detail } }
+    )
+  };
 };
 
 export const runCase = async (id, { workRoot }) => {
@@ -313,13 +357,13 @@ export const runCase = async (id, { workRoot }) => {
   const history = recorder.archive.db
     .prepare('SELECT h.minute, h.row_json AS first_json FROM weather_minute_history h WHERE h.session_key = ? AND h.revision = 1')
     .all(spec.sessionId);
-  const finalRows = new Map(recorder.archive.minutesFor(spec.sessionId).map((row) => [row._.minute, row]));
+  const recorderRows = new Map(recorder.archive.minutesFor(spec.sessionId).map((row) => [row._.minute, row]));
   let firstVsRecordedSum = 0;
   let firstVsRecordedMax = 0;
   let firstFromHrrr = 0;
   for (const entry of history) {
     const first = JSON.parse(entry.first_json);
-    const last = finalRows.get(Number(entry.minute));
+    const last = recorderRows.get(Number(entry.minute));
     if (first.airSrc === 'hrrr_open_meteo') firstFromHrrr += 1;
     if (first.airC !== null && last?.airC !== null) {
       const d = Math.abs(first.airC - last.airC);
@@ -336,6 +380,10 @@ export const runCase = async (id, { workRoot }) => {
   const saveRaw = createRawStore({ root: caseRoot, rawWeatherDir: fpaths.rawWeatherDir });
   const attempts = [];
   let finalFile = null;
+  let finalRows = null;
+  const dataset = readJson(join(sourceRoot, 'data/career/career.dataset.json'));
+  const sitePath = join(repoRoot, WEATHER_MINUTE_DIR, `${spec.sessionId}.json`);
+  const siteFile = existsSync(sitePath) ? readJson(sitePath) : null;
   for (let step = 0; step < 12; step += 1) {
     const ledger = readLedger(fpaths.ledgerPath);
     const entry = ledger.sessions?.[spec.sessionId];
@@ -344,11 +392,20 @@ export const runCase = async (id, { workRoot }) => {
     clock.now = Math.max(clock.now, nextAt);
     const due = dueFinalizations({ sessions: archive.listSessions(), ledger, nowMs: clock.now });
     for (const item of due) {
-      const out = await finalizeSession({ plan: item.plan, venue, archive, attempt: item.attempt, fetchText, nowMs: clock.now, saveRaw });
+      const out = await finalizeSession({ plan: item.plan, venue, archive, attempt: item.attempt, fetchText, nowMs: clock.now, saveRaw, raceRecordFor: (plan) => raceRecordFromDataset(dataset, plan.sessionId) });
       writeFinal({ paths: fpaths, sessionId: item.sessionId, file: out.file, record: out.record, state: out.state, nextAttemptAt: out.nextAttemptAt, plan: item.plan });
-      attempts.push({ ...out.record, daysAfterSession: core.round((clock.now - (cooldownMs ?? endMs)) / 86_400_000, 1) });
+      attempts.push({ ...out.record, faults: out.faults.length, daysAfterSession: core.round((clock.now - (cooldownMs ?? endMs)) / 86_400_000, 1) });
       finalFile = out.file;
-      if (out.record.attempt === 0) attempts.at(-1).sameAsRecorded = JSON.stringify(out.file.minutes) === JSON.stringify(recordedFile.minutes);
+      finalRows = out.rows;
+      if (out.record.attempt === 0) {
+        const recordedRows = [...recorderRows.values()];
+        const values = (row) => JSON.stringify(Object.fromEntries(Object.entries(row).filter(([key]) => !key.startsWith('_'))));
+        const a = out.rows.map(values);
+        const b = recordedRows.map(values);
+        const differ = a.map((row, i) => (row === b[i] ? null : i)).filter((i) => i !== null);
+        attempts.at(-1).sameRowsAsRecorded = differ.length === 0 && a.length === b.length;
+        if (differ.length) attempts.at(-1).rowsDifferingFromRecorded = { count: differ.length, first: [a[differ[0]], b[differ[0]]] };
+      }
     }
   }
   archive.close();
@@ -362,13 +419,14 @@ export const runCase = async (id, { workRoot }) => {
     trackId: venue.trackId,
     stations: venue.stations.map((station) => `${station.id} ${station.distanceKm} km`),
     window08: [ref.find((row) => row.inSession === 'True')?.utcIso, ref.filter((row) => row.inSession === 'True').at(-1)?.utcIso],
-    windowRecorded: [recordedFile.window.start, recordedFile.window.end, recordedFile.window.endSource],
+    windowRecorded: [recordedFile.window.start, recordedFile.window.end, recordedFile.window.basis, recordedFile.window.detail],
     ticks,
     tickMs: { mean: core.round(timings.reduce((a, b) => a + b, 0) / timings.length, 1), max: core.round(Math.max(...timings), 1) },
     fetches: { total: netLog.length, byHost: netLog.reduce((acc, entry) => ({ ...acc, [entry.host]: (acc[entry.host] ?? 0) + 1 }), {}) },
     payloads: payloadStats.map((row) => ({ endpoint: row.endpoint_id, versions: Number(row.versions), fetches: Number(row.fetches) })),
-    rows: { recorded: recordedFile.minutes.length, expected08: ref.length },
-    trackside: recordedFile.sources.trackside,
+    rows: { recorded: recorderRows.size, expected08: ref.length, recordedFileMinutes: recordedFile.minutes.length },
+    recordedFileFaults: validateWeatherMinuteFile(recordedFile).slice(0, 5),
+    trackside: recordedFile.generatedBy?.trackside ?? null,
     nowMidSession,
     nowAfterClose: { active: nowFile.active },
     liveRewrites: {
@@ -377,12 +435,13 @@ export const runCase = async (id, { workRoot }) => {
       firstVsRecordedAirMeanAbs: core.round(firstVsRecordedSum / Math.max(1, history.length), 3),
       firstVsRecordedAirMaxAbs: core.round(firstVsRecordedMax, 3)
     },
-    recordedTiers: { air: tierShare(recordedFile.minutes, 'airSrc'), track: tierShare(recordedFile.minutes, 'trackSrc'), wind: tierShare(recordedFile.minutes, 'windSrc') },
-    recordedVs08: compare(asStrings(recordedFile.minutes), refNorm, pairs),
+    recordedSources: { air: tierShare(recordedFile.minutes, 'airSrc'), track: tierShare(recordedFile.minutes, 'trackSrc'), wind: tierShare(recordedFile.minutes, 'windSrc'), sky: tierShare(recordedFile.minutes, 'skySrc') },
+    recordedVs08: compare(asStrings([...recorderRows.values()]), refNorm, pairs),
     postRaceAttempts: attempts,
-    finalTiers: finalFile ? { air: tierShare(finalFile.minutes, 'airSrc'), wind: tierShare(finalFile.minutes, 'windSrc') } : null,
-    finalVs08: finalFile ? compare(asStrings(finalFile.minutes), refNorm, pairs) : null,
-    finalSummary: finalFile ? { state: finalFile.summary.state, wetDry: finalFile.wetDry.call, airportOneMinute: finalFile.summary.airportOneMinute } : null
+    finalSources: finalFile ? { air: tierShare(finalFile.minutes, 'airSrc'), wind: tierShare(finalFile.minutes, 'windSrc'), sky: tierShare(finalFile.minutes, 'skySrc') } : null,
+    finalVs08: finalRows ? compare(asStrings(finalRows), refNorm, pairs) : null,
+    finalVsSiteFile: finalFile && siteFile ? compareWithSite(finalFile, siteFile) : siteFile ? null : 'no site file for this session',
+    finalState: finalFile ? { state: finalFile.generatedBy.state, wetDry: finalFile.wetDry.call, oneMinute: finalFile.generatedBy.oneMinute, window: finalFile.window.basis } : null
   };
 };
 

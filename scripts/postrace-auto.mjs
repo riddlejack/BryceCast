@@ -54,7 +54,6 @@ import {
   openSync,
   readFileSync,
   readSync,
-  readdirSync,
   renameSync,
   rmSync,
   statSync,
@@ -311,18 +310,19 @@ const weatherMinuteDue = (now) => {
   }
 };
 
-/** What the minute files say, without the bookkeeping that changes on every
- *  attempt (generation time, revision, retrieval times): a re-fetch that found
- *  nothing new publishes nothing. */
+/** What the recorded sessions' minute files say, without the bookkeeping that
+ *  changes on every attempt (generatedBy: time, revision, retrieval times): a
+ *  re-fetch that found nothing new publishes nothing. Only the sessions the
+ *  weather ledger lists are read, not the 2024-2026 files beside them. */
 const weatherOutputSignature = () => {
-  const dir = join(weatherFinalPaths(repoRoot).sessionsDir);
-  if (!existsSync(dir)) return null;
+  const { sessionsDir, ledgerPath } = weatherFinalPaths(repoRoot);
+  const ids = Object.keys(readWeatherLedger(ledgerPath).sessions ?? {}).sort();
+  if (!ids.length) return null;
   const hash = createHash('sha256');
-  for (const name of readdirSync(dir).filter((entry) => entry.endsWith('.json')).sort()) {
-    const file = readJson(join(dir, name), null);
+  for (const id of ids) {
+    const file = readJson(join(sessionsDir, `${id}.json`), null);
     if (!file) continue;
-    const { generatedAt, revision, ...summary } = file.summary ?? {};
-    hash.update(JSON.stringify([name, file.window, file.wetDry, summary, file.minutes]));
+    hash.update(JSON.stringify([id, file.window, file.wetDry, file.summary, file.minutes]));
   }
   return hash.digest('hex');
 };

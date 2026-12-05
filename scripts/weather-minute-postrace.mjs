@@ -8,9 +8,16 @@
  * production checkout's directory) and, for each recorded session whose next
  * attempt is due, writes
  *
- *   analysis/weather-minute/output/sessions/<sessionId>.json   (the contract file)
- *   analysis/weather-minute/output/ledger.json                 (attempts, next due)
- *   data/career/raw/weather/<source>/...                       (raw, with manifest)
+ *   public/data/weather-minute/<sessionId>.json   the session's file, in the site's
+ *                                                 format (docs/data/WEATHER_MINUTE_FORMAT.md),
+ *                                                 checked by the format's validator first
+ *   public/data/weather-minute/index.json         rebuilt by the format owner's script
+ *                                                 (build-weather-minute.mjs --index-only)
+ *   analysis/weather-minute/output/ledger.json    attempts, and when the next is due
+ *   data/career/raw/weather/<source>/...          raw responses, with their manifest
+ *
+ * A race the career dataset already holds with its result gets the race
+ * record's window (green flag to checkered flag), as the 2024-2026 files do.
  *
  * It is a step of postrace:roll and runs on its own from postrace-auto when only
  * a re-fetch is due. With nothing due it exits 0 without touching a file.
@@ -26,6 +33,7 @@ import { join } from 'node:path';
 
 import { defaultRoot } from './lib/race-poller-core.mjs';
 import { openWeatherArchive, weatherMinutePaths } from './lib/weather-archive.mjs';
+import { raceRecordFromDataset, rebuildMinuteIndex } from './lib/weather-minute-contract.mjs';
 import { createRawStore, dueFinalizations, finalPaths, finalizeSession, nextFinalizationAt, readLedger, writeFinal } from './lib/weather-minute-final.mjs';
 import { venueFor } from './lib/weather-recorder.mjs';
 
@@ -61,7 +69,20 @@ say(`weather:minute:postrace — ${new Date(nowMs).toISOString()}${dryRun ? ' (d
 say(`  archive: ${archivePath} (${sessions.length} session(s))`);
 say(`  due: ${due.length ? due.map((entry) => `${entry.sessionId} attempt ${entry.attempt}`).join(', ') : 'none'}`);
 
+let dataset;
+const raceRecordFor = (plan) => {
+  if (dataset === undefined) {
+    try {
+      dataset = JSON.parse(readFileSync(join(root, 'data/career/career.dataset.json'), 'utf8'));
+    } catch {
+      dataset = null;
+    }
+  }
+  return raceRecordFromDataset(dataset, plan.sessionId);
+};
+
 const results = [];
+let wrote = 0;
 if (!dryRun) {
   const saveRaw = createRawStore({ root, rawWeatherDir: paths.rawWeatherDir });
   for (const entry of due) {
@@ -71,8 +92,10 @@ if (!dryRun) {
       continue;
     }
     try {
-      const out = await finalizeSession({ plan: entry.plan, venue, archive, attempt: entry.attempt, nowMs, saveRaw });
+      const out = await finalizeSession({ plan: entry.plan, venue, archive, attempt: entry.attempt, nowMs, saveRaw, raceRecordFor });
+      if (out.faults.length) throw new Error(`the file breaks the format: ${out.faults.slice(0, 3).join('; ')}`);
       writeFinal({ paths, sessionId: entry.sessionId, file: out.file, record: out.record, state: out.state, nextAttemptAt: out.nextAttemptAt, plan: entry.plan });
+      wrote += 1;
       results.push({ sessionId: entry.sessionId, ok: true, ...out.record, nextAttemptAt: out.nextAttemptAt });
       say(`  ${entry.sessionId}: ${out.state}; one-minute ${out.record.primaryOneMinPct}% (nearest station); next ${out.nextAttemptAt ?? 'none'}`);
     } catch (error) {
@@ -80,6 +103,11 @@ if (!dryRun) {
       say(`  ${entry.sessionId}: FAILED — ${error?.message ?? error}`);
     }
   }
+}
+if (wrote) {
+  const index = rebuildMinuteIndex(root);
+  say(`  index: ${index.ok ? 'rebuilt' : `FAILED (exit ${index.status}): ${index.output.slice(0, 300)}`}`);
+  if (!index.ok) results.push({ sessionId: null, ok: false, error: `index rebuild failed: ${index.output.slice(0, 300)}` });
 }
 const next = nextFinalizationAt({ sessions, ledger: readLedger(paths.ledgerPath) });
 say(`  next attempt due: ${next ?? 'none'}`);

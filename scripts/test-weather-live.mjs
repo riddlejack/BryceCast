@@ -15,10 +15,12 @@ import { join } from 'node:path';
 
 import { buildIndyNxtCalendar } from './lib/indy-nxt-calendar.mjs';
 import { openWeatherArchive, weatherMinutePaths } from './lib/weather-archive.mjs';
+import * as contract from './lib/weather-minute-contract.mjs';
 import * as core from './lib/weather-minute-core.mjs';
+import { validateWeatherMinuteFile } from './lib/weather-minute.mjs';
 import { attemptDueAt, dueFinalizations, finalizeSession, REFETCH_LADDER_DAYS } from './lib/weather-minute-final.mjs';
 import { ageNowPayload } from './lib/weather-now.mjs';
-import { createWeatherRecorder, isPlaceholderSlot, planSessions } from './lib/weather-recorder.mjs';
+import { createWeatherRecorder, isPlaceholderSlot, planSessions, sessionTypeOf } from './lib/weather-recorder.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
 const results = [];
@@ -90,8 +92,8 @@ await test('the public Race Control payload carries no trackside weather; a $W s
 // ---------------------------------------------------------------------------
 
 const METAR_HEADER = 'station,valid,lon,lat,elevation,tmpf,dwpf,relh,drct,sknt,p01i,alti,mslp,vsby,gust,skyc1,skyc2,skyc3,skyc4,skyl1,skyl2,skyl3,skyl4,wxcodes,ice_accretion_1hr,ice_accretion_3hr,ice_accretion_6hr,peak_wind_gust,peak_wind_drct,peak_wind_time,feel,metar,snowdepth';
-const metarLine = (station, valid, { tmpf = 'M', dwpf = 'M', drct = 'M', sknt = 'M', gust = 'M', alti = '30.00', wx = 'M', metar = '' } = {}) =>
-  [station, valid, '-82.6', '27.7', '2', tmpf, dwpf, 'M', drct, sknt, 'M', alti, 'M', '10', gust, 'CLR', 'M', 'M', 'M', 'M', 'M', 'M', 'M', wx, 'M', 'M', 'M', 'M', 'M', 'M', 'M', metar, 'M'].join(',');
+const metarLine = (station, valid, { tmpf = 'M', dwpf = 'M', drct = 'M', sknt = 'M', gust = 'M', alti = '30.00', wx = 'M', metar = '', sky = ['CLR'] } = {}) =>
+  [station, valid, '-82.6', '27.7', '2', tmpf, dwpf, 'M', drct, sknt, 'M', alti, 'M', '10', gust, ...[0, 1, 2, 3].map((i) => sky[i] ?? 'M'), 'M', 'M', 'M', 'M', wx, 'M', 'M', 'M', 'M', 'M', 'M', 'M', metar, 'M'].join(',');
 
 await test('METAR: the T-group wins, missing values stay missing, same-minute duplicates keep the most complete', () => {
   const csv = [
@@ -301,6 +303,103 @@ await test("planning: INDYCAR's midnight-Eastern placeholder is a date; a real s
 });
 
 // ---------------------------------------------------------------------------
+// The site's format: the same ids, rounding and sky as the 2024-2026 files
+// ---------------------------------------------------------------------------
+
+await test("METAR: a minute's sky and present weather merge across its reports, as the site's builder reads them", () => {
+  const csv = [
+    METAR_HEADER,
+    metarLine('SPG', '2027-03-07 15:00', { tmpf: '76', sky: ['FEW'] }),
+    metarLine('SPG', '2027-03-07 15:00', { tmpf: '76', dwpf: '60', wx: '-RA', sky: ['FEW', 'BKN'] }),
+    metarLine('SPG', '2027-03-07 15:05', { tmpf: '76', sky: ['SKC'] })
+  ].join('\n');
+  const reports = core.parseIemMetarCsv(csv, { elevationM: 2 });
+  assert.equal(reports[0].wxRaw, '-RA');
+  assert.deepEqual(reports[0].skyLayers, ['FEW', 'BKN']);
+  assert.equal(contract.metarSkyWord(reports[0].skyLayers), 'BKN', 'the most covered layer');
+  assert.equal(contract.metarSkyWord(reports[1].skyLayers), 'CLR', 'SKC is written CLR');
+  assert.equal(contract.metarSkyWord([]), null);
+  const near = [{ minute: 100 }, { minute: 110 }];
+  assert.equal(contract.nearestReport(near, 105).minute, 100, 'a tie goes to the earlier report');
+  assert.equal(contract.nearestReport(near, 108).minute, 110);
+  assert.equal(contract.nearestReport(near, 116), null, 'more than five minutes away');
+});
+
+await test('format: source ids, session types and the race record window', () => {
+  const ids = {
+    racetools_trackside: 'trackside',
+    racetools_trackside_sensors_median: 'trackside',
+    asos_SPG_1min: 'airport_1min',
+    asos_PIE_metar: 'airport_metar',
+    hrrr_open_meteo: 'hrrr_15min',
+    surface_energy_balance_model_asos_hrrr_venue_adjusted: 'model_venue_adj',
+    surface_energy_balance_model_asos_hrrr_no_venue_data: 'model_physics'
+  };
+  for (const [label, id] of Object.entries(ids)) assert.equal(contract.contractSourceId(label), id, label);
+  assert.throws(() => contract.contractSourceId('somewhere_else'));
+  assert.deepEqual(['R', 'Q', 'P1', null].map((code) => sessionTypeOf(code, null)), ['race', 'qualifying', 'practice', null]);
+  assert.equal(sessionTypeOf('R', 'Qualifying Group 1'), 'qualifying', 'the name wins over a code');
+  const dataset = {
+    sessions: [{ id: 'session_indy_nxt_2027_1', sessionType: 'race', eventId: 'e1', actualStart: '2027-03-07T10:05:00', timezone: 'America/New_York' }],
+    events: [{ id: 'e1', trackId: 't1' }],
+    tracks: [{ id: 't1', timezone: 'America/New_York' }],
+    results: [{ sessionId: 'session_indy_nxt_2027_1', finishPosition: 1, totalTime: '35:12.345' }]
+  };
+  const rr = contract.raceRecordFromDataset(dataset, 'session_indy_nxt_2027_1');
+  assert.deepEqual([core.isoMinute(rr.startMinute), core.isoMinute(rr.endMinute)], ['2027-03-07T15:05Z', '2027-03-07T15:41Z']);
+  assert.equal(contract.raceRecordFromDataset({ ...dataset, results: [] }, 'session_indy_nxt_2027_1'), null, 'no result yet: the length would be a guess');
+  assert.equal(contract.raceRecordFromDataset(dataset, 'session_indy_nxt_2027_2'), null);
+});
+
+await test("format: rounded as 08's table was, sky from the airport then HRRR, a second airport listed only when used", () => {
+  const venue = venues.find((v) => v.trackId === 'track_streets_of_st_petersburg');
+  const w0 = core.minuteOfIso('2027-03-07T15:00Z');
+  const plan = { sessionId: 'session_indy_nxt_2027_6983', sessionType: 'race', sessionName: 'Race', timePrecision: 'local_datetime', windowStartMinute: w0, windowEndMinute: w0 + 10, windowStartSource: 'race_control_schedule', windowEndSource: 'live_runner_cooldown_started' };
+  const rows = [];
+  for (let minute = w0 - 60; minute < w0 + 40; minute += 1) {
+    const air = minute === w0 + 25 ? 'asos_PIE_metar' : 'asos_SPG_metar';
+    rows.push({
+      airSrc: air,
+      windSrc: 'asos_SPG_metar',
+      precipSrc: 'hrrr_open_meteo',
+      trackSrc: 'surface_energy_balance_model_asos_hrrr_venue_adjusted',
+      _: {
+        minute,
+        dewSrc: air,
+        gustSrc: 'hrrr_open_meteo',
+        ghiWm2: minute === w0 + 38 ? null : 600,
+        omCloudCoverPct: 40.4,
+        omPrecipMm: 0,
+        raw: { airC: 20.249, dewC: 15, rhPct: 72.495, windKph: 10, windDirDeg: 359.6, gustKph: 20, precipMm: 0, trackC: 30.04999, trackMinC: null, trackMaxC: null }
+      }
+    });
+  }
+  const airports = [
+    { station: 'SPG', metarReports: [{ minute: w0, skyLayers: ['SCT'], wxRaw: '-RA' }] },
+    { station: 'PIE', metarReports: [{ minute: w0 + 20, skyLayers: ['OVC'], wxRaw: '' }] }
+  ];
+  const { file, faults } = contract.buildContractFile({ plan, venue, rows, airports });
+  assert.deepEqual(faults, []);
+  const at = (minute) => file.minutes.find((m) => m.t === core.isoMinute(minute));
+  assert.equal(file.minutes.length, 100);
+  // two-decimal table, then the format's step: 20.249 -> 20.25 -> 20.3, as the 2024-2026 files were rounded
+  assert.deepEqual([at(w0).airC, at(w0).trackC, at(w0).rhPct, at(w0).windDirDeg], [20.3, 30.1, 73, 0]);
+  assert.deepEqual([at(w0).skySrc, at(w0).skyCover, at(w0).cloudPct, at(w0).rainCode], ['airport_metar', 'SCT', 44, '-RA']);
+  assert.ok(Number.isFinite(at(w0).skyK), 'the clear-sky index stands beside the airport word');
+  assert.equal(at(w0).gustSrc, 'hrrr_15min');
+  assert.equal(at(w0).dewSrc, undefined, 'dew from the same source as air is not repeated');
+  assert.deepEqual([at(w0 + 20).skySrc, at(w0 + 20).skyCover, at(w0 + 20).skyStation], ['airport_metar', 'OVC', 'KPIE']);
+  assert.equal(at(w0 + 25).airStation, 'KPIE');
+  assert.deepEqual([at(w0 + 35).skySrc, at(w0 + 35).cloudPct], ['hrrr_15min', undefined]);
+  assert.deepEqual([at(w0 + 38).skySrc, at(w0 + 38).cloudPct, at(w0 + 38).skyK], ['hrrr_hourly', 40, undefined]);
+  assert.deepEqual(file.stations.map((s) => [s.id, s.role]), [['KSPG', 'airport_primary'], ['KPIE', 'airport_secondary'], ['hrrr', 'model']]);
+  assert.equal(file.stations[0].name, 'Albert Whitted airport, St. Petersburg');
+  assert.deepEqual(file.sources.map((s) => s.id), ['airport_metar', 'hrrr_15min', 'hrrr_hourly', 'model_venue_adj']);
+  assert.deepEqual([file.wetDry.call, file.wetDry.source], ['dry', 'airport_metar'], 'six minutes of reported rain is under the ten that make it wet');
+  assert.ok(contract.serializeMinuteFile(file).split('\n').length > 100, 'one minute per line, as the site builder writes');
+});
+
+// ---------------------------------------------------------------------------
 // The recorder on a fake clock, then the post-race ladder
 // ---------------------------------------------------------------------------
 
@@ -380,14 +479,19 @@ await test('recorder: a session recorded on a fake clock, then finalised down th
   }
   assert.equal(recorder.archive.getSession('session_indy_nxt_2027_6983').state, 'recorded');
   const recorded = JSON.parse(readFileSync(join(paths.recordedDir, 'session_indy_nxt_2027_6983.json'), 'utf8'));
-  assert.deepEqual(Object.keys(recorded), ['schema', 'sessionId', 'trackId', 'timezone', 'window', 'stations', 'wetDry', 'summary', 'sources', 'minutes']);
+  assert.deepEqual(Object.keys(recorded), ['schema', 'sessionId', 'trackId', 'timezone', 'sessionType', 'sessionName', 'window', 'stations', 'wetDry', 'summary', 'sources', 'generatedBy', 'minutes']);
   assert.equal(recorded.schema, 'brycecast.weather-minute.v1');
-  assert.deepEqual(Object.keys(recorded.minutes[0]), core.CONTRACT_MINUTE_KEYS);
-  assert.equal(recorded.minutes.length, 240);
+  assert.deepEqual(validateWeatherMinuteFile(recorded), [], 'the recorded file passes the format\'s own validator');
+  assert.equal(recorded.sessionType, 'race');
+  assert.equal(recorded.window.basis, 'live_capture');
   assert.equal(recorded.window.end, '2027-03-07T16:02Z');
+  assert.equal(recorded.minutes[0].t, '2027-03-07T14:05Z', 'an hour before the window');
+  assert.equal(recorded.minutes.at(-1).t, '2027-03-07T16:31Z', 'half an hour after it');
+  assert.equal(recorder.archive.minutesFor('session_indy_nxt_2027_6983').length, 240, "the archive keeps 08's longer row range");
   assert.equal(recorded.minutes.filter((m) => m.inSession).length, 57);
-  assert.ok(recorded.minutes.every((m) => m.airSrc === 'asos_SPG_metar'), 'every closed minute holds the airport value once its reports arrived');
-  assert.equal(recorded.sources.trackside.present, false);
+  assert.ok(recorded.minutes.every((m) => m.airSrc === 'airport_metar'), 'every closed minute holds the airport value once its reports arrived');
+  assert.equal(recorded.generatedBy.state, 'recorded');
+  assert.equal(recorded.generatedBy.trackside.present, false);
   assert.ok(recorder.archive.historyCount('session_indy_nxt_2027_6983') > 0, 'the live tail was rewritten as reports arrived, and the first values kept');
   // the readout mid-session
   assert.equal(mid.active, true);
@@ -413,16 +517,25 @@ await test('recorder: a session recorded on a fake clock, then finalised down th
   const attempt0 = await finalizeSession({ plan: due0[0].plan, venue, archive, attempt: 0, fetchText: net.fetchText, nowMs: closedMs });
   assert.equal(attempt0.state, 'recorded_awaiting_one_minute');
   assert.equal(JSON.stringify(attempt0.file.minutes), JSON.stringify(recorded.minutes), 'the full METAR record rebuilds exactly what was recorded');
+  assert.deepEqual(attempt0.faults, []);
   const attempt1 = await finalizeSession({ plan: due0[0].plan, venue, archive, attempt: 1, fetchText: net.fetchText, nowMs: attemptDueAt(closedMs, 1) });
   assert.equal(attempt1.state, 'awaiting_one_minute');
   assert.equal(attempt1.nextAttemptAt, new Date(attemptDueAt(closedMs, 2)).toISOString());
   clock.now = attemptDueAt(closedMs, 3);
   const attempt3 = await finalizeSession({ plan: due0[0].plan, venue, archive, attempt: 3, fetchText: net.fetchText, nowMs: clock.now });
   assert.equal(attempt3.state, 'final');
-  assert.ok(attempt3.file.minutes.every((m) => m.airSrc === 'asos_SPG_1min'));
-  assert.ok(attempt3.file.minutes.every((m) => m.precipSrc === 'asos_SPG_1min'));
-  assert.equal(attempt3.file.summary.airportOneMinute, 'complete');
-  assert.equal(attempt3.file.wetDry.call, 'dry');
+  assert.ok(attempt3.file.minutes.every((m) => m.airSrc === 'airport_1min'));
+  assert.ok(attempt3.file.minutes.every((m) => m.precipSrc === 'airport_1min'));
+  assert.equal(attempt3.file.generatedBy.oneMinute.primaryPct, 100);
+  assert.equal(attempt3.file.generatedBy.state, 'final');
+  assert.deepEqual([attempt3.file.wetDry.call, attempt3.file.wetDry.source], ['dry', 'airport_1min']);
+  assert.deepEqual(validateWeatherMinuteFile(attempt3.file), []);
+  // a race the dataset holds with its result takes the race record's window
+  const raceRecord = { startMinute: core.minuteOfIso('2027-03-07T15:05Z'), endMinute: core.minuteOfIso('2027-03-07T15:41Z'), detail: 'official start (actualStart) + winner_total_time' };
+  const withRecord = await finalizeSession({ plan: due0[0].plan, venue, archive, attempt: 3, fetchText: net.fetchText, nowMs: clock.now, raceRecordFor: () => raceRecord });
+  assert.deepEqual([withRecord.file.window.start, withRecord.file.window.end, withRecord.file.window.basis], ['2027-03-07T15:05Z', '2027-03-07T15:41Z', 'race_record']);
+  assert.equal(withRecord.file.window.capture.end, '2027-03-07T16:02Z');
+  assert.deepEqual(withRecord.faults, []);
   assert.equal(REFETCH_LADDER_DAYS.at(-1), 60);
   archive.close();
 });

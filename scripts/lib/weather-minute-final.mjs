@@ -14,8 +14,10 @@
  *              plus NOAA's one-minute ASOS data via IEM. NCEI publishes it
  *              monthly, so it typically lands between day 14 and day 45.
  *
- * Every minute keeps the tier of the value it actually holds: METAR minutes
- * stay measured_airport_metar_interp until a one-minute value replaces them.
+ * Every minute keeps the source of the value it actually holds: a METAR minute
+ * stays airport_metar until a one-minute value replaces it with airport_1min.
+ * The file is the site's format (docs/data/WEATHER_MINUTE_FORMAT.md), written
+ * to public/data/weather-minute/ beside the 2024-2026 files.
  * The ladder stops when the nearest station's one-minute data covers 99% of
  * the session's minutes, or after day 60 (the file then says so).
  */
@@ -23,8 +25,10 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 
-import * as core from './weather-minute-core.mjs';
 import { sha256 } from './weather-archive.mjs';
+import * as contract from './weather-minute-contract.mjs';
+import * as core from './weather-minute-core.mjs';
+import { WEATHER_MINUTE_DIR } from './weather-minute.mjs';
 import { tracksideMinuteOf } from './weather-recorder.mjs';
 import * as sources from './weather-sources.mjs';
 
@@ -37,7 +41,8 @@ const iso = (ms) => new Date(ms).toISOString();
 
 export const finalPaths = (root) => ({
   outputDir: join(root, 'analysis/weather-minute/output'),
-  sessionsDir: join(root, 'analysis/weather-minute/output/sessions'),
+  // the site's own folder for minute files (docs/data/WEATHER_MINUTE_FORMAT.md)
+  sessionsDir: join(root, WEATHER_MINUTE_DIR),
   ledgerPath: join(root, 'analysis/weather-minute/output/ledger.json'),
   rawWeatherDir: join(root, 'data/career/raw/weather')
 });
@@ -143,7 +148,7 @@ export const archivedTrackside = (archive, plan) => {
  * injected `fetchText`; raw responses go through `saveRaw`. Returns the file,
  * the ledger attempt record and the coverage it reached.
  */
-export const finalizeSession = async ({ plan, venue, archive, attempt, fetchText = sources.fetchText, nowMs = Date.now(), saveRaw = null, closeAfterMin = 30 }) => {
+export const finalizeSession = async ({ plan, venue, archive, attempt, fetchText = sources.fetchText, nowMs = Date.now(), saveRaw = null, closeAfterMin = 30, raceRecordFor = null }) => {
   const frame = plan.frame ?? core.weekendFrame([plan.dateLocal], plan.timezone);
   const inputs = [];
   const fetchValid = async (kind, url, validate) => {
@@ -206,7 +211,7 @@ export const finalizeSession = async ({ plan, venue, archive, attempt, fetchText
   const trackRecords = archivedTrackside(archive, plan);
   const trackside = core.tracksideMinutes(core.markHeldTrackside(trackRecords));
   const F = core.buildVenueFrame({ venue, frame, airports, hrrr, trackside });
-  const { rows, range } = core.sessionMinuteRows(F, plan, { tracksideLabel: 'racetools_trackside' });
+  const { rows } = core.sessionMinuteRows(F, plan, { tracksideLabel: 'racetools_trackside' });
   const inSession = rows.filter((row) => row.inSession);
   const primary = venue.stations[0]?.id;
   const share = (predicate) => (inSession.length ? (100 * inSession.filter(predicate).length) / inSession.length : 0);
@@ -216,31 +221,42 @@ export const finalizeSession = async ({ plan, venue, archive, attempt, fetchText
   const anyOneMinPct = core.round(share((row) => /_1min$/.test(row._.airportAirSrc ?? '')), 1);
   const lastRung = attempt >= REFETCH_LADDER_DAYS.length;
   const state = primaryOneMinPct >= ONE_MIN_COMPLETE_PCT ? 'final' : lastRung ? 'final_without_one_minute' : attempt === 0 ? 'recorded_awaiting_one_minute' : 'awaiting_one_minute';
-  const file = core.buildMinuteFile({
-    session: plan,
+  // A race the career dataset already holds with its result takes the race
+  // record's window, as the 2024-2026 files do, where the recorded rows cover it.
+  let raceRecord = raceRecordFor?.(plan) ?? null;
+  if (raceRecord && (!rows.length || raceRecord.startMinute < rows[0]._.minute || raceRecord.endMinute > rows.at(-1)._.minute + 1)) raceRecord = null;
+  const { file, faults } = contract.buildContractFile({
+    plan,
     venue,
     rows,
-    range,
-    state,
-    revision: attempt + 1,
-    inputs,
-    trackside: trackRecords.length
-      ? { present: true, records: trackRecords.length, source: 'racetools_trackside' }
-      : { present: false, note: 'No trackside weather record was recorded for this session; track temperature is the surface model.' },
-    generatedAt: iso(nowMs)
+    airports,
+    raceRecord,
+    generatedBy: {
+      script: 'scripts/weather-minute-postrace.mjs',
+      state,
+      revision: attempt + 1,
+      generatedAt: iso(nowMs),
+      oneMinute: { primaryPct: primaryOneMinPct, anyPct: anyOneMinPct, completeAtPct: ONE_MIN_COMPLETE_PCT },
+      trackside: trackRecords.length
+        ? { present: true, records: trackRecords.length, source: 'racetools_trackside' }
+        : { present: false, note: 'No trackside weather record was recorded for this session; track temperature is the surface model.' },
+      inputs
+    }
   });
   const closedMs = core.msOfMinute(plan.rowsEnd + closeAfterMin);
   const nextAttempt = state === 'final' || state === 'final_without_one_minute' ? null : iso(attemptDueAt(closedMs, attempt + 1));
   return {
     file,
+    faults,
+    rows,
     state,
-    record: { attempt, at: iso(nowMs), state, primaryOneMinPct, anyOneMinPct, hrrr: inputs.find((input) => input.source.startsWith('open_meteo'))?.source ?? null, rows: rows.length },
+    record: { attempt, at: iso(nowMs), state, primaryOneMinPct, anyOneMinPct, hrrr: inputs.find((input) => input.source.startsWith('open_meteo'))?.source ?? null, rows: rows.length, window: file.window.basis },
     nextAttemptAt: nextAttempt
   };
 };
 
 export const writeFinal = ({ paths, sessionId, file, record, state, nextAttemptAt, plan }) => {
-  writeJsonAtomic(join(paths.sessionsDir, `${sessionId}.json`), file);
+  contract.writeMinuteFile(join(paths.sessionsDir, `${sessionId}.json`), file);
   const ledger = readLedger(paths.ledgerPath);
   const prior = ledger.sessions?.[sessionId] ?? { attempts: [] };
   ledger.schema = LEDGER_SCHEMA;
@@ -251,7 +267,7 @@ export const writeFinal = ({ paths, sessionId, file, record, state, nextAttemptA
       eventId: plan.eventId,
       windowEnd: core.isoMinute(plan.windowEndMinute),
       state,
-      file: `analysis/weather-minute/output/sessions/${sessionId}.json`,
+      file: `${WEATHER_MINUTE_DIR}/${sessionId}.json`,
       attempts: [...prior.attempts, record],
       nextAttemptAt
     }

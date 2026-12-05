@@ -32,6 +32,7 @@ import { join } from 'node:path';
 
 import { writeAtomicJson } from './live-runner-core.mjs';
 import { openWeatherArchive, weatherMinutePaths } from './weather-archive.mjs';
+import * as contract from './weather-minute-contract.mjs';
 import * as core from './weather-minute-core.mjs';
 import * as sources from './weather-sources.mjs';
 
@@ -81,6 +82,16 @@ export const isPlaceholderSlot = (startsAt, endsAt) => {
 };
 
 const officialIdOf = (calendarId) => String(calendarId ?? '').split('_').at(-1);
+
+/** The format's session type (race, qualifying, practice) from a feed code or a session's name. */
+export const sessionTypeOf = (code, name) => {
+  const c = String(code ?? '').trim().toUpperCase();
+  const n = String(name ?? '').toLowerCase();
+  if (/qualif/.test(n) || /^Q/.test(c)) return 'qualifying';
+  if (/practice|warm/.test(n) || /^(P|W)/.test(c)) return 'practice';
+  if (/race/.test(n) || /^R/.test(c)) return 'race';
+  return null;
+};
 
 /**
  * Turn the runner's view of the schedule, its session boundaries, the calendar
@@ -203,6 +214,7 @@ export const planSessions = ({ runnerStatus = null, runnerEvents = [], calendar 
       seasonYear: year,
       eventName: fromFeed?.eventName ?? calendarEvent?.eventName ?? null,
       sessionName: fromFeed?.sessionName ?? fromAnnounced?.session?.sessionLabel ?? known?.sessionName ?? null,
+      sessionType: sessionTypeOf(fromFeed?.sessionType ?? fromAnnounced?.session?.sessionType ?? known?.sessionType, fromFeed?.sessionName ?? fromAnnounced?.session?.sessionLabel ?? known?.sessionName),
       trackId: venue.trackId,
       trackName: venue.name,
       timezone: tz,
@@ -515,7 +527,9 @@ export const createWeatherRecorder = (options = {}) => {
     return records;
   };
 
-  const minuteFileFor = (plan, rows, range, stateLabel, trackside, live = null) => {
+  /** The session's file so far, in the site's format (null before its first minute). */
+  const minuteFileFor = (plan, computed, stateLabel, trackside) => {
+    if (!computed.rows.length) return null;
     const venue = venueFor(venues, { trackId: plan.trackId });
     const inputs = [];
     const venueRec = [...state.venues.values()].find((v) => v.site.trackId === plan.trackId && plan.rowsStart >= v.frame.startMinute && plan.rowsStart < v.frame.endMinute);
@@ -526,17 +540,21 @@ export const createWeatherRecorder = (options = {}) => {
       }
       inputs.push({ source: `open_meteo_hrrr_forecast:${plan.trackId}`, lastFetchedAt: venueRec.hrrrFetchedMs ? iso(venueRec.hrrrFetchedMs) : null });
     }
-    return core.buildMinuteFile({
-      session: plan,
+    const { file, faults } = contract.buildContractFile({
+      plan,
       venue,
-      rows,
-      range,
-      state: stateLabel,
-      inputs,
-      trackside,
-      generatedAt: iso(nowMs()),
-      extraSummary: stateLabel === 'live' && live ? { live } : {}
+      rows: computed.rows,
+      airports: computed.airports,
+      generatedBy: {
+        state: stateLabel,
+        revision: 0,
+        generatedAt: iso(nowMs()),
+        ...(stateLabel === 'live' ? { live: computed.live } : {}),
+        trackside,
+        inputs
+      }
     });
+    return { file, faults };
   };
 
   const tracksideSummary = (plan, records) => {
@@ -571,7 +589,7 @@ export const createWeatherRecorder = (options = {}) => {
       provisionalFrom: Number.isFinite(lastReport) && lastReport < nowMinute ? core.isoMinute(lastReport + 1) : null,
       note: 'Minutes after the latest airport report hold the HRRR value until the next report arrives, and are rewritten then.'
     };
-    return { F, rows: sofar, range, trackRecords, live };
+    return { F, rows: sofar, range, trackRecords, live, airports };
   };
 
   /** The readout for the Live and Race Week screens. */
@@ -723,10 +741,19 @@ export const createWeatherRecorder = (options = {}) => {
       const closing = nowMinute >= plan.rowsEnd + config.closeAfterMin - 1;
       const stateLabel = closing ? 'recorded' : 'recording';
       archive.upsertSession({ sessionKey: plan.sessionKey, sessionId: plan.sessionId, trackId: plan.trackId, venueKey: venue.key, plan: { ...plan, frame }, state: stateLabel, rowsStart: plan.rowsStart, rowsEnd: plan.rowsEnd, at, recordedAt: closing ? at : null });
-      const file = minuteFileFor(plan, computed.rows, computed.range, closing ? 'recorded' : 'live', tracksideSummary(plan, computed.trackRecords), computed.live);
-      if (writeFiles) {
-        await writeAtomicJson(join(paths.liveDir, `${plan.sessionId}.json`), file);
-        if (closing) await writeAtomicJson(join(paths.recordedDir, `${plan.sessionId}.json`), file);
+      const built = minuteFileFor(plan, computed, closing ? 'recorded' : 'live', tracksideSummary(plan, computed.trackRecords));
+      const file = built?.file ?? null;
+      if (built?.faults.length) {
+        state.errors.push({ type: 'minute_file_invalid', sessionId: plan.sessionId, faults: built.faults.slice(0, 5) });
+        await logEvent({ type: 'minute_file_invalid', sessionId: plan.sessionId, faults: built.faults.slice(0, 5) });
+      }
+      if (writeFiles && file) {
+        await mkdir(paths.liveDir, { recursive: true });
+        contract.writeMinuteFile(join(paths.liveDir, `${plan.sessionId}.json`), file);
+        if (closing) {
+          await mkdir(paths.recordedDir, { recursive: true });
+          contract.writeMinuteFile(join(paths.recordedDir, `${plan.sessionId}.json`), file);
+        }
       }
       if (closing) await logEvent({ type: 'session_recorded', sessionId: plan.sessionId, rows: computed.rows.length, rowsExpected: plan.rowsEnd - plan.rowsStart, rewrites: archive.historyCount(plan.sessionKey) });
       touched.push({ plan, venue, computed, written, file });
@@ -757,7 +784,7 @@ export const createWeatherRecorder = (options = {}) => {
           },
           readings: nowReadings(focus.plan, focus.venue, focus.computed),
           trackside: tracksideSummary(focus.plan, focus.computed.trackRecords),
-          stations: focus.venue.site.stations.map((station) => ({ id: station.id, name: station.name, distanceKm: station.distanceKm })),
+          stations: focus.venue.site.stations.map((station) => ({ id: station.id, name: station.readerName ?? station.name, distanceKm: station.distanceKm })),
           minuteUrl: `/api/weather/minute?sessionId=${encodeURIComponent(focus.plan.sessionId)}`
         }
       : {

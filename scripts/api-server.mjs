@@ -15,6 +15,7 @@ import { createLakeReplayFeeds } from './lib/replay-lake-feeds.mjs';
 import { createReplayRouter } from './lib/replay-router.mjs';
 import { weatherMinutePaths } from './lib/weather-archive.mjs';
 import { ageNowPayload, SESSION_ID_PATTERN } from './lib/weather-now.mjs';
+import { WEATHER_MINUTE_DIR } from './lib/weather-minute.mjs';
 import { createArchivedBryceSampleReader } from './lib/archived-bryce-sample.mjs';
 import {
   buildUpcomingIndyNxtWeatherReport,
@@ -3256,10 +3257,11 @@ const handler = async (req, res) => {
         sendError(res, 400, 'A sessionId like session_indy_nxt_2027_6983 is required.');
         return;
       }
-      // The final file once the post-race job has written it, else what the
-      // recorder closed, else the session so far.
+      // The site's file (2024-2026, and a recorded session once the post-race
+      // job has written it), else what the recorder closed, else the session so
+      // far. All three are the format of docs/data/WEATHER_MINUTE_FORMAT.md.
       for (const candidate of [
-        join(root, 'analysis/weather-minute/output/sessions', `${sessionId}.json`),
+        join(root, WEATHER_MINUTE_DIR, `${sessionId}.json`),
         join(weatherMinuteFiles.recordedDir, `${sessionId}.json`),
         join(weatherMinuteFiles.liveDir, `${sessionId}.json`)
       ]) {
