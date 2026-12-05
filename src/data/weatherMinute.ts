@@ -1,0 +1,279 @@
+/* INDY NXT minute weather on the site (docs/data/WEATHER_MINUTE_FORMAT.md): the per-session files under
+ * /data/weather-minute/, loaded only by the race page and the replay that need them, read at any moment of the race
+ * with the values eased between minutes (never stepping), and every value's source in words.
+ *
+ * The files are written by scripts/build-weather-minute.mjs (2024-2026) and the live builder (2027 on); the race
+ * record (careerLab.raceWeather, grain 'minute') carries the summary and the file's path. */
+
+import type { UiRaceWeatherMinute } from './uiDataPackage';
+
+export interface WeatherMinuteRow {
+  t: string;
+  inSession: boolean;
+  airC: number | null;
+  airSrc: string | null;
+  trackC: number | null;
+  trackMinC: number | null;
+  trackMaxC: number | null;
+  trackSrc: string | null;
+  rhPct: number | null;
+  dewC: number | null;
+  windKph: number | null;
+  windDirDeg: number | null;
+  gustKph: number | null;
+  windSrc: string | null;
+  precipMm: number | null;
+  precipSrc: string | null;
+  ghiWm2: number | null;
+  skySrc: string | null;
+  skyCover?: string;
+  cloudPct?: number;
+  skyK?: number;
+  rainCode?: string;
+  airStation?: string;
+  windStation?: string;
+  skyStation?: string;
+}
+
+export interface WeatherMinuteFile {
+  schema: 'brycecast.weather-minute.v1';
+  sessionId: string;
+  trackId: string;
+  timezone: string;
+  window: { start: string; end: string; basis: string };
+  stations: Array<{ id: string; name: string; distanceKm: number; dzM: number | null; role: string }>;
+  wetDry: { call: 'wet' | 'dry' | 'mixed' | null; source: string | null; words?: string };
+  minutes: WeatherMinuteRow[];
+}
+
+const files = new Map<string, Promise<WeatherMinuteFile | null>>();
+
+/** The minute file at `path` (careerLab.raceWeather[...].minute.file), fetched once per page. Null if it fails. */
+export const loadWeatherMinute = (path: string): Promise<WeatherMinuteFile | null> => {
+  let pending = files.get(path);
+  if (!pending) {
+    pending = fetch(`/${path.replace(/^\/+/, '')}`)
+      .then((response) => (response.ok ? response.json() : null))
+      .then((file) => (file && file.schema === 'brycecast.weather-minute.v1' && Array.isArray(file.minutes) ? (file as WeatherMinuteFile) : null))
+      .catch(() => null);
+    files.set(path, pending);
+  }
+  return pending;
+};
+
+type Stations = Array<{ id: string; name: string; distanceKm: number; role: string }>;
+
+/** A value's source in the site's exact terms: "measured at the track", "measured at Milwaukee Mitchell
+ *  International, 12 km away", or "modeled". `stationId` names the second airport where a minute fell to it. */
+export const sourceWords = (src: string | null | undefined, stations: Stations, stationId?: string | null): string | null => {
+  if (!src) return null;
+  if (src === 'trackside') return 'measured at the track';
+  if (src === 'airport_1min' || src === 'airport_metar') {
+    const station = (stationId ? stations.find((s) => s.id === stationId) : null) ?? stations.find((s) => s.role === 'airport_primary');
+    return station ? `measured at ${station.name}, ${Math.round(station.distanceKm)} km away` : 'measured at the nearest airport';
+  }
+  return 'modeled';
+};
+
+/** The source that supplied most of a summary's minutes (a summary `src` map), or null. */
+export const mainSource = (src: Record<string, number> | null | undefined): string | null =>
+  Object.entries(src ?? {}).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+
+/** Every source of a summary value in words, the main one first: "measured at the track" or
+ *  "measured at the track; modeled for 4 minutes". */
+export const summarySourceWords = (src: Record<string, number> | null | undefined, minute: Pick<UiRaceWeatherMinute, 'stations'>): string | null => {
+  const entries = Object.entries(src ?? {}).sort((a, b) => b[1] - a[1]);
+  if (!entries.length) return null;
+  const words = new Map<string, number>();
+  for (const [id, n] of entries) {
+    const w = sourceWords(id, minute.stations);
+    if (w) words.set(w, (words.get(w) ?? 0) + n);
+  }
+  const [first, ...rest] = [...words.entries()];
+  return [first[0], ...rest.map(([w, n]) => `${w} for ${n} minute${n === 1 ? '' : 's'}`)].join('; ');
+};
+
+/** Values grouped by their source, in one sentence: [['track', 'measured at the track'], ['air', 'measured at the
+ *  track'], ['wind', 'measured at X, 9 km away']] -> "Track and air measured at the track; wind measured at X, 9 km away." */
+export const groupedSources = (entries: Array<[string, string | null]>): string => {
+  const said = new Map<string, string[]>();
+  for (const [what, words] of entries) if (words) said.set(words, [...(said.get(words) ?? []), what]);
+  const list = (items: string[]) => (items.length < 3 ? items.join(' and ') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`);
+  const text = [...said.entries()].map(([words, items]) => `${list(items)} ${words}`).join('; ');
+  return text ? `${text[0].toUpperCase()}${text.slice(1)}.` : '';
+};
+
+/* ---------------------------------------------------------------- the weather at a moment */
+
+const finite = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
+const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+const smooth = (f: number) => f * f * (3 - 2 * f);
+
+/** Cloud from HRRR's clear-sky index, for the light only (where no airport report covers the minute): clear at
+ *  k >= 0.9, overcast at k <= 0.35, linear between (the format's sky thresholds 0.9 and 0.5 fall at 0.15 and 0.73). */
+const cloudOfK = (k: number) => clamp((0.9 - k) / 0.55, 0, 1);
+
+/** How hard it rains in the picture from a rate (mm/h) and the airport's present weather. */
+const rainOf = (rateMmH: number | null, code: string | undefined): number => {
+  let r = finite(rateMmH) && rateMmH > 0 ? clamp(Math.sqrt(rateMmH / 8), 0.15, 1) : 0;
+  if (code && /(RA|SN|UP|PL|GR|GS)/.test(code)) r = Math.max(r, /\+/.test(code) ? 0.8 : /-/.test(code) ? 0.22 : 0.45);
+  else if (code && /DZ/.test(code)) r = Math.max(r, 0.15);
+  return r;
+};
+
+interface Series {
+  ms: number[];
+  cloud: Array<number | null>;
+  rain: number[];
+  wet: number[];
+  u: Array<number | null>;
+  v: Array<number | null>;
+  speed: Array<number | null>;
+  gust: Array<number | null>;
+}
+const seriesOf = new WeakMap<WeatherMinuteFile, Series>();
+
+/** Per-minute series, smoothed where the source steps: the airport's sky words (every five minutes) over a quarter of
+ *  an hour, the wind (a two-minute mean, noisy minute to minute) over five minutes, the rain over seven. */
+const series = (file: WeatherMinuteFile): Series => {
+  const cached = seriesOf.get(file);
+  if (cached) return cached;
+  const m = file.minutes;
+  const n = m.length;
+  const rawCloud = m.map((row) => (finite(row.cloudPct) ? row.cloudPct / 100 : finite(row.skyK) ? cloudOfK(row.skyK) : null));
+  const rate = m.map((_, i) => {
+    let sum = 0;
+    let count = 0;
+    for (let j = i - 7; j <= i + 7; j += 1) {
+      const p = m[j]?.precipMm;
+      if (finite(p)) {
+        sum += p;
+        count += 1;
+      }
+    }
+    return count ? (sum / count) * 60 : null;
+  });
+  const rawRain = m.map((row, i) => rainOf(rate[i], row.rainCode));
+  const mean = (values: Array<number | null>, i: number, half: number) => {
+    let sum = 0;
+    let count = 0;
+    for (let j = i - half; j <= i + half; j += 1) {
+      const v = values[j];
+      if (finite(v)) {
+        sum += v;
+        count += 1;
+      }
+    }
+    return count ? sum / count : null;
+  };
+  const cloud = rawCloud.map((_, i) => mean(rawCloud, i, 7));
+  const rain = rawRain.map((_, i) => mean(rawRain, i, 3) ?? 0);
+  const ux = m.map((row) => (finite(row.windKph) && finite(row.windDirDeg) ? row.windKph * Math.sin((row.windDirDeg * Math.PI) / 180) : null));
+  const vx = m.map((row) => (finite(row.windKph) && finite(row.windDirDeg) ? row.windKph * Math.cos((row.windDirDeg * Math.PI) / 180) : null));
+  const u = ux.map((_, i) => mean(ux, i, 2));
+  const v = vx.map((_, i) => mean(vx, i, 2));
+  const rawSpeed = m.map((row) => row.windKph);
+  const speed = rawSpeed.map((_, i) => mean(rawSpeed, i, 2));
+  const gust = m.map((_, i) => {
+    let g: number | null = null;
+    for (let j = i - 2; j <= i + 2; j += 1) {
+      const x = m[j]?.gustKph;
+      if (finite(x)) g = g === null ? x : Math.max(g, x);
+    }
+    return g;
+  });
+  // the track wets as rain falls and dries after (a half-life of about 25 minutes); never on a race called dry
+  const wet: number[] = [];
+  let w = 0;
+  for (let i = 0; i < n; i += 1) {
+    w = file.wetDry.call === 'dry' ? 0 : clamp(w * 0.973 + rawRain[i] * 0.12, 0, 1);
+    wet.push(w);
+  }
+  const out = { ms: m.map((row) => Date.parse(row.t)), cloud, rain, wet, u, v, speed, gust };
+  seriesOf.set(file, out);
+  return out;
+};
+
+export interface MinuteAt {
+  /** The moment read (UTC ms) and the minute it falls in. */
+  atMs: number;
+  t: string;
+  inSession: boolean;
+  airC: number | null;
+  airSrc: string | null;
+  trackC: number | null;
+  trackSrc: string | null;
+  windKph: number | null;
+  windFromDeg: number | null;
+  gustKph: number | null;
+  windSrc: string | null;
+  /** Precipitation over the quarter hour round the moment, as mm/h. */
+  rainMmH: number | null;
+  precipSrc: string | null;
+  /** 0 clear .. 1 overcast, for the light; and the sky in words' categories. */
+  cloud: number | null;
+  sky: 'clear' | 'partly' | 'overcast' | null;
+  skySrc: string | null;
+  skyCover: string | null;
+  rainIntensity: number;
+  wetness: number;
+  /** The airports behind this moment's values, where they fell to the second one. */
+  airStation: string | null;
+  windStation: string | null;
+  skyStation: string | null;
+}
+
+/** The weather at a moment of the file's span, eased between minutes; null outside the span. */
+export const minuteAt = (file: WeatherMinuteFile, atMs: number): MinuteAt | null => {
+  const s = series(file);
+  const n = s.ms.length;
+  if (!n || atMs < s.ms[0] || atMs > s.ms[n - 1] + 60000) return null;
+  // values stand at the middle of their minute; between two middles they ease from one to the next
+  const pos = clamp((atMs - s.ms[0]) / 60000 - 0.5, 0, n - 1);
+  const i = Math.floor(pos);
+  const j = Math.min(n - 1, i + 1);
+  const f = smooth(pos - i);
+  const lerp = (a: number | null, b: number | null) => (finite(a) && finite(b) ? a + (b - a) * f : finite(a) ? a : finite(b) ? b : null);
+  const row = file.minutes[Math.round(pos)];
+  const near = file.minutes[Math.min(n - 1, Math.floor((atMs - s.ms[0]) / 60000))];
+  const u = lerp(s.u[i], s.u[j]);
+  const v = lerp(s.v[i], s.v[j]);
+  const speed = lerp(s.speed[i], s.speed[j]);
+  const cloud = lerp(s.cloud[i], s.cloud[j]);
+  const rate = (() => {
+    let sum = 0;
+    let count = 0;
+    for (let k = Math.round(pos) - 7; k <= Math.round(pos) + 7; k += 1) {
+      const p = file.minutes[k]?.precipMm;
+      if (finite(p)) {
+        sum += p;
+        count += 1;
+      }
+    }
+    return count ? (sum / count) * 60 : null;
+  })();
+  return {
+    atMs,
+    t: near.t,
+    inSession: near.inSession,
+    airC: lerp(file.minutes[i].airC, file.minutes[j].airC),
+    airSrc: row.airSrc,
+    trackC: lerp(file.minutes[i].trackC, file.minutes[j].trackC),
+    trackSrc: row.trackSrc,
+    windKph: speed,
+    windFromDeg: u !== null && v !== null && Math.hypot(u, v) > 0.05 ? (Math.atan2(u, v) * 180) / Math.PI + (Math.atan2(u, v) < 0 ? 360 : 0) : null,
+    gustKph: lerp(s.gust[i], s.gust[j]),
+    windSrc: row.windSrc,
+    rainMmH: rate,
+    precipSrc: row.precipSrc,
+    cloud,
+    sky: cloud === null ? null : cloud >= 0.8 ? 'overcast' : cloud >= 0.3 ? 'partly' : 'clear',
+    skySrc: row.skySrc,
+    skyCover: row.skyCover ?? null,
+    rainIntensity: lerp(s.rain[i], s.rain[j]) ?? 0,
+    wetness: lerp(s.wet[i], s.wet[j]) ?? 0,
+    airStation: row.airStation ?? null,
+    windStation: row.windStation ?? null,
+    skyStation: row.skyStation ?? null
+  };
+};

@@ -38,11 +38,15 @@ export const WeatherRain = ({
   driftRef.current = drift;
   const clipRef = useRef(clip);
   clipRef.current = clip;
+  // read every frame, so a replay's rain can thicken and thin with its clock without the streaks starting over
+  const intensityRef = useRef(intensity);
+  intensityRef.current = intensity;
+  const raining = intensity > 0;
 
   useEffect(() => {
     const canvas = ref.current;
     const g = canvas?.getContext('2d');
-    if (!canvas || !g || intensity <= 0) return undefined;
+    if (!canvas || !g || !raining) return undefined;
     let W = 0;
     let H = 0;
     let dpr = 1;
@@ -83,14 +87,19 @@ export const WeatherRain = ({
       }
       return true;
     };
-    const seed = (fromTop: boolean): Drop => ({
+    const seed = (fromTop: boolean): Drop => {
+      const intensity = intensityRef.current;
+      return {
       x: Math.random() * (W + 120) - 60,
       y: fromTop ? -Math.random() * 40 : Math.random() * H,
       len: (7 + Math.random() * (6 + 9 * intensity)) * scale,
       speed: (0.55 + Math.random() * 0.35 + intensity * 0.55) * Math.max(0.6, scale),
       // a small still's streaks are fewer pixels: darker, so they still read as rain
       alpha: (0.13 + Math.random() * 0.1 + intensity * 0.12) * (scale < 1 ? 1 + (1 - scale) * 1.6 : 1)
-    });
+      };
+    };
+    const countFor = () =>
+      Math.min(900, Math.round(((W * H) / (1600 * scale * scale)) * (0.25 + intensityRef.current * 0.75) * density * (clipRef.current ? 1.7 : 1)));
     const size = () => {
       dpr = Math.min(2, window.devicePixelRatio || 1);
       W = canvas.clientWidth;
@@ -99,8 +108,7 @@ export const WeatherRain = ({
       canvas.height = Math.max(1, Math.round(H * dpr));
       // clipped to the model, the streaks that would have fallen on the paper are gone: more of them, so the rain over
       // the model reads as it did
-      const count = Math.round(((W * H) / (1600 * scale * scale)) * (0.25 + intensity * 0.75) * density * (clipRef.current ? 1.7 : 1));
-      drops = Array.from({ length: Math.min(900, count) }, () => seed(false));
+      drops = Array.from({ length: countFor() }, () => seed(false));
     };
     const draw = () => {
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -134,6 +142,10 @@ export const WeatherRain = ({
         drop.x += drop.speed * dt * d;
         if (drop.y - drop.len > H || drop.x < -80 || drop.x > W + 80) drops[i] = seed(true);
       }
+      // the rain thickening or thinning: a few streaks more or fewer each frame, never all at once
+      const want = countFor();
+      if (drops.length < want) for (let k = 0; k < Math.min(6, want - drops.length); k += 1) drops.push(seed(true));
+      else if (drops.length > want) drops.length = Math.max(want, drops.length - 6);
       draw();
       raf = requestAnimationFrame(step);
     };
@@ -169,8 +181,8 @@ export const WeatherRain = ({
       seen.disconnect();
       document.removeEventListener('visibilitychange', vis);
     };
-  }, [intensity, reduced, scale, density]);
+  }, [raining, reduced, scale, density]);
 
-  if (intensity <= 0) return null;
+  if (!raining) return null;
   return <canvas ref={ref} className={className} aria-hidden />;
 };

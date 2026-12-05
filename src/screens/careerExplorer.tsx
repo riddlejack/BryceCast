@@ -28,7 +28,7 @@ export interface CareerRow {
   status: string;
   /** The race's own day (raceDate), not the meeting's first day. */
   date: string;
-  /** careerLab.raceWeather: the official series report, else an observed call, else the reanalysis. */
+  /** careerLab.raceWeather: the official series report, else measured at the airport (INDY NXT), else an observed call, else the model. */
   wetDry: string | null;
   wetDrySource: string | null;
 }
@@ -590,7 +590,7 @@ export const CareerExplorer = () => {
             {
               label: 'Career result conversion table',
               path: 'analysis/career-parity/output/tables/career_result_conversion.csv',
-              note: 'Official/source-backed results across all series. Start-position views exclude races without a sourced grid position; condition lanes use each race’s wet/dry call: the series’ own report, else NOAA stations and race reports, else the ECMWF IFS model via Open-Meteo (labelled modeled).'
+              note: 'Official/source-backed results across all series. Start-position views exclude races without a sourced grid position; condition lanes use each race’s wet/dry call: the series’ own report; for INDY NXT, rain measured at the nearest airport; else NOAA stations and race reports, else the ECMWF IFS model via Open-Meteo (labeled modeled).'
             }
           ]}
           caveats={uiDataPackage.screens.careerLab.caveats}
@@ -1477,7 +1477,7 @@ export const RainDays = () => {
             {
               label: 'Per-session condition reports',
               path: 'analysis/context-event-narrative-layer/output/weather_condition_context.csv',
-              note: `Each race's wet/dry call: the series' own report, else NOAA stations and race reports, else the ECMWF IFS model via Open-Meteo (labelled modeled). ${reported.length} of ${rows.length} career races carry a sourced report; the rest stay out of both lanes.`
+              note: `Each race's wet/dry call: the series' own report; for INDY NXT, rain measured at the nearest airport over the race window; else NOAA stations and race reports, else the ECMWF IFS model via Open-Meteo (labeled modeled). ${reported.length} of ${rows.length} career races carry a sourced report; the rest stay out of both lanes.`
             }
           ]}
           caveats={uiDataPackage.screens.careerLab.caveats}

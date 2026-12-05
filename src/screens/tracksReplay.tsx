@@ -1,17 +1,61 @@
 import { useState } from 'react';
 import { Link } from '../app/router';
-import { ordinal } from '../app/format';
+import { formatWind, ordinal, windCardinal } from '../app/format';
 import type { LiveReadiness, ReplaySourceGap } from '../app/useReadiness';
 import type { ReplaySession } from '../app/useReplaySession';
 import type { LiveSessionHistory } from '../data/liveHistoryModel';
 import { replayDeepLinkQuery } from '../data/liveRaceShellModel';
 import { uiDataPackage } from '../data/uiDataPackage';
-import { TrackWeatherProvider } from '../three/weather/sceneWeather';
+import { groupedSources, sourceWords } from '../data/weatherMinute';
+import { TrackWeatherProvider, clockOf, useReplayMinuteWeather, type SceneWeather } from '../three/weather/sceneWeather';
 import { ReplayBar, replayDeskPhaseOf, useReplayStage } from './LiveScreen';
 import { TrackPanel } from './liveParts';
 import { RaceBar } from './liveRaceBar';
 import { ReplayGapSkippedNote, ReplaySourceGapNotice } from './replaySourceGap';
 import './live.css';
+
+const f = (c: number | null) => (c === null ? null : `${Math.round((c * 9) / 5 + 32)}°F`);
+
+/** INDY NXT: the weather at the replay's clock, minute by minute, each reading with its source. */
+const ReplayWeatherReadout = ({ weather }: { weather: SceneWeather }) => {
+  const at = weather.at;
+  const m = weather.minute;
+  if (!at || !m) return null;
+  const mph = at.windKph === null ? null : Math.round(at.windKph / 1.609344);
+  const gust = at.gustKph === null ? null : Math.round(at.gustKph / 1.609344);
+  const wind = mph === null ? null : mph <= 0 ? 'calm' : `${formatWind(mph, windCardinal(at.windFromDeg))}${gust !== null && gust > mph + 4 ? `, gusts ${gust}` : ''}`;
+  const rain =
+    at.rainMmH !== null && at.rainMmH >= 0.1
+      ? `rain, ${at.rainMmH.toFixed(1)} mm an hour`
+      : at.rainIntensity > 0.03
+        ? 'light rain'
+        : weather.wetness !== undefined && weather.wetness > 0.1
+          ? 'no rain, track wet'
+          : 'no rain';
+  const sky = { clear: 'clear', partly: 'partly cloudy', overcast: 'overcast' }[at.sky ?? 'partly'];
+  // the sources, grouped: "Track and air measured at the track; wind, rain and sky measured at Indianapolis
+  // International, 14 km away."
+  const sources = groupedSources([
+    ['track', sourceWords(at.trackSrc, m.stations)],
+    ['air', sourceWords(at.airSrc, m.stations, at.airStation)],
+    ['wind', sourceWords(at.windSrc, m.stations, at.windStation)],
+    ['rain', sourceWords(at.precipSrc, m.stations)],
+    ['sky', sourceWords(at.skySrc, m.stations, at.skyStation)]
+  ]);
+  return (
+    <div className="tracks-replay__weather" data-tracks-replay-weather>
+      <p className="tracks-replay__weather-now tnum">
+        <span className="tracks-replay__weather-clock">{clockOf(at.atMs, m.timezone)}</span>
+        {at.trackC !== null ? <span>Track {f(at.trackC)}</span> : null}
+        {at.airC !== null ? <span>Air {f(at.airC)}</span> : null}
+        {wind ? <span>Wind {wind}</span> : null}
+        <span>{rain[0].toUpperCase() + rain.slice(1)}</span>
+        <span>{sky[0].toUpperCase() + sky.slice(1)}</span>
+      </p>
+      <p className="tracks-replay__weather-src">{sources}</p>
+    </div>
+  );
+};
 
 /**
  * The replay on the Tracks page (round 8): the same race as /live — the same
@@ -39,6 +83,8 @@ const TracksReplay = ({
   const { framed, phase } = replayDeskPhaseOf(payload, sourceGap);
   const stage = useReplayStage({ payload: framed, phase, history, sessionKind: 'race', replay });
   const [hoverCar, setHoverCar] = useState<string | null>(null);
+  // INDY NXT: the sky, rain, wet and wind on the track follow the replay's clock, minute by minute
+  const minuteWeather = useReplayMinuteWeather(sessionId, stage.virtualNow, replay.greenFlagAt);
 
   // His place, beside the flag and lap: the grid slot on the formation lap,
   // then the running position. A fixed width, so a change never moves the bar.
@@ -79,8 +125,10 @@ const TracksReplay = ({
           <RaceBar replay={replay} axis={stage.axis} timeline={replay.timeline} virtualNow={stage.virtualNow} now={stage.now} place={stage.place} onSeek={stage.seek} />
         ) : null}
       </div>
-      {/* The race hour's weather on the replay's track (the race being replayed). */}
-      <TrackWeatherProvider sessionId={sessionId}>
+      {minuteWeather ? <ReplayWeatherReadout weather={minuteWeather} /> : null}
+      {/* The race's weather on the replay's track: at the replay's clock where the race has minute weather, else the
+          race's own (the hourly model's average for every series but INDY NXT). */}
+      <TrackWeatherProvider sessionId={sessionId} weather={minuteWeather ?? undefined}>
         <TrackPanel
           identity={stage.identity}
           replay={replay}

@@ -189,9 +189,14 @@ export const TrackModel3D = ({
 
   /* The race hour's weather on the model: its light, wet asphalt, the trees
    * in the wind, and the wind's marker in the world. */
+  // a replay's minute weather (weather.live) moves in place from one moment to the next; anything else is set afresh
+  const shownWeather = useRef<SceneWeather | null>(null);
   useEffect(() => {
     if (status !== 'ready') return;
-    sceneRef.current?.setWeather(weather, { take, reduced, sun: sunTake() });
+    const before = shownWeather.current;
+    if (weather?.live && before?.live && before.sessionId === weather.sessionId) sceneRef.current?.updateWeather(weather, { take, reduced, sun: sunTake() });
+    else sceneRef.current?.setWeather(weather, { take, reduced, sun: sunTake() });
+    shownWeather.current = weather;
   }, [weather, take, reduced, status]);
   const markerSig = JSON.stringify(markers ?? []);
   useEffect(() => {

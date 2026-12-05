@@ -20,7 +20,8 @@ import {
   type SectionObservationSet
 } from '../data/sectionObservations';
 import { TrackModelSlot } from '../three/TrackModelSlot';
-import { TrackWeatherProvider, sceneWeatherFor } from '../three/weather/sceneWeather';
+import { TrackWeatherProvider, clockOf, sceneWeatherFor, useWeatherMinuteFile } from '../three/weather/sceneWeather';
+import { groupedSources, summarySourceWords, type WeatherMinuteFile } from '../data/weatherMinute';
 import { wetDryCall } from '../app/wetDry';
 import type { TrackModelSection } from '../three/TrackModel3D';
 import { loadSectionLaps, sectionLapVisitsFor, type SectionLapsPack } from '../data/sectionLaps';
@@ -44,7 +45,7 @@ import { displayRaceLabel, loadDebriefBySessionId, roundIndexOf, type ArchiveEnt
 import { loadRaceStory, type RaceStoryPack, type RaceStoryLapDriver } from '../data/raceStory';
 import { getVenueBySessionId, pastVisits } from '../data/venueDossier';
 import { FactDelta } from '../app/weatherGlyphs';
-import type { UiRaceWeather, UiVenueDossierVenue, UiVenueDossierVisit } from '../data/uiDataPackage';
+import type { UiRaceWeather, UiRaceWeatherMinute, UiVenueDossierVenue, UiVenueDossierVisit, UiWeatherMinuteSnapshot } from '../data/uiDataPackage';
 import { windCardinal } from '../app/format';
 import {
   isBryceCastCaptureTier,
@@ -620,6 +621,110 @@ const DayTile = ({ label, value, note }: { label: string; value: ReactNode; note
   </div>
 );
 
+/* ---------- INDY NXT: the race's weather minute by minute ---------- */
+
+const degF = (c: number | null | undefined) => (typeof c === 'number' && Number.isFinite(c) ? Math.round((c * 9) / 5 + 32) : null);
+const mphOf = (kph: number | null | undefined) => (typeof kph === 'number' && Number.isFinite(kph) ? Math.round(kph / 1.609344) : null);
+const SKY_WORDS: Record<string, string> = { clear: 'Clear', partly: 'Partly cloudy', overcast: 'Overcast', rain: 'Rain', storm: 'Thunderstorm' };
+
+/** The quiet strip across the race window: track temperature (dark) and air (light) minute by minute, green flag to
+ *  checkered flag, with a tick under each minute it rained. Loads the race's minute file. */
+const MinuteStrip = ({ file, minute }: { file: WeatherMinuteFile | null; minute: UiRaceWeatherMinute }) => {
+  const [ref, width] = useMeasuredWidth<HTMLDivElement>();
+  const rows = file ? file.minutes.filter((m) => m.inSession) : [];
+  const W = Math.max(200, width || 0);
+  const H = 56;
+  const label = `Track and air temperature minute by minute from the green flag at ${clockOf(Date.parse(minute.window.start), minute.timezone)} to the checkered flag`;
+  const has = (key: 'trackC' | 'airC') => rows.some((m) => typeof m[key] === 'number');
+  // one element throughout, so its measured width holds while the file loads
+  if (!file || rows.length < 2 || (!has('trackC') && !has('airC'))) {
+    return (
+      <div ref={ref} className="minute-wx__strip" data-minute-strip="loading">
+        <div style={{ height: H + 20 }} aria-hidden />
+      </div>
+    );
+  }
+  const x = (i: number) => (i / (rows.length - 1)) * (W - 2) + 1;
+  // each line on its own band and scale (at least 2 °C tall, so a sensor's tenth never reads as a swing)
+  const line = (key: 'trackC' | 'airC', y0: number, y1: number) => {
+    const values = rows.map((m) => m[key]).filter((v): v is number => typeof v === 'number');
+    if (!values.length) return '';
+    const mid = (Math.min(...values) + Math.max(...values)) / 2;
+    const span = Math.max(2, Math.max(...values) - Math.min(...values));
+    const y = (c: number) => y1 - ((c - (mid - span / 2)) / span) * (y1 - y0);
+    return rows
+      .map((m, i) => (typeof m[key] === 'number' ? `${i === 0 || typeof rows[i - 1][key] !== 'number' ? 'M' : 'L'}${x(i).toFixed(1)},${y(m[key] as number).toFixed(1)}` : ''))
+      .join('');
+  };
+  const rainy = rows.map((m) => (m.precipMm ?? 0) > 0 || Boolean(m.rainCode && /(RA|SN|UP|PL|GR|GS)/.test(m.rainCode)));
+  const step = (W - 2) / (rows.length - 1);
+  // the rainy minutes as runs [first, last], one band each
+  const runs: Array<[number, number]> = [];
+  rainy.forEach((wet, i) => {
+    if (!wet) return;
+    const last = runs.at(-1);
+    if (last && last[1] === i - 1) last[1] = i;
+    else runs.push([i, i]);
+  });
+  return (
+    <div ref={ref} className="minute-wx__strip" data-minute-strip>
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label}>
+        <path d={line('trackC', 3, 22)} fill="none" stroke="var(--ink-secondary)" strokeWidth={1.5} />
+        <path d={line('airC', 28, 46)} fill="none" stroke="var(--ink-muted)" strokeWidth={1.25} strokeOpacity={0.75} />
+        {runs.map(([a, b]) => (
+          <rect key={a} x={Math.max(0, x(a) - step / 2)} y={H - 5} width={Math.min(W, x(b) + step / 2) - Math.max(0, x(a) - step / 2)} height={4} fill="var(--seq-550)" fillOpacity={0.55} />
+        ))}
+      </svg>
+      <div className="minute-wx__axis caption">
+        <span>{clockOf(Date.parse(minute.window.start), minute.timezone)}</span>
+        <span>
+          <span className="minute-wx__key minute-wx__key--track" /> track <span className="minute-wx__key minute-wx__key--air" /> air
+          {rainy.some(Boolean) ? (
+            <>
+              {' '}
+              <span className="minute-wx__key minute-wx__key--rain" /> rain, {rainy.filter(Boolean).length} minutes
+            </>
+          ) : null}
+        </span>
+        <span>{clockOf(Date.parse(minute.window.end) - 60000, minute.timezone)}</span>
+      </div>
+    </div>
+  );
+};
+
+/** One end of the race: track, air, wind, rain and sky at the green flag or the checkered flag. */
+const MinuteEnd = ({ label, snap, timezone }: { label: string; snap: UiWeatherMinuteSnapshot | null; timezone: string }) => {
+  if (!snap) return null;
+  const mph = mphOf(snap.windKph);
+  const gust = mphOf(snap.gustKph);
+  const cells = [
+    degF(snap.trackC) !== null ? `track ${degF(snap.trackC)}°F` : null,
+    degF(snap.airC) !== null ? `air ${degF(snap.airC)}°F` : null,
+    mph !== null ? (mph <= 0 ? 'calm' : `wind ${formatWind(mph, windCardinal(snap.windDirDeg))}${gust !== null && gust > mph + 4 ? `, gusts ${gust}` : ''}`) : null,
+    snap.rainMmH !== null && snap.rainMmH >= 0.1 ? `rain ${snap.rainMmH.toFixed(1)} mm an hour` : 'no rain',
+    snap.sky ? (SKY_WORDS[snap.sky] ?? snap.sky).toLowerCase() : null
+  ].filter(Boolean);
+  return (
+    <p className="minute-wx__end tnum">
+      <span className="minute-wx__end-label">
+        {label} {clockOf(Date.parse(snap.t), timezone)}
+      </span>
+      {cells.join(' · ')}
+    </p>
+  );
+};
+
+/** The sources of the race's figures, grouped: "Track and air measured at the track; wind, rain and sky measured at
+ *  Indianapolis International, 14 km away." A minority source names its minutes. */
+const minuteSources = (m: UiRaceWeatherMinute): string =>
+  groupedSources([
+    ['track', summarySourceWords(m.track.src, m)],
+    ['air', summarySourceWords(m.air.src, m)],
+    ['wind', summarySourceWords(m.wind.src, m)],
+    ['rain', summarySourceWords(m.precip.src, m)],
+    ['sky', summarySourceWords(m.sky.src, m)]
+  ]);
+
 /** Year-over-year conditions line: this visit against Bryce's previous race at
  *  the same venue, in the dossier's per-value glyph grammar (neutral-ink ▲▽
  *  deltas). It sits under the day's tiles, so a reading the tile above already
@@ -735,6 +840,10 @@ const TheDay = ({ story, pack, venue, visit }: { story: RaceStoryPack; pack: Arc
   const rw: UiRaceWeather | null = raceWeather[story.sessionId] ?? null;
   const scene = rw ? sceneWeatherFor(story.sessionId) : null;
   const call = rw ? wetDryCall(rw) : null;
+  /* INDY NXT: the race window minute by minute (measured at the track or the nearest airport where it was); its
+     minute file loads for the strip. Every other series: the hourly model's average over the race. */
+  const minute = rw?.grain === 'minute' ? rw.minute ?? null : null;
+  const { file: minuteFile } = useWeatherMinuteFile(minute ? story.sessionId : null);
   const weather = rw
     ? {
         ambientTempC: rw.tempC,
@@ -744,7 +853,9 @@ const TheDay = ({ story, pack, venue, visit }: { story: RaceStoryPack; pack: Arc
         precipitationMm: rw.rainMm,
         conditionRaw: scene ? (scene.skyWords ?? { clear: 'clear', partly: 'partly cloudy', overcast: 'overcast', rain: 'rain', storm: 'thunderstorm' }[scene.sky]) : null,
         source: rw.source.name,
-        caveat: `Modeled ambient weather over the race window (${rw.window.start.slice(11)} to ${rw.window.end.slice(11)} local), not track temperature.${call && call.tier !== 'modelled' ? ` Wet or dry: ${call.tierWords}.${rw.observed?.summary ? ` ${rw.observed.summary}` : ''}` : ''}`
+        caveat: minute
+          ? `Minute by minute over the race window (${rw.window.start.slice(11)} to ${rw.window.end.slice(11)} local). ${minuteSources(minute)}${call ? ` Wet or dry: ${call.words} (${call.tierWords}).` : ''}`
+          : `Hourly model average over the race window (${rw.window.start.slice(11)} to ${rw.window.end.slice(11)} local), not track temperature.${call && call.tier !== 'modelled' ? ` Wet or dry: ${call.tierWords}.${rw.observed?.summary ? ` ${rw.observed.summary}` : ''}` : ''}`
       }
     : story.weather;
   const context = pack.raceContext;
@@ -792,11 +903,17 @@ const TheDay = ({ story, pack, venue, visit }: { story: RaceStoryPack; pack: Arc
         <SourcePill
           title="Race-day conditions and character"
           entries={[
-            {
-              label: rw ? 'Race weather · over the race' : 'Race weather · race hour',
-              path: rw ? 'data/career/reports/career-race-weather-report.json' : 'data/career/career.dataset.json',
-              note: weather?.source ?? 'Modeled weather (ECMWF IFS via Open-Meteo).'
-            },
+            minute
+              ? {
+                  label: 'Race weather · minute by minute',
+                  path: `public/${minute.file}`,
+                  note: `${minuteSources(minute)} Trackside: the INDYCAR timing feed's sensors (RaceTools replay files). Airport: NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet. Modeled: NOAA HRRR via Open-Meteo, and BryceCast's track-surface model.`
+                }
+              : {
+                  label: rw ? 'Race weather · hourly model average' : 'Race weather · race hour',
+                  path: rw ? 'data/career/reports/career-race-weather-report.json' : 'data/career/career.dataset.json',
+                  note: weather?.source ?? 'Modeled weather (ECMWF IFS via Open-Meteo).'
+                },
             {
               label: 'Leader and incident context',
               path: 'analysis/indy-nxt-discovery/output/deep_dive/tables/leader_lap_context.csv',
@@ -837,24 +954,47 @@ const TheDay = ({ story, pack, venue, visit }: { story: RaceStoryPack; pack: Arc
         {cautions && cautions.count > 0 ? (
           <DayTile label="Full-course cautions" value={cautions.count} note={cautionTileNote} />
         ) : null}
+        {minute && degF(rw?.trackC) !== null ? (
+          <DayTile
+            label="Track temperature"
+            value={`${degF(rw?.trackC)}°F`}
+            note={`${degF(minute.track.minC)}–${degF(minute.track.maxC)}°F over the race${minute.track.basis === 'modeled' ? ', modeled' : ''}`}
+          />
+        ) : null}
         {tempF !== null ? (
           <DayTile
             label="Air temperature"
             value={`${tempF}°F`}
-            note={weather?.humidityPct != null ? `${Math.round(weather.humidityPct)}% humidity` : rw ? 'over the race' : 'race-hour reading'}
+            note={
+              minute
+                ? `${degF(minute.air.minC)}–${degF(minute.air.maxC)}°F over the race`
+                : weather?.humidityPct != null
+                  ? `${Math.round(weather.humidityPct)}% humidity`
+                  : rw
+                    ? 'hourly model average'
+                    : 'race-hour reading'
+            }
           />
         ) : null}
         {windMph !== null ? (
           <DayTile
             label="Wind"
-            value={formatWind(windMph, null)}
-            note={windMph <= 0 ? 'still air' : gustMph !== null && gustMph > windMph + 4 ? `gusts to ${gustMph}` : 'steady all race'}
+            value={minute ? formatWind(windMph, windCardinal(rw?.windFromDeg ?? null)) : formatWind(windMph, null)}
+            note={
+              windMph <= 0
+                ? 'still air'
+                : minute
+                  ? `${mphOf(minute.wind.minKph)}–${mphOf(minute.wind.maxKph)} mph${gustMph !== null && gustMph > windMph + 4 ? `, gusts to ${gustMph}` : ''}`
+                  : gustMph !== null && gustMph > windMph + 4
+                    ? `gusts to ${gustMph}`
+                    : 'steady all race'
+            }
           />
         ) : null}
         {rw ? (
           // a report or the stations that call the race dry outrank the model's trace of rain: the sky, not a rain total
           rainMm !== null && rainMm > 0 && (!call || call.rainMayFall) ? (
-            <DayTile label="Rain over the race, modeled" value={`${formatNumber(rainMm)} mm`} note={call ? `${call.words} (${call.tierWords})` : sky} />
+            <DayTile label={minute ? 'Rain over the race' : 'Rain over the race, modeled'} value={`${formatNumber(rainMm)} mm`} note={call ? `${call.words} (${call.tierWords})` : sky} />
           ) : sky ? (
             <DayTile label="Sky" value={sky} note={call ? `${call.words} (${call.tierWords})` : 'over the race'} />
           ) : null
@@ -864,6 +1004,14 @@ const TheDay = ({ story, pack, venue, visit }: { story: RaceStoryPack; pack: Arc
           <DayTile label="Sky" value={sky} note="during the race hour" />
         ) : null}
       </div>
+      {minute ? (
+        <div className="minute-wx" data-minute-weather>
+          <MinuteEnd label="Green flag" snap={minute.start} timezone={minute.timezone} />
+          <MinuteEnd label="Checkered" snap={minute.end} timezone={minute.timezone} />
+          <MinuteStrip file={minuteFile} minute={minute} />
+          <p className="minute-wx__src">{minuteSources(minute)}</p>
+        </div>
+      ) : null}
       {venue && venue.visits.length >= 2 && visit && (!rw || (visit.deltaVsPrior?.priorSessionId && raceWeather[visit.deltaVsPrior.priorSessionId])) ? (
         <YoYConditionsStrip
           venue={venue}
@@ -1930,7 +2078,7 @@ export const RaceDetailScreen = ({ sessionId }: { sessionId: string }) => {
         if (hasOwnCapture) parts.push('our Race Control timing capture');
         if (hasRaceTools) parts.push('the RaceTools race-weekend capture');
         if (hasTiming71) parts.push('Timing71 normalised timing');
-        if (story?.weather) parts.push('modeled weather (the ECMWF IFS model via Open-Meteo)');
+        if (story?.weather) parts.push(uiDataPackage.screens.careerLab.raceWeather?.[story.sessionId]?.grain === 'minute' ? 'weather minute by minute (the track’s sensors, the nearest airport, and NOAA HRRR where neither measured)' : 'modeled weather (the ECMWF IFS model via Open-Meteo, an hourly average)');
         const sources =
           parts.length === 1
             ? parts[0]

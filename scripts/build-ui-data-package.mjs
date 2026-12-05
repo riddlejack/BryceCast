@@ -3942,15 +3942,13 @@ const buildPackage = () => {
           windFromDeg: numberOrNull(row.windFromDeg),
           tempC: numberOrNull(row.tempC),
           source: row.source,
-          /* INDY NXT: minute by minute (the minute file's summary; the replay loads the file); else the hourly model. */
-          grain: row.grain ?? 'hourly',
-          trackC: numberOrNull(row.trackC),
-          minute: row.minute ?? null,
-          hourly: row.hourly ?? null,
+          /* INDY NXT: minute by minute (the minute file's summary; the replay loads the file); else the hourly model,
+           * which carries no grain fields (they would only add nulls to every page's package). */
+          ...(row.grain === 'minute' ? { grain: 'minute', trackC: numberOrNull(row.trackC), minute: row.minute ?? null, hourly: row.hourly ?? null } : {}),
           /* The official condition words, where the series reported them. */
           seriesReport: row.seriesReport ? { conditionRaw: row.seriesReport.conditionRaw ?? null, source: row.seriesReport.source ?? null, url: row.seriesReport.url ?? null } : null,
           /* Station and race-report evidence behind an observed call. */
-          observed: row.observed ? { summary: row.observed.summary, evidence: row.observed.evidence ?? [] } : null,
+          observed: row.observed ? { summary: row.observed.summary, ...(row.observed.call ? { call: row.observed.call } : {}), evidence: row.observed.evidence ?? [] } : null,
           modelWetDry: row.modelWetDry ?? null
         }])),
         raceWeatherSummary: {

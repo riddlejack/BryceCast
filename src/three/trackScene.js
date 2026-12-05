@@ -20,6 +20,7 @@
 //   onHover({ key, x, y, pinned } | null)   key null: a stretch no section covers; x, y CSS px inside the canvas
 //   onView({ home: boolean })               after every camera change
 //   scene.setWeather(weather | null, { take, reduced })   the race hour's weather on the model (weather/weatherScene.js)
+//   scene.updateWeather(weather, { take, reduced })       the same race's weather a moment later, moved in place
 //   scene.windScreen()                      the downwind direction on screen now, [dx, dy] unit, or null
 import { THREE, hex } from './rig/lib/rig.js';
 import { KIT, createStage } from './rig/shots/brycecast-film/kit.js';
@@ -580,6 +581,8 @@ export async function createTrackScene({ canvas, data, coarse = false, onHover =
   return {
     setSections, setActive, resetView, zoomBy, resize, dispose, naturalAspect, projectT, trackHalfWidth: model.half, setMarkers,
     setWeather(w, opts) { wx.set(w, opts); recolour(); invalidate(); kick(); },
+    // the same race's weather a moment later (the replay's minute weather): moved in place, nothing rebuilt
+    updateWeather(w, opts) { wx.update(w, opts); recolour(); invalidate(); kick(); },
     windScreen: () => wx.windScreen(),
     weatherInfo: () => wx.info(),
     stats: () => ({ frames, lastMs, times: times.slice(), pose: { ...pose }, home: { ...home }, atHome }),

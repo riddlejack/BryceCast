@@ -3,8 +3,10 @@
  * precedence and records which source made the call (`wetDrySource`):
  *
  *   1. series_report   the series' own condition line on the official classification ("Wet", "Damp", "Drying")
- *   2. observed        weather stations near the track (NOAA GHCNh) and race reports, over the race window
- *   3. reanalysis      the Open-Meteo / ECMWF IFS model's rain over the race window (wet at 0.5 mm or more)
+ *   2. measured        INDY NXT: the nearest airport's precipitation, minute by minute over the race window (NOAA
+ *                      ASOS one-minute data and reports); hrrr where it has none (NOAA HRRR, modeled)
+ *   3. observed        weather stations near the track (NOAA GHCNh) and race reports, over the race window
+ *   4. reanalysis      the Open-Meteo / ECMWF IFS model's rain over the race window (wet at 0.5 mm or more)
  *
  * This file only reads that call and puts it in words, naming its tier, so no page treats an observed call as a
  * modelled one. A call from 1 or 2 also decides whether rain falls in a picture: an observed or reported dry race
@@ -12,14 +14,15 @@
 
 import { uiDataPackage, type UiRaceWeather } from '../data/uiDataPackage';
 
-export type WetTier = 'series' | 'observed' | 'modelled';
+export type WetTier = 'series' | 'measured' | 'observed' | 'modelled';
 
 export interface WetDryCall {
   state: 'wet' | 'mixed' | 'dry';
   tier: WetTier;
   /** The track in the source's own terms: "wet track", "damp track", "wet, drying track", "dry at the start, then rain". */
   words: string;
-  /** Who made the call, for a caption's brackets: "series report", "observed, NOAA", "race report", "modeled, Open-Meteo". */
+  /** Who made the call, for a caption's brackets: "series report", "measured at Indianapolis International, 14 km away",
+   *  "observed, NOAA", "race report", "modeled, Open-Meteo", "modeled, NOAA HRRR". */
   tierWords: string;
   /** False when a report or the stations say dry: no rain is drawn, whatever the model's sky. */
   rainMayFall: boolean;
@@ -46,11 +49,28 @@ const observedMixedWords = (summary: string | null | undefined): string | null =
 };
 
 const tierOf = (row: Pick<UiRaceWeather, 'wetDrySource'>): WetTier =>
-  row.wetDrySource === 'series_report' ? 'series' : row.wetDrySource === 'observed' ? 'observed' : 'modelled';
+  row.wetDrySource === 'series_report'
+    ? 'series'
+    : row.wetDrySource === 'measured'
+      ? 'measured'
+      : row.wetDrySource === 'observed'
+        ? 'observed'
+        : 'modelled';
 
-const tierWordsOf = (tier: WetTier, row: Partial<Pick<UiRaceWeather, 'observed'>>): string => {
+/** "Indianapolis International, 14 km away": the airport behind a minute call (the nearest one). */
+export const airportWords = (row: Partial<Pick<UiRaceWeather, 'minute'>> | null | undefined, stationId?: string | null): string | null => {
+  const stations = row?.minute?.stations ?? [];
+  const station = (stationId ? stations.find((s) => s.id === stationId) : null) ?? stations.find((s) => s.role === 'airport_primary');
+  return station ? `${station.name}, ${Math.round(station.distanceKm)} km away` : null;
+};
+
+const tierWordsOf = (tier: WetTier, row: Partial<Pick<UiRaceWeather, 'observed' | 'minute' | 'wetDrySource'>>): string => {
   if (tier === 'series') return 'series report';
-  if (tier === 'modelled') return 'modeled, Open-Meteo';
+  if (tier === 'measured') {
+    const where = airportWords(row, row.minute?.wetDry?.station ?? null);
+    return where ? `measured at ${where}` : 'measured at the nearest airport';
+  }
+  if (tier === 'modelled') return row.wetDrySource === 'hrrr' ? 'modeled, NOAA HRRR' : 'modeled, Open-Meteo';
   const kinds = new Set((row.observed?.evidence ?? []).map((e) => e.kind));
   return kinds.has('station') ? 'observed, NOAA' : 'race report';
 };
@@ -64,10 +84,17 @@ export const wetDryCall = (row: Partial<UiRaceWeather> | null | undefined): WetD
   if (state === 'wet') words = 'wet track';
   else if (state === 'dry') words = 'dry track';
   else {
-    const said = tier === 'series' ? reportWords(row.seriesReport?.conditionRaw) : tier === 'observed' ? observedMixedWords(row.observed?.summary) : null;
+    const said =
+      tier === 'series'
+        ? reportWords(row.seriesReport?.conditionRaw)
+        : tier === 'measured'
+          ? row.minute?.wetDry?.words ?? null
+          : tier === 'observed'
+            ? observedMixedWords(row.observed?.summary)
+            : null;
     words = said ? (/track|rain|start|end/.test(said) ? said : `${said} track`) : 'wet for part of the race';
   }
-  return { state, tier, words, tierWords: tierWordsOf(tier, row), rainMayFall: tier === 'modelled' || state !== 'dry' };
+  return { state, tier, words, tierWords: tierWordsOf(tier, row as UiRaceWeather), rainMayFall: tier === 'modelled' || state !== 'dry' };
 };
 
 /** The call for one race by its session id; where careerLab.raceWeather has no row, the older per-race wet/dry

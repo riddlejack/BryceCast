@@ -1,5 +1,6 @@
-import { createContext, useContext, useMemo, type ReactNode } from 'react';
-import { uiDataPackage } from '../../data/uiDataPackage';
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { uiDataPackage, type UiRaceWeather, type UiRaceWeatherMinute } from '../../data/uiDataPackage';
+import { groupedSources, loadWeatherMinute, minuteAt, sourceWords, type MinuteAt, type WeatherMinuteFile } from '../../data/weatherMinute';
 import { formatWind, windCardinal } from '../../app/format';
 import { REVIEW_HOST, switchValue } from '../../review/switches';
 import { wetDryCall, type WetDryCall } from '../../app/wetDry';
@@ -17,6 +18,11 @@ import { wetDryCall, type WetDryCall } from '../../app/wetDry';
  *     no rain falling; a reported or observed wet one is drawn wet.
  *  2. The venue dossier's per-visit conditions (INDY NXT, Open-Meteo hourly
  *     archive for the race hour): only for a race the block lacks.
+ *
+ * INDY NXT races (grain 'minute', Dec 4 2026) carry minute weather: the race
+ * window's figures measured at the track or the nearest airport where they
+ * were, and on the replay (useReplayMinuteWeather) the sky, rain, wet and wind
+ * at the replay's clock, eased minute to minute (live: true).
  *
  * Every number shown is the source's own; only the look (the sky category,
  * how hard the rain falls) is derived, from the source's own words and rain.
@@ -39,7 +45,16 @@ export interface SceneWeather {
   /** The bearing the wind blows FROM, degrees from true north. */
   windFromDeg: number | null;
   tempC: number | null;
-  source: { name: string; tier: 'observed' | 'modelled'; url: string | null };
+  source: { name: string; tier: 'observed' | 'measured' | 'modelled'; url: string | null };
+  /** Minute weather (INDY NXT): the race record's minute summary, for each value's source in words. */
+  minute?: UiRaceWeatherMinute | null;
+  trackC?: number | null;
+  /** The replay's minute weather at its clock: 0 clear to 1 overcast for the light, the track's wetness 0..1, and the
+   *  moment's readings. The model moves these in place (weatherScene update) instead of rebuilding. */
+  live?: boolean;
+  cloud?: number | null;
+  wetness?: number;
+  at?: MinuteAt | null;
   /** The race hour as a moment, for the sun's position: the source's local hour in the venue's time zone, as UTC
    *  milliseconds. Null where the source gives no hour or no zone is known (the model keeps the kit's own sun). */
   raceAt: { utcMs: number; local: string; zone: string | null } | null;
@@ -147,11 +162,16 @@ const fromRaceWeather = (row: Row, zone: string | null, fallbackAt: SceneWeather
   }
   const source = (row.source ?? {}) as Row;
   const rainMm = num(row.rainMm);
+  const minute = row.grain === 'minute' && row.minute ? (row.minute as UiRaceWeatherMinute) : null;
   // the window's start is the official start on the venue's clocks; its zone is the one the source asked for
   const window = (row.window ?? null) as Row | null;
   const urlZone = /[?&]timezone=([^&]+)/.exec(str(source.url) ?? '')?.[1];
   const ownZone = urlZone ? decodeURIComponent(urlZone) : zone;
-  const raceAt = window && str(window.basis) === 'race_day' ? fallbackAt : raceAtOf(window ?? row.window, ownZone) ?? fallbackAt;
+  const raceAt = minute
+    ? raceAtOf(minute.window.start, minute.timezone) ?? fallbackAt
+    : window && str(window.basis) === 'race_day'
+      ? fallbackAt
+      : raceAtOf(window ?? row.window, ownZone) ?? fallbackAt;
   return {
     sessionId,
     sky,
@@ -165,7 +185,9 @@ const fromRaceWeather = (row: Row, zone: string | null, fallbackAt: SceneWeather
     gustKph: num(row.gustKph),
     windFromDeg: num(row.windFromDeg),
     tempC: num(row.tempC),
-    source: { name: str(source.name) ?? 'Race-hour weather', tier: source.tier === 'observed' ? 'observed' : 'modelled', url: str(source.url) },
+    source: { name: str(source.name) ?? 'Race-hour weather', tier: source.tier === 'observed' ? 'observed' : source.tier === 'measured' ? 'measured' : 'modelled', url: str(source.url) },
+    minute,
+    trackC: num(row.trackC),
     raceAt,
     span: window && str(window.basis) === 'race_day' ? 'day' : window ? 'race' : 'hour',
     track: call
@@ -279,13 +301,142 @@ export const weatherWords = (w: SceneWeather): string => {
   return parts.join(', ');
 };
 
+const fahrenheit = (c: number | null | undefined) => (typeof c === 'number' && Number.isFinite(c) ? `${Math.round((c * 9) / 5 + 32)}°F` : null);
+
+/** Minute weather's caption: the readings, then where each was measured, grouped ("Track and air measured at the
+ *  track; sky, wind and rain measured at Milwaukee Mitchell International, 12 km away."). Over the race: its means;
+ *  on the replay: the moment's readings at the clock. */
+const minuteCaption = (w: SceneWeather): string => {
+  const m = w.minute as UiRaceWeatherMinute;
+  const at = w.live ? w.at ?? null : null;
+  const stations = m.stations;
+  const top = (src: Record<string, number>) => Object.entries(src ?? {}).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+  const when = at ? `At ${clockOf(at.atMs, m.timezone)}` : 'During the race';
+  const track = fahrenheit(at ? at.trackC : w.trackC);
+  const air = fahrenheit(at ? at.airC : w.tempC);
+  const temps = [track ? `track ${track}` : null, air ? `air ${air}` : null].filter(Boolean).join(', ');
+  // the track's call in its own words; a measured one shares the rain's source, any other names its own
+  // (a replay's moment leaves it out: "dry at the start, then rain" at a dry minute reads as a forecast)
+  const call = w.track && !at ? (w.track.tier === 'measured' ? w.track.words : `${w.track.words} (${w.track.tierWords})`) : null;
+  const sources = groupedSources([
+    ['track', sourceWords(at ? at.trackSrc : top(m.track.src), stations)],
+    ['air', sourceWords(at ? at.airSrc : top(m.air.src), stations, at?.airStation)],
+    ['sky', sourceWords(at ? at.skySrc : top(m.sky.src), stations, at?.skyStation)],
+    ['wind', sourceWords(at ? at.windSrc : top(m.wind.src), stations, at?.windStation)],
+    ['rain', sourceWords(at ? at.precipSrc : top(m.precip.src), stations)]
+  ]);
+  return `${when}: ${[weatherWords(w), temps, call].filter(Boolean).join('; ')}. ${sources}`;
+};
+
+/** "10:42" on the track's clock. */
+export const clockOf = (utcMs: number, zone: string): string => {
+  try {
+    return new Intl.DateTimeFormat('en-US', { timeZone: zone, hour: 'numeric', minute: '2-digit' }).format(new Date(utcMs));
+  } catch {
+    return new Date(utcMs).toISOString().slice(11, 16);
+  }
+};
+
 /** One clause for the model's caption, each part naming its source:
- *  "During the race: overcast, wind 8 mph W (modeled, Open-Meteo); dry track (observed, NOAA)." */
+ *  "During the race: overcast, wind 8 mph W (modeled, Open-Meteo); dry track (observed, NOAA)."
+ *  Minute weather (INDY NXT) names a source per value instead; any other race is the model's hourly average. */
 export const weatherCaption = (w: SceneWeather): string => {
+  if (w.minute) return minuteCaption(w);
   const who = /open-meteo/i.test(w.source.name) ? 'Open-Meteo' : w.source.name;
   const when = w.span === 'race' ? 'During the race' : w.span === 'day' ? 'On race day' : 'Race hour';
   const track = w.track && w.track.tier !== 'modelled' ? `; ${w.track.words} (${w.track.tierWords})` : '';
-  return `${when}: ${weatherWords(w)} (${w.source.tier === 'modelled' ? 'modeled' : w.source.tier}, ${who})${track}.`;
+  // every series but INDY NXT: the ECMWF model's hourly average over the race, said as such
+  const how = w.span === 'race' && w.source.tier === 'modelled' && who === 'Open-Meteo' ? 'hourly model average' : w.source.tier === 'modelled' ? 'modeled' : w.source.tier;
+  return `${when}: ${weatherWords(w)} (${how}, ${who})${track}.`;
+};
+
+/* ---------- the replay's minute weather ---------- */
+
+/** The race's minute file, once loaded (null until then, or where the race has none). */
+export const useWeatherMinuteFile = (sessionId: string | null | undefined): { file: WeatherMinuteFile | null; minute: UiRaceWeatherMinute | null } => {
+  const row: UiRaceWeather | undefined = sessionId ? uiDataPackage.screens.careerLab.raceWeather?.[sessionId] : undefined;
+  const minute = row?.grain === 'minute' ? row.minute ?? null : null;
+  const [file, setFile] = useState<WeatherMinuteFile | null>(null);
+  useEffect(() => {
+    setFile(null);
+    if (!minute?.file) return undefined;
+    let alive = true;
+    loadWeatherMinute(minute.file).then((loaded) => {
+      if (alive) setFile(loaded);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [minute?.file]);
+  return { file, minute };
+};
+
+/** The weather a moment of the minute file shows on the model: the race's own scene state with the moment's light,
+ *  rain, wet and wind, eased. */
+export const minuteSceneWeather = (base: SceneWeather, at: MinuteAt): SceneWeather => {
+  const raining = at.rainIntensity > 0.03;
+  const sky: Sky = raining ? (base.sky === 'storm' ? 'storm' : 'rain') : at.sky ?? base.sky;
+  return {
+    ...base,
+    sky,
+    skyWords: raining ? (at.rainIntensity >= 0.6 ? 'heavy rain' : at.rainIntensity >= 0.35 ? 'rain' : 'light rain') : null,
+    wet: at.wetness > 0.02,
+    rainIntensity: raining ? at.rainIntensity : 0,
+    rainMm: base.rainMm,
+    cloudPct: at.cloud === null ? base.cloudPct : Math.round(at.cloud * 100),
+    windKph: at.windKph,
+    gustKph: at.gustKph,
+    windFromDeg: at.windFromDeg,
+    tempC: at.airC,
+    trackC: at.trackC,
+    raceAt: { utcMs: at.atMs, local: at.t, zone: base.minute?.timezone ?? base.raceAt?.zone ?? null },
+    live: true,
+    cloud: at.cloud,
+    wetness: at.wetness,
+    at
+  };
+};
+
+/** The replay clock's offset from UTC, ms. Replays rebuilt from RaceTools files (2024-2025) run on the track's wall
+ *  clock written as UTC ("10:34Z" for a 10:34 local green flag); Race Control and Timing71 replays run on UTC. Of
+ *  the two readings, the one that puts the replay's green flag nearer the race record's is taken (0 where the
+ *  replay names no green flag). */
+export const replayClockShiftMs = (greenAt: string | null | undefined, file: Pick<WeatherMinuteFile, 'window' | 'timezone'>): number => {
+  const green = greenAt ? Date.parse(greenAt) : NaN;
+  const start = Date.parse(file.window.start);
+  if (!Number.isFinite(green) || !Number.isFinite(start)) return 0;
+  const wall = -zoneOffsetMs(start, file.timezone);
+  return Math.abs(green + wall - start) < Math.abs(green - start) ? wall : 0;
+};
+
+/** The replay's weather at its clock (`clock` returns the replay's moment; `greenAt`, the replay's green flag, sets
+ *  its offset from UTC): read about four times a second and eased minute to minute by the file, so the model's sky,
+ *  rain and wind follow the race and never step. Null where the race has no minute weather or the clock is outside
+ *  the file's span (the race's own weather stands). */
+export const useReplayMinuteWeather = (sessionId: string | null | undefined, clock: () => number | null, greenAt?: string | null): SceneWeather | null => {
+  const { file } = useWeatherMinuteFile(sessionId);
+  const base = useMemo(() => sceneWeatherFor(sessionId ?? null), [sessionId]);
+  const [now, setNow] = useState<SceneWeather | null>(null);
+  useEffect(() => {
+    setNow(null);
+    if (!file || !base?.minute) return undefined;
+    let shown = '';
+    const shift = replayClockShiftMs(greenAt, file);
+    const read = () => {
+      const raw = clock();
+      const atMs = raw === null ? null : raw + shift;
+      const at = atMs === null ? null : minuteAt(file, atMs);
+      // a new reading every 5 s of race time: the light and the arrow move in small steps the eye reads as motion
+      const key = at ? String(Math.round(at.atMs / 5000)) : 'none';
+      if (key === shown) return;
+      shown = key;
+      setNow(at ? minuteSceneWeather(base, at) : null);
+    };
+    read();
+    const id = window.setInterval(read, 250);
+    return () => window.clearInterval(id);
+  }, [file, base, clock, greenAt]);
+  return now;
 };
 
 /* ---------- the page says which race the models below it show ---------- */

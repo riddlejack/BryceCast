@@ -1,6 +1,6 @@
 {
   "schemaVersion": "brycecast.uiDataPackage.v1",
-  "generatedAt": "2026-12-05T00:06:44.665Z",
+  "generatedAt": "2026-12-05T00:26:02.309Z",
   "sourceHash": "550e61140463305e3036dddfed638b21dc2f47cb226f60481b0ac90461a5a44a",
   "asOfDate": "2026-09-19",
   "baselineCommit": "d21d022",
@@ -591,9 +591,9 @@
     },
     "uiDataPackageBuilderScript": {
       "path": "scripts/build-ui-data-package.mjs",
-      "bytes": 214792,
-      "modifiedAt": "2026-12-05T00:06:25.540Z",
-      "sha256": "2f93aa2f7b40812ac841ef4610e34e87fe642d612a2c332701f79e41de425482"
+      "bytes": 214943,
+      "modifiedAt": "2026-12-05T00:16:42.183Z",
+      "sha256": "edcec455cc8c7c1c61afeced9607622dc81b642e7dec0b76da8592a845842ff3"
     },
     "uiDataPackageValidatorScript": {
       "path": "scripts/validate-ui-data-package.mjs",
@@ -41513,10 +41513,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=37.227&longitude=-8.6267&start_date=2023-04-29&end_date=2023-04-29&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLisbon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "DRY",
             "source": "Euroformula (Cronococa) official results sheet, conditions line",
@@ -41546,10 +41542,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=37.227&longitude=-8.6267&start_date=2023-04-30&end_date=2023-04-30&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLisbon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "DRY",
             "source": "Euroformula (Cronococa) official results sheet, conditions line",
@@ -41579,10 +41571,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=37.227&longitude=-8.6267&start_date=2023-04-30&end_date=2023-04-30&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLisbon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "DRY",
             "source": "Euroformula (Cronococa) official results sheet, conditions line",
@@ -41612,10 +41600,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=50.4372&longitude=5.9714&start_date=2023-05-27&end_date=2023-05-27&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBrussels&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "DRY",
             "source": "Euroformula (Cronococa) official results sheet, conditions line",
@@ -41645,10 +41629,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=50.4372&longitude=5.9714&start_date=2023-05-28&end_date=2023-05-28&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBrussels&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "DRY",
             "source": "Euroformula (Cronococa) official results sheet, conditions line",
@@ -41678,10 +41658,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=50.4372&longitude=5.9714&start_date=2023-05-28&end_date=2023-05-28&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBrussels&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "DRY",
             "source": "Euroformula (Cronococa) official results sheet, conditions line",
@@ -41711,10 +41687,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.583&longitude=19.2526&start_date=2023-06-17&end_date=2023-06-17&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBudapest&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "DRY",
             "source": "Euroformula (Cronococa) official results sheet, conditions line",
@@ -41744,10 +41716,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.583&longitude=19.2526&start_date=2023-06-18&end_date=2023-06-18&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBudapest&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "DRY",
             "source": "Euroformula (Cronococa) official results sheet, conditions line",
@@ -41777,10 +41745,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.583&longitude=19.2526&start_date=2023-06-18&end_date=2023-06-18&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBudapest&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "DRY",
             "source": "Euroformula (Cronococa) official results sheet, conditions line",
@@ -41810,10 +41774,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=43.2506&longitude=5.7917&start_date=2023-07-22&end_date=2023-07-22&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FParis&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "DRY",
             "source": "Euroformula (Cronococa) official results sheet, conditions line",
@@ -41843,10 +41803,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=43.2506&longitude=5.7917&start_date=2023-07-23&end_date=2023-07-23&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FParis&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "DRY",
             "source": "Euroformula (Cronococa) official results sheet, conditions line",
@@ -41876,10 +41832,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=43.2506&longitude=5.7917&start_date=2023-07-23&end_date=2023-07-23&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FParis&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "DRY",
             "source": "Euroformula (Cronococa) official results sheet, conditions line",
@@ -41909,10 +41861,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.2197&longitude=14.7647&start_date=2023-09-09&end_date=2023-09-09&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FVienna&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "DRY",
             "source": "Euroformula (Cronococa) official results sheet, conditions line",
@@ -41942,10 +41890,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.2197&longitude=14.7647&start_date=2023-09-10&end_date=2023-09-10&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FVienna&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "DRY",
             "source": "Euroformula (Cronococa) official results sheet, conditions line",
@@ -41975,10 +41919,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=47.2197&longitude=14.7647&start_date=2023-09-10&end_date=2023-09-10&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FVienna&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "DRY",
             "source": "Euroformula (Cronococa) official results sheet, conditions line",
@@ -42008,10 +41948,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=45.6156&longitude=9.2811&start_date=2023-09-23&end_date=2023-09-23&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FRome&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "WET",
             "source": "Euroformula (Cronococa) official results sheet, conditions line",
@@ -42041,10 +41977,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=45.6156&longitude=9.2811&start_date=2023-09-24&end_date=2023-09-24&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FRome&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "DRY",
             "source": "Euroformula (Cronococa) official results sheet, conditions line",
@@ -42074,10 +42006,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=45.6156&longitude=9.2811&start_date=2023-09-24&end_date=2023-09-24&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FRome&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "DRY",
             "source": "Euroformula (Cronococa) official results sheet, conditions line",
@@ -42107,10 +42035,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2019-10-27&end_date=2019-10-27&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -42140,10 +42064,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2019-10-27&end_date=2019-10-27&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -42173,10 +42093,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.4897&longitude=-2.2125&start_date=2020-07-04&end_date=2020-07-04&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Damp",
             "source": "TSL official classification weather/track line",
@@ -42206,10 +42122,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.4897&longitude=-2.2125&start_date=2020-07-04&end_date=2020-07-04&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Wet",
             "source": "TSL official classification weather/track line",
@@ -42239,10 +42151,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.4897&longitude=-2.2125&start_date=2020-08-01&end_date=2020-08-01&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -42272,10 +42180,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.4897&longitude=-2.2125&start_date=2020-08-01&end_date=2020-08-01&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -42305,10 +42209,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.4897&longitude=-2.2125&start_date=2020-08-31&end_date=2020-08-31&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -42338,10 +42238,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.4897&longitude=-2.2125&start_date=2020-08-31&end_date=2020-08-31&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -42371,10 +42267,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2020-08-30&end_date=2020-08-30&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -42404,10 +42296,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2020-09-20&end_date=2020-09-20&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -42437,10 +42325,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2020-09-20&end_date=2020-09-20&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -42470,10 +42354,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2020-09-12&end_date=2020-09-12&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -42503,10 +42383,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2020-09-12&end_date=2020-09-12&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -42536,10 +42412,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.3106&longitude=-0.0586&start_date=2020-08-22&end_date=2020-08-22&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -42569,10 +42441,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.3106&longitude=-0.0586&start_date=2020-08-22&end_date=2020-08-22&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -42602,10 +42470,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2020-10-25&end_date=2020-10-25&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Drying",
             "source": "TSL official classification weather/track line",
@@ -42635,10 +42499,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2020-10-25&end_date=2020-10-25&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Wet",
             "source": "TSL official classification weather/track line",
@@ -42668,10 +42528,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2020-09-27&end_date=2020-09-27&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -42701,10 +42557,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2020-09-27&end_date=2020-09-27&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -42734,10 +42586,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2020-09-26&end_date=2020-09-26&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -42767,10 +42615,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.1776&longitude=-2.614&start_date=2020-07-18&end_date=2020-07-18&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Wet",
             "source": "TSL official classification weather/track line",
@@ -42800,10 +42644,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.1776&longitude=-2.614&start_date=2020-07-18&end_date=2020-07-18&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Wet",
             "source": "TSL official classification weather/track line",
@@ -42833,10 +42673,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0786&longitude=-1.0169&start_date=2020-10-10&end_date=2020-10-10&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Wet",
             "source": "TSL official classification weather/track line",
@@ -42866,10 +42702,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0786&longitude=-1.0169&start_date=2020-10-10&end_date=2020-10-10&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Overcast / Drying",
             "source": "TSL official classification weather/track line",
@@ -42899,10 +42731,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0786&longitude=-1.0169&start_date=2020-11-01&end_date=2020-11-01&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Wet",
             "source": "TSL official classification weather/track line",
@@ -42932,10 +42760,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0786&longitude=-1.0169&start_date=2020-11-01&end_date=2020-11-01&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Damp",
             "source": "TSL official classification weather/track line",
@@ -42965,10 +42789,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-43.5311&longitude=172.4807&start_date=2024-02-10&end_date=2024-02-10&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Pacific%2FAuckland&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": {
             "summary": "Dry. Christchurch International (NZCH, 6 km) reports no present weather and 10 km visibility in every half-hourly report from 00:00 to 04:00 UTC, covering the 02:57-03:24 UTC race.",
@@ -43005,10 +42825,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-43.5311&longitude=172.4807&start_date=2024-02-11&end_date=2024-02-11&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Pacific%2FAuckland&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -43034,10 +42850,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-43.5311&longitude=172.4807&start_date=2024-02-11&end_date=2024-02-11&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Pacific%2FAuckland&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -43063,10 +42875,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-45.0591&longitude=169.1703&start_date=2024-02-17&end_date=2024-02-17&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Pacific%2FAuckland&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -43092,10 +42900,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-45.0591&longitude=169.1703&start_date=2024-02-18&end_date=2024-02-18&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Pacific%2FAuckland&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -43121,10 +42925,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=-45.0591&longitude=169.1703&start_date=2024-02-18&end_date=2024-02-18&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Pacific%2FAuckland&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -43150,10 +42950,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=34.146667&longitude=-83.817778&start_date=2019-04-19&end_date=2019-04-19&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -43179,10 +42975,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=34.146667&longitude=-83.817778&start_date=2019-04-20&end_date=2019-04-20&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -43208,10 +43000,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=34.146667&longitude=-83.817778&start_date=2019-04-20&end_date=2019-04-20&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -43237,10 +43025,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=42.33693&longitude=-76.92721&start_date=2019-05-11&end_date=2019-05-11&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -43266,10 +43050,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=42.33693&longitude=-76.92721&start_date=2019-05-12&end_date=2019-05-12&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": {
             "summary": "Wet. Elmira Corning airport (KELM, 20 km) reports continuous rain from 11:53 UTC, moderate (RA) with 1.5-3.5 mm per report and 2.8-6.4 km visibility through the 14:25-14:55 UTC race.",
@@ -43306,10 +43086,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=42.33693&longitude=-76.92721&start_date=2019-05-12&end_date=2019-05-12&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": {
             "summary": "Wet. Elmira Corning airport (KELM, 20 km) reports rain all day: light rain to 17:53 UTC, moderate rain at 18:35 UTC and light rain at 18:51-18:53 UTC, inside the 18:06-18:38 UTC race.",
@@ -43346,10 +43122,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.6893&longitude=-82.6355&start_date=2019-06-29&end_date=2019-06-29&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -43375,10 +43147,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.6893&longitude=-82.6355&start_date=2019-06-30&end_date=2019-06-30&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -43404,10 +43172,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.6893&longitude=-82.6355&start_date=2019-06-30&end_date=2019-06-30&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -43433,10 +43197,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=36.5618&longitude=-79.2046&start_date=2019-07-27&end_date=2019-07-27&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -43462,10 +43222,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=36.5618&longitude=-79.2046&start_date=2019-07-28&end_date=2019-07-28&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -43491,10 +43247,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=36.5618&longitude=-79.2046&start_date=2019-07-28&end_date=2019-07-28&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -43520,10 +43272,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.85&longitude=-80.3432&start_date=2019-08-03&end_date=2019-08-03&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -43549,10 +43297,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.85&longitude=-80.3432&start_date=2019-08-04&end_date=2019-08-04&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -43578,10 +43322,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.85&longitude=-80.3432&start_date=2019-08-04&end_date=2019-08-04&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -43607,10 +43347,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=39.2344&longitude=-77.9753&start_date=2019-08-24&end_date=2019-08-24&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -43636,10 +43372,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=39.2344&longitude=-77.9753&start_date=2019-08-24&end_date=2019-08-24&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -43665,10 +43397,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=39.2344&longitude=-77.9753&start_date=2019-08-25&end_date=2019-08-25&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -43694,10 +43422,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=39.35897&longitude=-75.061628&start_date=2019-09-15&end_date=2019-09-15&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -43723,10 +43447,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=39.35897&longitude=-75.061628&start_date=2019-09-15&end_date=2019-09-15&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -43752,10 +43472,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=39.35897&longitude=-75.061628&start_date=2019-09-15&end_date=2019-09-15&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -43781,10 +43497,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2021-05-22&end_date=2021-05-22&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -43814,10 +43526,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2021-05-23&end_date=2021-05-23&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -43847,10 +43555,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2021-05-23&end_date=2021-05-23&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -43880,10 +43584,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0733&longitude=-1.0147&start_date=2021-06-27&end_date=2021-06-27&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -43913,10 +43613,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0733&longitude=-1.0147&start_date=2021-06-27&end_date=2021-06-27&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -43946,10 +43642,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0733&longitude=-1.0147&start_date=2021-06-27&end_date=2021-06-27&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -43979,10 +43671,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.8306&longitude=-1.3753&start_date=2021-07-10&end_date=2021-07-10&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -44012,10 +43700,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.8306&longitude=-1.3753&start_date=2021-07-11&end_date=2021-07-11&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -44045,10 +43729,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.8306&longitude=-1.3753&start_date=2021-07-11&end_date=2021-07-11&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -44078,10 +43758,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=50.4372&longitude=5.9714&start_date=2021-07-24&end_date=2021-07-24&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBrussels&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Wet",
             "source": "TSL official classification weather/track line",
@@ -44111,10 +43787,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=50.4372&longitude=5.9714&start_date=2021-07-24&end_date=2021-07-24&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBrussels&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -44144,10 +43816,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=50.4372&longitude=5.9714&start_date=2021-07-25&end_date=2021-07-25&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBrussels&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -44177,10 +43845,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.4631&longitude=0.9479&start_date=2021-08-07&end_date=2021-08-07&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -44210,10 +43874,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.4631&longitude=0.9479&start_date=2021-08-08&end_date=2021-08-08&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -44243,10 +43903,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.4631&longitude=0.9479&start_date=2021-08-08&end_date=2021-08-08&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -44276,10 +43932,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0733&longitude=-1.0147&start_date=2021-08-14&end_date=2021-08-14&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -44309,10 +43961,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0733&longitude=-1.0147&start_date=2021-08-15&end_date=2021-08-15&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -44342,10 +43990,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0733&longitude=-1.0147&start_date=2021-08-15&end_date=2021-08-15&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -44375,10 +44019,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.1776&longitude=-2.614&start_date=2021-09-11&end_date=2021-09-11&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -44408,10 +44048,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.1776&longitude=-2.614&start_date=2021-09-12&end_date=2021-09-12&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -44441,10 +44077,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.1776&longitude=-2.614&start_date=2021-09-12&end_date=2021-09-12&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Wet",
             "source": "TSL official classification weather/track line",
@@ -44474,10 +44106,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.8306&longitude=-1.3753&start_date=2021-10-16&end_date=2021-10-16&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -44507,10 +44135,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.8306&longitude=-1.3753&start_date=2021-10-17&end_date=2021-10-17&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Wet",
             "source": "TSL official classification weather/track line",
@@ -44540,10 +44164,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.8306&longitude=-1.3753&start_date=2021-10-17&end_date=2021-10-17&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "Dry",
             "source": "TSL official classification weather/track line",
@@ -44573,10 +44193,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0733&longitude=-1.0147&start_date=2022-05-07&end_date=2022-05-07&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -44602,10 +44218,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0733&longitude=-1.0147&start_date=2022-05-08&end_date=2022-05-08&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -44631,10 +44243,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0733&longitude=-1.0147&start_date=2022-05-08&end_date=2022-05-08&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -44660,10 +44268,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.8306&longitude=-1.3753&start_date=2022-05-28&end_date=2022-05-28&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -44689,10 +44293,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.8306&longitude=-1.3753&start_date=2022-05-29&end_date=2022-05-29&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -44718,10 +44318,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.4631&longitude=0.9479&start_date=2022-06-25&end_date=2022-06-25&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -44747,10 +44343,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.4631&longitude=0.9479&start_date=2022-06-26&end_date=2022-06-26&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -44776,10 +44368,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0733&longitude=-1.0147&start_date=2022-07-30&end_date=2022-07-30&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -44805,10 +44393,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0733&longitude=-1.0147&start_date=2022-07-31&end_date=2022-07-31&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -44834,10 +44418,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2022-09-10&end_date=2022-09-10&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -44863,10 +44443,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2022-09-11&end_date=2022-09-11&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -44892,10 +44468,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=51.3569&longitude=0.2631&start_date=2022-09-11&end_date=2022-09-11&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -44921,10 +44493,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.8306&longitude=-1.3753&start_date=2022-10-15&end_date=2022-10-15&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -44950,10 +44518,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.8306&longitude=-1.3753&start_date=2022-10-16&end_date=2022-10-16&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -44979,10 +44543,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.8306&longitude=-1.3753&start_date=2022-10-16&end_date=2022-10-16&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -45008,10 +44568,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.8306&longitude=-1.3753&start_date=2022-05-29&end_date=2022-05-29&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -45037,10 +44593,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.4631&longitude=0.9479&start_date=2022-06-26&end_date=2022-06-26&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -45066,10 +44618,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=50.4372&longitude=5.9714&start_date=2022-07-23&end_date=2022-07-23&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBrussels&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -45095,10 +44643,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=50.4372&longitude=5.9714&start_date=2022-07-23&end_date=2022-07-23&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBrussels&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -45124,10 +44668,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=50.4372&longitude=5.9714&start_date=2022-07-24&end_date=2022-07-24&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FBrussels&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -45153,10 +44693,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=52.0733&longitude=-1.0147&start_date=2022-07-31&end_date=2022-07-31&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -45182,10 +44718,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.1776&longitude=-2.614&start_date=2022-04-16&end_date=2022-04-16&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -45211,10 +44743,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.1776&longitude=-2.614&start_date=2022-04-18&end_date=2022-04-18&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -45240,10 +44768,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=53.1776&longitude=-2.614&start_date=2022-04-18&end_date=2022-04-18&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=Europe%2FLondon&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -45269,10 +44793,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=29.1852&longitude=-81.0705&start_date=2025-01-25&end_date=2025-01-25&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": {
             "conditionRaw": "dry",
             "source": "IMSA/Al Kamel official race result JSON",
@@ -47446,6 +46966,7 @@
           "seriesReport": null,
           "observed": {
             "summary": "Dry. Detroit City airport (KDET, 9 km) reports rain overnight that ended by 10:00 UTC (06:00 local), mist to 12:53 UTC, then 0.0 mm and no present weather at 13:53, 14:53 and 15:53 UTC, bracketing the 14:20-15:16 UTC race; rain returns only at 16:53 UTC. No race report mentions a wet track; Bryce describes oversteer into the Turn 7 wall.",
+            "call": "dry",
             "evidence": [
               {
                 "kind": "station",
@@ -51264,6 +50785,7 @@
           "seriesReport": null,
           "observed": {
             "summary": "Mixed. Dry at the start: Eagle Creek (KEYE, 6 km) and Indianapolis International (KIND, 10 km) report no present weather to 19:54 UTC, then light rain at 20:53-20:54 UTC, inside the 20:00-20:55 UTC race window, and moderate rain by 21:53. The season record says the race was halted when it started to rain and every driver switched to wet tires.",
+            "call": "mixed",
             "evidence": [
               {
                 "kind": "station",
@@ -51933,6 +51455,7 @@
           "seriesReport": null,
           "observed": {
             "summary": "Dry. Mansfield Lahm airport (KMFD, 18 km) reports no precipitation and no present weather from a thunderstorm in the vicinity at 19:20 UTC on July 4 through the 14:08-14:44 UTC race, with 16 km visibility all morning. The model's 2.8 mm in the hour before the start is not observed. The race ran all-green (Andretti Global; INDYCAR: 'went ahead without interruption').",
+            "call": "dry",
             "evidence": [
               {
                 "kind": "station",
@@ -52438,6 +51961,7 @@
           "seriesReport": null,
           "observed": {
             "summary": "Dry. St. Louis Downtown airport (KCPS, 10 km) reports no precipitation and no present weather, with 16 km visibility, from 18:53 to 23:15 UTC, covering the 21:35-22:18 UTC race. Bryce retired on lap 5 (mechanical).",
+            "call": "dry",
             "evidence": [
               {
                 "kind": "station",
@@ -52801,10 +52325,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.6893&longitude=-82.6355&start_date=2019-06-30&end_date=2019-06-30&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -52830,10 +52350,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=30.1328&longitude=-97.6411&start_date=2019-02-09&end_date=2019-02-09&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FChicago&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -52859,10 +52375,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=30.1328&longitude=-97.6411&start_date=2019-02-10&end_date=2019-02-10&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FChicago&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -52888,10 +52400,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=25.4519&longitude=-80.4086&start_date=2019-01-05&end_date=2019-01-05&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -52917,10 +52425,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=25.4519&longitude=-80.4086&start_date=2019-01-06&end_date=2019-01-06&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -52946,10 +52450,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=34.146667&longitude=-83.817778&start_date=2019-03-16&end_date=2019-03-16&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -52975,10 +52475,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=34.146667&longitude=-83.817778&start_date=2019-03-17&end_date=2019-03-17&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -53004,10 +52500,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=27.455&longitude=-81.35&start_date=2019-01-12&end_date=2019-01-12&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -53033,10 +52525,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=27.455&longitude=-81.35&start_date=2019-01-13&end_date=2019-01-13&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FNew_York&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"
@@ -53062,10 +52550,6 @@
             "tier": "modelled",
             "url": "https://archive-api.open-meteo.com/v1/archive?latitude=39.8128&longitude=-86.3408&start_date=2024-05-25&end_date=2024-05-25&hourly=temperature_2m%2Capparent_temperature%2Crelative_humidity_2m%2Cdew_point_2m%2Cprecipitation%2Crain%2Cweather_code%2Ccloud_cover%2Cpressure_msl%2Cwind_speed_10m%2Cwind_gusts_10m%2Cwind_direction_10m%2Cshortwave_radiation%2Csoil_temperature_0_to_7cm&timezone=America%2FIndiana%2FIndianapolis&temperature_unit=celsius&wind_speed_unit=kmh&precipitation_unit=mm"
           },
-          "grain": "hourly",
-          "trackC": null,
-          "minute": null,
-          "hourly": null,
           "seriesReport": null,
           "observed": null,
           "modelWetDry": "dry"

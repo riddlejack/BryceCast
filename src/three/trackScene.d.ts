@@ -65,6 +65,8 @@ export interface TrackScene {
   trackHalfWidth: number;
   /** The race hour's weather on the model (weather/weatherScene.js); null clears it. */
   setWeather(weather: import('./weather/sceneWeather').SceneWeather | null, opts?: { take?: string; reduced?: boolean; sun?: 'race' | 'fixed' }): void;
+  /** The same race's weather a moment later (the replay's minute weather): light, wet and wind moved in place. */
+  updateWeather(weather: import('./weather/sceneWeather').SceneWeather, opts?: { take?: string; reduced?: boolean; sun?: 'race' | 'fixed' }): void;
   /** Boxes on the track at site positions; [] clears them. */
   setMarkers(markers: TrackSceneMarker[]): void;
   /** The downwind ground direction on screen now, as a unit [dx, dy] in CSS px axes; null in still air or no bearing. */

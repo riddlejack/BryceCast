@@ -366,3 +366,19 @@
 .races-index .races-also__series + .races-also__series { margin-top: 14px; }
 .races-index .races-also__sub { display: inline-flex; align-items: center; gap: 7px; margin: 10px 0 0; font-size: 15px; font-weight: 600; color: var(--ink-secondary); }
 .races-index .races-also__sub i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+/* INDY NXT: the race's weather minute by minute, under the day's tiles (green flag, checkered flag, a quiet strip of
+   track and air temperature across the race, and where each value was measured) */
+.minute-wx { display: flex; flex-direction: column; gap: 4px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--divider); min-width: 0; }
+.minute-wx__end { display: grid; grid-template-columns: 10.5em minmax(0, 1fr); column-gap: 8px; margin: 0; font-size: 13.5px; color: var(--ink-secondary); line-height: 1.45; }
+.minute-wx__end-label { color: var(--ink-primary); font-weight: 560; }
+.minute-wx__strip { margin-top: 6px; width: 100%; min-width: 0; }
+.minute-wx__strip svg { display: block; }
+.minute-wx__axis { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; color: var(--ink-muted); font-size: 11.5px; }
+.minute-wx__key { display: inline-block; width: 12px; height: 0; vertical-align: middle; border-top: 1.5px solid var(--ink-secondary); }
+.minute-wx__key--air { border-top-color: var(--ink-muted); opacity: 0.7; }
+.minute-wx__key--rain { height: 4px; border-top: 0; background: var(--seq-550); opacity: 0.55; }
+.minute-wx__src { margin: 4px 0 0; font-size: 12px; color: var(--ink-muted); line-height: 1.4; }
+@media (max-width: 560px) {
+  .minute-wx__end { grid-template-columns: minmax(0, 1fr); }
+}

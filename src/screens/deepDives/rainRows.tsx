@@ -60,7 +60,14 @@ const rankOf = (rows: CareerRow[], q: number): number => {
 
 const isWet = (row: CareerRow) => row.wetDry !== null && row.wetDry !== 'dry';
 const tierOf = (row: CareerRow): Tier =>
-  row.wetDrySource === 'series_report' ? 'report' : row.wetDrySource === 'observed' ? 'observed' : row.wetDrySource === 'reanalysis' ? 'modelled' : 'none';
+  row.wetDrySource === 'series_report'
+    ? 'report'
+    : // measured at the airport (INDY NXT, minute by minute) draws solid, as an observed call does
+      row.wetDrySource === 'observed' || row.wetDrySource === 'measured'
+      ? 'observed'
+      : row.wetDrySource === 'reanalysis' || row.wetDrySource === 'hrrr'
+        ? 'modelled'
+        : 'none';
 /** The card's weather words, read through app/wetDry.ts like every other card on the site:
  *  "damp track (series report)", "dry track (modeled, Open-Meteo)", "wet track (observed, NOAA)". */
 const weatherWords = (row: CareerRow): string | null => {
@@ -426,7 +433,7 @@ export const RainRows = ({ variant }: { variant: Variant }) => {
         {
           label: 'Weather for every race',
           path: 'analysis/ui-data-package/ui-data-package.json (screens.careerLab.raceWeather)',
-          note: `Wet or dry for each race: the official series condition report where there is one (${tierCount('series_report')}), else an observed call from the nearest weather station and race reports (${tierCount('observed')}), both drawn solid; else the ECMWF IFS model over the race window (via Open-Meteo), modeled (${tierCount('reanalysis')}), drawn light. Each race's card names its source. ${all.dry.length} dry; ${all.wet.length} wet or mixed. A modeled dry is weak evidence: checked against the official reports, the model caught ${calibration?.modelCaughtWetOrMixed ?? '?'} of ${calibration?.officialWetOrMixed ?? '?'} wet or damp races.`
+          note: `Wet or dry for each race: the official series condition report where there is one (${tierCount('series_report')}); for INDY NXT, the rain measured minute by minute at the nearest airport over the race window (${tierCount('measured')}); else an observed call from the nearest weather station and race reports (${tierCount('observed')}); all drawn solid. Else the ECMWF IFS model over the race window (via Open-Meteo), modeled (${tierCount('reanalysis')}), drawn light. Each race's card names its source. ${all.dry.length} dry; ${all.wet.length} wet or mixed. A modeled dry is weak evidence: checked against the official reports, the model caught ${calibration?.modelCaughtWetOrMixed ?? '?'} of ${calibration?.officialWetOrMixed ?? '?'} wet or damp races.`
         },
         {
           label: 'Career result conversion · share of the field beaten',

@@ -53,7 +53,9 @@ for (const race of record.races) {
   if (JSON.stringify(race.detail.rawUtcOffsetSeconds) !== JSON.stringify(rawOffsets)) found.push(`rawUtcOffsetSeconds is ${JSON.stringify(race.detail.rawUtcOffsetSeconds)}, the raw days carry ${JSON.stringify(rawOffsets)}`);
   // window.end is cut to the minute; a race that ran seconds past the hour keeps one label more.
   const rainy = [0, 59e3].map((seconds) => new Set(windowStamps(startUtc, at(race.window.end) + seconds).precedingHour)).find((set) => set.has(at(hours.at(-1).time))) ?? new Set();
-  const rain = rainFaults({ precedingHours: hours.filter((hour) => rainy.has(at(hour.time))), rainMm: race.rainMm, sky: race.sky });
+  // a minute row (INDY NXT) keeps the hourly model's own values under `hourly`; its top-level rain and sky are the minutes'
+  const hourly = race.grain === 'minute' ? race.hourly : race;
+  const rain = rainFaults({ precedingHours: hours.filter((hour) => rainy.has(at(hour.time))), rainMm: hourly.rainMm, sky: hourly.sky });
   if (rain.length) rainWrong += 1;
   found.push(...rain);
   if (found.length) faults.push({ id: race.sessionId, found });

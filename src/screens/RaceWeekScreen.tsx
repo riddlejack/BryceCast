@@ -1414,7 +1414,7 @@ const VenueDossierModule = ({
           title="This place, other years"
           entries={[
             { label: 'Official INDY NXT results by venue and year', path: 'data/career/career.dataset.json', note: 'Grid, finish, gain, field size, and official status for every past visit.' },
-            { label: 'Race weather (modeled)', path: 'data/career/career.dataset.json', note: 'Open-Meteo hourly archive joined to the race hour. Not official series weather or track temperature.' }
+            { label: 'Race weather (minute by minute)', path: 'public/data/weather-minute/index.json', note: 'Each past visit over its race window: air and wind measured at the track or the nearest airport (NOAA ASOS via the Iowa Environmental Mesonet) where they were, NOAA HRRR where not; track temperature from the trackside sensors (2024–2025) or modeled (2026). Not official series weather.' }
           ]}
           caveats={getVenueDossier().caveats}
         />
@@ -1433,9 +1433,9 @@ const VenueDossierModule = ({
       </div>
       <p style={{ margin: '12px 0 0', fontSize: 12.5, color: 'var(--ink-muted)' }}>
         ▲▽ compare each year against the visit before it. A weather delta is a fact about the day, not a verdict on the drive.
-        Air, humidity, wind and sky are the ECMWF IFS model via Open-Meteo for the race hour at the track, modeled, not the
-        series’ own weather. Whether the track was wet is on each race’s page: from the series report, else a nearby
-        station, else the same model, and the page says which.
+        Air, humidity, wind and sky are each race’s window minute by minute: measured at the track or the nearest
+        airport where they were, modeled (NOAA HRRR) where not; not the series’ own weather. Whether the track was wet is
+        on each race’s page, with the source that settled it.
       </p>
     </Card>
   );

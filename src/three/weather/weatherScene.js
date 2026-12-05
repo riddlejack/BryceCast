@@ -25,6 +25,8 @@
 //
 //   wx.set(weather | null, { take, reduced, sun })    weather: a SceneWeather (src/three/weather/sceneWeather.tsx);
 //                                                      sun: 'race' (default) or 'fixed'
+//   wx.update(weather, opts)              the same race a moment later (the replay's minute weather): moves the light,
+//                                         the wet and the wind in place, without rebuilding the marker
 //   wx.animating                          true while something moves (sway, the sock's flutter)
 //   wx.tick(seconds)                      advance the motion; trackScene renders after it
 //   wx.bandComp                           a THREE.Color the band colours are multiplied by
@@ -361,21 +363,36 @@ export function createWeather(ctx) {
   let fontWait = null;
   const fontReady = () => { try { return document.fonts.check(FACE); } catch { return true; } };
 
-  function set(w, opts = {}) {
-    weather = w; take = opts.take ?? 'arrow'; reduced = Boolean(opts.reduced);
-    const sunMode = opts.sun ?? 'race';
-    if (w && !fontReady() && !fontWait) {
-      fontWait = document.fonts.load(FACE).catch(() => null).then(() => { if (!disposed && weather === w && markerKind === 'arrow') set(w, opts); });
+  // the light for a weather: a preset by its sky, or, for a replay's minute weather (w.cloud, 0 clear to 1 overcast,
+  // eased minute by minute), a blend of the presets, darkened toward rain as the rain thickens
+  const colorOf = (c) => (typeof c === 'string' ? hex(c) : c.clone());
+  const mixP = (a, b, t) => ({
+    sun: a.sun + (b.sun - a.sun) * t, amb: a.amb + (b.amb - a.amb) * t, shadow: a.shadow + (b.shadow - a.shadow) * t, radius: a.radius + (b.radius - a.radius) * t,
+    sunCol: colorOf(a.sunCol).lerp(colorOf(b.sunCol), t), ambCol: colorOf(a.ambCol).lerp(colorOf(b.ambCol), t),
+  });
+  function presetOf(w) {
+    if (!w) return null;
+    if (typeof w.cloud === 'number' && Number.isFinite(w.cloud)) {
+      const c = clamp(w.cloud, 0, 1);
+      const base = c <= 0.5 ? mixP(PRESET.clear, PRESET.partly, c / 0.5) : mixP(PRESET.partly, PRESET.overcast, (c - 0.5) / 0.5);
+      const r = clamp((w.rainIntensity ?? 0) * 2.5, 0, 1);
+      return r > 0 ? mixP(base, w.sky === 'storm' ? PRESET.storm : PRESET.rain, r) : base;
     }
-    const P = PRESET[w?.sky] ?? null;
-    // light
+    const P = PRESET[w.sky];
+    return P ? { ...P, sunCol: hex(P.sunCol), ambCol: hex(P.ambCol) } : null;
+  }
+
+  // light: the sky's light and the sun where it stood; true when the shadows must be drawn again
+  function applyLight(w, sunMode) {
+    const P = presetOf(w);
     const sun = stage.sun, amb = stage.amb;
+    const before = [sunDir.x, sunDir.y, sunDir.z, sun.shadow.intensity, sun.shadow.radius];
     if (!P) {
       sun.color.copy(sunBase.color); sun.intensity = sunBase.intensity; sun.shadow.intensity = sunBase.shadow; sun.shadow.radius = sunBase.radius;
       amb.color.copy(ambBase.color); amb.intensity = ambBase.intensity;
     } else {
-      sun.color.copy(hex(P.sunCol)); sun.intensity = sunBase.intensity * P.sun; sun.shadow.intensity = P.shadow; sun.shadow.radius = P.radius;
-      amb.color.copy(hex(P.ambCol)); amb.intensity = ambBase.intensity * P.amb;
+      sun.color.copy(P.sunCol); sun.intensity = sunBase.intensity * P.sun; sun.shadow.intensity = P.shadow; sun.shadow.radius = P.radius;
+      amb.color.copy(P.ambCol); amb.intensity = ambBase.intensity * P.amb;
     }
     // the race hour's sun: its bearing on the model's true north, its height (never under SUN_MIN_ELEV for the look)
     sunNow = null; sunDir.copy(SUN_DIR);
@@ -404,9 +421,15 @@ export function createWeather(ctx) {
       amb.color.b * ambShare * (amb.intensity / ambBase.intensity) + sun.color.b * sunShare * lowK * (sun.intensity / sunBase.intensity));
     bandComp.setRGB(1 / f.r, 1 / f.g, 1 / f.b);
     stage.desk.material.color.copy(deskBase).multiply(bandComp);
-    // wet asphalt
-    const wet = Boolean(w?.wet);
-    const wetK = !wet ? 0 : w.sky === 'storm' || w.sky === 'rain' ? clamp(0.55 + (w.rainIntensity ?? 0.4) * 0.45, 0.55, 1) : 0.45;
+    const after = [sunDir.x, sunDir.y, sunDir.z, sun.shadow.intensity, sun.shadow.radius];
+    return after.some((v, i) => Math.abs(v - before[i]) > 1e-3);
+  }
+
+  // wet asphalt: a call's wet track, or a replay's wetness (w.wetness, 0..1) as the rain wets it and it dries
+  function applyWet(w) {
+    const live = typeof w?.wetness === 'number' && Number.isFinite(w.wetness);
+    const wet = live ? w.wetness > 0.02 : Boolean(w?.wet);
+    const wetK = !wet ? 0 : live ? clamp(w.wetness, 0, 1) : w.sky === 'storm' || w.sky === 'rain' ? clamp(0.55 + (w.rainIntensity ?? 0.4) * 0.45, 0.55, 1) : 0.45;
     for (const a of asphalt) a.m.color.copy(a.base).multiplyScalar(1 - 0.3 * wetK);
     if (wet) {
       ensureSheen(); sheen.visible = true;
@@ -417,9 +440,12 @@ export function createWeather(ctx) {
       sheenMat.uniforms.uAmt.value = 0.3 + 0.2 * wetK; sheenMat.uniforms.uSharp.value = 5;
     }
     else if (sheen) sheen.visible = false;
-    // wind
+  }
+
+  // wind: the trees' lean and sway and the marker's direction
+  function applyWind(w) {
     const kph = w?.windKph ?? 0, gustK = clamp(((w?.gustKph ?? kph) - kph) / 30, 0, 1);
-    hasDir = Boolean(w && w.windFromDeg !== null && kph >= 3);
+    hasDir = Boolean(w && w.windFromDeg !== null && w.windFromDeg !== undefined && kph >= 3);
     if (hasDir) {
       const b = ((w.windFromDeg + 180) * Math.PI) / 180, [nx, nz] = northWorld, ex = -nz, ez = nx;
       downWorld.set(nx * Math.cos(b) + ex * Math.sin(b), nz * Math.cos(b) + ez * Math.sin(b)).normalize();
@@ -436,14 +462,54 @@ export function createWeather(ctx) {
     }
     flow = hasDir && !reduced ? 0.25 + 0.9 * k : 0;
     arrowMat.uniforms.uFlow.value = flow;
-    // the marker
+  }
+
+  const arrowWords = (w) => {
+    const mph = w?.windKph != null ? Math.round(w.windKph / 1.609344) : null;
+    const gust = w?.gustKph != null ? Math.round(w.gustKph / 1.609344) : null;
+    return `${mph}|${gust !== null && mph !== null && gust > mph + 4 ? gust : ''}`;
+  };
+  let shownWords = '', wordsAt = 0;
+  function rebuildMarker(w) {
     const wantKind = hasDir && take !== 'off' ? (take === 'sock' ? 'sock' : 'arrow') : null;
     clearMarker();
     if (wantKind === 'arrow') { markerParts = buildArrow(w); marker.add(markerParts.group); placeArrow(); }
     else if (wantKind === 'sock') { markerParts = buildSock(); marker.add(markerParts.group); placeSock(); }
     markerKind = wantKind; marker.visible = Boolean(wantKind);
     if (markerKind === 'sock') poseSock(0);
+    shownWords = arrowWords(w); wordsAt = performance.now();
+  }
+
+  function set(w, opts = {}) {
+    weather = w; take = opts.take ?? 'arrow'; reduced = Boolean(opts.reduced);
+    const sunMode = opts.sun ?? 'race';
+    if (w && !fontReady() && !fontWait) {
+      fontWait = document.fonts.load(FACE).catch(() => null).then(() => { if (!disposed && weather === w && markerKind === 'arrow') set(w, opts); });
+    }
+    applyLight(w, sunMode);
+    applyWet(w);
+    applyWind(w);
+    rebuildMarker(w);
     ctx.shadowsDirty();
+    invalidate();
+  }
+
+  // the same race's weather a moment later (a replay's minute weather, eased): the light, the wet and the wind move
+  // in place; the arrow turns where it lies, and its words are printed again only when the wind's figure changes
+  // (at most every few seconds); the shadows are drawn again only when the sun has moved
+  function update(w, opts = {}) {
+    if (!weather || !w || weather.sessionId !== w.sessionId || (opts.take ?? 'arrow') !== take || Boolean(opts.reduced) !== reduced) { set(w, opts); return; }
+    weather = w;
+    const moved = applyLight(w, opts.sun ?? 'race');
+    applyWet(w);
+    applyWind(w);
+    const wantKind = hasDir && take !== 'off' ? (take === 'sock' ? 'sock' : 'arrow') : null;
+    if (wantKind !== markerKind) rebuildMarker(w);
+    else if (markerKind === 'arrow' && markerParts) {
+      markerParts.quad.rotation.y = Math.atan2(-downWorld.y, downWorld.x);
+      if (arrowWords(w) !== shownWords && performance.now() - wordsAt > 3000) rebuildMarker(w);
+    }
+    if (moved) ctx.shadowsDirty();
     invalidate();
   }
 
@@ -459,6 +525,7 @@ export function createWeather(ctx) {
 
   return {
     set,
+    update,
     get animating() { return Boolean(weather) && !reduced && (swayU.uSway.value > 0 || flow > 0 || markerKind === 'sock'); },
     tick(t) { swayU.uTime.value = t; arrowMat.uniforms.uTime.value = t; if (markerKind === 'sock') poseSock(t); },
     bandComp,

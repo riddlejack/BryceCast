@@ -11,7 +11,7 @@ Everything below was collected from pages, files and feeds that each organizatio
 | Source | What BryceCast uses | How it was collected |
 | --- | --- | --- |
 | **[INDYCAR](https://www.indycar.com) / INDY NXT Race Control** | Live timing and scoring during sessions; official results, section reports and schedules | The public Race Control timing feed, sampled once a second while a session is live; official result documents downloaded from the series site |
-| **[RaceTools](https://racetools.com)** (Realtime Software Development) | Recorded timing sessions with loop-by-loop crossing clocks, and track loop geometry. This is the source behind the section heat maps and pass placement | Replay and map files from the public [RaceTools downloads page](https://racetools.com/downloads/) |
+| **[RaceTools](https://racetools.com)** (Realtime Software Development) | Recorded timing sessions with loop-by-loop crossing clocks, and track loop geometry. This is the source behind the section heat maps and pass placement. The same replay files carry the INDYCAR timing feed's once-a-minute trackside weather record (air temperature, humidity, pressure and the track-surface temperature sensors), which is the measured track temperature on INDY NXT race pages and replays for 2024–2025 | Replay and map files from the public [RaceTools downloads page](https://racetools.com/downloads/) |
 | **[Timing71](https://www.timing71.org)** | Archived race replays for the 2026 INDY NXT season | The public [Timing71 replay archive](https://archive.timing71.org/). BryceCast reads the archive format with its own small interpreter; no Timing71 code is included |
 
 ## Career results
@@ -36,8 +36,11 @@ Everything below was collected from pages, files and feeds that each organizatio
 
 | Source | License | Use |
 | --- | --- | --- |
-| **[Open-Meteo](https://open-meteo.com)** | [CC BY 4.0](https://open-meteo.com/en/terms) | Modeled hourly weather joined to session windows and shown on the live site |
+| **[Open-Meteo](https://open-meteo.com)** | [CC BY 4.0](https://open-meteo.com/en/terms) | Modeled hourly weather joined to session windows and shown on the live site (for every series but INDY NXT, the race weather is this hourly model average); 15-minute modeled radiation, temperature, wind and precipitation for every INDY NXT session from the [historical forecast API](https://open-meteo.com/en/docs/historical-forecast-api), used minute by minute only where no station measured |
+| **NOAA HRRR** (NCEP High-Resolution Rapid Refresh) | U.S. public domain | The weather model behind Open-Meteo's 15-minute data at U.S. venues; on INDY NXT pages it is labeled "modeled" |
 | **NOAA / National Weather Service** | U.S. public domain | Near-track observations where available |
+| **NOAA NCEI ASOS one-minute observations** and **NWS/FAA ASOS reports** (METAR, including the MADIS five-minute reports) | U.S. public domain | Measured airport weather, minute by minute, at the one or two airports nearest each INDY NXT venue: air temperature, wind, precipitation and, from the reports, cloud cover and present weather. Shown on INDY NXT race pages and replays as "measured at <airport>, N km away" |
+| **[Iowa Environmental Mesonet](https://mesonet.agron.iastate.edu)**, Iowa State University | Public domain, attribution requested ([disclaimer](https://mesonet.agron.iastate.edu/disclaimer.php)) | The archive and download service for the ASOS one-minute and METAR data above |
 | **[OpenStreetMap](https://www.openstreetmap.org/copyright)** contributors | ODbL | Circuit outlines and track geometry are derived from OSM data. © OpenStreetMap contributors |
 | **[Natural Earth](https://www.naturalearthdata.com)** | Public domain | Land texture for the career map ([source record](analysis/career-atlas/data/SOURCE.md)) |
 

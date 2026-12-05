@@ -25,7 +25,7 @@ type Row = Record<string, unknown>;
 
 const sourceKinds: Array<{ name: string; detail: string }> = [
   { name: 'Official', detail: 'Series timing, results, lap charts and section reports, and the wet or dry call where a series prints one: almost every number on the site.' },
-  { name: 'Modeled', detail: 'Labelled estimates where no official feed exists: weather for every race from the ECMWF IFS model via Open-Meteo, checked against NOAA weather stations and race reports where those settle wet or dry; and the untimed stretch of a lap (lap time minus the timed sections).' },
+  { name: 'Modeled', detail: 'Labeled estimates where no official feed exists: weather for every race outside INDY NXT from the ECMWF IFS model via Open-Meteo (an hourly average), checked against NOAA weather stations and race reports where those settle wet or dry; for INDY NXT, NOAA HRRR (via Open-Meteo) only for the minutes no station measured, and track temperature in 2026, from BryceCast’s track-surface model; and the untimed stretch of a lap (lap time minus the timed sections).' },
   { name: 'Permissioned third-party', detail: 'Shared with permission and named where used: RaceTools track shapes for street circuits, Timing71 timing for 2026 replays.' }
 ];
 
@@ -45,7 +45,7 @@ const FAMILY: Record<string, { name: string; note: string }> = {
   penalties: { name: 'Penalties', note: 'Official penalties and decisions.' },
   racecraft_events: { name: 'Places gained', note: 'The series’ own most-improved awards. No pass is guessed.' },
   pit_stop_counts: { name: 'Pit stops', note: 'How many each car made; nothing on tyres or service.' },
-  weather_observations: { name: 'Weather', note: 'Modeled, from the ECMWF IFS model via Open-Meteo, for each session with a known start time.' },
+  weather_observations: { name: 'Weather', note: 'Modeled, from the ECMWF IFS model via Open-Meteo, for each session with a known start time (INDY NXT sessions also have minute weather, measured where it was: public/data/weather-minute/).' },
   future_schedule: { name: 'Schedule', note: 'Sessions still to come.' }
 };
 
@@ -186,7 +186,7 @@ const WONT_SHOW: Array<{ head: string; why: string }> = [
   { head: 'Car telemetry', why: 'Throttle, brake and speed traces are in none of the sources.' },
   { head: 'In-car video or team radio', why: 'Not available to this project.' },
   { head: 'Win or finish predictions', why: 'History is shown as ranges and paths, never as a forecast.' },
-  { head: 'Weather measured at the track', why: 'No series publishes it. Race weather is the ECMWF IFS model via Open-Meteo, labelled modeled; a series’ own wet or dry call, or a weather station and race reports, overrule it.' },
+  { head: 'Weather measured at the track, outside INDY NXT', why: 'No series publishes it. For INDY NXT, the INDYCAR timing feed’s trackside sensors (in RaceTools replay files, 2024–2025) and the nearest airport (NOAA ASOS, minute by minute) measure it; 2026 track temperature is modeled, as no replay files exist yet. Every other series’ race weather is the ECMWF IFS model via Open-Meteo, an hourly average labeled modeled; a series’ own wet or dry call, or a weather station and race reports, overrule it.' },
   { head: 'Pit, tyre or fuel strategy calls', why: 'The official feeds don’t carry them. The Career page’s fuel figure is a modeled range, and says how.' }
 ];
 

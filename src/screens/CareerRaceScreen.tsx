@@ -986,7 +986,7 @@ const RaceSheet = ({ sessionId }: { sessionId: string }) => {
                   {
                     label: 'Wet or dry',
                     path: 'data/career/reports/career-race-weather-report.json',
-                    note: 'The series’ own condition report where one exists, else weather stations near the track (NOAA) and race reports, else the ECMWF IFS model’s rain over the race window (via Open-Meteo); the Conditions line names which.'
+                    note: 'The series’ own condition report where one exists; for INDY NXT, the rain measured minute by minute at the nearest airport (NOAA ASOS); else weather stations near the track (NOAA) and race reports, else the ECMWF IFS model’s rain over the race window (via Open-Meteo, an hourly model average); the Conditions line names which.'
                   }
                 ]
               : []),

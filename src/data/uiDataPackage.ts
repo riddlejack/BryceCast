@@ -52,12 +52,59 @@ export interface UiUnclassifiedRace {
  *  from the official series condition report where one exists (`wetDrySource`
  *  'series_report'), then an observed call ('observed'), else from the reanalysis rain (wet at 0.5 mm or more; it never says
  *  mixed). A modelled dry is weak evidence: see raceWeatherSummary.calibration. */
+/** A minute in a minute file's summary (docs/data/WEATHER_MINUTE_FORMAT.md): the green flag's or the checkered flag's. */
+export interface UiWeatherMinuteSnapshot {
+  t: string;
+  airC: number | null;
+  airSrc: string | null;
+  trackC: number | null;
+  trackSrc: string | null;
+  rhPct: number | null;
+  windKph: number | null;
+  windDirDeg: number | null;
+  gustKph: number | null;
+  windSrc: string | null;
+  rainMmH: number | null;
+  precipSrc: string | null;
+  sky: 'clear' | 'partly' | 'overcast' | null;
+  skySrc: string | null;
+}
+
+/** INDY NXT races: the minute file's summary over the race window, and where the replay loads the minutes from. */
+export interface UiRaceWeatherMinute {
+  /** Under the site root: fetch `/${file}`. */
+  file: string;
+  /** UTC minutes, green flag to the minute after the checkered flag. */
+  window: { start: string; end: string };
+  timezone: string;
+  stations: Array<{ id: string; name: string; distanceKm: number; role: 'trackside' | 'airport_primary' | 'airport_secondary' }>;
+  start: UiWeatherMinuteSnapshot | null;
+  end: UiWeatherMinuteSnapshot | null;
+  air: { meanC: number | null; minC: number | null; maxC: number | null; src: Record<string, number> };
+  rh: { meanPct: number | null; minPct: number | null; maxPct: number | null };
+  track: { meanC: number | null; minC: number | null; maxC: number | null; basis: 'measured' | 'modeled' | null; src: Record<string, number> };
+  wind: { meanKph: number | null; minKph: number | null; maxKph: number | null; gustMaxKph: number | null; fromDeg: number | null; src: Record<string, number> };
+  precip: { totalMm: number | null; minutes: number; before60Mm: number | null; src: Record<string, number> };
+  sky: { category: 'clear' | 'partly' | 'overcast' | 'rain' | 'storm' | null; minutes: Record<string, number>; airportCover: Record<string, number>; src: Record<string, number> };
+  coverage: { airMeasuredPct: number | null; trackMeasuredPct: number | null; windMeasuredPct: number | null; precipMeasuredPct: number | null };
+  wetDry: { call: 'wet' | 'dry' | 'mixed' | null; source: string | null; words?: string; station?: string; rainMinutes?: number; mm?: number };
+}
+
 export interface UiRaceWeather {
   sessionId: string;
   window: { start: string; end: string; basis: 'session_sheet' | 'race_day' };
   sky: 'clear' | 'partly' | 'overcast' | 'rain' | 'storm';
   wetDry: 'wet' | 'dry' | 'mixed' | null;
-  wetDrySource: 'series_report' | 'observed' | 'reanalysis' | null;
+  /** measured: the airport's precipitation over the race window (INDY NXT minute weather); hrrr: NOAA HRRR there. */
+  wetDrySource: 'series_report' | 'observed' | 'reanalysis' | 'measured' | 'hrrr' | null;
+  /** minute: INDY NXT, minute by minute (the figures below are the race window's minute means); hourly: the
+   *  ECMWF IFS model's hourly average. */
+  grain?: 'minute' | 'hourly';
+  /** Track temperature over the race, minute weather only. */
+  trackC?: number | null;
+  minute?: UiRaceWeatherMinute | null;
+  /** The hourly model's figures, kept beside minute weather. */
+  hourly?: Pick<UiRaceWeather, 'sky' | 'wetDry' | 'rainMm' | 'cloudPct' | 'windKph' | 'gustKph' | 'windFromDeg' | 'tempC' | 'source' | 'modelWetDry'> & { wetDrySource: 'series_report' | 'observed' | 'reanalysis' | null } | null;
   rainMm: number | null;
   cloudPct: number | null;
   windKph: number | null;
@@ -65,12 +112,12 @@ export interface UiRaceWeather {
   /** The direction the wind blows FROM, degrees clockwise from north. */
   windFromDeg: number | null;
   tempC: number | null;
-  source: { name: string; tier: 'observed' | 'modelled'; url: string | null };
+  source: { name: string; tier: 'observed' | 'measured' | 'modelled'; url: string | null };
   /** The official condition words ("Wet", "Damp"), where the series reported them. */
   seriesReport: { conditionRaw: string | null; source: string | null; url: string | null } | null;
   /** Where no series report exists and the reanalysis call was checked: the nearest
    *  stations' observed reports (NOAA GHCNh) and race reports behind `wetDry`. */
-  observed: { summary: string; evidence: Array<{ kind: 'station' | 'report'; url: string; source?: string; station?: string; distanceKm?: number; path?: string }> } | null;
+  observed: { summary: string; call?: 'wet' | 'dry' | 'mixed'; evidence: Array<{ kind: 'station' | 'report'; url: string; source?: string; station?: string; distanceKm?: number; path?: string }> } | null;
   /** What the reanalysis alone calls (wet or dry), kept beside an official or observed call. */
   modelWetDry: 'wet' | 'dry' | null;
 }

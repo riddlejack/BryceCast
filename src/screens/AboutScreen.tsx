@@ -106,7 +106,7 @@ export const AboutScreen = () => (
         <div className="about-credit">
           <span className="about-credit__label">Data sources</span>
           <p className="about-credit__detail">
-            Official series timing, results, lap charts, and section reports; weather for every race from the ECMWF IFS model via Open-Meteo, with the series’ own wet or dry call where it prints one and NOAA weather stations where they settle it; and permissioned third-party
+            Official series timing, results, lap charts, and section reports; weather for every INDY NXT race minute by minute, measured at the track (the INDYCAR timing feed’s trackside sensors, in RaceTools replay files) and at the nearest airport (NOAA ASOS one-minute data and METAR reports, via the Iowa Environmental Mesonet), with NOAA HRRR via Open-Meteo where neither measured; for every other race the ECMWF IFS model’s hourly average via Open-Meteo; the series’ own wet or dry call where it prints one, and NOAA weather stations where they settle it; and permissioned third-party
             captures: RaceTools race-weekend geometry and Timing71 timing for 2026 replays.{' '}
             <Link to="/data" className="navlink" style={linkStyle}>
               Data &amp; sources
