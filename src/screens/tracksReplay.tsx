@@ -44,7 +44,8 @@ const TracksReplay = ({
   const minuteWeather = useReplayMinuteWeather(sessionId, stage.virtualNow, replay.greenFlagAt);
 
   // His place, beside the flag and lap: the grid slot on the formation lap,
-  // then the running position. A fixed width, so a change never moves the bar.
+  // then the running position. As wide as its longest wording (the digits are
+  // tabular), so a change, or no place at all, never moves the bar.
   const startPosition =
     (uiDataPackage.screens.raceDebrief.seasonIndex ?? []).find((row) => row.sessionId === sessionId)?.startPosition ?? null;
   // The running place is the stage's one reading, the same the race bar shows.
@@ -56,6 +57,7 @@ const TracksReplay = ({
       : stage.place !== null
         ? `Bryce P${stage.place}`
         : null;
+  const placeRoom = ['Bryce P00', ...(startPosition ? [`Starts ${ordinal(startPosition)}`] : [])];
 
   const liveHref = `/live${replayDeepLinkQuery(replay.getReplayParams()) || `?replay=${encodeURIComponent(replay.session?.sessionKey ?? '')}`}&from=${encodeURIComponent(sessionId)}`;
 
@@ -70,8 +72,16 @@ const TracksReplay = ({
         lead={
           <div className="tracks-replay__lead">
             {stage.readout}
-            <span className="tracks-replay__place tnum" data-tracks-replay-place>
-              {place ?? ' '}
+            {/* blank while a frame has no running order (IMS 2026's red flag): its room stays */}
+            <span className="held">
+              <span className="tracks-replay__place tnum" data-tracks-replay-place>
+                {place ?? ' '}
+              </span>
+              {placeRoom.map((words) => (
+                <span key={words} className="tracks-replay__place tnum held__room" aria-hidden>
+                  {words}
+                </span>
+              ))}
             </span>
           </div>
         }

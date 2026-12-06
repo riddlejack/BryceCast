@@ -236,6 +236,14 @@ svg text { font-family: var(--font-ui); }
  * keeps its tight colon and point. */
 .tnum { font-variant-numeric: tabular-nums; }
 
+/* Room held for words that change (December 6, the replay bar): the words shown and, out of sight in the same grid
+ * cell, every wording they can take, so the slot is as wide and as tall as its longest from the first frame and a
+ * change of words never moves what sits beside or below it. */
+.held { display: inline-grid; }
+.held--block { display: grid; }
+.held > * { grid-area: 1 / 1; }
+.held__room { visibility: hidden; pointer-events: none; user-select: none; }
+
 /* Selects: a quiet filled control, not a thin outlined field. (!important
  * because a few screens still style their selects inline; the page rebuilds
  * can drop those and this with them.) */

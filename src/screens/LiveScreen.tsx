@@ -20,7 +20,8 @@ import { useNextSession } from '../app/useNextSession';
 import { SessionWeatherCard, useSessionWeatherNow } from '../app/sessionWeather';
 import { getNextEvent, raceDayOf } from '../data/upcoming';
 import type { LiveReadiness, ReplaySourceGap } from '../app/useReadiness';
-import type { ReplaySession } from '../app/useReplaySession';
+import { REPLAY_SPEEDS, type ReplaySession } from '../app/useReplaySession';
+import { FORMATION_SKIM_SPEEDS } from '../data/replayStart';
 import { isBryceCastCaptureTier, replayProvenance, watchableCaptureForRace, type ReplaySessionInfo } from '../data/replayAvailable';
 import { useReplayCatalog, ReplayAffordance } from './replayAffordance';
 import { chronoCompare, displayRaceLabel, displayRaceLabelText, loadDebriefArchive, type ArchiveEntry } from '../data/debriefArchive';
@@ -1015,6 +1016,7 @@ export const useReplayStage = ({
       isRace={isRace}
       sessionName={sessionName}
       lapInProgress={Boolean(replay) && clockLap === null}
+      hold={Boolean(replay)}
     />
   );
   const seek = useCallback((atMs: number) => replayRef.current?.seekTo(atMs), []);
@@ -1508,6 +1510,10 @@ const WatchAlong = ({ payload }: { payload: LiveReadiness }) => {
 
 /* ---------- the time machine: replay control bar + cueing state ---------- */
 
+/** The fastest the replay's clock runs (a visitor's rate, or the formation's skim): the bar's words hold room for
+ *  its digits. */
+const HELD_SPEED = Math.max(...REPLAY_SPEEDS, ...FORMATION_SKIM_SPEEDS);
+
 const durationLabel = (session: ReplaySessionInfo | null): string | null => {
   if (!session?.durationSeconds) return null;
   const minutes = Math.round(session.durationSeconds / 60);
@@ -1561,15 +1567,27 @@ export const ReplayBar = ({
           <span className="replay-bar__chip"><History size={13} aria-hidden /> Replay</span>
           {payload ? (
             /* The hero below names the race and carries the flag and lap large;
-               the bar says only what kind of page this is. */
-            <span className="replay-bar__where">
-              {replay.paused ? (
-                <>Archived timing, paused. Not live.</>
-              ) : (
-                <>
-                  Archived timing, replayed at <span className="replay-bar__speed-read">{replay.playbackSpeed}×</span>. Not live.
-                </>
-              )}
+               the bar says only what kind of page this is. The words hold, out
+               of sight beside them, both wordings at the fastest rate the clock
+               runs (December 6): "paused" is shorter, and at IMS 2026's red flag
+               it let this row fit on one line, the bar lost 18 px and the track
+               moved up. */
+            <span className="held">
+              <span className="replay-bar__where">
+                {replay.paused ? (
+                  <>Archived timing, paused. Not live.</>
+                ) : (
+                  <>
+                    Archived timing, replayed at <span className="replay-bar__speed-read">{replay.playbackSpeed}×</span>. Not live.
+                  </>
+                )}
+              </span>
+              <span className="replay-bar__where held__room" aria-hidden>
+                Archived timing, replayed at <span className="replay-bar__speed-read">{HELD_SPEED}×</span>. Not live.
+              </span>
+              <span className="replay-bar__where held__room" aria-hidden>
+                Archived timing, paused. Not live.
+              </span>
             </span>
           ) : (
             <span className="replay-bar__where">
@@ -1625,7 +1643,17 @@ export const ReplayBar = ({
           aria-pressed={replay.paused}
           title={replay.paused ? 'Play (Space)' : 'Pause (Space)'}
         >
-          {replay.paused ? <Play size={13} aria-hidden /> : <Pause size={13} aria-hidden />} {replay.paused ? 'Play' : 'Pause'}
+          {replay.paused ? <Play size={13} aria-hidden /> : <Pause size={13} aria-hidden />}{' '}
+          {/* as wide as "Pause" when it says "Play", so the bar's other blocks keep their room */}
+          <span className="held">
+            <span>{replay.paused ? 'Play' : 'Pause'}</span>
+            <span className="held__room" aria-hidden>
+              Pause
+            </span>
+            <span className="held__room" aria-hidden>
+              Play
+            </span>
+          </span>
         </button>
         <button
           type="button"

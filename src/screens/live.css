@@ -83,6 +83,8 @@
 /* ---------- the flag and the lap ---------- */
 
 .live-page .live-hero__now { grid-area: now; min-width: 0; }
+/* A replay's readout and its held room (FlagReadout `hold`) share one cell, on the Live page too. */
+.held > .live-hero__now { grid-area: 1 / 1; }
 
 .live-now {
   display: flex;

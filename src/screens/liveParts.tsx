@@ -76,6 +76,9 @@ const flagWords = (flag: string): { label: string; tone: string } => {
   return { label: `${flag.charAt(0)}${flag.slice(1).toLowerCase()} flag`, tone: 'neutral' };
 };
 
+/** Every flag a race's readout can say, for a held readout's room. */
+const HELD_FLAG_WORDS = [...['GREEN', 'YELLOW', 'RED', 'WHITE', 'CHECKERED'].map(flagWords), { label: 'Race complete', tone: 'checkered' }];
+
 export const FlagReadout = ({
   flag,
   lap,
@@ -83,7 +86,8 @@ export const FlagReadout = ({
   ended,
   isRace,
   sessionName,
-  lapInProgress = false
+  lapInProgress = false,
+  hold = false
 }: {
   flag: string | null;
   lap: number | null;
@@ -94,13 +98,18 @@ export const FlagReadout = ({
   /** The feed's counter is the leader's laps completed (a replay's archive):
    *  the readout says the lap being run, one more, up to the distance. */
   lapInProgress?: boolean;
+  /** In a replay's bar (December 6): the readout holds, out of sight in the same grid cell, its longest flag, its
+   *  longest lap and the progress line, so it is as wide and as tall as it can ever be from the first frame. A
+   *  change of flag or lap then never changes its size, nor the room the bar's other blocks get beside it, nor the
+   *  bar's height (the track below moved when they did). */
+  hold?: boolean;
 }) => {
   const words = ended ? { label: 'Race complete', tone: 'checkered' } : flag ? flagWords(flag) : null;
   if (lapInProgress && lap !== null) {
     lap = ended && totalLaps !== null ? totalLaps : totalLaps !== null ? Math.min(totalLaps, lap + 1) : lap + 1;
   }
   const progress = lap !== null && totalLaps !== null && totalLaps > 0 ? Math.max(0, Math.min(1, lap / totalLaps)) : null;
-  return (
+  const shown = (
     <div className="live-hero__now" data-live-flag={flag ?? ''}>
       <div className="live-now">
         {words ? (
@@ -132,6 +141,38 @@ export const FlagReadout = ({
           <span style={{ width: `${progress * 100}%` }} />
         </div>
       ) : null}
+    </div>
+  );
+  if (!hold) return shown;
+  // The room: each slot holds every wording it can take (the lap's digits are tabular, so the distance's own number
+  // is the widest), laid out by the same rules as the readout, so it wraps wherever the widest readout would.
+  return (
+    <div className="held held--block">
+      {shown}
+      <div className="live-hero__now held__room" aria-hidden>
+        <div className="live-now">
+          <span className="held">
+            {HELD_FLAG_WORDS.map((held) => (
+              <span key={held.label} className={`live-now__flag live-now__flag--${held.tone}`}>
+                <span className="live-now__swatch" />
+                {held.label}
+              </span>
+            ))}
+          </span>
+          {isRace ? (
+            <span className="held">
+              <span className="live-now__lap">
+                Lap <span className="live-now__num">{totalLaps ?? '000'}</span>
+                {totalLaps !== null ? <span className="live-now__of"> of {totalLaps}</span> : null}
+              </span>
+              <span className="live-now__lap">Lap pending</span>
+            </span>
+          ) : (
+            <span className="live-now__lap">{sessionName ?? 'Session live'}</span>
+          )}
+        </div>
+        {isRace && totalLaps !== null && totalLaps > 0 ? <div className="live-now__progress" /> : null}
+      </div>
     </div>
   );
 };
