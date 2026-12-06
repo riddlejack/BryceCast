@@ -79,7 +79,8 @@ import {
   SKIP_NOTE_WALL_MS
 } from './liveParts';
 import { useReplayRace, type CarLabel } from './liveTrack';
-import { RaceBar, lapAxisFor, lapStepTarget, useReplayNow, type LapAxis } from './liveRaceBar';
+import { RaceBar, useReplayNow } from './liveRaceBar';
+import { lapAxisFor, lapStepTarget, type LapAxis } from './liveMarker';
 import { aroundWindowOf, fieldCarsOf, fieldModeOf } from './liveField';
 import { lapTimeSeconds } from './liveSectionLight';
 import { bryceMovesOf, latestMoveWords, passFrameOf, raceControlTally, type BryceMoves } from '../data/overtakeModel';

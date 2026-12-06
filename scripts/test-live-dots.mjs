@@ -8,7 +8,10 @@ import {
   chainGeometry,
   distanceAhead,
   estimateBases,
+  lapAxisFor,
   lapPositionAt,
+  lapStepTarget,
+  LAP_KEY_PAST_LINE_MS,
   paceScale,
   placeBryce,
   placeLap,
@@ -290,3 +293,93 @@ console.log(JSON.stringify({ ok: true, test: 'live-dots', checks: ['stale-breakp
   assert.ok(crossed.lap === 1 && crossed.distance >= late.distance, 'then lap 1, forward');
 }
 console.log(JSON.stringify({ ok: true, test: 'live-dots', checks: ['run-to-the-line'] }));
+
+/* ---------- the keys: ← and → a lap, from any moment, a lap's own start included ---------- */
+{
+  // His lap times run to a tenth of a millisecond (IMS 2026 race 1: 77.8725 s), so his line crossings fall between
+  // whole milliseconds, and the replay's clock keeps whole ones: the virtual clock is read back through a Date
+  // (useReplaySession getReplayParams, useVirtualNow), which drops the fraction.
+  const times = [79.2063, 77.8725, 78.0115, 77.6043, 77.9188, 78.3307];
+  const stepLaps = times.map((time, index) => ({ lap: index + 1, time, sections: [time * 0.3, time * 0.4, time * 0.3] }));
+  const stepPack = {
+    totalLaps: times.length,
+    derivedCoverage: 'fully_timed',
+    lapTotals: stepLaps.map((lap) => tuple(lap.lap, lap.time, 1, 'g')),
+    sections: chain.map((anchor, column) => ({
+      sectionName: anchor.sectionName,
+      kind: 'measured',
+      fieldSeconds: [9.4, 12.6, 9.2],
+      laps: stepLaps.map((lap) => tuple(lap.lap, lap.sections[column], 1, 'g'))
+    }))
+  };
+  const stepPlan = buildSectionLightPlan(stepPack, set, null);
+  assert.equal(stepPlan.usable, true, stepPlan.reason ?? '');
+  const GREEN = Date.parse('2026-05-08T20:09:31.000Z');
+  const stepModel = {
+    geometry,
+    plan: stepPlan,
+    bases: new Map([[1, { base: GREEN + 4_000, spreadMs: 0, fromPrior: false }]]),
+    pace: buildPaceModel([...stepPlan.laps.values()].map((lap) => ({ lap: lap.lap, lapSeconds: lap.lapSeconds, sectionSeconds: lap.sectionSeconds, clean: lap.clean })), chain.length, { venue: [23, 31, 23], field: [23, 31, 23] }),
+    neutralisedAt: () => false
+  };
+  const axis = lapAxisFor({ model: stepModel, totalLaps: times.length, startMs: GREEN, endMs: GREEN + 480_000 });
+  assert.equal(axis.basis, 'laps');
+  const clock = (ms) => new Date(ms).getTime();
+  // the lap the bar reads at a moment (liveRaceBar nowAt): 0 on the formation lap
+  const lapOf = (ms) => (ms < axis.startMs ? 0 : Math.min(axis.total, Math.floor(axis.posAt(ms)) + 1));
+  // a key press, and the clock where it lands (unmoved when the key goes nowhere)
+  const press = (from, laps) => {
+    const to = lapStepTarget(axis, from, laps);
+    return to === null ? from : clock(to);
+  };
+  for (let index = 1; index < times.length; index += 1) {
+    const fraction = axis.timeAt(index) % 1;
+    assert.ok(fraction > 0.1 && fraction < 0.9, `lap ${index + 1} starts between two milliseconds (${fraction})`);
+  }
+
+  // → from the middle of lap 2, lap by lap: each lands a second past the next lap's start, where the bar reads that
+  // lap, and the next → goes on from there; on the last lap it goes nowhere.
+  let at = clock(axis.timeAt(1.5));
+  const forward = [];
+  const landings = [];
+  for (let press_ = 0; press_ < 6; press_ += 1) {
+    at = press(at, 1);
+    forward.push(lapOf(at));
+    landings.push(at - axis.timeAt(lapOf(at) - 1));
+  }
+  assert.deepEqual(forward, [3, 4, 5, 6, 6, 6], '→ a lap at a time, from each lap start, then held on the last lap');
+  assert.ok(
+    landings.every((ms) => ms >= LAP_KEY_PAST_LINE_MS && ms < LAP_KEY_PAST_LINE_MS + 1),
+    `→ lands a second past each lap's start, on a whole millisecond: ${landings}`
+  );
+  assert.equal(lapStepTarget(axis, at, 1), null, '→ on the last lap never moves the clock back to its start');
+  // ← from the last lap's start, lap by lap, to lap 1's start, where it goes nowhere.
+  const backward = [];
+  for (let press_ = 0; press_ < 6; press_ += 1) {
+    at = press(at, -1);
+    backward.push(lapOf(at));
+  }
+  assert.deepEqual(backward, [5, 4, 3, 2, 1, 1], '← a lap at a time, from each lap start, then held at lap 1');
+  assert.equal(at, Math.ceil(axis.timeAt(0) + LAP_KEY_PAST_LINE_MS), 'at lap 1’s start');
+  // From the middle of a lap, ← goes to the previous lap's start (as before), → to the next.
+  assert.equal(lapOf(press(clock(axis.timeAt(3.5)), -1)), 3, '← from the middle of lap 4: lap 3');
+  assert.equal(lapOf(press(clock(axis.timeAt(3.5)), 1)), 5, '→ from the middle of lap 4: lap 5');
+  assert.equal(lapOf(press(clock(axis.timeAt(0.5)), -1)), 1, '← from the middle of lap 1: its start');
+  // Shift: five, from a lap start, and clamped at the ends.
+  assert.equal(lapOf(press(press(clock(axis.timeAt(0.5)), -1), 5)), 6, 'Shift+→ from lap 1’s start: lap 6');
+  assert.equal(lapOf(press(clock(axis.timeAt(2.2)), 5)), 6, 'Shift+→ from lap 3: the last lap');
+  assert.equal(lapOf(press(press(clock(axis.timeAt(4.5)), 1), -5)), 1, 'Shift+← from lap 6’s start: lap 1');
+  assert.equal(lapOf(press(clock(axis.timeAt(3.5)), -5)), 1, 'Shift+← from lap 4: lap 1');
+  // Before the green (the formation lap), → goes to lap 1's start and ← nowhere.
+  assert.equal(lapOf(press(GREEN - 60_000, 1)), 1, '→ on the formation lap: lap 1’s start');
+  assert.equal(lapStepTarget(axis, GREEN - 60_000, -1), null, '← on the formation lap goes nowhere');
+  // His line crossing is an estimate the frames for the moment move: half a second later, the clock where → landed
+  // still reads that lap, and the next → and ← go on from it.
+  const landed = press(clock(axis.timeAt(2.5)), 1);
+  assert.equal(lapOf(landed), 4);
+  stepModel.bases.set(1, { base: GREEN + 4_500, spreadMs: 0, fromPrior: false });
+  assert.equal(lapOf(landed), 4, 'the crossing moved half a second later: still lap 4');
+  assert.equal(lapOf(press(landed, 1)), 5);
+  assert.equal(lapOf(press(landed, -1)), 3);
+}
+console.log(JSON.stringify({ ok: true, test: 'live-dots', checks: ['lap-keys'] }));

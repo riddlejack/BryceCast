@@ -526,3 +526,77 @@ export const timeAtLapPosition = (model: RaceClockModel, position: number, total
   if (!placed) return null;
   return placed.startMs + (clamped - (lap - 1)) * (placed.endMs - placed.startMs);
 };
+
+/** Laps on the bar, by Bryce's own line crossings (seeking to lap N lands
+ *  where he starts lap N), or plain race time when the race cannot place him. */
+export interface LapAxis {
+  basis: 'laps' | 'time';
+  /** Laps in the race (basis `laps`), or minutes (basis `time`). */
+  total: number;
+  /** Bar position (0..total) of a moment. */
+  posAt: (atMs: number) => number | null;
+  /** The moment at a bar position. */
+  timeAt: (pos: number) => number | null;
+  /** The race start: before it the bar sits at 0. */
+  startMs: number;
+}
+
+export const lapAxisFor = ({
+  model,
+  totalLaps,
+  startMs,
+  endMs
+}: {
+  model: RaceClockModel | null;
+  totalLaps: number | null;
+  startMs: number | null;
+  endMs: number | null;
+}): LapAxis | null => {
+  if (startMs === null || endMs === null || !(endMs > startMs)) return null;
+  if (model && totalLaps && totalLaps > 0 && timeAtLapPosition(model, 0, totalLaps) !== null) {
+    const linear = (atMs: number) => Math.max(0, Math.min(totalLaps, ((atMs - startMs) / (endMs - startMs)) * totalLaps));
+    return {
+      basis: 'laps',
+      total: totalLaps,
+      // A lap the model cannot place (no base yet) falls back to race time.
+      posAt: (atMs) => (atMs < startMs ? 0 : lapPositionAt(model, atMs, totalLaps) ?? linear(atMs)),
+      timeAt: (pos) => timeAtLapPosition(model, pos, totalLaps) ?? startMs + (Math.max(0, Math.min(totalLaps, pos)) / totalLaps) * (endMs - startMs),
+      startMs
+    };
+  }
+  const minutes = (endMs - startMs) / 60_000;
+  return {
+    basis: 'time',
+    total: minutes,
+    posAt: (atMs) => Math.max(0, Math.min(minutes, (atMs - startMs) / 60_000)),
+    timeAt: (pos) => startMs + Math.max(0, Math.min(minutes, pos)) * 60_000,
+    startMs
+  };
+};
+
+/** How far past his line crossing a lap key lands, as a `&lap=N` link does (useReplaySession): inside the lap, so the
+ *  bar reads the lap the key asked for. */
+export const LAP_KEY_PAST_LINE_MS = 1_000;
+
+/** Where ←/→ go: the start of the next lap, or of the previous one (Shift: five), from anywhere in a lap, its own
+ *  start included; null where there is none (→ on the last lap, ← at lap 1's start or before the green).
+ *
+ *  A step lands a second past his line crossing, on a whole millisecond. It used to land on the crossing itself,
+ *  which the clock cannot hold: the replay's clock keeps whole milliseconds (it is read back through a Date) and his
+ *  crossings, from lap times to a tenth of a millisecond, fall between them, so a step read back up to 1 ms short of
+ *  the lap, the bar still read the lap before, and the next → went to the same crossing again (December 6, paused on
+ *  IMS 2026). The crossing itself is an estimate that moves as the frames for the moment arrive (by up to half a
+ *  second in that race), so the step keeps a second's margin, not a millisecond's. */
+export const lapStepTarget = (axis: LapAxis, nowMs: number, laps: number): number | null => {
+  const pos = axis.posAt(nowMs);
+  if (pos === null) return null;
+  // The lap the bar reads (liveRaceBar's nowAt), less one: from lap 13 (position 12.x) → is lap 14's start (13),
+  // ← lap 12's (11). The formation lap is -1, so → there is lap 1's start.
+  const current = nowMs < axis.startMs ? -1 : Math.floor(pos);
+  const last = axis.basis === 'laps' ? axis.total - 1 : axis.total;
+  const start = axis.timeAt(Math.max(0, Math.min(last, current + laps)));
+  if (start === null) return null;
+  const target = Math.ceil(start + LAP_KEY_PAST_LINE_MS);
+  // At the ends a key goes nowhere: → never takes the clock back, nor ← forward.
+  return (laps > 0 ? target > nowMs : target < nowMs) ? target : null;
+};

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import type { ReplaySession } from '../app/useReplaySession';
 import { flagAt, periodAt, type ReplayTimeline } from '../data/replayTimeline';
 import { isNeutralisedFlag } from '../data/replayStart';
-import { lapPositionAt, timeAtLapPosition, type RaceClockModel } from './liveMarker';
+import type { LapAxis } from './liveMarker';
 import type { VirtualNow } from './liveTrack';
 import { readingWords, type BryceMove, type BryceMoves } from '../data/overtakeModel';
 
@@ -12,63 +12,6 @@ import { readingWords, type BryceMove, type BryceMoves } from '../data/overtakeM
    running position drawn up to the playhead, a playhead to drag,
    a readout on hover, click to jump.
    ============================================================ */
-
-/** Laps on the bar, by Bryce's own line crossings (seeking to lap N lands
- *  where he starts lap N), or plain race time when the race cannot place him. */
-export interface LapAxis {
-  basis: 'laps' | 'time';
-  /** Laps in the race (basis `laps`), or minutes (basis `time`). */
-  total: number;
-  /** Bar position (0..total) of a moment. */
-  posAt: (atMs: number) => number | null;
-  /** The moment at a bar position. */
-  timeAt: (pos: number) => number | null;
-  /** The race start: before it the bar sits at 0. */
-  startMs: number;
-}
-
-export const lapAxisFor = ({
-  model,
-  totalLaps,
-  startMs,
-  endMs
-}: {
-  model: RaceClockModel | null;
-  totalLaps: number | null;
-  startMs: number | null;
-  endMs: number | null;
-}): LapAxis | null => {
-  if (startMs === null || endMs === null || !(endMs > startMs)) return null;
-  if (model && totalLaps && totalLaps > 0 && timeAtLapPosition(model, 0, totalLaps) !== null) {
-    const linear = (atMs: number) => Math.max(0, Math.min(totalLaps, ((atMs - startMs) / (endMs - startMs)) * totalLaps));
-    return {
-      basis: 'laps',
-      total: totalLaps,
-      // A lap the model cannot place (no base yet) falls back to race time.
-      posAt: (atMs) => (atMs < startMs ? 0 : lapPositionAt(model, atMs, totalLaps) ?? linear(atMs)),
-      timeAt: (pos) => timeAtLapPosition(model, pos, totalLaps) ?? startMs + (Math.max(0, Math.min(totalLaps, pos)) / totalLaps) * (endMs - startMs),
-      startMs
-    };
-  }
-  const minutes = (endMs - startMs) / 60_000;
-  return {
-    basis: 'time',
-    total: minutes,
-    posAt: (atMs) => Math.max(0, Math.min(minutes, (atMs - startMs) / 60_000)),
-    timeAt: (pos) => startMs + Math.max(0, Math.min(minutes, pos)) * 60_000,
-    startMs
-  };
-};
-
-/** Where ←/→ go: the start of the next lap, or of the previous one (Shift: five). */
-export const lapStepTarget = (axis: LapAxis, nowMs: number, laps: number): number | null => {
-  const pos = axis.posAt(nowMs);
-  if (pos === null) return null;
-  // From lap 13 (position 12.x): → is lap 14's start (13), ← lap 12's (11).
-  const current = Math.floor(pos + 1e-6);
-  const last = axis.basis === 'laps' ? axis.total - 1 : axis.total;
-  return axis.timeAt(Math.max(0, Math.min(last, current + laps)));
-};
 
 /** The flag at the clock, as the feed showed it then (flagAt): green to the first yellow, yellow to the red, red to
  *  the next yellow or green. The stoppage's period (periodAt) speaks only where no frame carries a flag. */
