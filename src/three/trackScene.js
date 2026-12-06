@@ -549,6 +549,7 @@ export async function createTrackScene({ canvas, data, coarse = false, onHover =
     ribbon: (u0, u1, hl, hr, dy) => ribbonGeometry(u0, u1, hl, hr, dy),
     northWorld: model.north ?? [0, -1],   // venue and city models: x east, north toward -z
     getHome: () => home,
+    getView: () => ({ pose: { ...pose, target: [...pose.target] }, atHome }),   // the view now: a rebuilt wind arrow is laid for it
     frameBox: () => ({ x0: bx0, x1: bx1, z0: bz0, z1: bz1 }),
     silhouettes: () => {
       const n = model.slab.length / 2, top = model.slab.slice(0, n), bottom = model.slab.slice(n);

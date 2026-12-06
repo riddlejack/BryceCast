@@ -152,6 +152,7 @@
     "poll:race": "node scripts/race-poller.mjs --once",
     "poll:race:watch": "node scripts/race-poller.mjs --watch --interval-ms=15000",
     "qa:render": "node scripts/qa-render.mjs",
+    "qa:wind-words": "node scripts/qa-wind-words.mjs",
     "test:api-operator-idle": "node scripts/test-api-operator-idle.mjs",
     "test:api-readiness-memo": "node scripts/test-api-readiness-memo.mjs",
     "test:replay-frame-readiness": "node scripts/test-replay-frame-readiness.mjs",

@@ -31,7 +31,9 @@
 //   wx.tick(seconds)                      advance the motion; trackScene renders after it
 //   wx.bandComp                           a THREE.Color the band colours are multiplied by
 //   wx.windScreen()                       [dx, dy] the downwind ground direction on screen now (unit), or null
-//   wx.relayout()                         after a resize (the arrow finds its spot in the new home framing)
+//   wx.relayout()                         after a resize or a return to the opening view (the arrow finds its spot in
+//                                         the view the camera is in: ctx.getView())
+//   wx.settled(pose, atHome)              after a turn or zoom settles (the arrow kept on clear paper, its words upright)
 //   wx.dispose()
 import { THREE, hex } from '../rig/lib/rig.js';
 import { KIT, SUN_DIR, labels } from '../rig/shots/brycecast-film/kit.js';
@@ -196,7 +198,7 @@ export function createWeather(ctx) {
       const all = gusty ? [`Wind ${mph} mph, gusts ${gust}`, `${mph} mph, gusts ${gust}`, `${mph} mph`] : [`Wind ${mph} mph`, `${mph} mph`];
       for (const words of all) {
         const t = T.groundText(words, { size: 1, color: KIT.muted, weight: 450 });
-        t.renderOrder = 6; t.visible = false; g.add(t); texts.push(t);
+        t.renderOrder = 6; t.visible = false; t.userData.words = words; g.add(t); texts.push(t);
         // the type's own width, without the side room the kit leaves on its texture (0.8 of its pixel size, in caps)
         t.userData.ink = t.userData.width - 1.11;
         // where no paper is free beside the model (a phone's tight stage), the words lie on a small paper plate over
@@ -350,6 +352,29 @@ export function createWeather(ctx) {
       }
     }
   }
+  // the arrow laid for the view the camera is in now (ctx.getView(): its pose, and whether that is the opening view), so
+  // an arrow built again (the wind's figure changed in a replay) or laid out again (a resize) reads upright in a turned
+  // view too, never laid for the opening view behind the visitor's back; a scene that gives no view: the opening one
+  function layArrow() {
+    const view = ctx.getView?.();
+    if (!view || view.atHome) placeArrow(); else placeArrow(view.pose, true);
+  }
+  // the shown words as a camera sees them, in degrees on screen: the baseline's tilt from level (near 180: upside down)
+  // and the letters' lean from upright; null when no words show
+  const wA = new THREE.Vector3(), wB = new THREE.Vector3(), wC = new THREE.Vector3();
+  function wordsOnScreen(cam) {
+    const t = markerParts?.texts?.find((x) => x.visible);
+    if (!t || !markerParts.group.visible || !marker.visible) return null;
+    t.updateWorldMatrix(true, false);
+    const W = cssW(), Hh = cssH();
+    // the type's local x reads along the baseline, its local -z up the letters (placeArrow's basis)
+    for (const [v, x, z] of [[wA, 0, 0], [wB, 1, 0], [wC, 0, -1]]) v.set(x, 0, z).applyMatrix4(t.matrixWorld).project(cam);
+    const bx = (wB.x - wA.x) * W, by = -(wB.y - wA.y) * Hh, ux = (wC.x - wA.x) * W, uy = -(wC.y - wA.y) * Hh;
+    const deg = 180 / Math.PI;
+    return { text: t.userData.words, tilt: Math.atan2(by, bx) * deg, lean: Math.atan2(bx * ux + by * uy, by * ux - bx * uy) * deg };
+  }
+  const upright = (s) => !s || (Math.abs(s.tilt) <= 2 && Math.abs(s.lean) <= 4);
+
   function placeSock() {
     if (!markerParts?.pivot) return;
     const lat = model.half + 16, p = model.at(0.012, lat, 0), q = model.at(0.012, -lat, 0);
@@ -491,7 +516,7 @@ export function createWeather(ctx) {
   function rebuildMarker(w) {
     const wantKind = hasDir && take !== 'off' ? (take === 'sock' ? 'sock' : 'arrow') : null;
     clearMarker();
-    if (wantKind === 'arrow') { markerParts = buildArrow(w); marker.add(markerParts.group); placeArrow(); }
+    if (wantKind === 'arrow') { markerParts = buildArrow(w); marker.add(markerParts.group); layArrow(); }
     else if (wantKind === 'sock') { markerParts = buildSock(); marker.add(markerParts.group); placeSock(); }
     markerKind = wantKind; marker.visible = Boolean(wantKind);
     if (markerKind === 'sock') poseSock(0);
@@ -554,10 +579,11 @@ export function createWeather(ctx) {
       const dx = (b.x - a.x) * cssW(), dy = -(b.y - a.y) * cssH(), l = Math.hypot(dx, dy) || 1;
       return [dx / l, dy / l];
     },
-    relayout() { if (markerKind === 'arrow') placeArrow(); },
+    relayout() { if (markerKind === 'arrow') layArrow(); },
     // the band over the track changed width (zoom): the sheen follows it
     bandChanged() { if (sheen && sheen.visible) { ensureSheen(); invalidate(); } },
-    // after the camera settles: keep the arrow in view, on clear paper (it stays where it lies while it is)
+    // after the camera settles: keep the arrow in view, on clear paper (it stays where it lies while it is), with its
+    // words upright in this view (after a turn they are laid again for it)
     settled(pose, atHome) {
       if (markerKind !== 'arrow' || !markerParts) return;
       if (atHome) { placeArrow(); return; }
@@ -570,7 +596,7 @@ export function createWeather(ctx) {
         const polys = ctx.silhouettes().map((ring) => ring.map((q) => { v3.set(q[0], q[1], q[2]).project(camera); return [(v3.x * 0.5 + 0.5) * W, (-v3.y * 0.5 + 0.5) * Hh]; }));
         clear = !polys.some((P) => inPoly(x, y, P));
       }
-      if (!clear) placeArrow(pose, true);
+      if (!clear || !upright(wordsOnScreen(camera))) placeArrow(pose, true);
     },
     dispose() {
       disposed = true; clearMarker(); arrowMat.dispose(); plateMat.dispose(); sheenMat.dispose(); if (sheen) sheen.geometry.dispose();
@@ -578,6 +604,6 @@ export function createWeather(ctx) {
     // 0 dry .. 1 fully wet: how far the track's lane darkens toward wet asphalt (trackScene recolour)
     get laneWet() { return laneWet; },
     info: () => ({ laneWet, place: lastPlace, sun: sunNow, sky: weather?.sky ?? null, wet: Boolean(weather?.wet), marker: markerKind, down: hasDir ? [downWorld.x, downWorld.y] : null,
-      markerAt: markerParts ? markerParts.group.position.toArray() : null, crowns: crowns.length, asphalt: asphalt.length }),
+      markerAt: markerParts ? markerParts.group.position.toArray() : null, words: wordsOnScreen(camera), crowns: crowns.length, asphalt: asphalt.length }),
   };
 }
