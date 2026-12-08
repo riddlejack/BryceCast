@@ -12,7 +12,7 @@ This repository contains the complete system: the collectors, a content-addresse
 
 ## Explainer film
 
-https://github.com/user-attachments/assets/a946974b-ad6e-4670-8774-0649f45c289d
+https://github.com/user-attachments/assets/27a2021e-64cc-4547-a50e-f1e3826ab430
 
 *Ten-minute walkthrough of how BryceCast turns one-second Race Control timing crossings into live race replays, section pace maps, pass placement, track-temperature physics, and an eight-season career archive at [brycecast.com](https://brycecast.com).*
 
