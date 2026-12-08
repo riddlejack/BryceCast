@@ -4,11 +4,17 @@
 
 BryceCast is a full-stack data system that tracks Bryce Aron, a driver in INDY NXT, the series directly below IndyCar. During a session it samples the public Race Control feed once per second and archives every response. Afterward it decodes the raw timing-loop records into laps, track sections, and on-track passes, joins them to weather and to eight seasons of career results, and publishes the analysis through a React application at **[brycecast.com](https://brycecast.com)**.
 
-The defining constraint is that public timing carries no GPS and no telemetry. The only positional signal is the instant each car crosses a timing loop embedded in the circuit. Every spatial view in the application — section pace maps, pass locations, race replay — is reconstructed from those crossings and validated against the official results.
+The defining constraint is that public timing carries no GPS and no telemetry. The only positional signal is the instant each car crosses a timing loop embedded in the circuit. Every spatial view in the application (section pace maps, pass locations, race replay) is reconstructed from those crossings and validated against the official results.
 
 This repository contains the complete system: the collectors, a content-addressed SQLite archive, importers for seven racing series, the analysis jobs and their validators, the React and TypeScript front end, and the automation that ingests each new race without intervention.
 
-[Live site](https://brycecast.com) · [Case studies](docs/case-studies/README.md) · [Architecture](docs/engineering/ARCHITECTURE.md) · [Run it locally](#run-it-locally) · [Data sources](DATA_SOURCES.md)
+[Explainer film](#explainer-film) · [Live site](https://brycecast.com) · [Case studies](docs/case-studies/README.md) · [Architecture](docs/engineering/ARCHITECTURE.md) · [Run it locally](#run-it-locally) · [Data sources](DATA_SOURCES.md)
+
+## Explainer film
+
+https://github.com/user-attachments/assets/a946974b-ad6e-4670-8774-0649f45c289d
+
+*Ten-minute walkthrough of how BryceCast turns one-second Race Control timing crossings into live race replays, section pace maps, pass placement, track-temperature physics, and an eight-season career archive at [brycecast.com](https://brycecast.com).*
 
 ![Section pace map for the 2024 Grand Prix of Portland, built from timing-loop crossings](docs/evidence/race-section-heat-map.png)
 
@@ -104,12 +110,12 @@ npm run example:sqlite   # the archive migration on a synthetic 600-snapshot dat
 
 ## Repository layout
 
-- `src/` — React and TypeScript application: screens, typed data adapters, track geometry, section rendering.
-- [scripts/](scripts/README.md) — collectors, importers, the API server, post-race automation, and validators.
-- [analysis/](analysis/README.md) — analysis jobs, their outputs, and dated audits.
-- [data/](data/README.md) — source manifests, coverage and validation reports, schemas.
-- `examples/` — synthetic demonstrations of the timing decoder and the archive migration.
-- [docs/](docs/README.md) — architecture, case studies, contracts, and runbooks. The [archive](docs/archive/README.md) retains the drills, audits, and design briefs produced during development.
+- `src/` : React and TypeScript application (screens, typed data adapters, track geometry, section rendering).
+- [scripts/](scripts/README.md) : collectors, importers, the API server, post-race automation, and validators.
+- [analysis/](analysis/README.md) : analysis jobs, their outputs, and dated audits.
+- [data/](data/README.md) : source manifests, coverage and validation reports, schemas.
+- `examples/` : synthetic demonstrations of the timing decoder and the archive migration.
+- [docs/](docs/README.md) : architecture, case studies, contracts, and runbooks. The [archive](docs/archive/README.md) retains the drills, audits, and design briefs produced during development.
 
 Deployment scripts specific to the production host are kept in a separate private repository. Everything else is here.
 
